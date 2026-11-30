@@ -1,0 +1,156 @@
+---
+import type { LandingContent, Locale } from "../i18n/content";
+
+interface Props {
+  lang: Locale;
+  content: LandingContent["nav"];
+  alternatePath: string;
+}
+
+const { lang, content, alternatePath } = Astro.props;
+const homeHref = lang === "de" ? "/de/" : "/";
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={homeHref} aria-label="Kabiro Home">
+      <img src="/favicon.svg" alt="" width="30" height="30" class="brand-mark" />
+      <span class="brand-wordmark">Kabiro</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href={`${homeHref}#overview`}>{content.overview}</a>
+      <a href={`${homeHref}#lifecycle`}>{content.lifecycle}</a>
+      <a href={`${homeHref}#architecture`}>{content.architecture}</a>
+      <a href={`${homeHref}#enterprise`}>{content.enterprise}</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="lang-switch" href={alternatePath} hreflang={lang === "en" ? "de" : "en"}>
+        {content.switchLabel}
+      </a>
+      <a
+        class="github-link"
+        href="https://github.com/kabiro-org/kabiro"
+        target="_blank"
+        rel="noreferrer"
+      >
+        {content.github}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-height);
+    background: rgba(247, 245, 239, 0.82);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--line-subtle);
+  }
+
+  .header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(41, 67, 71, 0.18);
+  }
+
+  .brand-wordmark {
+    font-family: var(--font-brand, Georgia, serif);
+    font-style: italic;
+    font-size: 1.55rem;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .nav-links a {
+    transition: color 0.18s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--river-deep);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 34px;
+    padding: 0 0.65rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    border: 1px solid var(--line-default);
+    background: rgba(255, 255, 255, 0.55);
+    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .lang-switch:hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+    background: #ffffff;
+  }
+
+  .github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 36px;
+    padding: 0 0.95rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+    background: rgba(63, 94, 99, 0.1);
+    border: 1px solid rgba(63, 94, 99, 0.22);
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .github-link:hover {
+    background: var(--river);
+    color: var(--paper);
+  }
+
+  @media (max-width: 820px) {
+    .nav-links {
+      display: none;
+    }
+  }
+</style>

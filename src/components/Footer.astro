@@ -1,0 +1,167 @@
+---
+import type { LandingContent, Locale } from "../i18n/content";
+
+interface Props {
+  lang: Locale;
+  content: LandingContent["footer"];
+}
+
+const { lang, content } = Astro.props;
+const homeHref = lang === "de" ? "/de/" : "/";
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href={homeHref}>
+        <img src="/favicon.svg" alt="" width="30" height="30" />
+        <span class="brand-wordmark">Kabiro</span>
+      </a>
+      <p class="tagline">{content.tagline}</p>
+      <p class="subtagline">{content.subtagline}</p>
+      <a
+        class="pill-btn pill-btn--primary footer-cta"
+        href="https://github.com/kabiro-org/kabiro"
+        target="_blank"
+        rel="noreferrer"
+      >
+        {content.cta}
+      </a>
+      <p class="copyright">{content.copyright}</p>
+    </div>
+
+    <div class="footer-columns">
+      {
+        content.columns.map((column) => (
+          <div class="footer-col">
+            <h2>{column.heading}</h2>
+            <ul>
+              {column.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href.startsWith("#") ? `${homeHref}${link.href}` : link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noreferrer" : undefined}
+                  >
+                    {link.label}{link.external ? <span class="ext" aria-hidden="true">&nbsp;↗</span> : null}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--paper);
+    border-top: 1px solid var(--line-subtle);
+    padding: 4.5rem 0 4rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(240px, 1.15fr) minmax(0, 2.2fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .brand-wordmark {
+    font-family: var(--font-brand, Georgia, serif);
+    font-style: italic;
+    font-size: 1.55rem;
+    line-height: 1;
+  }
+
+  .tagline {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .subtagline {
+    margin: 0.3rem 0 1.4rem;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .footer-cta {
+    height: 42px;
+    padding: 0 1.25rem;
+    font-size: 0.88rem;
+  }
+
+  .copyright {
+    margin: 2rem 0 0;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .footer-col h2 {
+    margin: 0 0 0.95rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.01em;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .footer-col a {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    transition: color 0.16s ease;
+    display: inline-block;
+  }
+
+  .footer-col a:hover {
+    color: var(--river-deep);
+  }
+
+  .ext {
+    opacity: 0.55;
+    font-size: 0.8em;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .footer-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,1380 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { LANDING_CONTENT, type Locale } from "../i18n/content";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const content = LANDING_CONTENT[lang];
+const canonicalPath = lang === "de" ? "/de/" : "/";
+const alternatePath = lang === "de" ? "/" : "/de/";
+
+const helmSnippet = `kubectl create namespace kabiro
+kubectl label namespace kabiro ate.dev/api-access=true
+helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
+  --version 0.1.0-beta.1 \\
+  --namespace kabiro \\
+  --values values.yaml \\
+  --wait --timeout 10m`;
+
+const wallpapers = [
+  { id: "seaport", label: "Lorrain · Seaport", src: "/art/seaport-at-sunrise.jpg" },
+  { id: "venice", label: "Canaletto · Venice", src: "/art/grand-canal-venice.jpg" },
+  { id: "vesuvius", label: "Wright · Vesuvius", src: "/art/vesuvius-from-portici.jpg" },
+  { id: "keelmen", label: "Turner · Tyne", src: "/art/keelmen-by-moonlight.jpg" },
+];
+---
+
+<Layout
+  lang={lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  canonicalPath={canonicalPath}
+  alternatePath={alternatePath}
+>
+  <!-- ======================================================================
+       01. HERO + PAINTERLY REAL-KABIRO DESKTOP STAGE
+       ====================================================================== -->
+  <section id="overview" class="hero">
+    <div class="container hero-copy">
+      <p class="hero-eyebrow">{content.hero.eyebrow}</p>
+      <h1 class="hero-title">{content.hero.headline}</h1>
+      <p class="hero-subtitle">{content.hero.subtitle}</p>
+
+      <div class="hero-actions">
+        <a
+          class="pill-btn pill-btn--primary"
+          href="https://github.com/kabiro-org/kabiro"
+          target="_blank"
+          rel="noreferrer"
+        >
+          {content.hero.primaryCta}
+        </a>
+        <a class="pill-btn pill-btn--secondary" href="#architecture">
+          {content.hero.secondaryCta}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <ul class="fact-strip" aria-label="Technical highlights">
+        {content.hero.facts.map((fact) => <li>{fact}</li>)}
+      </ul>
+    </div>
+
+    <div class="stage-outer">
+      <div class="stage-canvas" data-stage-canvas>
+        <div
+          class="stage-art"
+          data-stage-art
+          data-parallax
+          style="background-image: url('/art/seaport-at-sunrise.jpg');"
+        >
+        </div>
+        <div class="stage-veil"></div>
+
+        <div class="container stage-inner">
+          <div class="stage-toolbar">
+            <div class="stage-tabs" role="tablist" aria-label="Kabiro workflow views">
+              {
+                content.hero.tabs.map((tab, idx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class:list={["stage-tab", idx === 0 && "is-active"]}
+                    aria-selected={idx === 0 ? "true" : "false"}
+                    data-stage-tab={tab.id}
+                  >
+                    {tab.label}
+                  </button>
+                ))
+              }
+            </div>
+
+            <div class="art-picker" aria-label="Kabiro desktop painting">
+              {
+                wallpapers.map((wp, idx) => (
+                  <button
+                    type="button"
+                    class:list={["art-dot", idx === 0 && "is-active"]}
+                    data-art-src={wp.src}
+                    data-art-title={wp.label}
+                    title={wp.label}
+                    aria-label={wp.label}
+                  >
+                    <span class="art-thumb" style={`background-image: url('${wp.src}');`} />
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="desktop-frame">
+            <div class="desktop-chrome">
+              <div class="chrome-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="chrome-url">
+                <img src="/favicon.svg" alt="" width="14" height="14" />
+                <span>kabiro.internal</span>
+                <span class="chrome-sep">/</span>
+                <span data-stage-badge>{content.hero.tabs[0].badge}</span>
+              </div>
+              <div class="chrome-pill">gVisor · Substrate</div>
+            </div>
+
+            <div class="desktop-screens">
+              {
+                content.hero.tabs.map((tab, idx) => (
+                  <figure
+                    class:list={["screen-slide", idx === 0 && "is-active"]}
+                    data-stage-panel={tab.id}
+                  >
+                    <img
+                      src={tab.src}
+                      alt={tab.alt}
+                      width="1440"
+                      height="900"
+                      loading={idx === 0 ? "eager" : "lazy"}
+                    />
+                  </figure>
+                ))
+              }
+            </div>
+
+            <div class="stage-caption-bar">
+              <div>
+                <strong data-stage-title>{content.hero.tabs[0].title}</strong>
+                <p data-stage-caption>{content.hero.tabs[0].caption}</p>
+              </div>
+              <span class="art-credit" data-art-credit>{content.hero.artLabel}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       02. SCROLL-LIT MANIFESTO (Vesence Signature Rhythm)
+       ====================================================================== -->
+  <section id="manifesto" class="manifesto">
+    <div class="container manifesto-inner">
+      {
+        content.manifesto.lines.map((line) => (
+          <p class="manifesto-line" data-manifesto-line>
+            {line}
+          </p>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       03. BENTO FEATURE GRID (Real Kabiro Capabilities)
+       ====================================================================== -->
+  <section id="lifecycle" class="bento-section">
+    <div class="container">
+      <h2 class="bento-heading" data-reveal>
+        <span class="muted">{content.bento.headingMuted}</span>{" "}
+        <span>{content.bento.headingStrong}</span>
+      </h2>
+
+      <div class="bento-grid">
+        <!-- Row 1: Full-width Requirements card -->
+        <article class="bento-card bento-card--wide" data-reveal>
+          <div class="bento-copy">
+            <span class="card-badge">{content.bento.cards.requirements.badge}</span>
+            <h3>{content.bento.cards.requirements.title}</h3>
+            <p>{content.bento.cards.requirements.body}</p>
+          </div>
+          <div class="bento-visual bento-visual--wide">
+            <div class="shot-frame">
+              <img
+                src="/screens/spec.jpg"
+                alt={content.hero.tabs[0].alt}
+                width="1440"
+                height="900"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 2 Left: Isolated Workspaces & IDE -->
+        <article class="bento-card" data-reveal>
+          <div class="bento-copy">
+            <span class="card-badge">{content.bento.cards.workspaces.badge}</span>
+            <h3>{content.bento.cards.workspaces.title}</h3>
+            <p>{content.bento.cards.workspaces.body}</p>
+          </div>
+          <div class="bento-visual">
+            <div class="shot-frame">
+              <img
+                src="/screens/ide.jpg"
+                alt={content.hero.tabs[1].alt}
+                width="1440"
+                height="900"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 2 Right: Parallel Workspaces Stack (Vesence-inspired) -->
+        <article class="bento-card" data-reveal>
+          <div class="bento-copy">
+            <h3>{content.bento.cards.parallel.title}</h3>
+            <p>{content.bento.cards.parallel.body}</p>
+          </div>
+          <div class="bento-visual bento-visual--stack">
+            <div class="workspace-stack">
+              <div class="stack-surface">
+                <ul>
+                  {
+                    content.bento.cards.parallel.items.map((item) => (
+                      <li class="stack-row">
+                        <span class="stack-name">{item.name}</span>
+                        <span class="stack-meta">
+                          <span class="stack-status">{item.status}</span>
+                          <span class:list={["status-dot", `status-dot--${item.tone}`]} />
+                        </span>
+                      </li>
+                    ))
+                  }
+                </ul>
+                <div class="stack-footer">{content.bento.cards.parallel.footerLabel}</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 3 Left: Exact-commit Verification & QA -->
+        <article class="bento-card" data-reveal>
+          <div class="bento-copy">
+            <span class="card-badge">{content.bento.cards.verification.badge}</span>
+            <h3>{content.bento.cards.verification.title}</h3>
+            <p>{content.bento.cards.verification.body}</p>
+          </div>
+          <div class="bento-visual">
+            <div class="shot-frame">
+              <img
+                src="/screens/review.jpg"
+                alt={content.hero.tabs[2].alt}
+                width="1440"
+                height="900"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 3 Right: Remote MCP + Human Delivery Approval Gate -->
+        <article id="mcp" class="bento-card" data-reveal>
+          <div class="bento-copy">
+            <h3>{content.bento.cards.mcp.title}</h3>
+            <p>{content.bento.cards.mcp.body}</p>
+          </div>
+          <div class="bento-visual bento-visual--mcp">
+            <div class="mcp-widget">
+              <div class="mcp-cli">
+                <span class="cli-prompt">$</span>
+                <code>opencode mcp add kabiro https://kabiro.internal/api/mcp</code>
+              </div>
+
+              <div class="gate-card" data-gate-card>
+                <div class="gate-head">
+                  <img src="/favicon.svg" alt="" width="24" height="24" />
+                  <div>
+                    <strong>{content.bento.cards.mcp.gateTitle}</strong>
+                    <span>{content.bento.cards.mcp.gateSub}</span>
+                  </div>
+                </div>
+                <div class="gate-evidence">
+                  <span class="evidence-dot"></span>
+                  <span>{content.bento.cards.mcp.commitLabel}</span>
+                </div>
+                <div class="gate-actions">
+                  <button type="button" class="gate-btn" data-gate-reset>
+                    {content.bento.cards.mcp.reject}
+                  </button>
+                  <button type="button" class="gate-btn" data-gate-reset>
+                    {content.bento.cards.mcp.changes}
+                  </button>
+                  <button type="button" class="gate-btn gate-btn--approve" data-gate-approve>
+                    {content.bento.cards.mcp.approve}
+                  </button>
+                </div>
+                <p class="gate-confirmed" data-gate-confirmed hidden>
+                  ✓ {content.bento.cards.mcp.approvedNote}
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       04. SOVEREIGN INFRASTRUCTURE, HELM QUICKSTART & AEA BRIDGE
+       ====================================================================== -->
+  <section id="architecture" class="arch-section">
+    <div class="container">
+      <div class="arch-header" data-reveal>
+        <p class="section-eyebrow">{content.architecture.eyebrow}</p>
+        <h2>{content.architecture.title}</h2>
+        <p class="arch-sub">{content.architecture.subtitle}</p>
+      </div>
+
+      <div class="quickstart-box" data-reveal>
+        <div class="quickstart-head">
+          <span>{content.architecture.quickstartLabel}</span>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-helm
+            data-copy-text={helmSnippet}
+            data-label-default={content.architecture.copyLabel}
+            data-label-copied={content.architecture.copiedLabel}
+          >
+            {content.architecture.copyLabel}
+          </button>
+        </div>
+        <pre><code>{helmSnippet}</code></pre>
+      </div>
+
+      <div class="pillars-grid">
+        {
+          content.architecture.pillars.map((pillar) => (
+            <article class="pillar-card" data-reveal>
+              <p class="pillar-eyebrow">{pillar.eyebrow}</p>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.body}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div id="enterprise" class="aea-bridge" data-reveal>
+        <div>
+          <p class="section-eyebrow">{content.architecture.aeaBridge.eyebrow}</p>
+          <h3>{content.architecture.aeaBridge.title}</h3>
+          <p>{content.architecture.aeaBridge.body}</p>
+        </div>
+        <a
+          class="pill-btn pill-btn--secondary"
+          href={content.architecture.aeaBridge.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {content.architecture.aeaBridge.cta}
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       05. GRAND PAINTERLY CTA FINALE (Vesence Stockholm-Waterfront Signature)
+       ====================================================================== -->
+  <section class="finale">
+    <div class="finale-art" data-parallax style="background-image: url('/art/grand-canal-venice.jpg');"></div>
+    <div class="finale-fade"></div>
+
+    <div class="container finale-content" data-reveal>
+      <h2>{content.finale.headline}</h2>
+      <p class="finale-sub">{content.finale.subtitle}</p>
+      <div class="finale-actions">
+        <a
+          class="pill-btn pill-btn--primary"
+          href="https://github.com/kabiro-org/kabiro"
+          target="_blank"
+          rel="noreferrer"
+        >
+          {content.finale.primaryCta}
+        </a>
+        <a
+          class="pill-btn pill-btn--secondary"
+          href={content.architecture.aeaBridge.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {content.finale.secondaryCta}
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="finale-credit">{content.finale.artCredit}</p>
+  </section>
+</Layout>
+
+<script define:vars={{ tabs: content.hero.tabs }}>
+  // Interactive Hero Stage switcher (real Kabiro screens)
+  const tabButtons = document.querySelectorAll("[data-stage-tab]");
+  const panels = document.querySelectorAll("[data-stage-panel]");
+  const titleEl = document.querySelector("[data-stage-title]");
+  const captionEl = document.querySelector("[data-stage-caption]");
+  const badgeEl = document.querySelector("[data-stage-badge]");
+
+  function selectTab(id) {
+    const match = tabs.find((t) => t.id === id);
+    if (!match) return;
+    tabButtons.forEach((btn) => {
+      const active = btn.getAttribute("data-stage-tab") === id;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    panels.forEach((panel) => {
+      panel.classList.toggle("is-active", panel.getAttribute("data-stage-panel") === id);
+    });
+    if (titleEl) titleEl.textContent = match.title;
+    if (captionEl) captionEl.textContent = match.caption;
+    if (badgeEl) badgeEl.textContent = match.badge;
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-stage-tab");
+      if (id) selectTab(id);
+    });
+  });
+
+  // Curated museum painting backdrop switcher
+  const artButtons = document.querySelectorAll("[data-art-src]");
+  const stageArt = document.querySelector("[data-stage-art]");
+  const artCredit = document.querySelector("[data-art-credit]");
+  artButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const src = btn.getAttribute("data-art-src");
+      const title = btn.getAttribute("data-art-title");
+      if (!src || !stageArt) return;
+      stageArt.style.backgroundImage = `url('${src}')`;
+      artButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (artCredit && title) artCredit.textContent = `${title} · Public Domain`;
+    });
+  });
+
+  // Interactive Delivery Approval Gate demo
+  const approveBtn = document.querySelector("[data-gate-approve]");
+  const resetBtns = document.querySelectorAll("[data-gate-reset]");
+  const confirmed = document.querySelector("[data-gate-confirmed]");
+  if (approveBtn && confirmed) {
+    approveBtn.addEventListener("click", () => {
+      confirmed.hidden = false;
+    });
+    resetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        confirmed.hidden = true;
+      });
+    });
+  }
+
+  // Copy Helm snippet button
+  const copyBtn = document.querySelector("[data-copy-helm]");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const text = copyBtn.getAttribute("data-copy-text") ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+        const copiedLabel = copyBtn.getAttribute("data-label-copied") ?? "Copied";
+        const defaultLabel = copyBtn.getAttribute("data-label-default") ?? "Copy";
+        copyBtn.textContent = copiedLabel;
+        window.setTimeout(() => {
+          copyBtn.textContent = defaultLabel;
+        }, 1800);
+      } catch {}
+    });
+  }
+</script>
+
+<style>
+  /* --------------------------------------------------------------------------
+     01. HERO + PAINTERLY STAGE
+     -------------------------------------------------------------------------- */
+  .hero {
+    padding-top: clamp(4.2rem, 8.5vh, 6.8rem);
+  }
+
+  .hero-copy {
+    text-align: center;
+    max-width: 840px;
+  }
+
+  .hero-eyebrow {
+    margin: 0 0 1.2rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--river);
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: clamp(2.85rem, 6.3vw, 5.1rem);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -0.032em;
+    color: var(--ink);
+  }
+
+  .hero-subtitle {
+    margin: 1.45rem auto 0;
+    max-width: 630px;
+    font-size: clamp(1.04rem, 1.55vw, 1.22rem);
+    line-height: 1.56;
+    color: var(--ink-muted);
+  }
+
+  .hero-actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .fact-strip {
+    list-style: none;
+    margin: 2.6rem auto 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem 1.4rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+
+  .stage-outer {
+    margin-top: clamp(3rem, 6vh, 4.5rem);
+    position: relative;
+  }
+
+  .stage-canvas {
+    position: relative;
+    overflow: hidden;
+    padding: 2.5rem 0 4.5rem;
+  }
+
+  .stage-art {
+    position: absolute;
+    inset: -8% 0 -8% 0;
+    background-position: center 42%;
+    background-size: cover;
+    transition: background-image 0.5s ease;
+    will-change: transform;
+  }
+
+  .stage-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      var(--paper) 0%,
+      rgba(247, 245, 239, 0.32) 15%,
+      rgba(247, 245, 239, 0.14) 68%,
+      rgba(247, 245, 239, 0.88) 92%,
+      var(--paper) 100%
+    );
+    pointer-events: none;
+  }
+
+  .stage-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .stage-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .stage-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.3rem;
+    border-radius: var(--radius-pill);
+    background: rgba(247, 245, 239, 0.82);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 10px 28px rgba(24, 38, 40, 0.12);
+  }
+
+  .stage-tab {
+    border: 0;
+    background: transparent;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .stage-tab.is-active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .art-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background: rgba(247, 245, 239, 0.82);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 10px 28px rgba(24, 38, 40, 0.12);
+  }
+
+  .art-dot {
+    border: 2px solid transparent;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: transparent;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+
+  .art-dot.is-active {
+    border-color: var(--river-deep);
+    transform: scale(1.08);
+  }
+
+  .art-thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .desktop-frame {
+    border-radius: 22px;
+    overflow: hidden;
+    background: rgba(247, 245, 239, 0.86);
+    backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 36px 96px rgba(24, 38, 40, 0.24), 0 4px 14px rgba(24, 38, 40, 0.08);
+  }
+
+  .desktop-chrome {
+    height: 44px;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line-subtle);
+    background: rgba(247, 245, 239, 0.78);
+  }
+
+  .chrome-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .chrome-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(29, 33, 29, 0.18);
+  }
+
+  .chrome-url {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .chrome-sep {
+    opacity: 0.4;
+  }
+
+  .chrome-pill {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    color: var(--river-deep);
+    background: var(--river-soft);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .desktop-screens {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: #1b2223;
+  }
+
+  .screen-slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.36s ease;
+  }
+
+  .screen-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .screen-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .stage-caption-bar {
+    padding: 1.15rem 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--line-subtle);
+    background: rgba(252, 251, 248, 0.92);
+  }
+
+  .stage-caption-bar strong {
+    display: block;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .stage-caption-bar p {
+    margin: 0.22rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .art-credit {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+  }
+
+  /* --------------------------------------------------------------------------
+     02. SCROLL-LIT MANIFESTO
+     -------------------------------------------------------------------------- */
+  .manifesto {
+    padding: clamp(5.5rem, 13vh, 10rem) 0;
+  }
+
+  .manifesto-inner {
+    max-width: 920px;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .manifesto-line {
+    margin: 0;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: clamp(2.15rem, 4.9vw, 4.15rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+  }
+
+  /* --------------------------------------------------------------------------
+     03. BENTO FEATURE GRID
+     -------------------------------------------------------------------------- */
+  .bento-section {
+    padding: 1rem 0 6.5rem;
+  }
+
+  .bento-heading {
+    margin: 0 0 2.5rem;
+    max-width: 780px;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: clamp(2.35rem, 4.8vw, 4rem);
+    font-weight: 400;
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+  }
+
+  .bento-heading .muted {
+    color: var(--ink-faint);
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .bento-card {
+    background: var(--paper-elevated);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.75rem;
+    overflow: hidden;
+  }
+
+  .bento-card--wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .card-badge {
+    display: inline-block;
+    margin-bottom: 0.85rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.74rem;
+    color: var(--river-deep);
+    background: var(--river-soft);
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .bento-copy h3 {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .bento-copy p {
+    margin: 0.65rem 0 0;
+    font-size: 0.96rem;
+    line-height: 1.58;
+    color: var(--ink-muted);
+  }
+
+  .bento-visual {
+    border-radius: 14px;
+    background: var(--paper-soft);
+    border: 1px solid var(--line-subtle);
+    padding: 1rem;
+    overflow: hidden;
+  }
+
+  .shot-frame {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(29, 33, 29, 0.12);
+    box-shadow: 0 18px 42px rgba(24, 38, 40, 0.12);
+    background: #1b2223;
+  }
+
+  .shot-frame img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* Parallel workspaces stack (Vesence-inspired) */
+  .bento-visual--stack {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 310px;
+    background:
+      linear-gradient(180deg, rgba(247, 245, 239, 0.74), rgba(241, 238, 230, 0.9)),
+      url("/art/seaport-at-sunrise.jpg") center / cover;
+  }
+
+  .workspace-stack {
+    width: min(100%, 340px);
+  }
+
+  .stack-surface {
+    border-radius: 16px;
+    background: rgba(252, 251, 248, 0.9);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 22px 50px rgba(24, 38, 40, 0.16);
+    padding: 0.55rem 0;
+  }
+
+  .stack-surface ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .stack-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 1.05rem;
+    border-bottom: 1px solid var(--line-subtle);
+    font-size: 0.86rem;
+  }
+
+  .stack-row:last-child {
+    border-bottom: 0;
+  }
+
+  .stack-name {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .stack-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .stack-status {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .status-dot--green {
+    background: var(--success);
+  }
+
+  .status-dot--teal {
+    background: var(--river);
+  }
+
+  .status-dot--amber {
+    background: var(--amber);
+  }
+
+  .status-dot--muted {
+    background: var(--ink-faint);
+  }
+
+  .stack-footer {
+    padding: 0.75rem 1.05rem 0.45rem;
+    border-top: 1px solid var(--line-subtle);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--river-deep);
+  }
+
+  /* MCP & Human Approval Gate widget */
+  .bento-visual--mcp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 310px;
+  }
+
+  .mcp-widget {
+    width: 100%;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .mcp-cli {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: #1d2526;
+    color: #eef1ed;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.76rem;
+    overflow-x: auto;
+  }
+
+  .cli-prompt {
+    color: var(--wheat-light);
+    user-select: none;
+  }
+
+  .gate-card {
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid var(--line-default);
+    box-shadow: 0 18px 40px rgba(24, 38, 40, 0.1);
+    padding: 1.15rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .gate-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .gate-head strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .gate-head span {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .gate-evidence {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    color: var(--success);
+    background: rgba(62, 114, 87, 0.09);
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+  }
+
+  .evidence-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    flex-shrink: 0;
+  }
+
+  .gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    justify-content: flex-end;
+  }
+
+  .gate-btn {
+    border: 1px solid var(--line-default);
+    background: var(--paper-elevated);
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .gate-btn:hover {
+    background: var(--paper-soft);
+  }
+
+  .gate-btn--approve {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .gate-btn--approve:hover {
+    background: var(--river-deep);
+    border-color: var(--river-deep);
+  }
+
+  .gate-confirmed {
+    margin: 0;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    color: var(--river-deep);
+  }
+
+  /* --------------------------------------------------------------------------
+     04. SOVEREIGN INFRASTRUCTURE & AEA BRIDGE
+     -------------------------------------------------------------------------- */
+  .arch-section {
+    padding: 4.5rem 0 6.5rem;
+    border-top: 1px solid var(--line-subtle);
+  }
+
+  .arch-header {
+    max-width: 740px;
+  }
+
+  .section-eyebrow {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--river);
+  }
+
+  .arch-header h2 {
+    margin: 0;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.09;
+    letter-spacing: -0.028em;
+  }
+
+  .arch-sub {
+    margin: 1rem 0 0;
+    font-size: 1.04rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  .quickstart-box {
+    margin-top: 2.25rem;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #1b2324;
+    color: #f0f2ee;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 60px rgba(24, 38, 40, 0.14);
+  }
+
+  .quickstart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.78rem;
+    color: rgba(240, 242, 238, 0.74);
+  }
+
+  .copy-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f0f2ee;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    transition: background-color 0.18s ease;
+  }
+
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .quickstart-box pre {
+    margin: 0;
+    padding: 1.25rem 1.35rem;
+    overflow-x: auto;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+
+  .pillars-grid {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .pillar-card {
+    background: var(--paper-elevated);
+    border: 1px solid var(--line-subtle);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+
+  .pillar-eyebrow {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    color: var(--river);
+  }
+
+  .pillar-card h3 {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .pillar-card p {
+    margin: 0.55rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .aea-bridge {
+    margin-top: 2rem;
+    padding: 2rem 2.25rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(63, 94, 99, 0.08), rgba(165, 140, 89, 0.08));
+    border: 1px solid rgba(63, 94, 99, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .aea-bridge h3 {
+    margin: 0;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.65rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .aea-bridge p:last-of-type {
+    margin: 0.5rem 0 0;
+    max-width: 650px;
+    font-size: 0.95rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+  }
+
+  /* --------------------------------------------------------------------------
+     05. GRAND PAINTERLY CTA FINALE
+     -------------------------------------------------------------------------- */
+  .finale {
+    position: relative;
+    min-height: 620px;
+    padding: 5.5rem 0 4rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .finale-art {
+    position: absolute;
+    inset: -8% 0 -8% 0;
+    background-position: center 55%;
+    background-size: cover;
+    will-change: transform;
+  }
+
+  .finale-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      var(--paper) 0%,
+      rgba(247, 245, 239, 0.86) 24%,
+      rgba(247, 245, 239, 0.34) 52%,
+      rgba(24, 38, 40, 0.28) 100%
+    );
+    pointer-events: none;
+  }
+
+  .finale-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 760px;
+  }
+
+  .finale-content h2 {
+    margin: 0;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: clamp(2.7rem, 5.8vw, 4.8rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+    color: var(--ink);
+  }
+
+  .finale-sub {
+    margin: 1.2rem auto 0;
+    max-width: 580px;
+    font-size: 1.05rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+  }
+
+  .finale-actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .finale-credit {
+    position: relative;
+    z-index: 2;
+    margin: 3rem 0 0;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: rgba(247, 245, 239, 0.78);
+    backdrop-filter: blur(10px);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+
+  /* --------------------------------------------------------------------------
+     RESPONSIVE
+     -------------------------------------------------------------------------- */
+  @media (max-width: 980px) {
+    .bento-card--wide {
+      grid-template-columns: 1fr;
+    }
+
+    .pillars-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bento-card {
+      padding: 1.4rem;
+    }
+
+    .pillars-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .chrome-pill {
+      display: none;
+    }
+
+    .aea-bridge {
+      padding: 1.5rem;
+    }
+
+    .stage-tabs {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .stage-tab {
+      padding: 0.44rem 0.72rem;
+      font-size: 0.78rem;
+    }
+  }
+</style>

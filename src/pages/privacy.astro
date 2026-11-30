@@ -1,0 +1,11 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+import { LEGAL_CONTENT } from "../i18n/content";
+---
+
+<LegalPage
+  lang="en"
+  content={LEGAL_CONTENT.en.privacy}
+  canonicalPath="/privacy/"
+  alternatePath="/de/datenschutz/"
+/>

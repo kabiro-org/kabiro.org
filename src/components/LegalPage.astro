@@ -1,0 +1,137 @@
+---
+import Layout from "../layouts/Layout.astro";
+import type { LegalPageContent, Locale } from "../i18n/content";
+
+interface Props {
+  lang: Locale;
+  content: LegalPageContent;
+  canonicalPath: string;
+  alternatePath: string;
+}
+
+const { lang, content, canonicalPath, alternatePath } = Astro.props;
+---
+
+<Layout
+  lang={lang}
+  title={`${content.title} | Kabiro`}
+  description={content.description}
+  canonicalPath={canonicalPath}
+  alternatePath={alternatePath}
+>
+  <article class="legal container">
+    <header class="legal-header">
+      <p class="eyebrow">{content.eyebrow}</p>
+      <h1>{content.title}</h1>
+      {content.updated ? <p class="updated">{content.updated}</p> : null}
+    </header>
+
+    <div class="legal-body">
+      {
+        content.sections.map((section) => (
+          <section>
+            <h2>{section.title}</h2>
+            {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+            {section.items ? (
+              <ul>
+                {section.items.map((item) => <li>{item}</li>)}
+              </ul>
+            ) : null}
+            {section.links ? (
+              <ul class="links">
+                {section.links.map((link) => (
+                  <li>
+                    <a href={link.url} target="_blank" rel="noreferrer">
+                      {link.title} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </section>
+        ))
+      }
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .legal {
+    padding: 5.5rem 0 7rem;
+  }
+
+  .legal-header,
+  .legal-body {
+    width: min(100%, 44rem);
+    margin-inline: auto;
+  }
+
+  .legal-header {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line-default);
+  }
+
+  .eyebrow {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--river);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .updated {
+    margin: 0.9rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .legal-body {
+    padding-top: 2.5rem;
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  p,
+  li {
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.68;
+    color: var(--ink-soft);
+  }
+
+  p + p {
+    margin-top: 0.8rem;
+  }
+
+  .links {
+    list-style: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .links a {
+    color: var(--river-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>
