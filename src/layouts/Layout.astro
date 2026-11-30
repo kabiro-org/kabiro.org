@@ -27,7 +27,7 @@ const content = LANDING_CONTENT[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang={lang} href={canonicalUrl} />
@@ -66,8 +66,9 @@ const content = LANDING_CONTENT[lang];
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (!reducedMotion) {
+        // 1. Buttery Lenis smooth scroll wired to GSAP ticker
         const lenis = new Lenis({
-          lerp: 0.11,
+          lerp: 0.1,
           smoothWheel: true,
           syncTouch: false,
         });
@@ -80,53 +81,128 @@ const content = LANDING_CONTENT[lang];
         gsap.ticker.lagSmoothing(0);
 
         document.addEventListener("click", (event) => {
-          if (!(event.target instanceof Element)) return;
-          const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+          const rawTarget = event.target;
+          if (!(rawTarget instanceof Element)) return;
+          const anchor = rawTarget.closest<HTMLAnchorElement>('a[href^="#"]');
           if (!anchor) return;
           const id = anchor.getAttribute("href")?.slice(1);
           if (!id) return;
           const target = document.getElementById(id);
           if (!target) return;
           event.preventDefault();
-          lenis.scrollTo(target, { offset: -80, duration: 1.05 });
+          lenis.scrollTo(target, { offset: -76, duration: 1.15 });
           history.replaceState(null, "", `#${id}`);
         });
-      }
 
-      // Manifesto line-by-line scroll illumination (Vesence signature)
-      const manifestoLines = gsap.utils.toArray<HTMLElement>("[data-manifesto-line]");
-      if (manifestoLines.length > 0 && !reducedMotion) {
-        manifestoLines.forEach((line) => {
+        // 2. Hero opening choreography (staggered rise + glass panes cascade)
+        const heroItems = gsap.utils.toArray<HTMLElement>("[data-hero-stagger]");
+        if (heroItems.length > 0) {
           gsap.fromTo(
-            line,
-            { color: "#b6bcb4", y: 18 },
+            heroItems,
+            { opacity: 0, y: 22 },
             {
-              color: "#1d211d",
+              opacity: 1,
+              y: 0,
+              duration: 0.85,
+              stagger: 0.09,
+              ease: "power3.out",
+              clearProps: "transform",
+            },
+          );
+        }
+
+        const heroPanes = gsap.utils.toArray<HTMLElement>("[data-hero-pane]");
+        if (heroPanes.length > 0) {
+          gsap.fromTo(
+            heroPanes,
+            { opacity: 0, y: 28, scale: 0.985 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.9,
+              delay: 0.35,
+              stagger: 0.11,
+              ease: "power3.out",
+              clearProps: "transform",
+            },
+          );
+        }
+
+        // 3. Scroll-scrubbed scale settle on the painterly Hero Stage (Vesence depth feel)
+        const stageCanvas = document.querySelector<HTMLElement>("[data-stage-scale]");
+        if (stageCanvas) {
+          gsap.fromTo(
+            stageCanvas,
+            { scale: 0.975, y: 18 },
+            {
+              scale: 1,
               y: 0,
               ease: "none",
               scrollTrigger: {
-                trigger: line,
-                start: "top 82%",
-                end: "top 46%",
-                scrub: 0.6,
+                trigger: stageCanvas,
+                start: "top 95%",
+                end: "top 30%",
+                scrub: 0.7,
+              },
+            },
+          );
+        }
+
+        // 4. Word-by-word Scroll-Lit Manifesto (true keynote scrub!)
+        const manifestoWrap = document.querySelector<HTMLElement>("[data-manifesto-wrap]");
+        const manifestoWords = gsap.utils.toArray<HTMLElement>("[data-manifesto-word]");
+        if (manifestoWrap && manifestoWords.length > 0) {
+          gsap.fromTo(
+            manifestoWords,
+            { color: "#cfd4cd" },
+            {
+              color: "#111311",
+              stagger: 0.08,
+              ease: "none",
+              scrollTrigger: {
+                trigger: manifestoWrap,
+                start: "top 76%",
+                end: "bottom 42%",
+                scrub: 0.55,
+              },
+            },
+          );
+        }
+
+        // 5. Calm staggered reveals for grids & standalone sections
+        gsap.utils.toArray<HTMLElement>("[data-stagger-group]").forEach((group) => {
+          const children = group.querySelectorAll<HTMLElement>("[data-stagger-item]");
+          if (children.length === 0) return;
+          gsap.fromTo(
+            children,
+            { opacity: 0, y: 28 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.72,
+              stagger: 0.08,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: group,
+                start: "top 86%",
+                once: true,
               },
             },
           );
         });
-      }
 
-      // Bento & architecture card calm entrance
-      const reveals = gsap.utils.toArray<HTMLElement>("[data-reveal]");
-      if (reveals.length > 0 && !reducedMotion) {
-        reveals.forEach((el) => {
+        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
           gsap.fromTo(
             el,
-            { opacity: 0, y: 28 },
+            { opacity: 0, y: 26 },
             {
               opacity: 1,
               y: 0,
               duration: 0.78,
               ease: "power3.out",
+              clearProps: "transform",
               scrollTrigger: {
                 trigger: el,
                 start: "top 88%",
@@ -135,17 +211,58 @@ const content = LANDING_CONTENT[lang];
             },
           );
         });
-      }
 
-      // Subtle parallax on painterly desktop backdrop & finale painting
-      const parallaxTargets = gsap.utils.toArray<HTMLElement>("[data-parallax]");
-      if (parallaxTargets.length > 0 && !reducedMotion) {
-        parallaxTargets.forEach((el) => {
+        // 6. Governance stacked cards gentle fan-out on scroll (Vesence notification stack!)
+        const gateCards = gsap.utils.toArray<HTMLElement>("[data-gate-fan]");
+        if (gateCards.length > 1) {
+          gsap.fromTo(
+            gateCards,
+            { y: (i) => -i * 18, scale: (i) => 1 - i * 0.03, opacity: (i) => (i === 0 ? 1 : 0.45) },
+            {
+              y: 0,
+              scale: 1,
+              opacity: (i) => (i === 2 ? 0.8 : 1),
+              stagger: 0.09,
+              duration: 0.85,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: gateCards[0],
+                start: "top 82%",
+                once: true,
+              },
+            },
+          );
+        }
+
+        // 7. Code diff line-by-line entrance inside IDE card
+        const diffLines = gsap.utils.toArray<HTMLElement>("[data-diff-line]");
+        if (diffLines.length > 0) {
+          gsap.fromTo(
+            diffLines,
+            { opacity: 0, x: -10 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.48,
+              stagger: 0.14,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: diffLines[0],
+                start: "top 86%",
+                once: true,
+              },
+            },
+          );
+        }
+
+        // 8. Smooth parallax on classical paintings (Hero Seaport + Finale Venice)
+        gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
           gsap.fromTo(
             el,
-            { yPercent: -5 },
+            { yPercent: -6, scale: 1.06 },
             {
-              yPercent: 5,
+              yPercent: 6,
+              scale: 1.0,
               ease: "none",
               scrollTrigger: {
                 trigger: el.parentElement ?? el,

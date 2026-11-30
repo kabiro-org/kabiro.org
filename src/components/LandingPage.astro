@@ -25,6 +25,161 @@ const wallpapers = [
   { id: "vesuvius", label: "Joseph Wright, Vesuvius from Portici (1774)", src: "/art/vesuvius-from-portici.jpg" },
   { id: "keelmen", label: "J. M. W. Turner, Keelmen Heaving in Coals (1835)", src: "/art/keelmen-by-moonlight.jpg" },
 ];
+
+const liveScenarios =
+  lang === "de"
+    ? [
+        {
+          id: "#142",
+          eyebrow: "FREIGEGEBENE SPEZIFIKATION · REV 3",
+          title: "Remote-MCP-Authentifizierung über OAuth 2.1 PKCE",
+          criteria: [
+            "Lokale Agenten authentifizieren ohne Browser-Cookies oder persönliche API-Keys zu importieren",
+            "Exakte Projekt-Rollengrenzen über kabiro:read und kabiro:work Scopes durchsetzen",
+            "Jede Workspace-Aktion an eine auditierbare, nutzergebundene Actor-Session binden",
+          ],
+          seal: "Fixierte Revision · Freigegeben durch M. Heichling",
+          chip: "#142 OAuth PKCE",
+          prompt: "PKCE-Verifier-Prüfung umsetzen und Commit-genaue Integrationstests ausführen.",
+          status: "4/4 Checks bestanden · Commit 9f4c2a1",
+          step: "App-QA-Video aufgezeichnet (00:42) · Wartet auf menschliche Delivery-Freigabe",
+        },
+        {
+          id: "#145",
+          eyebrow: "IMPLEMENTIERUNG AKTIV · REV 2",
+          title: "Zero-Realtime-Sync nach Netzwerkwechsel nahtlos verbinden",
+          criteria: [
+            "Offene Entwürfe im Ticket-Editor über Offline-Phasen lokal puffern und bestätigen",
+            "Reconnect-Jitter begrenzen und schreibende Mutationen idempotent absichern",
+            "Browser-Integrationstest für unterbrochene WebSockets grün nachweisen",
+          ],
+          seal: "Fixierte Revision · Coding im isolierten gVisor-Actor",
+          chip: "#145 Zero Sync",
+          prompt: "Idempotenten Reconnect-Handler ergänzen und Playwright-Reconnect-Spec prüfen.",
+          status: "Coding aktiv · 3 Dateien geändert",
+          step: "Führe bun run test:browser ticket-autosave-ack.spec.ts aus…",
+        },
+        {
+          id: "#148",
+          eyebrow: "VERIFIZIERT · REV 4",
+          title: "Default-Deny NetworkPolicy für isolierte Runtime-Workspaces",
+          criteria: [
+            "Ingress strikt auf Kabiro Control Plane, Zero, Forgejo und Runtime-Namespaces begrenzen",
+            "Backend-Egress (Postgres, OpenBao, Garage S3) auf Cluster-DNS beschränken",
+            "Helm-Lint & Kubeconform gegen Kubernetes 1.35 strikt bestehen",
+          ],
+          seal: "Alle 47 Kubernetes-Manifeste valide · Commit 3c8a10f",
+          chip: "#148 NetworkPolicy",
+          prompt: "Ingress- und Egress-Regeln im Helm-Chart gegen K8s 1.35 verifizieren.",
+          status: "47/47 Manifeste valide · Kubeconform grün",
+          step: "Bereit für unabhängiges Review & Delivery-Gate",
+        },
+        {
+          id: "#151",
+          eyebrow: "SPEZIFIKATIONS-ENTWURF · MANUELL",
+          title: "Selbstaktualisierendes Projekt-Wiki mit Zitatprüfung",
+          criteria: [
+            "Menschliche Wiki-Bearbeitungen bei jedem automatischen Quellcode-Sync schützen",
+            "Jede Architektur-Aussage mit real gelesenen Quelldateien belegen",
+            "Lesen und Speichern starten niemals ungewollte KI-Inferenz",
+          ],
+          seal: "Manueller Entwurf · Noch nicht für Coding freigegeben",
+          chip: "#151 Projekt-Wiki",
+          prompt: "Optionales KI-Interview starten, um Abgrenzungen (Non-Goals) zu schärfen.",
+          status: "Null stille Inferenz · Wartet auf „Implementieren“",
+          step: "Bereit für optionales KI-Interview oder manuelle Freigabe",
+        },
+      ]
+    : [
+        {
+          id: "#142",
+          eyebrow: "APPROVED SPECIFICATION · REV 3",
+          title: "Remote MCP authentication over OAuth 2.1 PKCE",
+          criteria: [
+            "Authenticate local agents without importing browser cookies or personal API keys",
+            "Enforce exact project role boundaries across kabiro:read and kabiro:work scopes",
+            "Bind every workspace action to an auditable user-owned Actor session",
+          ],
+          seal: "Pinned revision · Approved by M. Heichling",
+          chip: "#142 OAuth PKCE",
+          prompt: "Implement PKCE verifier check and run exact-commit integration suite.",
+          status: "4/4 checks passed · Commit 9f4c2a1",
+          step: "App QA video recorded (00:42) · Waiting for human Delivery approval",
+        },
+        {
+          id: "#145",
+          eyebrow: "CODING IN PROGRESS · REV 2",
+          title: "Zero realtime sync reconnect across network drops",
+          criteria: [
+            "Acknowledge ticket autosave drafts safely across transient disconnects",
+            "Bound reconnect backoff and keep planning mutations strictly idempotent",
+            "Prove recovery with browser WebSocket drop integration tests",
+          ],
+          seal: "Pinned revision · Coding inside isolated gVisor Actor",
+          chip: "#145 Zero Sync",
+          prompt: "Add idempotent reconnect handler and verify Playwright autosave spec.",
+          status: "Coding active · 3 files modified",
+          step: "Running bun run test:browser ticket-autosave-ack.spec.ts…",
+        },
+        {
+          id: "#148",
+          eyebrow: "VERIFIED · REV 4",
+          title: "Default-deny NetworkPolicy for isolated runtime Workspaces",
+          criteria: [
+            "Restrict ingress strictly to Kabiro control plane, Zero, Forgejo, and runtime namespaces",
+            "Lock backend egress (Postgres, OpenBao, Garage S3) to cluster DNS only",
+            "Pass helm lint & strict kubeconform validation on Kubernetes 1.35",
+          ],
+          seal: "47/47 Kubernetes manifests valid · Commit 3c8a10f",
+          chip: "#148 NetworkPolicy",
+          prompt: "Validate Helm NetworkPolicy ingress & egress rules against K8s 1.35.",
+          status: "47/47 manifests valid · Kubeconform green",
+          step: "Ready for independent review & Delivery gate",
+        },
+        {
+          id: "#151",
+          eyebrow: "SPECIFICATION DRAFT · MANUAL",
+          title: "Self-updating Project Wiki with source citation verification",
+          criteria: [
+            "Preserve human Wiki edits cleanly across automatic source-driven updates",
+            "Cite real inspected source files for every architecture claim",
+            "Reading and saving specs never starts unintended AI inference",
+          ],
+          seal: "Manual draft · Awaiting explicit Implement approval",
+          chip: "#151 Project Wiki",
+          prompt: "Start an optional AI Interview to sharpen scope and non-goals.",
+          status: "Zero silent inference · Awaiting Implement",
+          step: "Ready for optional AI Interview or manual sign-off",
+        },
+      ];
+
+const composerLoop =
+  lang === "de"
+    ? [
+        "Akzeptanzkriterien für Egress-Pinning entwerfen und Wiki aktualisieren",
+        "App-QA-Aufzeichnung für Commit 9f4c2a1 gegen Ticket #142 prüfen",
+        "Lokalen OpenCode-Agenten per OAuth PKCE mit dem Workspace verbinden",
+      ]
+    : [
+        "Draft acceptance criteria for egress pinning and update the Wiki",
+        "Verify App QA recording for commit 9f4c2a1 against Ticket #142",
+        "Attach local OpenCode agent over OAuth PKCE to this Workspace",
+      ];
+
+const suspendLabels =
+  lang === "de"
+    ? {
+        suspendBtn: "Pausieren (MEMORY)",
+        resumeBtn: "Fortsetzen",
+        runningBadge: "Aktiv · Yjs 2 Devs live",
+        suspendedBadge: "MEMORY-Snapshot · 0s Kopie · Inferenz aus",
+      }
+    : {
+        suspendBtn: "Suspend (MEMORY)",
+        resumeBtn: "Resume Actor",
+        runningBadge: "Active · Yjs 2 devs live",
+        suspendedBadge: "MEMORY snapshot · 0s copy · Inference idle",
+      };
 ---
 
 <Layout
@@ -39,10 +194,10 @@ const wallpapers = [
        ====================================================================== -->
   <section id="overview" class="hero">
     <div class="container hero-copy">
-      <h1 class="hero-title">{content.hero.headline}</h1>
-      <p class="hero-subtitle">{content.hero.subtitle}</p>
+      <h1 class="hero-title" data-hero-stagger>{content.hero.headline}</h1>
+      <p class="hero-subtitle" data-hero-stagger>{content.hero.subtitle}</p>
 
-      <div class="hero-actions">
+      <div class="hero-actions" data-hero-stagger>
         <a
           class="pill-btn pill-btn--primary"
           href="https://github.com/kabiro-org/kabiro"
@@ -57,7 +212,7 @@ const wallpapers = [
         </a>
       </div>
 
-      <div class="hero-trust">
+      <div class="hero-trust" data-hero-stagger>
         <p class="trust-label">{content.hero.foundationLabel}</p>
         <ul class="trust-row">
           {content.hero.foundationItems.map((item) => <li>{item}</li>)}
@@ -69,9 +224,9 @@ const wallpapers = [
       </div>
     </div>
 
-    <!-- Framed painterly rounded canvas with soft white bottom dissolve (exact Vesence signature!) -->
+    <!-- Framed painterly rounded canvas with scroll-scrubbed scale + bottom dissolve -->
     <div class="container stage-wrap">
-      <div class="stage-canvas">
+      <div class="stage-canvas" data-stage-scale>
         <div
           class="stage-art"
           data-stage-art
@@ -99,10 +254,22 @@ const wallpapers = [
           }
         </div>
 
-        <!-- Active surface: either Live 3-pane Liquid Glass Kabiro Desktop OR real full screenshots -->
         <div class="stage-viewport">
-          <!-- TAB 0: LIVE ANIMATED 3-PANE LIQUID GLASS KABIRO DESKTOP -->
+          <!-- TAB 0: LIVING, INTERACTIVE, AUTO-ANIMATED 3-PANE LIQUID GLASS KABIRO DESKTOP -->
           <div class="stage-panel is-active" data-stage-panel="live">
+            <!-- Animated ambient pointer cursor (Vesence signature demo cue!) -->
+            <div class="demo-cursor" data-demo-cursor aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 3L10.5 20L13.2 13.4L20 10.7L4 3Z"
+                  fill="#111311"
+                  stroke="#ffffff"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
             <div class="live-topbar">
               <div class="live-project-pill">
                 <img src="/favicon.svg" alt="" width="16" height="16" />
@@ -115,31 +282,37 @@ const wallpapers = [
             </div>
 
             <div class="live-panes">
-              <!-- Left Pane: Ticket / Change List -->
-              <aside class="glass-pane pane-tickets">
+              <!-- Left Pane: Interactive Ticket / Change List -->
+              <aside class="glass-pane pane-tickets" data-hero-pane>
                 <div class="pane-head">{content.hero.liveDesktop.ticketsTitle}</div>
-                <ul class="ticket-list">
+                <ul class="ticket-list" role="listbox" aria-label={content.hero.liveDesktop.ticketsTitle}>
                   {
-                    content.hero.liveDesktop.tickets.map((t) => (
-                      <li class:list={["ticket-item", t.active && "is-selected"]}>
-                        <div class="ticket-row-top">
-                          <span class="ticket-id">{t.id}</span>
-                          <span class="ticket-stage">{t.stage}</span>
-                        </div>
-                        <div class="ticket-name">{t.title}</div>
+                    content.hero.liveDesktop.tickets.map((t, idx) => (
+                      <li>
+                        <button
+                          type="button"
+                          class:list={["ticket-item", idx === 0 && "is-selected"]}
+                          data-live-ticket={idx}
+                        >
+                          <div class="ticket-row-top">
+                            <span class="ticket-id">{t.id}</span>
+                            <span class="ticket-stage">{t.stage}</span>
+                          </div>
+                          <div class="ticket-name">{t.title}</div>
+                        </button>
                       </li>
                     ))
                   }
                 </ul>
               </aside>
 
-              <!-- Center Pane: Approved Spec Document -->
-              <div class="glass-pane pane-spec">
-                <span class="spec-eyebrow">{content.hero.liveDesktop.specEyebrow}</span>
-                <h3>{content.hero.liveDesktop.specTitle}</h3>
-                <ul class="spec-criteria">
+              <!-- Center Pane: Approved Spec Document (transitions smoothly on selection) -->
+              <div class="glass-pane pane-spec" data-hero-pane data-live-spec-pane>
+                <span class="spec-eyebrow" data-live-eyebrow>{liveScenarios[0].eyebrow}</span>
+                <h3 data-live-title>{liveScenarios[0].title}</h3>
+                <ul class="spec-criteria" data-live-criteria>
                   {
-                    content.hero.liveDesktop.specCriteria.map((c) => (
+                    liveScenarios[0].criteria.map((c) => (
                       <li>
                         <span class="check-mark">✓</span>
                         <span>{c}</span>
@@ -149,30 +322,33 @@ const wallpapers = [
                 </ul>
                 <div class="spec-seal">
                   <span class="seal-dot"></span>
-                  <span>{content.hero.liveDesktop.specApproved}</span>
+                  <span data-live-seal>{liveScenarios[0].seal}</span>
                 </div>
               </div>
 
               <!-- Right Pane: Isolated Coding Agent & Live Composer -->
-              <div class="glass-pane pane-agent">
+              <div class="glass-pane pane-agent" data-hero-pane>
                 <div class="pane-head">{content.hero.liveDesktop.agentLabel}</div>
                 <div class="agent-bubble">
-                  <span class="inline-chip">#142 OAuth PKCE</span>
-                  <span class="inline-chip">Rev 3</span>
-                  <p>{content.hero.liveDesktop.agentPrompt}</p>
+                  <span class="inline-chip" data-live-chip>{liveScenarios[0].chip}</span>
+                  <span class="inline-chip">gVisor</span>
+                  <p data-live-prompt>{liveScenarios[0].prompt}</p>
                 </div>
                 <div class="agent-trace">
                   <div class="trace-row trace-row--ok">
                     <span class="trace-dot"></span>
-                    <span>{content.hero.liveDesktop.agentStatus}</span>
+                    <span data-live-status>{liveScenarios[0].status}</span>
                   </div>
                   <div class="trace-row">
                     <span class="trace-spinner"></span>
-                    <span>{content.hero.liveDesktop.agentStep}</span>
+                    <span data-live-step>{liveScenarios[0].step}</span>
                   </div>
                 </div>
                 <div class="agent-composer">
-                  <span class="composer-text">{content.hero.liveDesktop.composerPlaceholder}</span>
+                  <span class="composer-text">
+                    <span data-live-composer>{content.hero.liveDesktop.composerPlaceholder}</span>
+                    <span class="caret" aria-hidden="true"></span>
+                  </span>
                   <span class="composer-send" aria-hidden="true">↑</span>
                 </div>
               </div>
@@ -191,7 +367,7 @@ const wallpapers = [
           }
         </div>
 
-        <!-- Floating Glass App Dock (EXACT Vesence bottom-centered glass dock!) -->
+        <!-- Single-row Floating Glass App Dock (EXACT Vesence signature!) -->
         <div class="floating-dock" role="tablist" aria-label="Kabiro views">
           {
             content.hero.dockTabs.map((tab, idx) => (
@@ -221,14 +397,21 @@ const wallpapers = [
   </section>
 
   <!-- ======================================================================
-       02. SCROLL-LIT MANIFESTO (Vesence Signature Scroll Scrub)
+       02. WORD-BY-WORD SCROLL-LIT MANIFESTO (Vesence Signature Scroll Scrub)
        ====================================================================== -->
   <section id="manifesto" class="manifesto">
-    <div class="container manifesto-inner">
+    <div class="container manifesto-inner" data-manifesto-wrap>
       {
         content.manifesto.lines.map((line) => (
-          <p class="manifesto-line" data-manifesto-line>
-            {line}
+          <p class="manifesto-line">
+            {line.split(" ").map((word, idx, arr) => (
+              <>
+                <span class="manifesto-word" data-manifesto-word>
+                  {word}
+                </span>
+                {idx < arr.length - 1 ? " " : ""}
+              </>
+            ))}
           </p>
         ))
       }
@@ -236,7 +419,7 @@ const wallpapers = [
   </section>
 
   <!-- ======================================================================
-       03. VESENCE-GRADE BENTO SHOWCASE (Zoomed-in Living UI + Real Screens)
+       03. VESENCE-GRADE LIVING BENTO SHOWCASE
        ====================================================================== -->
   <section id="lifecycle" class="bento-section">
     <div class="container">
@@ -266,7 +449,7 @@ const wallpapers = [
           </div>
         </article>
 
-        <!-- CARD 2 (Half Left): Context Chips, Wiki Citations & Offline Cluster Voice -->
+        <!-- CARD 2 (Half Left): Animated Typewriter Context Composer + Offline Voice -->
         <article class="bento-card" data-reveal>
           <div class="bento-copy">
             <h3>{content.bento.cards.context.title}</h3>
@@ -278,9 +461,9 @@ const wallpapers = [
                 <div class="context-doc-title">{content.bento.cards.context.specSnippetTitle}</div>
                 <div class="context-doc-meta">{content.bento.cards.context.specSnippetMeta}</div>
                 <div class="context-doc-lines">
-                  <span></span>
-                  <span></span>
-                  <span class="short"></span>
+                  <span class="shimmer-bar"></span>
+                  <span class="shimmer-bar"></span>
+                  <span class="shimmer-bar short"></span>
                 </div>
               </div>
 
@@ -289,7 +472,7 @@ const wallpapers = [
                   {content.bento.cards.context.chips.map((chip) => <span class="ctx-chip">{chip}</span>)}
                 </div>
                 <p class="typed-line">
-                  {content.bento.cards.context.typedPrompt}<span class="caret" aria-hidden="true"></span>
+                  <span data-typewriter-target>{content.bento.cards.context.typedPrompt}</span><span class="caret" aria-hidden="true"></span>
                 </p>
                 <div class="voice-bar">
                   <div class="voice-waves" aria-hidden="true">
@@ -302,18 +485,18 @@ const wallpapers = [
           </div>
         </article>
 
-        <!-- CARD 3 (Half Right): Floating Parallel Workspaces Stack (Vesence "Dozens at once") -->
+        <!-- CARD 3 (Half Right): Living Parallel Workspaces Stack (active sweep!) -->
         <article class="bento-card" data-reveal>
           <div class="bento-copy">
             <h3>{content.bento.cards.parallel.title}</h3>
             <p>{content.bento.cards.parallel.body}</p>
           </div>
           <div class="bento-stage bento-stage--painterly">
-            <div class="workspace-stack">
+            <div class="workspace-stack" data-ws-stack>
               <ul>
                 {
-                  content.bento.cards.parallel.items.map((item) => (
-                    <li>
+                  content.bento.cards.parallel.items.map((item, idx) => (
+                    <li class:list={[idx === 0 && "is-focused"]} data-ws-row>
                       <span class="ws-name">{item.name}</span>
                       <span class="ws-right">
                         <span class="ws-status">{item.status}</span>
@@ -328,36 +511,38 @@ const wallpapers = [
           </div>
         </article>
 
-        <!-- CARD 4 (Half Left): Browser Theia IDE + Live Diff + Durable MEMORY Suspend -->
+        <!-- CARD 4 (Half Left): Interactive Theia IDE + Animated Diff + Live Suspend/Resume Toggle -->
         <article class="bento-card" data-reveal>
           <div class="bento-copy">
             <h3>{content.bento.cards.durable.title}</h3>
             <p>{content.bento.cards.durable.body}</p>
           </div>
           <div class="bento-stage bento-stage--soft">
-            <div class="ide-frame">
+            <div class="ide-frame" data-ide-frame>
               <div class="ide-tabbar">
                 <span class="ide-tab">
                   <span class="ide-tab-dot"></span>
                   {content.bento.cards.durable.tabName}
                 </span>
-                <span class="ide-snap">{content.bento.cards.durable.snapshotBadge}</span>
+                <button type="button" class="ide-suspend-btn" data-suspend-toggle>
+                  {suspendLabels.suspendBtn}
+                </button>
               </div>
-              <div class="ide-diff-head">{content.bento.cards.durable.diffHeader}</div>
-              <pre class="ide-code"><code><span class="ln">41</span>  export async function verifyPkce(code: string, verifier: string) &#123;
-<span class="ln del">42</span><span class="del-bg">-   return timingSafeEqual(hash(verifier), code);</span>
-<span class="ln add">42</span><span class="add-bg">+   const digest = await sha256Base64Url(verifier);</span>
-<span class="ln add">43</span><span class="add-bg">+   return constantTimeMatch(digest, code);</span>
-<span class="ln">44</span>  &#125;</code></pre>
+              <div class="ide-diff-head" data-ide-diff-head>{content.bento.cards.durable.diffHeader}</div>
+              <pre class="ide-code"><code><span class="code-line" data-diff-line><span class="ln">41</span>  export async function verifyPkce(code: string, verifier: string) &#123;</span>
+<span class="code-line" data-diff-line><span class="ln del">42</span><span class="del-bg">-   return timingSafeEqual(hash(verifier), code);</span></span>
+<span class="code-line" data-diff-line><span class="ln add">42</span><span class="add-bg">+   const digest = await sha256Base64Url(verifier);</span></span>
+<span class="code-line" data-diff-line><span class="ln add">43</span><span class="add-bg">+   return constantTimeMatch(digest, code);</span></span>
+<span class="code-line" data-diff-line><span class="ln">44</span>  &#125;</span></code></pre>
               <div class="ide-footer">
-                <span class="pulse-dot"></span>
-                <span>{content.bento.cards.durable.statusFooter}</span>
+                <span class="pulse-dot" data-ide-dot></span>
+                <span data-ide-status>{suspendLabels.runningBadge} · {content.bento.cards.durable.snapshotBadge}</span>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- CARD 5 (Half Right): Stacked Human Governance Gate Prompts (Vesence "Agents start prompting you") -->
+        <!-- CARD 5 (Half Right): Scroll-Fanned Stacked Governance Gate Cards -->
         <article class="bento-card" data-reveal>
           <div class="bento-copy">
             <h3>{content.bento.cards.gates.title}</h3>
@@ -365,7 +550,7 @@ const wallpapers = [
           </div>
           <div class="bento-stage bento-stage--soft">
             <div class="gates-stack">
-              <div class="gate-card gate-card--primary">
+              <div class="gate-card gate-card--primary" data-gate-fan>
                 <div class="gate-head">
                   <img src="/favicon.svg" alt="" width="24" height="24" />
                   <div>
@@ -393,7 +578,7 @@ const wallpapers = [
                 </p>
               </div>
 
-              <div class="gate-card gate-card--queued">
+              <div class="gate-card gate-card--queued" data-gate-fan>
                 <span class="queued-icon">?</span>
                 <div>
                   <strong>{content.bento.cards.gates.secondaryTitle}</strong>
@@ -401,7 +586,7 @@ const wallpapers = [
                 </div>
               </div>
 
-              <div class="gate-card gate-card--queued gate-card--third">
+              <div class="gate-card gate-card--queued gate-card--third" data-gate-fan>
                 <span class="queued-icon">✦</span>
                 <div>
                   <strong>{content.bento.cards.gates.tertiaryTitle}</strong>
@@ -412,7 +597,7 @@ const wallpapers = [
           </div>
         </article>
 
-        <!-- CARD 6 (Full-width): Real QA Video Screenshot + Remote MCP OAuth PKCE -->
+        <!-- CARD 6 (Full-width): Real QA Video Screenshot + Animated Remote MCP Terminal -->
         <article id="mcp" class="bento-card bento-card--wide bento-card--verify" data-reveal>
           <div class="bento-stage bento-stage--shot">
             <img
@@ -428,8 +613,13 @@ const wallpapers = [
             <h3>{content.bento.cards.verifyMcp.title}</h3>
             <p>{content.bento.cards.verifyMcp.body}</p>
             <div class="mcp-cli">
-              <span class="cli-prompt">$</span>
-              <code>opencode mcp add kabiro https://kabiro.internal/api/mcp</code>
+              <div class="mcp-cli-row">
+                <span class="cli-prompt">$</span>
+                <code>opencode mcp add kabiro https://kabiro.internal/api/mcp</code>
+              </div>
+              <div class="mcp-cli-ack">
+                ✓ OAuth 2.1 PKCE verified · Connected to isolated Substrate Workspace
+              </div>
             </div>
             <ul class="bento-callouts">
               {content.bento.cards.verifyMcp.mcpPoints.map((pt) => <li>{pt}</li>)}
@@ -441,7 +631,7 @@ const wallpapers = [
   </section>
 
   <!-- ======================================================================
-       04. COMPLETE PLATFORM MODULES (All the cool individual pieces!)
+       04. COMPLETE PLATFORM MODULES (Staggered Cascade)
        ====================================================================== -->
   <section id="capabilities" class="modules-section">
     <div class="container">
@@ -451,10 +641,10 @@ const wallpapers = [
         <p class="section-sub">{content.modules.subtitle}</p>
       </div>
 
-      <div class="modules-grid">
+      <div class="modules-grid" data-stagger-group>
         {
           content.modules.items.map((mod) => (
-            <article class="module-card" data-reveal>
+            <article class="module-card" data-stagger-item>
               <span class="module-tag">{mod.tag}</span>
               <h3>{mod.title}</h3>
               <p>{mod.body}</p>
@@ -466,7 +656,7 @@ const wallpapers = [
   </section>
 
   <!-- ======================================================================
-       05. ENTERPRISE ARCHITECTURE & GOVERNANCE (Role Matrix + Layered Topology)
+       05. ENTERPRISE ARCHITECTURE & GOVERNANCE
        ====================================================================== -->
   <section id="governance" class="gov-section">
     <div class="container">
@@ -477,10 +667,10 @@ const wallpapers = [
       </div>
 
       <h3 class="sub-heading" data-reveal>{content.governance.rolesTitle}</h3>
-      <div class="roles-grid">
+      <div class="roles-grid" data-stagger-group>
         {
           content.governance.roles.map((r) => (
-            <article class="role-card" data-reveal>
+            <article class="role-card" data-stagger-item>
               <div class="role-head">
                 <h4>{r.role}</h4>
                 <span class="role-scope">{r.scope}</span>
@@ -495,10 +685,10 @@ const wallpapers = [
       </div>
 
       <h3 class="sub-heading topology-heading" data-reveal>{content.governance.topologyTitle}</h3>
-      <div class="topology-list">
+      <div class="topology-list" data-stagger-group>
         {
           content.governance.topologyLayers.map((layer) => (
-            <div class="topology-row" data-reveal>
+            <div class="topology-row" data-stagger-item>
               <div class="topo-step">{layer.step}</div>
               <div class="topo-name">
                 <strong>{layer.name}</strong>
@@ -540,10 +730,10 @@ const wallpapers = [
         <pre><code>{helmSnippet}</code></pre>
       </div>
 
-      <div class="pillars-grid">
+      <div class="pillars-grid" data-stagger-group>
         {
           content.architecture.pillars.map((pillar) => (
-            <article class="pillar-card" data-reveal>
+            <article class="pillar-card" data-stagger-item>
               <p class="pillar-eyebrow">{pillar.eyebrow}</p>
               <h3>{pillar.title}</h3>
               <p>{pillar.body}</p>
@@ -571,7 +761,7 @@ const wallpapers = [
   </section>
 
   <!-- ======================================================================
-       07. GRAND PAINTERLY CTA FINALE (Vesence Stockholm-Waterfront Signature)
+       07. GRAND PAINTERLY CTA FINALE (Canaletto Grand Canal Venice)
        ====================================================================== -->
   <section class="finale">
     <div class="finale-art" data-parallax style="background-image: url('/art/grand-canal-venice.jpg');"></div>
@@ -604,14 +794,19 @@ const wallpapers = [
   </section>
 </Layout>
 
-<script define:vars={{ dockTabs: content.hero.dockTabs }}>
+<script define:vars={{ dockTabs: content.hero.dockTabs, liveScenarios, composerLoop, suspendLabels }}>
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Floating Dock Tab Switcher
   const tabButtons = document.querySelectorAll("[data-stage-tab]");
   const panels = document.querySelectorAll("[data-stage-panel]");
   const titleEl = document.querySelector("[data-stage-title]");
   const captionEl = document.querySelector("[data-stage-caption]");
   const badgeEl = document.querySelector("[data-stage-badge]");
+  let activeDock = "live";
 
   function selectTab(id) {
+    activeDock = id;
     const match = dockTabs.find((t) => t.id === id);
     if (!match) return;
     tabButtons.forEach((btn) => {
@@ -634,7 +829,83 @@ const wallpapers = [
     });
   });
 
-  // Live museum painting backdrop switcher
+  // 2. Live Desktop Interactive Ticket Switcher + Ambient Animated Cursor (Vesence signature!)
+  const ticketBtns = [...document.querySelectorAll("[data-live-ticket]")];
+  const liveEyebrow = document.querySelector("[data-live-eyebrow]");
+  const liveTitle = document.querySelector("[data-live-title]");
+  const liveCriteria = document.querySelector("[data-live-criteria]");
+  const liveSeal = document.querySelector("[data-live-seal]");
+  const liveChip = document.querySelector("[data-live-chip]");
+  const livePrompt = document.querySelector("[data-live-prompt]");
+  const liveStatus = document.querySelector("[data-live-status]");
+  const liveStep = document.querySelector("[data-live-step]");
+  const specPane = document.querySelector("[data-live-spec-pane]");
+  const demoCursor = document.querySelector("[data-demo-cursor]");
+
+  let currentScenario = 0;
+  let userPausedAuto = false;
+
+  function renderScenario(index) {
+    const s = liveScenarios[index];
+    if (!s) return;
+    currentScenario = index;
+    ticketBtns.forEach((btn, i) => btn.classList.toggle("is-selected", i === index));
+    if (specPane && !reducedMotion) {
+      specPane.classList.remove("is-swapping");
+      void specPane.offsetWidth;
+      specPane.classList.add("is-swapping");
+    }
+    if (liveEyebrow) liveEyebrow.textContent = s.eyebrow;
+    if (liveTitle) liveTitle.textContent = s.title;
+    if (liveCriteria) {
+      liveCriteria.innerHTML = s.criteria
+        .map((c) => `<li><span class="check-mark">✓</span><span>${c}</span></li>`)
+        .join("");
+    }
+    if (liveSeal) liveSeal.textContent = s.seal;
+    if (liveChip) liveChip.textContent = s.chip;
+    if (livePrompt) livePrompt.textContent = s.prompt;
+    if (liveStatus) liveStatus.textContent = s.status;
+    if (liveStep) liveStep.textContent = s.step;
+  }
+
+  ticketBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      userPausedAuto = true;
+      if (demoCursor) demoCursor.classList.add("is-hidden");
+      renderScenario(idx);
+    });
+  });
+
+  // Gentle Vesence-style cursor gliding to next ticket every 4.2s until user takes over
+  if (!reducedMotion && demoCursor && ticketBtns.length > 1) {
+    const moveCursorToTicket = (idx) => {
+      const btn = ticketBtns[idx];
+      const host = demoCursor.parentElement;
+      if (!btn || !host) return;
+      const br = btn.getBoundingClientRect();
+      const hr = host.getBoundingClientRect();
+      const x = br.left - hr.left + br.width * 0.72;
+      const y = br.top - hr.top + br.height * 0.56;
+      demoCursor.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+    };
+
+    window.setTimeout(() => moveCursorToTicket(0), 900);
+
+    window.setInterval(() => {
+      if (userPausedAuto || activeDock !== "live" || document.hidden) return;
+      const next = (currentScenario + 1) % liveScenarios.length;
+      moveCursorToTicket(next);
+      window.setTimeout(() => {
+        if (userPausedAuto || activeDock !== "live") return;
+        demoCursor.classList.add("is-clicking");
+        renderScenario(next);
+        window.setTimeout(() => demoCursor.classList.remove("is-clicking"), 260);
+      }, 650);
+    }, 4200);
+  }
+
+  // 3. Live Museum Painting Backdrop Switcher
   const artButtons = document.querySelectorAll("[data-art-src]");
   const stageArt = document.querySelector("[data-stage-art]");
   const artCredit = document.querySelector("[data-art-credit]");
@@ -649,7 +920,69 @@ const wallpapers = [
     });
   });
 
-  // Interactive Delivery Approval Gate
+  // 4. Card 2: Smooth Typewriter Prompt Loop
+  const typeTarget = document.querySelector("[data-typewriter-target]");
+  if (typeTarget && !reducedMotion && composerLoop.length > 1) {
+    let promptIdx = 0;
+    let charIdx = composerLoop[0].length;
+    let deleting = false;
+    let holdTicks = 28;
+
+    window.setInterval(() => {
+      if (document.hidden) return;
+      if (holdTicks > 0) {
+        holdTicks--;
+        return;
+      }
+      const full = composerLoop[promptIdx];
+      if (!deleting) {
+        charIdx++;
+        typeTarget.textContent = full.slice(0, charIdx);
+        if (charIdx >= full.length) {
+          deleting = true;
+          holdTicks = 38;
+        }
+      } else {
+        charIdx -= 2;
+        if (charIdx <= 0) {
+          charIdx = 0;
+          deleting = false;
+          promptIdx = (promptIdx + 1) % composerLoop.length;
+          holdTicks = 6;
+        }
+        typeTarget.textContent = full.slice(0, charIdx);
+      }
+    }, 52);
+  }
+
+  // 5. Card 3: Living Active-Row Sweep on Parallel Workspaces Stack
+  const wsRows = [...document.querySelectorAll("[data-ws-row]")];
+  if (wsRows.length > 1 && !reducedMotion) {
+    let wsIdx = 0;
+    window.setInterval(() => {
+      if (document.hidden) return;
+      wsIdx = (wsIdx + 1) % wsRows.length;
+      wsRows.forEach((r, i) => r.classList.toggle("is-focused", i === wsIdx));
+    }, 2400);
+  }
+
+  // 6. Card 4: Interactive Durable MEMORY Suspend / Resume Toggle
+  const suspendBtn = document.querySelector("[data-suspend-toggle]");
+  const ideFrame = document.querySelector("[data-ide-frame]");
+  const ideStatus = document.querySelector("[data-ide-status]");
+  const ideDot = document.querySelector("[data-ide-dot]");
+  let suspended = false;
+  if (suspendBtn && ideFrame && ideStatus) {
+    suspendBtn.addEventListener("click", () => {
+      suspended = !suspended;
+      ideFrame.classList.toggle("is-suspended", suspended);
+      suspendBtn.textContent = suspended ? suspendLabels.resumeBtn : suspendLabels.suspendBtn;
+      ideStatus.textContent = suspended ? suspendLabels.suspendedBadge : suspendLabels.runningBadge;
+      if (ideDot) ideDot.classList.toggle("is-sleeping", suspended);
+    });
+  }
+
+  // 7. Card 5: Interactive Delivery Approval Gate
   const approveBtn = document.querySelector("[data-gate-approve]");
   const resetBtns = document.querySelectorAll("[data-gate-reset]");
   const confirmed = document.querySelector("[data-gate-confirmed]");
@@ -664,7 +997,7 @@ const wallpapers = [
     });
   }
 
-  // Copy Helm quickstart
+  // 8. Copy Helm Quickstart
   const copyBtn = document.querySelector("[data-copy-helm]");
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
@@ -757,7 +1090,6 @@ const wallpapers = [
     gap: 0.45rem 1.35rem;
   }
 
-  /* Rounded painterly stage framed inside container, bottom dissolving to white (Vesence signature!) */
   .stage-wrap {
     margin-top: clamp(3rem, 6.5vh, 4.4rem);
   }
@@ -771,6 +1103,7 @@ const wallpapers = [
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    will-change: transform;
   }
 
   .stage-art {
@@ -778,7 +1111,7 @@ const wallpapers = [
     inset: -8% 0 -8% 0;
     background-position: center 45%;
     background-size: cover;
-    transition: background-image 0.5s ease;
+    transition: background-image 0.55s ease;
     will-change: transform;
   }
 
@@ -803,9 +1136,9 @@ const wallpapers = [
     gap: 0.35rem;
     padding: 0.28rem 0.4rem;
     border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.88);
     box-shadow: 0 8px 24px rgba(17, 19, 17, 0.12);
     margin-bottom: 1rem;
   }
@@ -842,17 +1175,18 @@ const wallpapers = [
 
   .stage-panel {
     display: none;
+    position: relative;
   }
 
   .stage-panel.is-active {
     display: block;
-    animation: fadeUp 0.35s ease;
+    animation: fadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @keyframes fadeUp {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
@@ -860,7 +1194,31 @@ const wallpapers = [
     }
   }
 
-  /* Live 3-pane Liquid Glass Kabiro Desktop */
+  /* Animated Vesence-style floating demo cursor */
+  .demo-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    pointer-events: none;
+    transition:
+      transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease;
+    filter: drop-shadow(0 6px 12px rgba(17, 19, 17, 0.25));
+  }
+
+  .demo-cursor.is-clicking svg {
+    transform: scale(0.84);
+  }
+
+  .demo-cursor svg {
+    transition: transform 0.18s ease;
+  }
+
+  .demo-cursor.is-hidden {
+    opacity: 0;
+  }
+
   .live-topbar {
     display: flex;
     align-items: center;
@@ -876,9 +1234,9 @@ const wallpapers = [
     gap: 0.5rem;
     padding: 0.42rem 0.85rem;
     border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.92);
     box-shadow: 0 8px 24px rgba(17, 19, 17, 0.1);
     font-size: 0.82rem;
     font-weight: 500;
@@ -895,8 +1253,27 @@ const wallpapers = [
     height: 8px;
     border-radius: 50%;
     background: var(--success);
-    box-shadow: 0 0 0 4px rgba(43, 122, 83, 0.18);
+    box-shadow: 0 0 0 0 rgba(43, 122, 83, 0.45);
+    animation: pulseRing 2.2s ease-out infinite;
     flex-shrink: 0;
+  }
+
+  .pulse-dot.is-sleeping {
+    background: var(--amber);
+    animation: none;
+    box-shadow: 0 0 0 4px rgba(179, 118, 24, 0.18);
+  }
+
+  @keyframes pulseRing {
+    0% {
+      box-shadow: 0 0 0 0 rgba(43, 122, 83, 0.45);
+    }
+    70% {
+      box-shadow: 0 0 0 7px rgba(43, 122, 83, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(43, 122, 83, 0);
+    }
   }
 
   .live-panes {
@@ -917,6 +1294,21 @@ const wallpapers = [
     flex-direction: column;
   }
 
+  .pane-spec.is-swapping {
+    animation: specSwap 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes specSwap {
+    from {
+      opacity: 0.65;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   .pane-head {
     font-family: var(--font-mono, monospace);
     font-size: 0.7rem;
@@ -935,16 +1327,28 @@ const wallpapers = [
   }
 
   .ticket-item {
+    width: 100%;
+    text-align: left;
     padding: 0.65rem 0.75rem;
     border-radius: 10px;
     border: 1px solid transparent;
     background: rgba(246, 245, 241, 0.72);
+    transition:
+      background-color 0.22s ease,
+      border-color 0.22s ease,
+      transform 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .ticket-item:hover {
+    background: rgba(255, 255, 255, 0.9);
   }
 
   .ticket-item.is-selected {
     background: #ffffff;
-    border-color: rgba(63, 94, 99, 0.32);
-    box-shadow: 0 6px 18px rgba(17, 25, 27, 0.07);
+    border-color: rgba(63, 94, 99, 0.36);
+    box-shadow: 0 6px 18px rgba(17, 25, 27, 0.08);
+    transform: translateX(2px);
   }
 
   .ticket-row-top {
@@ -1119,7 +1523,6 @@ const wallpapers = [
     font-size: 0.8rem;
   }
 
-  /* Real Kabiro Screenshot Panel */
   .stage-panel--shot {
     margin: 0;
     border-radius: 16px;
@@ -1136,7 +1539,7 @@ const wallpapers = [
     object-position: top center;
   }
 
-  /* Bottom-centered Floating Glass Dock (EXACT Vesence signature!) */
+  /* Single-row Floating Glass Dock */
   .floating-dock {
     position: absolute;
     left: 50%;
@@ -1166,7 +1569,7 @@ const wallpapers = [
     font-size: 0.82rem;
     font-weight: 500;
     color: var(--ink-muted);
-    transition: background-color 0.18s ease, color 0.18s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
     white-space: nowrap;
   }
 
@@ -1219,7 +1622,7 @@ const wallpapers = [
   }
 
   /* --------------------------------------------------------------------------
-     02. SCROLL-LIT MANIFESTO
+     02. WORD-BY-WORD SCROLL-LIT MANIFESTO
      -------------------------------------------------------------------------- */
   .manifesto {
     padding: clamp(6.5rem, 15vh, 11.5rem) 0;
@@ -1241,8 +1644,12 @@ const wallpapers = [
     color: var(--ink);
   }
 
+  .manifesto-word {
+    display: inline;
+  }
+
   /* --------------------------------------------------------------------------
-     03. BENTO FEATURE SHOWCASE (Vesence tactile living UI cards)
+     03. BENTO FEATURE SHOWCASE
      -------------------------------------------------------------------------- */
   .bento-section {
     padding: 0 0 6.5rem;
@@ -1278,6 +1685,12 @@ const wallpapers = [
     justify-content: space-between;
     gap: 1.6rem;
     overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .bento-card:hover {
+    border-color: rgba(63, 94, 99, 0.22);
+    box-shadow: 0 18px 46px rgba(17, 25, 27, 0.05);
   }
 
   .bento-card--wide {
@@ -1339,6 +1752,11 @@ const wallpapers = [
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top center;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bento-card:hover .bento-stage--shot img {
+    transform: scale(1.018);
   }
 
   .bento-stage--soft {
@@ -1395,15 +1813,22 @@ const wallpapers = [
     gap: 0.42rem;
   }
 
-  .context-doc-lines span {
+  .shimmer-bar {
     display: block;
     height: 7px;
     border-radius: 4px;
-    background: #eceae4;
+    background: linear-gradient(90deg, #eceae4 25%, #f5f4f0 50%, #eceae4 75%);
+    background-size: 220% 100%;
+    animation: shimmer 3.2s ease-in-out infinite;
   }
 
-  .context-doc-lines span.short {
+  .shimmer-bar.short {
     width: 68%;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
   }
 
   .context-composer {
@@ -1431,6 +1856,7 @@ const wallpapers = [
 
   .typed-line {
     margin: 0.75rem 0 0;
+    min-height: 2.65em;
     font-size: 0.9rem;
     color: var(--ink);
     line-height: 1.45;
@@ -1443,7 +1869,7 @@ const wallpapers = [
     background: var(--river-deep);
     vertical-align: -0.15em;
     margin-left: 2px;
-    animation: blink 1.1s steps(2, start) infinite;
+    animation: blink 1s steps(2, start) infinite;
   }
 
   @keyframes blink {
@@ -1475,7 +1901,7 @@ const wallpapers = [
     width: 2.5px;
     border-radius: 2px;
     background: var(--river);
-    animation: wave 1.1s ease-in-out infinite;
+    animation: wave 0.95s ease-in-out infinite;
   }
 
   .voice-waves span:nth-child(1) { height: 6px; animation-delay: 0s; }
@@ -1485,17 +1911,17 @@ const wallpapers = [
   .voice-waves span:nth-child(5) { height: 7px; animation-delay: 0.56s; }
 
   @keyframes wave {
-    0%, 100% { transform: scaleY(0.5); }
+    0%, 100% { transform: scaleY(0.45); }
     50% { transform: scaleY(1); }
   }
 
-  /* Card 3: Floating Workspace Stack */
+  /* Card 3: Living Parallel Workspaces Stack */
   .workspace-stack {
     width: min(100%, 340px);
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(18px);
     border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.92);
     box-shadow: 0 24px 56px rgba(17, 25, 27, 0.16);
     padding: 0.45rem 0;
   }
@@ -1514,6 +1940,12 @@ const wallpapers = [
     padding: 0.62rem 1.05rem;
     border-bottom: 1px solid var(--line-subtle);
     font-size: 0.84rem;
+    transition: background-color 0.35s ease, transform 0.35s ease;
+  }
+
+  .workspace-stack li.is-focused {
+    background: rgba(63, 94, 99, 0.08);
+    transform: translateX(3px);
   }
 
   .workspace-stack li:last-child {
@@ -1545,7 +1977,7 @@ const wallpapers = [
   }
 
   .ws-dot--green { background: var(--success); }
-  .ws-dot--teal { background: var(--river); }
+  .ws-dot--teal { background: var(--river); animation: pulseRing 2.4s ease-out infinite; }
   .ws-dot--amber { background: var(--amber); }
   .ws-dot--muted { background: var(--ink-faint); }
 
@@ -1557,7 +1989,7 @@ const wallpapers = [
     color: var(--river-deep);
   }
 
-  /* Card 4: IDE + Diff + Durable Snapshot */
+  /* Card 4: Interactive IDE + Live Diff + Suspend/Resume */
   .ide-frame {
     width: 100%;
     border-radius: 14px;
@@ -1565,6 +1997,12 @@ const wallpapers = [
     background: #ffffff;
     border: 1px solid var(--line-default);
     box-shadow: 0 18px 44px rgba(17, 25, 27, 0.1);
+    transition: opacity 0.3s ease, filter 0.3s ease;
+  }
+
+  .ide-frame.is-suspended .ide-code {
+    opacity: 0.48;
+    filter: grayscale(0.45);
   }
 
   .ide-tabbar {
@@ -1595,13 +2033,21 @@ const wallpapers = [
     background: var(--river);
   }
 
-  .ide-snap {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.68rem;
-    color: var(--river-deep);
+  .ide-suspend-btn {
+    border: 1px solid rgba(63, 94, 99, 0.25);
     background: var(--river-soft);
-    padding: 0.18rem 0.55rem;
+    color: var(--river-deep);
+    padding: 0.22rem 0.65rem;
     border-radius: var(--radius-pill);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.69rem;
+    font-weight: 500;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .ide-suspend-btn:hover {
+    background: var(--river);
+    color: #ffffff;
   }
 
   .ide-diff-head {
@@ -1619,6 +2065,11 @@ const wallpapers = [
     line-height: 1.65;
     overflow-x: auto;
     color: var(--ink-soft);
+    transition: opacity 0.3s ease, filter 0.3s ease;
+  }
+
+  .code-line {
+    display: block;
   }
 
   .ln {
@@ -1729,6 +2180,11 @@ const wallpapers = [
     font-size: 0.78rem;
     font-weight: 500;
     color: var(--ink-soft);
+    transition: background-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .gate-btn:hover {
+    transform: translateY(-1px);
   }
 
   .gate-btn--approve {
@@ -1747,6 +2203,7 @@ const wallpapers = [
     font-family: var(--font-mono, monospace);
     font-size: 0.72rem;
     color: var(--river-deep);
+    animation: fadeUp 0.25s ease;
   }
 
   .gate-card--queued {
@@ -1755,10 +2212,6 @@ const wallpapers = [
     gap: 0.7rem;
     padding: 0.75rem 1rem;
     box-shadow: 0 6px 18px rgba(17, 25, 27, 0.04);
-  }
-
-  .gate-card--third {
-    opacity: 0.78;
   }
 
   .queued-icon {
@@ -1777,16 +2230,26 @@ const wallpapers = [
 
   .mcp-cli {
     margin-top: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.75rem 0.95rem;
+    display: grid;
+    gap: 0.45rem;
+    padding: 0.85rem 1rem;
     border-radius: 12px;
     background: #171f20;
     color: #eef1ed;
     font-family: var(--font-mono, monospace);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     overflow-x: auto;
+  }
+
+  .mcp-cli-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .mcp-cli-ack {
+    color: #84d6a8;
+    font-size: 0.71rem;
   }
 
   .cli-prompt {
@@ -1795,7 +2258,7 @@ const wallpapers = [
   }
 
   /* --------------------------------------------------------------------------
-     04. PLATFORM MODULES (8-Tile Capability Showcase)
+     04. PLATFORM MODULES, 05. GOVERNANCE, 06. ARCHITECTURE
      -------------------------------------------------------------------------- */
   .modules-section,
   .gov-section,
@@ -1845,12 +2308,13 @@ const wallpapers = [
     border: 1px solid var(--line-subtle);
     border-radius: 16px;
     padding: 1.45rem;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
   }
 
   .module-card:hover {
-    border-color: rgba(63, 94, 99, 0.32);
-    transform: translateY(-2px);
+    border-color: rgba(63, 94, 99, 0.34);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(17, 25, 27, 0.06);
   }
 
   .module-tag {
@@ -1876,9 +2340,6 @@ const wallpapers = [
     color: var(--ink-muted);
   }
 
-  /* --------------------------------------------------------------------------
-     05. ENTERPRISE ARCHITECTURE & GOVERNANCE
-     -------------------------------------------------------------------------- */
   .gov-section {
     background: #faf9f6;
   }
@@ -1910,6 +2371,12 @@ const wallpapers = [
     flex-direction: column;
     justify-content: space-between;
     gap: 1rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .role-card:hover {
+    border-color: rgba(63, 94, 99, 0.3);
+    transform: translateY(-2px);
   }
 
   .role-head h4 {
@@ -1962,6 +2429,12 @@ const wallpapers = [
     grid-template-columns: 96px minmax(240px, 1.15fr) minmax(240px, 1fr);
     gap: 1.25rem;
     align-items: center;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .topology-row:hover {
+    border-color: rgba(63, 94, 99, 0.32);
+    transform: translateX(3px);
   }
 
   .topo-step {
@@ -1995,9 +2468,6 @@ const wallpapers = [
     color: var(--ink-soft);
   }
 
-  /* --------------------------------------------------------------------------
-     06. SELF-HOSTING QUICKSTART & AEA BRIDGE
-     -------------------------------------------------------------------------- */
   .quickstart-box {
     margin-top: 2.25rem;
     border-radius: 16px;
@@ -2185,10 +2655,11 @@ const wallpapers = [
     color: var(--ink-soft);
   }
 
-  /* --------------------------------------------------------------------------
-     RESPONSIVE
-     -------------------------------------------------------------------------- */
   @media (max-width: 1020px) {
+    .demo-cursor {
+      display: none;
+    }
+
     .live-panes {
       grid-template-columns: 1fr;
     }
