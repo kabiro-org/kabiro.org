@@ -59,6 +59,68 @@ const landing = canonicalPath === "/" || canonicalPath === "/de/";
     <Header lang={lang} content={content.nav} alternatePath={alternatePath} />
     <main id="main"><slot /></main>
     <Footer lang={lang} content={content.footer} />
+
+    <!-- Exact 1:1 Kabiro Liquid Glass Pointer-Tracking Specular Light & Magnetic Spring Physics -->
+    <script>
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const LIFT_SEL = ".glass-pill, .glass-primary, .dock-btn, .story-step, [data-glass-lift]";
+      const SURF_SEL = ".glass-card, .factory-glass, .factory-glass-strong";
+
+      let activeLift: HTMLElement | null = null;
+      let activeSurf: HTMLElement | null = null;
+      let pending: PointerEvent | null = null;
+      let rafId = 0;
+
+      const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
+      const curve = (n: number) => (n === 0 ? 0 : Math.sign(n) * Math.abs(n) ** 0.85);
+
+      const clear = (el: HTMLElement | null) => {
+        if (!el) return;
+        delete el.dataset.glassHover;
+        el.style.removeProperty("--glass-mx");
+        el.style.removeProperty("--glass-my");
+      };
+
+      const apply = (el: HTMLElement, ev: PointerEvent, lift: boolean) => {
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return;
+        el.dataset.glassHover = "true";
+        el.style.setProperty("--glass-px", `${clamp(ev.clientX - r.left, 0, r.width).toFixed(1)}px`);
+        el.style.setProperty("--glass-py", `${clamp(ev.clientY - r.top, 0, r.height).toFixed(1)}px`);
+        if (lift) {
+          const nx = clamp((ev.clientX - (r.left + r.width / 2)) / (r.width / 2), -1, 1);
+          const ny = clamp((ev.clientY - (r.top + r.height / 2)) / (r.height / 2), -1, 1);
+          const sx = r.width > 120 ? 0.8 : 1;
+          const sy = r.height > 64 ? 0.7 : 0.85;
+          el.style.setProperty("--glass-mx", `${(curve(nx) * 2.2 * sx).toFixed(2)}px`);
+          el.style.setProperty("--glass-my", `${(curve(ny) * 2.2 * sy).toFixed(2)}px`);
+        }
+      };
+
+      const flush = () => {
+        rafId = 0;
+        const ev = pending;
+        pending = null;
+        if (!ev || reduced.matches || !fine.matches || ev.pointerType === "touch") return;
+        const target = ev.target instanceof Element ? ev.target : null;
+        const nextLift = target?.closest<HTMLElement>(LIFT_SEL) ?? null;
+        const nextSurf = target?.closest<HTMLElement>(SURF_SEL) ?? null;
+
+        if (activeLift && activeLift !== nextLift) clear(activeLift);
+        if (activeSurf && activeSurf !== nextSurf) clear(activeSurf);
+        activeLift = nextLift;
+        activeSurf = nextSurf;
+        if (activeLift) apply(activeLift, ev, true);
+        if (activeSurf && activeSurf !== activeLift) apply(activeSurf, ev, false);
+      };
+
+      document.addEventListener("pointermove", (ev) => {
+        pending = ev;
+        if (!rafId) rafId = requestAnimationFrame(flush);
+      }, { passive: true });
+      document.addEventListener("pointerleave", () => { clear(activeLift); clear(activeSurf); activeLift = activeSurf = null; }, { passive: true });
+    </script>
   </body>
 </html>
 <style is:global>

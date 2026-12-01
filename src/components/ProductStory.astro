@@ -37,6 +37,16 @@ const c = de
       wikiTitle: "Freigabe-Richtlinie Rückerstattungen",
       wikiMeta: "Rev 12 · 4 Quelldateien verifiziert · Menschliche Edits geschützt",
       wikiBody: "Rückerstattungen unter 500 € werden direkt verarbeitet. Beträge ab 500 € erfordern eine dokumentierte Zweitfreigabe durch das Risiko-Team.",
+      chatTitle: "Kabiro Assistent",
+      chatUser: "Welche Grenzen gelten für hohe Rückerstattungen?",
+      chatTool1: "Wiki geprüft · Freigabe-Richtlinie",
+      chatTool2: "Ticket verknüpft · TCK-24F1C",
+      chatReply: "Ab 500 € greift das Vier-Augen-Prinzip. Ich habe TCK-24F1C mit 14 Tests und App-QA-Aufnahme vorbereitet — bereit für Ihr Review.",
+      chatChips: [
+        { label: "Spec prüfen", target: 1, reply: "Spezifikation TCK-24F1C geöffnet — Akzeptanzkriterien liegen zur Freigabe bereit." },
+        { label: "Code in IDE ansehen", target: 2, reply: "Workspace-IDE geöffnet — refunds.ts und 14/14 Tests laufen in gVisor." },
+        { label: "App-QA-Video öffnen", target: 3, reply: "App-QA-Aufnahme für Commit a7f21c9 gestartet — Delivery wartet auf Ihre Entscheidung." },
+      ],
       specTitle: "Spec",
       requirement: "Rückerstattungen über 500 € benötigen eine zweite Freigabe.",
       criteria: [
@@ -140,6 +150,16 @@ const c = de
       wikiTitle: "Refund Approval Policy",
       wikiMeta: "Rev 12 · 4 source files verified · Human edits preserved",
       wikiBody: "Refunds below €500 complete automatically. Amounts above €500 require a recorded second approval from the risk team.",
+      chatTitle: "Kabiro Assistant",
+      chatUser: "What boundaries apply to high-value refunds?",
+      chatTool1: "Verified Wiki · Refund Policy",
+      chatTool2: "Linked Ticket · TCK-24F1C",
+      chatReply: "Refunds above €500 require four-eyes sign-off. I prepared TCK-24F1C with 14 passing tests and a recorded App QA walkthrough — ready for your review.",
+      chatChips: [
+        { label: "Review spec", target: 1, reply: "Opened TCK-24F1C specification — acceptance criteria ready for sign-off." },
+        { label: "Inspect code in IDE", target: 2, reply: "Opened isolated Workspace IDE — refunds.ts and 14/14 tests running in gVisor." },
+        { label: "Watch App QA video", target: 3, reply: "Opened App QA recording for commit a7f21c9 — waiting for your delivery approval." },
+      ],
       specTitle: "Spec",
       requirement: "Refunds over €500 require a second approval.",
       criteria: [
@@ -272,11 +292,24 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
       <div class="pointer-events-none absolute inset-0 bg-transparent dark:bg-[#0b1011]/46"></div>
 
       <div class="relative z-10 mx-auto max-w-[1060px] px-3 sm:px-6">
-        <!-- Real INTERACTIVE Kabiro Floating Top Dock (visitors can explore every view!) -->
+        <!-- Real INTERACTIVE Kabiro Floating Top Dock (with live ✧ Assistant Chat trigger!) -->
         <div class="relative mb-3 flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
-            <button type="button" data-story-view="0" class="factory-glass touch-manipulation cursor-pointer grid h-8.5 w-8.5 place-items-center rounded-full text-sm text-ink" aria-label="Home">✧</button>
-            <button type="button" data-story-view="0" class="factory-glass touch-manipulation cursor-pointer inline-flex h-8.5 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-ink">
+            <button
+              type="button"
+              data-chat-toggle
+              data-glass-lift
+              aria-expanded="false"
+              class="factory-glass touch-manipulation cursor-pointer relative grid h-8.5 w-8.5 place-items-center rounded-full text-sm text-ink"
+              aria-label={c.chatTitle}
+              title={c.chatTitle}
+            >
+              <span>✧</span>
+              <span class="absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full border-2 border-[#f2f5f5] bg-amber px-0.5 font-mono text-[9px] font-semibold leading-none text-white dark:border-[#182020]">
+                3
+              </span>
+            </button>
+            <button type="button" data-story-view="0" data-glass-lift class="factory-glass touch-manipulation cursor-pointer inline-flex h-8.5 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-ink">
               <span>{c.project}</span>
               <span class="opacity-55">⌄</span>
             </button>
@@ -298,8 +331,58 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
           </span>
         </div>
 
+        <!-- SIDE-BY-SIDE KABIRO WORKSPACE: Optional ✧ Assistant Chat + Main Board/Window (1:1 Real Kabiro!) -->
+        <div class="relative flex flex-col gap-3 lg:flex-row lg:items-stretch">
+          <aside
+            data-chat-drawer
+            hidden
+            class="factory-glass-strong z-30 flex w-full shrink-0 flex-col justify-between overflow-hidden rounded-[20px] p-4 lg:w-[310px]"
+          >
+            <div>
+              <div class="flex items-center justify-between border-b border-ink/10 pb-2.5 dark:border-white/10">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold text-ink">
+                  <span class="text-river-deep">✧</span>
+                  <span>{c.chatTitle}</span>
+                </span>
+                <button type="button" data-chat-close class="touch-manipulation cursor-pointer px-1 text-xs text-ink-muted hover:text-ink" aria-label="Close">×</button>
+              </div>
+
+              <div data-chat-thread class="mt-3 grid gap-2.5 text-xs">
+                <div class="ml-auto max-w-[88%] rounded-2xl rounded-br-xs border border-river/25 bg-river/12 px-3 py-2 text-ink">
+                  {c.chatUser}
+                </div>
+                <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-river-deep">
+                  <span class="rounded-full bg-river/12 px-2 py-0.5">✓ {c.chatTool1}</span>
+                  <span class="rounded-full bg-river/12 px-2 py-0.5">✓ {c.chatTool2}</span>
+                </div>
+                <div class="factory-glass max-w-[94%] rounded-2xl rounded-bl-xs px-3 py-2 leading-relaxed text-ink-soft">
+                  {c.chatReply}
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 border-t border-ink/10 pt-2.5 dark:border-white/10">
+              <div class="flex flex-wrap gap-1.5">
+                {
+                  c.chatChips.map((chip) => (
+                    <button
+                      type="button"
+                      data-chat-chip
+                      data-glass-lift
+                      data-chip-target={chip.target}
+                      data-chip-reply={chip.reply}
+                      class="glass-pill touch-manipulation cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium text-ink"
+                    >
+                      {chip.label} →
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+          </aside>
+
         <!-- VIEW 0: REAL KABIRO BOARD (Starts directly here — clickable cards + live PM cursor + composer!) -->
-        <div data-story-panel="0" class="relative min-h-[372px] flex flex-col justify-between gap-4 py-1">
+        <div data-story-panel="0" class="relative flex min-h-[372px] min-w-0 flex-1 flex-col justify-between gap-4 py-1">
           <!-- Animated PM cursor gliding over the Board to TCK-24F1C -->
           <span data-hero-cursor class="hero-cursor pointer-events-none absolute top-14 left-1/2 z-30 hidden items-start gap-1 sm:inline-flex" aria-hidden="true">
             <svg class="h-5 w-5 drop-shadow-[0_3px_8px_rgba(0,0,0,0.28)]" viewBox="0 0 24 24" fill="none">
@@ -358,13 +441,30 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
             }
           </div>
 
-          <!-- Real Kabiro Floating Orchestrator Composer -->
-          <div class="factory-glass-strong mx-auto w-full max-w-[560px] rounded-2xl px-4 py-3">
-            <div class="flex items-center justify-between gap-3">
-              <span class="truncate text-xs text-ink-muted sm:text-sm">{c.askPlaceholder}</span>
+          <!-- Real Kabiro Floating Orchestrator Composer (opens ✧ Assistant Chat or quick actions!) -->
+          <div class="factory-glass-strong mx-auto w-full max-w-[580px] rounded-2xl px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                data-chat-toggle
+                class="touch-manipulation cursor-pointer flex-1 truncate text-left text-xs text-ink-muted hover:text-ink sm:text-sm"
+              >
+                {c.askPlaceholder}
+              </button>
+              <button
+                type="button"
+                data-chat-toggle
+                data-glass-lift
+                class="glass-pill touch-manipulation cursor-pointer grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs text-ink-soft"
+                aria-label={c.chatTitle}
+                title={c.chatTitle}
+              >
+                ✧
+              </button>
               <button
                 type="button"
                 data-story-view="1"
+                data-glass-lift
                 class="glass-primary touch-manipulation cursor-pointer grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-semibold"
                 aria-label={c.queueBuild}
               >
@@ -375,7 +475,7 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
         </div>
 
         <!-- WINDOW SHELL FOR VIEWS 1 (Spec), 2 (IDE), 3 (Review), 4 (Wiki) -->
-        <div data-window-shell hidden class="factory-glass-strong overflow-hidden rounded-[20px]">
+        <div data-window-shell hidden class="factory-glass-strong min-w-0 flex-1 overflow-hidden rounded-[20px]">
           <div class="flex h-9 items-center justify-between border-b border-ink/10 px-4 text-xs dark:border-white/10">
             <span data-window-title class="font-mono text-[11px] font-semibold text-ink">TCK-24F1C</span>
             <button type="button" data-story-view="0" class="touch-manipulation cursor-pointer px-1 text-ink-muted hover:text-ink" aria-label="Back to Board">×</button>
@@ -469,32 +569,46 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
               </div>
             </div>
 
-            <!-- VIEW 3: Review, App QA & Human Delivery Approval -->
+            <!-- VIEW 3: Review, REAL HD App QA Recording Video & Human Delivery Approval -->
             <div data-story-panel="3" hidden class="min-h-[250px]">
               <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/25 bg-success/10 px-3.5 py-2 text-xs">
                 <strong class="text-success">● {c.ciPassed}</strong>
-                <span class="font-mono text-[11px] text-ink-muted">App QA · <span data-chapter-num>01 / 03</span></span>
+                <span class="font-mono text-[11px] text-ink-muted">App QA Video · <span data-chapter-num>01 / 03</span></span>
               </div>
 
-              <div class="mt-3 rounded-xl border border-ink/10 bg-paper-elevated/92 p-4 dark:border-white/12">
-                <p data-chapter-result class="m-0 text-[0.95rem] font-semibold text-ink">{c.outcomes[0]}</p>
-                <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="QA scenarios">
-                  {
-                    c.chapters.map((ch, i) => (
-                      <button
-                        type="button"
-                        data-chapter={i}
-                        aria-pressed={i === 0 ? "true" : "false"}
-                        class="qa-chapter glass-pill touch-manipulation cursor-pointer min-h-8.5 rounded-full px-3 text-[11px] font-medium text-ink"
-                      >
-                        ▷ {ch}
-                      </button>
-                    ))
-                  }
+              <div class="mt-3 grid gap-3 sm:grid-cols-[1.15fr_0.85fr] sm:items-center">
+                <!-- Real 1280x720 HD App QA Recording Video from Kabiro! -->
+                <div class="overflow-hidden rounded-xl border border-ink/12 bg-black/90 shadow-md dark:border-white/15">
+                  <video
+                    data-qa-video
+                    src="/media/qa-demo.webm"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    class="block aspect-video w-full object-cover"
+                  />
+                </div>
+                <div class="rounded-xl border border-ink/10 bg-paper-elevated/92 p-3.5 dark:border-white/12">
+                  <p data-chapter-result class="m-0 text-xs font-semibold leading-snug text-ink sm:text-[13px]">{c.outcomes[0]}</p>
+                  <div class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="QA scenarios">
+                    {
+                      c.chapters.map((ch, i) => (
+                        <button
+                          type="button"
+                          data-chapter={i}
+                          aria-pressed={i === 0 ? "true" : "false"}
+                          class="qa-chapter glass-pill touch-manipulation cursor-pointer min-h-8 rounded-full px-2.5 text-[10.5px] font-medium text-ink"
+                        >
+                          ▷ {ch}
+                        </button>
+                      ))
+                    }
+                  </div>
                 </div>
               </div>
 
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber/35 bg-amber/[0.08] px-4 py-3">
+              <div class="mt-3.5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber/35 bg-amber/[0.08] px-4 py-2.5">
                 <div class="flex items-center gap-2 text-xs font-medium text-ink">
                   <svg class="h-4 w-4 shrink-0 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
                     <circle cx="12" cy="8" r="4" />
@@ -532,6 +646,7 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
               </button>
             </div>
           </div>
+        </div>
         </div>
 
         <!-- Clean Floating Walkthrough Switcher below Window -->
@@ -786,7 +901,7 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
         </div>
       </article>
 
-      <!-- BENTO 3: Review evidence before delivery -->
+      <!-- BENTO 3: Review REAL App QA Video evidence before delivery -->
       <article class="glass-card flex flex-col justify-between gap-5 overflow-hidden rounded-[24px] p-5 sm:p-7">
         <div>
           <span class="font-mono text-xs text-river">03</span>
@@ -797,16 +912,19 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
           class="relative flex min-h-[250px] items-center justify-center overflow-hidden rounded-[18px] bg-cover bg-center p-4"
           style="background-image: url('/art/vesuvius-from-portici.jpg');"
         >
-          <div class="factory-glass-strong w-full rounded-2xl p-4">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <strong class="text-ink">{c.task}</strong>
-              <span class="font-mono text-[10.5px] text-success">a7f21c9</span>
+          <div class="factory-glass-strong w-full overflow-hidden rounded-2xl p-3.5">
+            <div class="overflow-hidden rounded-xl border border-ink/10 bg-black/90 dark:border-white/12">
+              <video
+                src="/media/qa-demo.webm"
+                autoplay
+                muted
+                loop
+                playsinline
+                class="block aspect-video w-full object-cover"
+              />
             </div>
-            <div class="mt-2.5 rounded-lg bg-success/14 px-3 py-1.5 font-mono text-[11px] text-success">
-              ✓ {c.ciPassed}
-            </div>
-            <div class="mt-3.5 flex items-center justify-between gap-2">
-              <span class="text-xs text-ink-muted">App QA · 3/3</span>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-medium text-success">✓ {c.ciPassed}</span>
               <button
                 type="button"
                 data-bento-approve
@@ -815,7 +933,7 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
                 {c.approveBtn}
               </button>
             </div>
-            <p data-bento-approved hidden class="mt-2.5 mb-0 font-mono text-[11px] font-semibold text-success">
+            <p data-bento-approved hidden class="mt-2 mb-0 font-mono text-[11px] font-semibold text-success">
               ✓ {c.approvedMsg}
             </p>
           </div>
@@ -926,8 +1044,13 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
     function setChapter(n: number) {
       const res = root!.querySelector("[data-chapter-result]");
       const num = root!.querySelector("[data-chapter-num]");
+      const vid = root!.querySelector<HTMLVideoElement>("[data-qa-video]");
       if (res) res.textContent = copy.outcomes[n] ?? "";
       if (num) num.textContent = `0${n + 1} / 03`;
+      if (vid && vid.readyState >= 1) {
+        const seeks = [0, 2.4, 5.0];
+        try { vid.currentTime = seeks[n] ?? 0; } catch {}
+      }
       root!.querySelectorAll<HTMLButtonElement>("[data-chapter]").forEach((b, i) => {
         b.setAttribute("aria-pressed", String(i === n));
       });
@@ -1006,6 +1129,38 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
     approveBtn?.addEventListener("click", () => {
       approveBtn.hidden = true;
       if (approvedEl) approvedEl.hidden = false;
+    });
+
+    // Interactive ✧ Sparkle Assistant Chat Drawer
+    const chatDrawer = root.querySelector<HTMLElement>("[data-chat-drawer]");
+    const chatThread = root.querySelector<HTMLElement>("[data-chat-thread]");
+    const setChatOpen = (open: boolean) => {
+      if (!chatDrawer) return;
+      chatDrawer.hidden = !open;
+      root.querySelectorAll<HTMLButtonElement>("[data-chat-toggle]").forEach((btn) => {
+        btn.setAttribute("aria-expanded", String(open));
+      });
+    };
+    root.querySelectorAll("[data-chat-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pause();
+        setChatOpen(Boolean(chatDrawer?.hidden));
+      });
+    });
+    root.querySelector("[data-chat-close]")?.addEventListener("click", () => setChatOpen(false));
+    root.querySelectorAll<HTMLButtonElement>("[data-chat-chip]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        pause();
+        const target = Number(chip.dataset.chipTarget || "1");
+        const reply = chip.dataset.chipReply || "";
+        if (chatThread && reply) {
+          const msg = document.createElement("div");
+          msg.className = "factory-glass max-w-[94%] rounded-2xl rounded-bl-xs px-3 py-2 leading-relaxed text-ink-soft";
+          msg.textContent = reply;
+          chatThread.appendChild(msg);
+        }
+        show(target);
+      });
     });
 
     // Interactive IDE file switcher (refunds.ts / refunds.test.ts)

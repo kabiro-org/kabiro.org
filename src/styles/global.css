@@ -46,6 +46,11 @@
   --glass-border: rgb(255 255 255 / 78%);
   --glass-border-outer: rgb(23 27 23 / 9%);
   --glass-specular-top: rgb(255 255 255 / 92%);
+  --glass-specular-glow: rgb(255 255 255 / 32%);
+  --glass-specular-glow-strong: rgb(255 255 255 / 48%);
+  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 36%) 0%, rgb(255 255 255 / 8%) 44%, rgb(255 255 255 / 0%) 100%);
+  --glass-sheen-hover: linear-gradient(180deg, rgb(255 255 255 / 48%) 0%, rgb(255 255 255 / 14%) 46%, rgb(255 255 255 / 2%) 100%);
+  --ease-glass-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
   --glass-shadow-card:
     0 8px 28px rgb(20 28 26 / 6%),
     0 1px 2px rgb(20 28 26 / 4%),
@@ -91,6 +96,10 @@
   --glass-border: rgb(255 255 255 / 16%);
   --glass-border-outer: rgb(255 255 255 / 9%);
   --glass-specular-top: rgb(255 255 255 / 22%);
+  --glass-specular-glow: rgb(255 255 255 / 12%);
+  --glass-specular-glow-strong: rgb(255 255 255 / 20%);
+  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 12%) 0%, rgb(255 255 255 / 3%) 42%, rgb(255 255 255 / 0%) 100%);
+  --glass-sheen-hover: linear-gradient(180deg, rgb(255 255 255 / 18%) 0%, rgb(255 255 255 / 6%) 46%, rgb(255 255 255 / 1%) 100%);
   --glass-shadow-card:
     0 12px 34px rgb(0 0 0 / 32%),
     inset 0 1px 0 var(--glass-specular-top);
@@ -137,63 +146,100 @@
 }
 
 .glass-card {
-  background: var(--glass-bg-card);
-  backdrop-filter: blur(20px) saturate(1.5);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  background-color: var(--glass-bg-card);
+  background-image: var(--glass-sheen);
+  backdrop-filter: blur(20px) saturate(1.55);
+  -webkit-backdrop-filter: blur(20px) saturate(1.55);
   border: 1px solid var(--glass-border-outer);
   box-shadow: var(--glass-shadow-card);
-  transition: background-color 180ms ease, box-shadow 180ms ease;
+  transition: background-color 180ms ease, box-shadow 180ms ease, translate 180ms var(--ease-glass-spring);
 }
 
 .glass-card:hover {
-  background: var(--glass-bg-card-hover);
+  background-color: var(--glass-bg-card-hover);
   box-shadow: var(--glass-shadow-card-hover);
 }
 
 .factory-glass {
-  background: var(--factory-glass-bg);
-  backdrop-filter: blur(24px) saturate(1.75);
-  -webkit-backdrop-filter: blur(24px) saturate(1.75);
+  background-color: var(--factory-glass-bg);
+  background-image: var(--glass-sheen);
+  backdrop-filter: blur(24px) saturate(1.75) brightness(1.03);
+  -webkit-backdrop-filter: blur(24px) saturate(1.75) brightness(1.03);
   border: 1px solid var(--glass-border);
   box-shadow: var(--factory-glass-shadow);
 }
 
 .factory-glass-strong {
-  background: var(--factory-glass-strong);
-  backdrop-filter: blur(28px) saturate(1.8);
-  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  background-color: var(--factory-glass-strong);
+  background-image: var(--glass-sheen);
+  backdrop-filter: blur(28px) saturate(1.85) brightness(1.03);
+  -webkit-backdrop-filter: blur(28px) saturate(1.85) brightness(1.03);
   border: 1px solid var(--glass-border);
   box-shadow: var(--factory-glass-shadow);
 }
 
 .glass-pill {
-  background: var(--glass-bg-pill);
-  backdrop-filter: blur(16px) saturate(1.6);
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  background-color: var(--glass-bg-pill);
+  background-image: var(--glass-sheen);
+  backdrop-filter: blur(16px) saturate(1.68) brightness(1.03);
+  -webkit-backdrop-filter: blur(16px) saturate(1.68) brightness(1.03);
   border: 1px solid var(--glass-border-outer);
   box-shadow: var(--glass-shadow-pill);
-  transition: transform 160ms ease, background-color 160ms ease;
-}
-
-.glass-pill:hover {
-  transform: translateY(-1px);
-  background: var(--glass-bg-card-hover);
+  transition:
+    translate 65ms ease-out,
+    scale 180ms var(--ease-glass-spring),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
 }
 
 .glass-primary {
   background: var(--glass-primary-bg);
   color: #f8f7f2;
   box-shadow: var(--glass-primary-shadow);
-  transition: transform 160ms ease, filter 160ms ease;
+  transition:
+    translate 65ms ease-out,
+    scale 180ms var(--ease-glass-spring),
+    filter 140ms ease,
+    box-shadow 140ms ease;
 }
 
 :root.dark .glass-primary {
   color: #0e1212;
 }
 
-.glass-primary:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
+/* 1:1 Kabiro Liquid Glass Pointer-Tracking Specular Light & Magnetic Spring Physics */
+@media (hover: hover) and (pointer: fine) {
+  :is(.glass-pill, .glass-primary, .dock-btn, .story-step, [data-glass-lift])[data-glass-hover="true"]:not(:disabled) {
+    translate: var(--glass-mx, 0px) var(--glass-my, 0px);
+    scale: 1.02;
+  }
+
+  :is(.glass-pill, .dock-btn, .story-step, [data-glass-lift])[data-glass-hover="true"]:not(:disabled):not([aria-pressed="true"]):not([aria-selected="true"]) {
+    border-color: var(--glass-border);
+    background-image:
+      radial-gradient(120px circle at var(--glass-px, 50%) var(--glass-py, 20%), var(--glass-specular-glow-strong) 0%, transparent 68%),
+      var(--glass-sheen-hover);
+  }
+
+  .glass-primary[data-glass-hover="true"]:not(:disabled) {
+    background-image:
+      radial-gradient(120px circle at var(--glass-px, 50%) var(--glass-py, 20%), rgb(255 255 255 / 26%) 0%, transparent 68%),
+      var(--glass-primary-bg);
+    filter: brightness(1.05);
+  }
+
+  :is(.glass-card, .factory-glass, .factory-glass-strong)[data-glass-hover="true"] {
+    background-image:
+      radial-gradient(220px circle at var(--glass-px, 50%) var(--glass-py, 0%), var(--glass-specular-glow) 0%, transparent 70%),
+      var(--glass-sheen);
+  }
+}
+
+:is(.glass-pill, .glass-primary, .dock-btn, .story-step, [data-glass-lift]):active:not(:disabled) {
+  translate: calc(var(--glass-mx, 0px) * 0.35) calc(var(--glass-my, 0px) * 0.35);
+  scale: 0.965;
+  transition-duration: 70ms;
 }
 
 @keyframes yjs-cursor-drift {
