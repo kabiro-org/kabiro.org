@@ -20,14 +20,23 @@ const c = de
       proofBar: "Self-hosted auf Kubernetes · Apache-2.0 · Null Telemetrie",
       project: "Kundenservice",
       task: "Freigabe für hohe Rückerstattungen ergänzen",
-      stages: ["01 · Definieren", "02 · Bauen", "03 · Prüfen", "04 · Freigeben"],
-      shortStages: ["01 Spec", "02 Build", "03 QA", "04 Ship"],
+      stages: ["01 · Board", "02 · Spec", "03 · IDE", "04 · Review"],
+      shortStages: ["01 Board", "02 Spec", "03 IDE", "04 Review"],
       captions: [
-        "Fachbereich legt Ziel und Grenzen fest — erst die menschliche Freigabe startet den Agenten.",
-        "Im isolierten Workspace schreibt der Agent Code und führt die Testsuite aus.",
-        "Unabhängige App-QA prüft genau diesen Commit (a7f21c9) an echten Fällen.",
-        "Der Agent stoppt am Gate — Ihr Team entscheidet über die Übergabe an Staging.",
+        "Starten Sie auf dem Board — klicken Sie ein Ticket oder navigieren Sie frei über das Kabiro-Dock.",
+        "Fachbereich und Engineering fixieren die Anforderung — erst Ihre Freigabe startet den Agenten.",
+        "Im isolierten Workspace schreibt der Agent Code und führt 14/14 Tests aus. Dateien sind anklickbar.",
+        "Prüfen Sie App-QA-Szenarien für Commit a7f21c9 und entscheiden Sie über die Übergabe.",
       ],
+      boardCols: [
+        { head: "IDEEN", count: "1", title: "Kundenservice-Compliance", sub: "Risikoprüfung für Rückerstattungen automatisieren", ref: "EPC-12" },
+        { head: "ANFORDERUNGEN", count: "1", title: "Freigabe für hohe Rückerstattungen ergänzen", cta: "Öffnen →", ref: "TCK-24F1C", action: 1 },
+        { head: "REVIEW", count: "1", title: "Audit-Protokoll für Erstattungen prüfen", cta: "Prüfen →", ref: "TCK-24E09", ready: "14/14 Checks", action: 3 },
+      ],
+      askPlaceholder: "Kundenservice fragen oder Ticket anlegen…",
+      wikiTitle: "Freigabe-Richtlinie Rückerstattungen",
+      wikiMeta: "Rev 12 · 4 Quelldateien verifiziert · Menschliche Edits geschützt",
+      wikiBody: "Rückerstattungen unter 500 € werden direkt verarbeitet. Beträge ab 500 € erfordern eine dokumentierte Zweitfreigabe durch das Risiko-Team.",
       specTitle: "Spec",
       requirement: "Rückerstattungen über 500 € benötigen eine zweite Freigabe.",
       criteria: [
@@ -114,14 +123,23 @@ const c = de
       proofBar: "Self-hosted on Kubernetes · Apache-2.0 · Zero telemetry",
       project: "Customer service",
       task: "Add approval for high-value refunds",
-      stages: ["01 · Define", "02 · Build", "03 · Verify", "04 · Approve"],
-      shortStages: ["01 Spec", "02 Build", "03 QA", "04 Ship"],
+      stages: ["01 · Board", "02 · Spec", "03 · IDE", "04 · Review"],
+      shortStages: ["01 Board", "02 Spec", "03 IDE", "04 Review"],
       captions: [
-        "Business defines goal and boundaries — human sign-off starts the agent.",
-        "Inside an isolated Workspace, the agent writes code and runs the test suite.",
-        "Independent App QA verifies the exact commit (a7f21c9) against real scenarios.",
-        "The agent pauses at the gate — your team decides when to promote to Staging.",
+        "Start on the Board — click any Ticket or explore freely via the live Kabiro top dock.",
+        "Business and engineering lock the requirement — human sign-off starts the agent.",
+        "Inside an isolated Workspace, the agent writes code and runs 14/14 tests. Files are clickable.",
+        "Inspect App QA scenarios for commit a7f21c9 and decide when to approve delivery.",
       ],
+      boardCols: [
+        { head: "IDEAS", count: "1", title: "Customer Service Compliance", sub: "Automate risk checks on high-value refunds", ref: "EPC-12" },
+        { head: "REQUIREMENTS", count: "1", title: "Add approval for high-value refunds", cta: "Open →", ref: "TCK-24F1C", action: 1 },
+        { head: "REVIEW", count: "1", title: "Verify refund audit log export", cta: "Review →", ref: "TCK-24E09", ready: "14/14 checks", action: 3 },
+      ],
+      askPlaceholder: "Ask Customer service or create a ticket…",
+      wikiTitle: "Refund Approval Policy",
+      wikiMeta: "Rev 12 · 4 source files verified · Human edits preserved",
+      wikiBody: "Refunds below €500 complete automatically. Amounts above €500 require a recorded second approval from the risk team.",
       specTitle: "Spec",
       requirement: "Refunds over €500 require a second approval.",
       criteria: [
@@ -254,73 +272,138 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
       <div class="pointer-events-none absolute inset-0 bg-transparent dark:bg-[#0b1011]/46"></div>
 
       <div class="relative z-10 mx-auto max-w-[1060px] px-3 sm:px-6">
-        <!-- Real Kabiro Floating Top Dock -->
-        <div class="relative mb-3 flex items-center justify-between gap-2" aria-hidden="true">
+        <!-- Real INTERACTIVE Kabiro Floating Top Dock (visitors can explore every view!) -->
+        <div class="relative mb-3 flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
-            <span class="factory-glass grid h-8.5 w-8.5 place-items-center rounded-full text-sm text-ink">✧</span>
-            <span class="factory-glass inline-flex h-8.5 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-ink">
+            <button type="button" data-story-view="0" class="factory-glass touch-manipulation cursor-pointer grid h-8.5 w-8.5 place-items-center rounded-full text-sm text-ink" aria-label="Home">✧</button>
+            <button type="button" data-story-view="0" class="factory-glass touch-manipulation cursor-pointer inline-flex h-8.5 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-ink">
               <span>{c.project}</span>
               <span class="opacity-55">⌄</span>
-            </span>
+            </button>
           </div>
 
-          <div class="factory-glass absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full p-1 text-[11.5px] font-medium text-ink-soft md:flex">
-            <span class="rounded-full px-2.5 py-1">Home</span>
-            <span class="rounded-full px-2.5 py-1">Wiki</span>
-            <span data-dock-ide class="rounded-full px-2.5 py-1 transition-colors">IDE</span>
-            <span data-dock-preview class="rounded-full px-2.5 py-1 transition-colors">Preview</span>
-            <span class="mx-1 h-3.5 w-px bg-ink/15 dark:bg-white/15"></span>
-            <span data-dock-ticket class="rounded-full bg-river/16 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-river-deep">
+          <div class="factory-glass absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full p-1 text-[11.5px] font-medium text-ink-soft md:flex" role="tablist" aria-label="Kabiro workspace dock">
+            <button type="button" data-dock-btn="0" aria-selected="true" class="dock-btn touch-manipulation cursor-pointer rounded-full px-3 py-1 transition-colors">Home</button>
+            <button type="button" data-dock-btn="4" aria-selected="false" class="dock-btn touch-manipulation cursor-pointer rounded-full px-3 py-1 transition-colors">Wiki</button>
+            <button type="button" data-dock-btn="2" aria-selected="false" class="dock-btn touch-manipulation cursor-pointer rounded-full px-3 py-1 transition-colors">IDE</button>
+            <button type="button" data-dock-btn="3" aria-selected="false" class="dock-btn touch-manipulation cursor-pointer rounded-full px-3 py-1 transition-colors">Preview</button>
+            <span class="mx-1 h-3.5 w-px bg-ink/15 dark:bg-white/15" aria-hidden="true"></span>
+            <button type="button" data-dock-btn="1" aria-selected="false" class="dock-btn touch-manipulation cursor-pointer rounded-full px-2.5 py-1 font-mono text-[10.5px] transition-colors">
               TCK-24F1C ×
-            </span>
+            </button>
           </div>
 
-          <span class="factory-glass grid h-8.5 w-8.5 place-items-center rounded-full font-mono text-[11px] font-semibold text-ink">
+          <span class="factory-glass grid h-8.5 w-8.5 place-items-center rounded-full font-mono text-[11px] font-semibold text-ink" aria-hidden="true">
             MH
           </span>
         </div>
 
-        <!-- Real Kabiro Liquid Glass Window -->
-        <div class="factory-glass-strong overflow-hidden rounded-[20px]">
-          <div class="flex h-9 items-center justify-between border-b border-ink/10 px-4 text-xs dark:border-white/10">
-            <span data-window-title class="font-mono text-[11px] font-semibold text-ink">TCK-24F1C</span>
-            <span class="text-ink-muted" aria-hidden="true">×</span>
+        <!-- VIEW 0: REAL KABIRO BOARD (Starts directly here — clickable cards + live PM cursor + composer!) -->
+        <div data-story-panel="0" class="relative min-h-[372px] flex flex-col justify-between gap-4 py-1">
+          <!-- Animated PM cursor gliding over the Board to TCK-24F1C -->
+          <span data-hero-cursor class="hero-cursor pointer-events-none absolute top-14 left-1/2 z-30 hidden items-start gap-1 sm:inline-flex" aria-hidden="true">
+            <svg class="h-5 w-5 drop-shadow-[0_3px_8px_rgba(0,0,0,0.28)]" viewBox="0 0 24 24" fill="none">
+              <path d="M5.5 3.5L19 11.2L12.6 13.1L9.6 19.2L5.5 3.5Z" fill="#a87624" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+            <span class="mt-3 rounded-full bg-amber px-2 py-0.5 font-mono text-[9px] font-semibold text-white shadow">
+              M. Weber · PM
+            </span>
+          </span>
+
+          <div class="grid gap-3 md:grid-cols-3">
+            {
+              c.boardCols.map((col) => (
+                <div class="flex flex-col gap-2.5">
+                  <div class="factory-glass flex items-center justify-between rounded-xl px-3 py-2 text-[11px] font-semibold tracking-wider text-ink-soft">
+                    <span class="inline-flex items-center gap-2">
+                      <span>{col.head}</span>
+                      <span class="rounded-full bg-ink/8 px-1.5 py-0.5 font-mono text-[10px] dark:bg-white/10">{col.count}</span>
+                    </span>
+                    <span class="opacity-60">+</span>
+                  </div>
+
+                  {col.action !== undefined ? (
+                    <button
+                      type="button"
+                      data-story-view={col.action}
+                      class="factory-glass-strong touch-manipulation cursor-pointer group rounded-2xl border-amber/40 p-4 text-left transition-transform hover:-translate-y-0.5"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[10.5px] text-ink-muted">{col.ref}</span>
+                        <span class="inline-flex items-center gap-1 rounded-full bg-amber/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-amber group-hover:bg-amber group-hover:text-white transition-colors">
+                          {col.cta}
+                        </span>
+                      </div>
+                      <div class="mt-2 text-sm font-semibold leading-snug text-ink">{col.title}</div>
+                      {col.ready ? (
+                        <div class="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[10.5px] text-success">
+                          <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+                          {col.ready}
+                        </div>
+                      ) : null}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      data-story-view="4"
+                      class="factory-glass touch-manipulation cursor-pointer rounded-2xl p-4 text-left transition-transform hover:-translate-y-0.5"
+                    >
+                      <span class="font-mono text-[10.5px] text-ink-muted">{col.ref}</span>
+                      <div class="mt-1.5 text-sm font-semibold text-ink">{col.title}</div>
+                      <p class="mt-1 text-xs leading-snug text-ink-muted">{col.sub}</p>
+                    </button>
+                  )}
+                </div>
+              ))
+            }
           </div>
 
-          <div class="story-body mx-auto max-w-[780px] px-4 py-5 sm:px-8 sm:py-7">
-            <!-- Native 4-step Kabiro Lifecycle Stepper (hidden during full IDE stage) -->
-            <div data-doc-head class="mb-5">
+          <!-- Real Kabiro Floating Orchestrator Composer -->
+          <div class="factory-glass-strong mx-auto w-full max-w-[560px] rounded-2xl px-4 py-3">
+            <div class="flex items-center justify-between gap-3">
+              <span class="truncate text-xs text-ink-muted sm:text-sm">{c.askPlaceholder}</span>
+              <button
+                type="button"
+                data-story-view="1"
+                class="glass-primary touch-manipulation cursor-pointer grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-semibold"
+                aria-label={c.queueBuild}
+              >
+                ↑
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- WINDOW SHELL FOR VIEWS 1 (Spec), 2 (IDE), 3 (Review), 4 (Wiki) -->
+        <div data-window-shell hidden class="factory-glass-strong overflow-hidden rounded-[20px]">
+          <div class="flex h-9 items-center justify-between border-b border-ink/10 px-4 text-xs dark:border-white/10">
+            <span data-window-title class="font-mono text-[11px] font-semibold text-ink">TCK-24F1C</span>
+            <button type="button" data-story-view="0" class="touch-manipulation cursor-pointer px-1 text-ink-muted hover:text-ink" aria-label="Back to Board">×</button>
+          </div>
+
+          <div class="story-body mx-auto max-w-[780px] px-4 py-5 sm:px-8 sm:py-6">
+            <div data-doc-head class="mb-4">
               <div class="flex items-center gap-2 text-[11px] font-medium text-ink-muted" aria-hidden="true">
-                <span data-step-crumb="0" class="font-semibold text-river-deep">● Plan</span>
+                <span data-step-crumb="1" class="font-semibold text-river-deep">● Plan</span>
                 <span class="opacity-40">›</span>
-                <span data-step-crumb="1">Build</span>
+                <span data-step-crumb="2">Build</span>
                 <span class="opacity-40">›</span>
-                <span data-step-crumb="2">Review</span>
+                <span data-step-crumb="3">Review</span>
                 <span class="opacity-40">›</span>
-                <span data-step-crumb="3">Published</span>
+                <span>Published</span>
               </div>
               <h2 class="mt-2 text-lg font-semibold tracking-tight text-ink sm:text-2xl">{c.task}</h2>
             </div>
 
-            <!-- STAGE 0: Real Kabiro Spec Window with live PM cursor gliding to Queue build -->
-            <div data-story-panel="0" class="relative min-h-[268px]">
-              <div class="relative inline-block">
-                <button
-                  type="button"
-                  data-start-build
-                  class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-10 items-center rounded-full px-4.5 text-xs font-semibold"
-                >
-                  {c.queueBuild}&nbsp;→
-                </button>
-                <span data-hero-cursor class="hero-cursor pointer-events-none absolute -right-4 -bottom-5 hidden items-start gap-1 sm:inline-flex" aria-hidden="true">
-                  <svg class="h-5 w-5 drop-shadow-[0_3px_8px_rgba(0,0,0,0.28)]" viewBox="0 0 24 24" fill="none">
-                    <path d="M5.5 3.5L19 11.2L12.6 13.1L9.6 19.2L5.5 3.5Z" fill="#a87624" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
-                  </svg>
-                  <span class="mt-3 rounded-full bg-amber px-2 py-0.5 font-mono text-[9px] font-semibold text-white shadow">
-                    M. Weber · PM
-                  </span>
-                </span>
-              </div>
+            <!-- VIEW 1: Real Kabiro Spec Window -->
+            <div data-story-panel="1" hidden class="min-h-[250px]">
+              <button
+                type="button"
+                data-start-build
+                class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-10 items-center rounded-full px-4.5 text-xs font-semibold"
+              >
+                {c.queueBuild}&nbsp;→
+              </button>
 
               <div class="mt-5 border-t border-ink/10 pt-5 dark:border-white/10">
                 <p class="m-0 font-brand text-2xl italic leading-none text-ink">{c.specTitle}</p>
@@ -339,25 +422,31 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
               </div>
             </div>
 
-            <!-- STAGE 1: Real Kabiro Workspace IDE + Terminal -->
-            <div data-story-panel="1" hidden class="min-h-[268px]">
+            <!-- VIEW 2: Real Interactive Kabiro Workspace IDE (clickable files + live tests!) -->
+            <div data-story-panel="2" hidden class="min-h-[250px]">
               <div class="overflow-hidden rounded-xl border border-ink/10 bg-paper-elevated/92 dark:border-white/12">
-                <div class="grid sm:grid-cols-[130px_1fr]">
-                  <aside class="hidden border-r border-ink/10 bg-river/[0.04] p-3 font-mono text-[10.5px] leading-6 text-ink-muted dark:border-white/10 sm:block">
-                    <div class="text-[9.5px] uppercase tracking-wider opacity-65">Explorer</div>
-                    <div class="mt-1">⌄ src</div>
-                    <div class="pl-3 font-semibold text-river-deep">refunds.ts</div>
-                    <div>⌄ test</div>
-                    <div class="pl-3">refunds.test.ts</div>
+                <div class="grid sm:grid-cols-[140px_1fr]">
+                  <aside class="hidden border-r border-ink/10 bg-river/[0.04] p-2.5 font-mono text-[10.5px] text-ink-muted dark:border-white/10 sm:block">
+                    <div class="px-1.5 text-[9.5px] uppercase tracking-wider opacity-65">Explorer</div>
+                    <button type="button" data-ide-file="0" aria-pressed="true" class="ide-file touch-manipulation cursor-pointer mt-1.5 block w-full rounded px-2 py-1 text-left font-semibold text-river-deep">
+                      refunds.ts
+                    </button>
+                    <button type="button" data-ide-file="1" aria-pressed="false" class="ide-file touch-manipulation cursor-pointer mt-0.5 block w-full rounded px-2 py-1 text-left text-ink-muted hover:text-ink">
+                      refunds.test.ts
+                    </button>
                   </aside>
                   <div>
                     <div class="flex items-center justify-between border-b border-ink/10 px-3.5 py-2 font-mono text-[11px] text-ink-soft dark:border-white/10">
-                      <span>refunds.ts</span>
+                      <span data-ide-filename>refunds.ts</span>
                       <span class="rounded-full bg-river/12 px-2 py-0.5 text-[10px] text-river-deep">gVisor Sandbox</span>
                     </div>
-                    <pre class="m-0 overflow-x-auto px-4 py-3.5 font-mono text-[11.5px] leading-6 text-ink-soft"><code><span class="text-ink-faint">12 </span>export function requiresSecondApproval(amountEur: number) &#123;
+                    <pre data-ide-code-0 class="m-0 overflow-x-auto px-4 py-3.5 font-mono text-[11.5px] leading-6 text-ink-soft"><code><span class="text-ink-faint">12 </span>export function requiresSecondApproval(amountEur: number) &#123;
 <span class="text-ink-faint">13 </span><span class="rounded bg-success/16 px-1 text-success">+ return amountEur &gt; 500;</span>
 <span class="text-ink-faint">14 </span>&#125;</code></pre>
+                    <pre data-ide-code-1 hidden class="m-0 overflow-x-auto px-4 py-3.5 font-mono text-[11.5px] leading-6 text-ink-soft"><code><span class="text-ink-faint">04 </span>test("refunds over 500 require second approval", () =&gt; &#123;
+<span class="text-ink-faint">05 </span><span class="rounded bg-success/16 px-1 text-success">+ expect(requiresSecondApproval(750)).toBe(true);</span>
+<span class="text-ink-faint">06 </span>  expect(requiresSecondApproval(120)).toBe(false);
+<span class="text-ink-faint">07 </span>&#125;);</code></pre>
                   </div>
                 </div>
                 <div class="border-t border-ink/10 px-4 py-3 dark:border-white/10">
@@ -365,14 +454,11 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
                     <span class="font-semibold text-ink">Terminal · Workspace</span>
                     <span class="text-success">● Web app running</span>
                   </div>
-                  <p data-build-status class="mt-2 text-xs font-medium text-river-deep">{c.building}</p>
-                  <ol class="mt-2 grid list-none gap-1.5 p-0">
+                  <p data-build-status class="mt-1.5 text-xs font-medium text-river-deep">{c.building}</p>
+                  <ol class="mt-2 grid list-none gap-1 p-0">
                     {
                       c.buildLines.map((line, i) => (
-                        <li
-                          data-build-line={i}
-                          class="build-line flex items-center gap-2 rounded-lg px-2 py-1 font-mono text-[11px] text-ink-soft"
-                        >
+                        <li data-build-line={i} class="build-line flex items-center gap-2 rounded-lg px-2 py-1 font-mono text-[11px] text-ink-soft">
                           <span class="build-check text-success">✓</span>
                           <span>{line}</span>
                         </li>
@@ -383,24 +469,23 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
               </div>
             </div>
 
-            <!-- STAGE 2: Independent Verification & App QA Recording -->
-            <div data-story-panel="2" hidden class="min-h-[268px]">
-              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/25 bg-success/10 px-3.5 py-2.5 text-xs">
+            <!-- VIEW 3: Review, App QA & Human Delivery Approval -->
+            <div data-story-panel="3" hidden class="min-h-[250px]">
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/25 bg-success/10 px-3.5 py-2 text-xs">
                 <strong class="text-success">● {c.ciPassed}</strong>
                 <span class="font-mono text-[11px] text-ink-muted">App QA · <span data-chapter-num>01 / 03</span></span>
               </div>
 
-              <div class="mt-3.5 rounded-xl border border-ink/10 bg-paper-elevated/92 p-4 sm:p-5 dark:border-white/12">
-                <p class="m-0 font-mono text-[10px] uppercase tracking-wider text-ink-muted">{c.project} · App QA Recording</p>
-                <p data-chapter-result class="mt-2.5 text-base font-semibold text-ink">{c.outcomes[0]}</p>
-                <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="QA scenarios">
+              <div class="mt-3 rounded-xl border border-ink/10 bg-paper-elevated/92 p-4 dark:border-white/12">
+                <p data-chapter-result class="m-0 text-[0.95rem] font-semibold text-ink">{c.outcomes[0]}</p>
+                <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="QA scenarios">
                   {
                     c.chapters.map((ch, i) => (
                       <button
                         type="button"
                         data-chapter={i}
                         aria-pressed={i === 0 ? "true" : "false"}
-                        class="qa-chapter glass-pill touch-manipulation cursor-pointer min-h-9 rounded-full px-3 text-[11px] font-medium text-ink"
+                        class="qa-chapter glass-pill touch-manipulation cursor-pointer min-h-8.5 rounded-full px-3 text-[11px] font-medium text-ink"
                       >
                         ▷ {ch}
                       </button>
@@ -408,34 +493,43 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
                   }
                 </div>
               </div>
-            </div>
 
-            <!-- STAGE 3: Explicit Human Delivery Approval Gate -->
-            <div data-story-panel="3" hidden class="min-h-[268px]">
-              <div class="rounded-2xl border border-amber/35 bg-amber/[0.08] p-5 sm:p-6">
-                <div class="flex items-center gap-2.5">
-                  <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber text-white">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <circle cx="12" cy="8" r="4" />
-                      <path d="M5 20a7 7 0 0 1 14 0" />
-                    </svg>
-                  </span>
-                  <strong class="text-base text-ink">{c.waitingGate}</strong>
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber/35 bg-amber/[0.08] px-4 py-3">
+                <div class="flex items-center gap-2 text-xs font-medium text-ink">
+                  <svg class="h-4 w-4 shrink-0 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M5 20a7 7 0 0 1 14 0" />
+                  </svg>
+                  <span>{c.waitingGate}</span>
                 </div>
-                <p class="mt-2.5 text-sm leading-relaxed text-ink-soft">{c.waitingSub}</p>
-                <div class="mt-5 flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-2">
                   <button
                     type="button"
                     data-approve
-                    class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-10 items-center rounded-full px-5 text-xs font-semibold"
+                    class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-9 items-center rounded-full px-4 text-xs font-semibold"
                   >
                     {c.approveBtn}
                   </button>
-                  <span data-approved hidden role="status" class="rounded-full bg-success/16 px-3.5 py-1.5 text-xs font-semibold text-success">
+                  <span data-approved hidden role="status" class="rounded-full bg-success/16 px-3 py-1 text-xs font-semibold text-success">
                     ✓ {c.approvedMsg}
                   </span>
                 </div>
               </div>
+            </div>
+
+            <!-- VIEW 4: Real Kabiro Citation-Checked Project Wiki -->
+            <div data-story-panel="4" hidden class="min-h-[250px]">
+              <p class="m-0 font-brand text-2xl italic leading-none text-ink">Wiki</p>
+              <h3 class="mt-2.5 text-lg font-semibold text-ink">{c.wikiTitle}</h3>
+              <p class="mt-1 font-mono text-[11px] text-river-deep">{c.wikiMeta}</p>
+              <p class="mt-4 text-sm leading-relaxed text-ink-soft">{c.wikiBody}</p>
+              <button
+                type="button"
+                data-story-view="1"
+                class="glass-pill touch-manipulation cursor-pointer mt-5 inline-flex min-h-9 items-center rounded-full px-4 text-xs font-medium text-ink"
+              >
+                TCK-24F1C →
+              </button>
             </div>
           </div>
         </div>
@@ -578,12 +672,10 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
                 i === 3 && "top-1/2 left-0 -translate-y-1/2 max-w-[112px] leading-tight sm:max-w-[138px]",
               ]}
             >
-              <span class="grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full bg-amber text-white" aria-hidden="true">
-                <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                  <circle cx="12" cy="8" r="4" />
-                  <path d="M5 20a7 7 0 0 1 14 0" />
-                </svg>
-              </span>
+              <svg class="h-3.5 w-3.5 shrink-0 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M5 20a7 7 0 0 1 14 0" />
+              </svg>
               <span>{gate.title}</span>
             </span>
           ))
@@ -816,6 +908,8 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
   if (root) {
     const panels = [...root.querySelectorAll<HTMLElement>("[data-story-panel]")];
     const steps = [...root.querySelectorAll<HTMLButtonElement>("[data-story-step]")];
+    const dockBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-dock-btn]")];
+    const winShell = root.querySelector<HTMLElement>("[data-window-shell]");
     const playBtn = root.querySelector<HTMLButtonElement>("[data-story-play]");
     const approveBtn = root.querySelector<HTMLButtonElement>("[data-approve]");
     const approvedEl = root.querySelector<HTMLElement>("[data-approved]");
@@ -824,14 +918,12 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let stage = 0;
-    let chapter = 0;
     let elapsed = 0;
     let playing = !reduced.matches;
     let visible = true;
     let last = 0;
 
     function setChapter(n: number) {
-      chapter = n;
       const res = root!.querySelector("[data-chapter-result]");
       const num = root!.querySelector("[data-chapter-num]");
       if (res) res.textContent = copy.outcomes[n] ?? "";
@@ -848,19 +940,31 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
     }
 
     function show(n: number) {
-      stage = Math.max(0, Math.min(3, n));
+      stage = Math.max(0, Math.min(4, n));
       elapsed = 0;
-      panels.forEach((p, i) => { p.hidden = i !== stage; });
-      steps.forEach((b, i) => b.setAttribute("aria-pressed", String(i === stage)));
-      if (docHead) docHead.hidden = stage === 1;
-      if (winTitle) winTitle.textContent = stage === 1 ? "‹/› IDE · My Workspace (main)" : "TCK-24F1C";
+      const isBoard = stage === 0;
+      if (winShell) winShell.hidden = isBoard;
+      panels.forEach((p) => {
+        p.hidden = Number(p.dataset.storyPanel) !== stage;
+      });
+      steps.forEach((b, i) => b.setAttribute("aria-pressed", String(i === Math.min(stage, 3))));
+      dockBtns.forEach((b) => {
+        const active = Number(b.dataset.dockBtn) === stage;
+        b.setAttribute("aria-selected", String(active));
+      });
+      if (docHead) docHead.hidden = stage === 2 || stage === 4;
+      if (winTitle) {
+        winTitle.textContent =
+          stage === 2 ? "‹/› IDE · My Workspace (main)" : stage === 4 ? "Wiki · Customer service" : "TCK-24F1C";
+      }
 
-      root!.querySelectorAll<HTMLElement>("[data-step-crumb]").forEach((el, i) => {
-        el.classList.toggle("text-river-deep", i === stage);
-        el.classList.toggle("font-semibold", i === stage);
+      root!.querySelectorAll<HTMLElement>("[data-step-crumb]").forEach((el) => {
+        const active = Number(el.dataset.stepCrumb) === stage;
+        el.classList.toggle("text-river-deep", active);
+        el.classList.toggle("font-semibold", active);
       });
       const cap = root!.querySelector("[data-story-caption]");
-      if (cap) cap.textContent = copy.captions[stage] ?? "";
+      if (cap && copy.captions[stage]) cap.textContent = copy.captions[stage];
 
       root!.querySelectorAll<HTMLElement>("[data-build-line]").forEach((l) => l.classList.remove("is-complete"));
       const bs = root!.querySelector("[data-build-status]");
@@ -872,7 +976,7 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
     }
 
     function start() {
-      if (stage === 3) show(0);
+      if (stage >= 3) show(0);
       playing = true;
       root!.classList.add("story-playing");
       if (playBtn) playBtn.textContent = `Ⅱ ${root!.dataset.pause}`;
@@ -884,7 +988,11 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
     }
 
     steps.forEach((b, i) => b.addEventListener("click", () => { pause(); show(i); }));
-    root.querySelector("[data-start-build]")?.addEventListener("click", () => { show(1); start(); });
+    dockBtns.forEach((b) => b.addEventListener("click", () => { pause(); show(Number(b.dataset.dockBtn || "0")); }));
+    root.querySelectorAll<HTMLElement>("[data-story-view]").forEach((el) => {
+      el.addEventListener("click", () => { pause(); show(Number(el.dataset.storyView || "0")); });
+    });
+    root.querySelector("[data-start-build]")?.addEventListener("click", () => { show(2); start(); });
     playBtn?.addEventListener("click", () => (playing ? pause() : start()));
     root.querySelector("[data-story-reset]")?.addEventListener("click", () => {
       if (approveBtn) approveBtn.hidden = false;
@@ -900,6 +1008,27 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
       if (approvedEl) approvedEl.hidden = false;
     });
 
+    // Interactive IDE file switcher (refunds.ts / refunds.test.ts)
+    const fileBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-ide-file]")];
+    const fnEl = root.querySelector<HTMLElement>("[data-ide-filename]");
+    const code0 = root.querySelector<HTMLElement>("[data-ide-code-0]");
+    const code1 = root.querySelector<HTMLElement>("[data-ide-code-1]");
+    fileBtns.forEach((btn, i) => {
+      btn.addEventListener("click", () => {
+        pause();
+        fileBtns.forEach((b, j) => {
+          const active = j === i;
+          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle("text-river-deep", active);
+          b.classList.toggle("font-semibold", active);
+          b.classList.toggle("text-ink-muted", !active);
+        });
+        if (fnEl) fnEl.textContent = i === 0 ? "refunds.ts" : "refunds.test.ts";
+        if (code0) code0.hidden = i !== 0;
+        if (code1) code1.hidden = i !== 1;
+      });
+    });
+
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.15 }).observe(root);
 
     function tick(now: number) {
@@ -907,7 +1036,7 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
       last = now;
       if (playing && visible && !document.hidden && !reduced.matches) {
         elapsed += dt;
-        if (stage === 1) {
+        if (stage === 2) {
           root!.querySelectorAll<HTMLElement>("[data-build-line]").forEach((l, i) => {
             l.classList.toggle("is-complete", elapsed > (i + 1) * 750);
           });
@@ -916,12 +1045,8 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
             if (bs) bs.textContent = root!.dataset.built ?? "";
           }
         }
-        if (stage === 2) {
-          const nextCh = Math.min(2, Math.floor(elapsed / 1400));
-          if (nextCh !== chapter) setChapter(nextCh);
-        }
-        const duration = stage === 0 ? 3200 : stage === 1 ? 3600 : 4200;
-        if (elapsed > duration) show(stage + 1);
+        const duration = stage === 0 ? 3200 : stage === 1 ? 3000 : 3500;
+        if (stage < 3 && elapsed > duration) show(stage + 1);
       }
       requestAnimationFrame(tick);
     }
@@ -988,7 +1113,8 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
 <style>
   section { scroll-margin-top: 84px; }
   .story-step[aria-pressed="true"],
-  .qa-chapter[aria-pressed="true"] {
+  .qa-chapter[aria-pressed="true"],
+  .dock-btn[aria-selected="true"] {
     background: var(--brand-river-deep);
     color: var(--surface-page);
   }
