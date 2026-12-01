@@ -1,229 +1,919 @@
 ---
 import type { Locale } from "../i18n/content";
-const { lang } = Astro.props as { lang: Locale };
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
 const de = lang === "de";
-const c = de ? {
-  eyebrow: "Open-Source Software Factory für regulierte Unternehmen",
-  headline: ["KI-Agenten entwickeln.", "Ihr Team behält die Kontrolle."],
-  intro: "Von freigegebenen Anforderungen bis zur geprüften Delivery. Mit isolierten Workspaces und klaren menschlichen Entscheidungen.",
-  watch: "So funktioniert’s", github: "Quellcode ansehen", demo: "Interaktive Produktillustration · Keine echten Änderungen",
-  task: "Freigabe für hohe Rückerstattungen ergänzen", project: "Kundenservice", stages: ["Definieren", "Bauen", "Prüfen", "Freigeben"],
-  captions: ["Sie legen Ziel und Grenzen fest. Erst die Freigabe startet den Bau.", "Ein Agent setzt die freigegebene Anforderung im isolierten Workspace um.", "Sie prüfen Tests und App-QA für genau dieselbe Änderung.", "Ihr Team entscheidet, ob die geprüfte Änderung ausgeliefert wird."],
-  spec: "Anforderung", requirement: "Rückerstattungen über 500 € benötigen eine zweite Freigabe.", boundaries: "Bestehende Erstattungen bleiben unverändert. Jede Entscheidung wird protokolliert.",
-  start: "Anforderung freigeben", building: "Agent implementiert die Freigaberegel", built: "Änderung bereit zur Prüfung", buildLines: ["Freigaberegel ergänzen", "Bestehenden Ablauf erhalten", "Tests ausführen"],
-  review: "Nachweise zur Änderung", checks: "Tests bestanden", chapters: ["Kleine Erstattung", "Zweite Freigabe", "Entscheidungsprotokoll"],
-  outcomes: ["120 € · Bestehender Ablauf bleibt erhalten", "750 € · Zweite Freigabe erforderlich", "Freigabeentscheidung im Protokoll erfasst"],
-  approve: "Demo: Delivery freigeben", approved: "Demo: Delivery freigegeben. Keine echte Auslieferung.", waiting: "Geprüft. Wartet auf Ihre Entscheidung.", reset: "Neu starten", play: "Ablauf abspielen", pause: "Pausieren", next: "Weiter", previous: "Zurück", replay: "Erneut ansehen",
-  loopTitle: "Autonome Arbeit. Klare menschliche Entscheidungen.", loopIntro: "Menschen setzen Grenzen und geben Ergebnisse frei. Agenten arbeiten innerhalb dieses Rahmens.",
-  gates: ["Ziel & Grenzen festlegen", "Anforderungen prüfen", "Änderung prüfen", "Ergebnis freigeben"],
-  loopDetails: ["Triage bündelt Vorhaben. Spec macht daraus prüfbare Anforderungen.", "Implement setzt nur den freigegebenen Umfang um.", "Verify verbindet Tests und App-QA mit der konkreten Änderung.", "Ship braucht eine Freigabe. Monitor führt Erkenntnisse zurück in die nächste Runde."],
-  proofTitle: "Weniger Übergaben. Mehr gemeinsame Klarheit.",
-  proofs: [["Gemeinsamer Auftrag", "Fachbereich und Engineering einigen sich auf Anforderungen, bevor Agenten Code ändern."], ["Isolierte Zusammenarbeit", "Entwickler und Agenten arbeiten im selben Workspace — getrennt von anderen Änderungen."], ["Nachweise statt Vertrauen", "Tests und App-QA gehören zum geprüften Commit. Delivery bleibt eine bewusste Entscheidung."]],
-  ownTitle: "Ihre Infrastruktur. Ihre Modelle. Ihr Quellcode.", ownBody: "Betreiben Sie Kabiro auf Ihrem Kubernetes-Cluster und wählen Sie Ihre Modellanbieter. Der offene Kern steht unter Apache-2.0.", install: "Installationsanleitung", why: "Warum Kabiro?", origin: "Der Name verbindet die Schmiedekunst der Kabeiroi mit ihrem Schutz der Seefahrt: sorgfältig bauen, sicher navigieren.",
-} : {
-  eyebrow: "Open-source software factory for regulated enterprises",
-  headline: ["AI agents build.", "Your team stays in control."],
-  intro: "From approved requirements to reviewed delivery. With isolated Workspaces and explicit human decisions.",
-  watch: "See how it works", github: "Explore GitHub", demo: "Interactive product illustration · No real changes",
-  task: "Add approval for high-value refunds", project: "Customer service", stages: ["Define", "Build", "Verify", "Approve"],
-  captions: ["You define the goal and boundaries. Approval starts the build.", "An agent implements the approved requirement in an isolated Workspace.", "You inspect tests and App QA for the exact same change.", "Your team decides whether the reviewed change is ready for delivery."],
-  spec: "Requirement", requirement: "Refunds over €500 require a second approval.", boundaries: "Preserve the existing refund flow. Record every approval decision.",
-  start: "Approve requirement", building: "Agent implements the approval rule", built: "Change ready for review", buildLines: ["Add approval rule", "Preserve existing flow", "Run tests"],
-  review: "Evidence for this change", checks: "Tests passed", chapters: ["Small refund", "Second approval", "Decision record"],
-  outcomes: ["€120 · Existing refund flow preserved", "€750 · Second approval required", "Approval decision captured in the record"],
-  approve: "Demo: approve delivery", approved: "Demo: delivery approved. Nothing was deployed.", waiting: "Reviewed. Waiting for your decision.", reset: "Start again", play: "Play walkthrough", pause: "Pause", next: "Next", previous: "Previous", replay: "Replay",
-  loopTitle: "Autonomous work. Explicit human decisions.", loopIntro: "People set boundaries and approve outcomes. Agents work within that authority.",
-  gates: ["Define goal & boundaries", "Review requirements", "Inspect change", "Approve release"],
-  loopDetails: ["Triage gathers ideas. Spec turns them into requirements you can review.", "Implement works within the approved scope, in isolation.", "Verify ties tests and App QA to the exact change.", "Ship requires approval. Monitor feeds learning into the next cycle."],
-  proofTitle: "Fewer handovers. More shared understanding.",
-  proofs: [["Shared intent", "Business and engineering agree on requirements before agents change code."], ["Isolated collaboration", "Developers and agents share a Workspace — separate from other changes."], ["Evidence before delivery", "Tests and App QA belong to the reviewed commit. Delivery remains a deliberate decision."]],
-  ownTitle: "Your infrastructure. Your models. Your source.", ownBody: "Run Kabiro on your Kubernetes cluster and choose your model providers. The open-source core is licensed under Apache-2.0.", install: "Read the installation guide", why: "Why Kabiro?", origin: "The name brings together the Kabeiroi’s craft of forging and protection of seafarers: build carefully, navigate safely.",
-};
 const repo = "https://github.com/kabiro-org/kabiro";
+
+const c = de
+  ? {
+      eyebrow: "Open-Source Software Factory für regulierte Unternehmen",
+      headline: ["KI-Agenten entwickeln.", "Ihr Team behält die Kontrolle."],
+      intro:
+        "Von freigegebenen Anforderungen bis zur geprüften Delivery — in isolierten Kubernetes-Workspaces mit klaren menschlichen Entscheidungen.",
+      watch: "So funktioniert’s",
+      github: "Auf GitHub ansehen",
+      proofBar: "Self-hosted auf Kubernetes · Apache-2.0 · Null Telemetrie",
+      project: "Kundenservice",
+      task: "Freigabe für hohe Rückerstattungen ergänzen",
+      stages: ["01 · Definieren", "02 · Bauen", "03 · Prüfen & Freigeben"],
+      shortStages: ["01 · Spec", "02 · Build", "03 · Review"],
+      captions: [
+        "Fachbereich und Engineering einigen sich auf Ziel und Grenzen — erst Ihre Freigabe startet den Bau.",
+        "Ein Agent implementiert den freigegebenen Umfang im isolierten Workspace, während Entwickler live mitarbeiten können.",
+        "Tests und App-QA gehören exakt zu diesem Commit. Ihr Team entscheidet über die Übergabe.",
+      ],
+      specTitle: "Spec",
+      requirement: "Rückerstattungen über 500 € benötigen eine zweite Freigabe.",
+      criteria: [
+        "Zweite Freigabe ab 500 € erzwingen",
+        "Jede Entscheidung revisionssicher protokollieren",
+      ],
+      outOfScope: "Bestehende Erstattungen unter 500 € bleiben unverändert.",
+      queueBuild: "Zum Bauen freigeben",
+      building: "Agent implementiert die Freigaberegel",
+      built: "Implementierung abgeschlossen · bereit zur Prüfung",
+      buildLines: ["Freigaberegel ergänzen", "Bestehenden Ablauf erhalten", "Testsuite ausführen (14/14 bestanden)"],
+      ciPassed: "CI & Review bestanden · Commit a7f21c9",
+      chapters: ["120 € · Standard", "750 € · 2. Freigabe", "Protokoll"],
+      outcomes: [
+        "120 € · Bestehender Erstattungsablauf bleibt unverändert",
+        "750 € · Zweite Freigabe durch Risiko-Prüfer erforderlich",
+        "Entscheidung mit Zeitstempel und Commit a7f21c9 protokolliert",
+      ],
+      approveBtn: "Delivery freigeben",
+      approvedMsg: "Freigegeben für Staging (Demo)",
+      resetBtn: "Zurücksetzen",
+      play: "Ablauf starten",
+      pause: "Pause",
+      artCredit: "Claude Lorrain, Seaport at Sunrise (1674) · Public Domain",
+      manifesto: [
+        "Ein Entwickler. Eine lokale IDE.",
+        "Dieses Modell bricht, sobald autonome Agenten regulierte Unternehmen betreten.",
+        "Teams und KI brauchen eine gesteuerte Software Factory.",
+      ],
+      loopEyebrow: "Der KI-gestützte SDLC",
+      loopTitle: "Autonome Arbeit. Klare menschliche Entscheidungen.",
+      loopIntro:
+        "Agenten bewegen Änderungen durch den Entwicklungszyklus. Vier menschliche Checkpoints sichern Ziel, Qualität und Freigabe.",
+      gates: [
+        { title: "Ziel & Grenzen", detail: "Triage bündelt Vorhaben und setzt klare Grenzen, bevor KI startet." },
+        { title: "Anforderungen prüfen", detail: "Spec fixiert prüfbare Akzeptanzkriterien als verbindliche Basis." },
+        { title: "Änderung prüfen", detail: "Verify bindet Tests und App-QA-Videos an exakt denselben Commit." },
+        { title: "Ergebnis freigeben", detail: "Ship erfordert Freigabe oder explizite Delegation; Monitor speist neue Erkenntnisse zurück." },
+      ],
+      bentoMuted: "Eine Plattform für das ganze Team,",
+      bentoStrong: "gebaut für regulierte Softwareentwicklung.",
+      bento1Title: "Gemeinsam festlegen, was gebaut wird.",
+      bento1Body:
+        "Anforderungen bleiben manuell als Standard — Lesen oder Speichern startet niemals Inferenz. Erst Ihre Freigabe fixiert die Revision.",
+      bento1Action: "Revision fixieren",
+      bento1Done: "Rev 3 fixiert · bereit für Build",
+      bento2Title: "Isoliert und gemeinsam entwickeln.",
+      bento2Body:
+        "Jede Aufgabe läuft im eigenen Kubernetes-Workspace mit Browser-IDE, Live-Preview und nativem Pausieren ohne Quellcode-Kopie.",
+      suspendBtn: "Pausieren",
+      resumeBtn: "Fortsetzen",
+      runningState: "Workspace aktiv · Yjs live",
+      pausedState: "Pausiert (MEMORY) · Inferenz aus",
+      bento3Title: "Nachweise prüfen statt blind vertrauen.",
+      bento3Body:
+        "Commit-genaue Checks und App-QA-Aufnahmen liegen direkt im Review — vor menschlicher Freigabe oder regelbasierter Delegation.",
+      ownEyebrow: "Souveränes Self-Hosting",
+      ownTitle: "Ihre Infrastruktur. Ihre Modelle. Ihr Quellcode.",
+      ownBody:
+        "Betreiben Sie Kabiro auf Ihrem eigenen Kubernetes-Cluster, wählen Sie beliebige Modellanbieter und prüfen Sie 100 % Apache-2.0-Quellcode.",
+      pillars: [
+        ["Eigener Cluster", "On-Premises oder EU-Cloud mit isolierten gVisor-Workspaces."],
+        ["Eigene Modelle", "Keine Herstellerbindung, keine Telemetrie, Cluster-lokale Daten."],
+        ["Offener Kern", "Apache-2.0 auf GitHub und EU-Codeberg-Mirror mit signierten Releases."],
+      ],
+      installCta: "Installationsanleitung lesen",
+      whyTitle: "Warum „Kabiro“?",
+      whyBody:
+        "Benannt nach Kabeirô und den Kabeiroi der griechischen Antike — Meisterschmiede und Beschützer der Seefahrer: sorgfältiges Handwerk in isolierten Workspaces, sicher navigiert durch klare Governance.",
+      finaleTitle: "Ihre Software Factory. In eigener Hand.",
+      finaleSub:
+        "Prüfen Sie den offenen Quellcode und behalten Sie volle Hoheit über jede Anforderung, jeden Workspace und jedes Release.",
+      finaleCredit: "Canaletto, Eingang zum Canal Grande, Venedig (um 1730) · Public Domain",
+    }
+  : {
+      eyebrow: "Open-source software factory for regulated enterprises",
+      headline: ["AI agents build.", "Your team stays in control."],
+      intro:
+        "From approved requirements to reviewed delivery — inside isolated Kubernetes Workspaces with explicit human decisions.",
+      watch: "See how it works",
+      github: "Explore on GitHub",
+      proofBar: "Self-hosted on Kubernetes · Apache-2.0 · Zero telemetry",
+      project: "Customer service",
+      task: "Add approval for high-value refunds",
+      stages: ["01 · Define", "02 · Build", "03 · Verify & Ship"],
+      shortStages: ["01 · Spec", "02 · Build", "03 · Review"],
+      captions: [
+        "Business and engineering agree on scope and boundaries — approval starts the build.",
+        "An agent implements the approved requirement inside an isolated Workspace while developers can step in live.",
+        "Tests and App QA bind to the exact commit. Your team decides when to deliver.",
+      ],
+      specTitle: "Spec",
+      requirement: "Refunds over €500 require a second approval.",
+      criteria: [
+        "Require a second approval above €500",
+        "Record every decision in the audit trail",
+      ],
+      outOfScope: "Existing refunds under €500 remain unchanged.",
+      queueBuild: "Queue build",
+      building: "Agent implements the approval rule",
+      built: "Implementation complete · ready for review",
+      buildLines: ["Add approval rule", "Preserve existing refund flow", "Run test suite (14/14 passed)"],
+      ciPassed: "CI & review passed · Commit a7f21c9",
+      chapters: ["€120 · Standard", "€750 · 2nd Approval", "Audit record"],
+      outcomes: [
+        "€120 · Existing refund flow preserved unchanged",
+        "€750 · Second approval required from risk reviewer",
+        "Approval decision recorded with timestamp & commit a7f21c9",
+      ],
+      approveBtn: "Approve delivery",
+      approvedMsg: "Approved for Staging (demo)",
+      resetBtn: "Reset",
+      play: "Play walkthrough",
+      pause: "Pause",
+      artCredit: "Claude Lorrain, Seaport at Sunrise (1674) · Public Domain",
+      manifesto: [
+        "One developer. One local IDE.",
+        "That model breaks when autonomous agents enter regulated enterprises.",
+        "Teams and AI need one governed Software Factory.",
+      ],
+      loopEyebrow: "Software Factory Development Lifecycle",
+      loopTitle: "Autonomous work. Explicit human decisions.",
+      loopIntro:
+        "Agents move changes around the loop. Four human checkpoints keep goals, quality, and releases under clear authority.",
+      gates: [
+        { title: "Goal & boundaries", detail: "Triage gathers initiatives and sets clear scope before AI starts." },
+        { title: "Review requirements", detail: "Spec locks testable acceptance criteria as the shared contract." },
+        { title: "Inspect change", detail: "Verify binds automated tests and App QA recordings to one exact commit." },
+        { title: "Approve release", detail: "Ship requires human approval or explicit delegation; Monitor feeds learning back." },
+      ],
+      bentoMuted: "Built for real teams,",
+      bentoStrong: "engineered for regulated enterprises.",
+      bento1Title: "Agree on what to build before code is written.",
+      bento1Body:
+        "Requirements stay manual by default — reading or saving never triggers inference. Confirming locks the exact revision.",
+      bento1Action: "Lock revision",
+      bento1Done: "Rev 3 locked · ready to build",
+      bento2Title: "Build together, in isolated Workspaces.",
+      bento2Body:
+        "Every task runs in its own Kubernetes Workspace with browser IDE, live previews, and durable Suspend without copying source.",
+      suspendBtn: "Suspend",
+      resumeBtn: "Resume",
+      runningState: "Workspace running · Yjs live",
+      pausedState: "Suspended (MEMORY) · Inference idle",
+      bento3Title: "Review real evidence before delivery.",
+      bento3Body:
+        "Exact-commit checks and App QA recordings sit directly in Review — before human sign-off or policy-bound delegation.",
+      ownEyebrow: "Sovereign Self-Hosting",
+      ownTitle: "Your infrastructure. Your models. Your source.",
+      ownBody:
+        "Run Kabiro on your own Kubernetes cluster, connect any model provider, and audit 100% Apache-2.0 source code.",
+      pillars: [
+        ["Your cluster", "On-premises or EU cloud with isolated gVisor Workspaces."],
+        ["Your models", "Zero vendor lock-in, zero telemetry, data stays in your perimeter."],
+        ["Open source", "Apache-2.0 on GitHub and EU Codeberg mirror with signed releases."],
+      ],
+      installCta: "Read the installation guide",
+      whyTitle: "Why “Kabiro”?",
+      whyBody:
+        "Named after Kabeirô and the Kabeiroi of Greek antiquity — master smiths and protectors of seafarers: disciplined craft inside isolated Workspaces, navigated safely through clear governance.",
+      finaleTitle: "Own your software factory.",
+      finaleSub:
+        "Audit the open source code and keep full authority over every requirement, workspace, and release.",
+      finaleCredit: "Canaletto, Entrance to the Grand Canal, Venice (c. 1730) · Public Domain",
+    };
+
+// Clean 6-stage orbital coordinates around the ring (uncluttered typographic markers)
 const phases = ["Triage", "Spec", "Implement", "Verify", "Ship", "Monitor"];
-const angles = [-54, -24, 45, 135, 206, 236];
+const phaseAngles = [-55, -25, 45, 135, 205, 235];
 ---
 
-<section id="overview" class="mx-auto max-w-[1160px] px-4 pt-12 text-center sm:px-6 sm:pt-20">
-  <p class="mx-auto max-w-xl text-xs font-medium tracking-wide text-river">{c.eyebrow}</p>
-  <h1 class="mt-5 font-serif text-[clamp(2.4rem,5.8vw,5rem)] leading-[1.04] tracking-tight">
-    {c.headline[0]}<br /><span class="text-river-deep">{c.headline[1]}</span>
-  </h1>
-  <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">{c.intro}</p>
-  <div class="mt-7 flex flex-wrap justify-center gap-3">
-    <a class="glass-primary inline-flex min-h-11 items-center rounded-full px-6 text-sm font-semibold" href="#story">{c.watch} ↓</a>
-    <a class="glass-pill inline-flex min-h-11 items-center rounded-full px-6 text-sm font-medium" href={repo}>{c.github} ↗</a>
-  </div>
-  <p class="mt-5 text-xs text-ink-muted">Self-hosted on Kubernetes · Apache-2.0</p>
-</section>
-
-<section id="story" data-story class="mx-auto mt-10 max-w-[1160px] px-4 sm:mt-14 sm:px-6" data-play={c.play} data-pause={c.pause} data-replay={c.replay} data-building={c.building} data-built={c.built}>
-  <p class="mb-3 text-center text-xs text-ink-muted">{c.demo}</p>
-  <div class="story-scene relative overflow-hidden rounded-[26px] p-2.5 sm:p-5">
-    <!-- Match Kabiro's actual floating Project / Workspace dock, not a fictional app toolbar. -->
-    <div class="relative mb-3 flex items-center justify-between gap-2" aria-hidden="true">
-      <div class="flex items-center gap-1.5"><span class="factory-glass grid h-8 w-8 place-items-center rounded-full text-sm">✧</span><span class="factory-glass inline-flex h-8 items-center rounded-full px-3 text-xs font-semibold">{c.project}<span class="ml-2 opacity-50">⌄</span></span></div>
-      <div class="factory-glass absolute left-1/2 hidden -translate-x-1/2 items-center gap-3 rounded-full px-4 py-2 text-[11px] lg:flex"><span>⌂ Home</span><span>◫ Wiki</span><span data-dock-ide>‹/› IDE</span><span data-dock-preview>▣ Preview</span><span class="border-l border-ink/15 pl-3 font-mono text-[10px]">▤ TCK-24F1C</span></div>
-      <span class="factory-glass grid h-8 w-8 place-items-center rounded-full font-mono text-[10px] font-medium">MH</span>
+<!-- 01. VESENCE-INSPIRED HERO + FULL-BLEED SEAPORT KABIRO FACTORY STAGE -->
+<section id="overview" class="pt-10 sm:pt-16 lg:pt-20">
+  <div class="mx-auto max-w-[820px] px-4 text-center sm:px-6">
+    <p class="m-0 font-mono text-[11px] uppercase tracking-[0.11em] text-river sm:text-xs">
+      {c.eyebrow}
+    </p>
+    <h1 class="mt-4 font-serif text-[clamp(2.45rem,5.8vw,4.9rem)] font-normal leading-[1.03] tracking-[-0.032em] text-ink">
+      {c.headline[0]}<br />
+      <span class="text-river-deep">{c.headline[1]}</span>
+    </h1>
+    <p class="mx-auto mt-4 max-w-[600px] text-[0.98rem] leading-relaxed text-ink-muted sm:mt-5 sm:text-lg">
+      {c.intro}
+    </p>
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="#story"
+        class="glass-primary inline-flex min-h-11 items-center rounded-full px-6 text-sm font-semibold"
+      >
+        {c.watch}&nbsp;↓
+      </a>
+      <a
+        href={repo}
+        target="_blank"
+        rel="noreferrer"
+        class="glass-pill inline-flex min-h-11 items-center rounded-full px-6 text-sm font-medium text-ink"
+      >
+        {c.github}&nbsp;↗
+      </a>
     </div>
-    <div class="factory-glass-strong relative overflow-hidden rounded-[18px]">
-      <header class="flex h-9 items-center justify-between border-b border-ink/10 px-4 text-xs"><span data-window-title class="font-semibold">▤ TCK-24F1C</span><span class="text-ink-muted" aria-hidden="true">×</span></header>
-      <div class="story-document story-document-heading mx-auto px-4 pt-5 sm:px-8 sm:pt-7">
-        <div class="mb-3 flex items-center gap-2 text-[10px] font-medium text-ink-muted" aria-hidden="true"><span data-native-plan>● Plan</span><span class="opacity-40">›</span><span data-native-build>Build</span><span class="opacity-40">›</span><span data-native-review>Review</span><span class="opacity-40">›</span><span data-native-published>Published</span></div>
-        <h2 class="max-w-xl text-lg font-semibold leading-tight sm:text-2xl">{c.task}</h2>
-      </div>
-      <div class="story-document story-panels relative mx-auto px-4 py-5 sm:px-8 sm:py-6">
-        <div data-story-panel="0" class="story-panel">
-          <button data-start-build class="glass-primary relative mb-5 min-h-10 rounded-full px-4 text-xs font-semibold">{de?"Zum Bauen vormerken":"Queue build"}<span data-demo-cursor class="demo-cursor pointer-events-none absolute -bottom-4 right-2 hidden text-river-deep sm:block" aria-hidden="true"><svg width="25" height="30" viewBox="0 0 24 30"><path d="M3 2L21 15L12 17L8 26Z" fill="currentColor" stroke="white" stroke-width="2" /></svg></span></button>
-          <div class="border-t border-ink/10 pt-5"><p class="font-brand text-2xl italic">Spec</p>
-          <p class="mt-3 text-sm leading-relaxed">{c.requirement}</p>
-          <p class="mt-4 text-xs font-semibold">{de?"Akzeptanzkriterien":"Acceptance criteria"}</p>
-          <div class="mt-2 grid gap-2 text-xs leading-relaxed text-ink-soft"><p class="flex gap-2"><span class="mt-0.5 h-3 w-3 shrink-0 rounded-xs border border-ink/35"></span>{de?"Hohe Erstattungen erfordern eine zweite Freigabe.":"High-value refunds require a second approval."}</p><p class="flex gap-2"><span class="mt-0.5 h-3 w-3 shrink-0 rounded-xs border border-ink/35"></span>{de?"Die Entscheidung ist im Protokoll nachvollziehbar.":"The decision is traceable in the record."}</p></div>
-          <p class="mt-4 text-xs font-semibold">{de?"Nicht im Umfang":"Out of scope"}</p><p class="mt-2 text-xs leading-relaxed text-ink-muted">{c.boundaries}</p></div>
+    <p class="mt-5 font-mono text-[11px] text-ink-faint">{c.proofBar}</p>
+  </div>
+
+  <!-- Full-Bleed Painterly Seaport at Sunrise Canvas framing the Real Kabiro Liquid Glass UI -->
+  <div
+    id="story"
+    data-story
+    data-play={c.play}
+    data-pause={c.pause}
+    data-building={c.building}
+    data-built={c.built}
+    class="relative mt-10 w-full sm:mt-14"
+  >
+    <div
+      class="relative w-full overflow-hidden border-y border-ink/[0.08] bg-cover bg-[center_46%] py-6 dark:border-white/[0.08] sm:py-10 lg:py-12"
+      style="background-image: url('/art/seaport-at-sunrise.jpg');"
+    >
+      <!-- Subtle dark-mode night veil only (keeps Light mode painting crisp & vivid — no muddy fade!) -->
+      <div class="pointer-events-none absolute inset-0 bg-transparent dark:bg-[#0b1011]/46"></div>
+
+      <div class="relative z-10 mx-auto max-w-[1060px] px-3 sm:px-6">
+        <!-- Real Kabiro Floating Top Dock -->
+        <div class="relative mb-3 flex items-center justify-between gap-2" aria-hidden="true">
+          <div class="flex items-center gap-1.5">
+            <span class="factory-glass grid h-8.5 w-8.5 place-items-center rounded-full text-sm text-ink">✧</span>
+            <span class="factory-glass inline-flex h-8.5 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold text-ink">
+              <span>{c.project}</span>
+              <span class="opacity-55">⌄</span>
+            </span>
+          </div>
+
+          <div class="factory-glass absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full p-1 text-[11.5px] font-medium text-ink-soft md:flex">
+            <span class="rounded-full px-2.5 py-1">Home</span>
+            <span class="rounded-full px-2.5 py-1">Wiki</span>
+            <span data-dock-ide class="rounded-full px-2.5 py-1 transition-colors">IDE</span>
+            <span data-dock-preview class="rounded-full px-2.5 py-1 transition-colors">Preview</span>
+            <span class="mx-1 h-3.5 w-px bg-ink/15 dark:bg-white/15"></span>
+            <span data-dock-ticket class="rounded-full bg-river/16 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-river-deep">
+              TCK-24F1C ×
+            </span>
+          </div>
+
+          <span class="factory-glass grid h-8.5 w-8.5 place-items-center rounded-full font-mono text-[11px] font-semibold text-ink">
+            MH
+          </span>
         </div>
-        <div data-story-panel="1" class="story-panel" hidden>
-          <div class="overflow-hidden rounded-xl border border-ink/10 bg-paper/90">
-            <div class="grid sm:grid-cols-[110px_1fr]"><aside class="hidden border-r border-ink/10 bg-river/5 p-3 text-[10px] leading-7 text-ink-muted sm:block">EXPLORER<br/>⌄ src<br/><span class="text-river-deep">　refunds.ts</span><br/>⌄ test<br/>　refunds.test.ts</aside><div><div class="border-b border-ink/10 px-3 py-2 font-mono text-[10px] italic">refunds.ts ×</div><pre class="overflow-x-auto px-4 py-4 font-mono text-[11px] leading-7"><code><span class="text-ink-faint">12 </span>function needsApproval(amount) &#123;
-<span class="text-ink-faint">13 </span><span class="bg-success/15 text-success">+ return amount &gt; 500;</span>
-<span class="text-ink-faint">14 </span>&#125;</code></pre></div></div>
-            <div class="border-t border-ink/10 p-3"><div class="flex gap-4 text-[10px] text-ink-muted"><span>Problems</span><strong class="text-ink">Terminal ×</strong><span>Git</span><span class="ml-auto text-success">● Web app</span></div><p data-build-status class="mt-3 text-xs font-medium text-river-deep">{c.building}</p><ol class="mt-2 grid gap-1">{c.buildLines.map((s,i)=><li data-build-line={i} class="build-line flex items-center gap-2 rounded px-2 py-1 font-mono text-[10px]"><span class="build-check text-success">✓</span>{s}</li>)}</ol></div>
+
+        <!-- Real Kabiro Liquid Glass Window -->
+        <div class="factory-glass-strong overflow-hidden rounded-[20px]">
+          <div class="flex h-9 items-center justify-between border-b border-ink/10 px-4 text-xs dark:border-white/10">
+            <span data-window-title class="font-mono text-[11px] font-semibold text-ink">TCK-24F1C</span>
+            <span class="text-ink-muted" aria-hidden="true">×</span>
+          </div>
+
+          <div class="story-body mx-auto max-w-[780px] px-4 py-5 sm:px-8 sm:py-7">
+            <!-- Native 4-step Kabiro Lifecycle Stepper (hidden during full IDE stage) -->
+            <div data-doc-head class="mb-5">
+              <div class="flex items-center gap-2 text-[11px] font-medium text-ink-muted" aria-hidden="true">
+                <span data-step-crumb="0" class="font-semibold text-river-deep">● Plan</span>
+                <span class="opacity-40">›</span>
+                <span data-step-crumb="1">Build</span>
+                <span class="opacity-40">›</span>
+                <span data-step-crumb="2">Review</span>
+                <span class="opacity-40">›</span>
+                <span data-step-crumb="3">Published</span>
+              </div>
+              <h2 class="mt-2 text-lg font-semibold tracking-tight text-ink sm:text-2xl">{c.task}</h2>
+            </div>
+
+            <!-- STAGE 0: Real Kabiro Spec Window -->
+            <div data-story-panel="0" class="min-h-[260px]">
+              <button
+                type="button"
+                data-start-build
+                class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-10 items-center rounded-full px-4.5 text-xs font-semibold"
+              >
+                {c.queueBuild}&nbsp;→
+              </button>
+
+              <div class="mt-5 border-t border-ink/10 pt-5 dark:border-white/10">
+                <p class="m-0 font-brand text-2xl italic leading-none text-ink">{c.specTitle}</p>
+                <p class="mt-2.5 text-[0.95rem] font-medium text-ink">{c.requirement}</p>
+                <ul class="mt-3.5 grid list-none gap-2 p-0 text-xs text-ink-soft sm:text-[13px]">
+                  {
+                    c.criteria.map((item) => (
+                      <li class="flex items-center gap-2.5">
+                        <span class="h-3.5 w-3.5 shrink-0 rounded-xs border border-ink/30 dark:border-white/30"></span>
+                        <span>{item}</span>
+                      </li>
+                    ))
+                  }
+                </ul>
+                <p class="mt-4 text-xs text-ink-muted">{c.outOfScope}</p>
+              </div>
+            </div>
+
+            <!-- STAGE 1: Real Kabiro Workspace IDE + Terminal -->
+            <div data-story-panel="1" hidden class="min-h-[260px]">
+              <div class="overflow-hidden rounded-xl border border-ink/10 bg-paper-elevated/90 dark:border-white/12">
+                <div class="grid sm:grid-cols-[130px_1fr]">
+                  <aside class="hidden border-r border-ink/10 bg-river/[0.04] p-3 font-mono text-[10.5px] leading-6 text-ink-muted dark:border-white/10 sm:block">
+                    <div class="text-[9.5px] uppercase tracking-wider opacity-65">Explorer</div>
+                    <div class="mt-1">⌄ src</div>
+                    <div class="pl-3 font-semibold text-river-deep">refunds.ts</div>
+                    <div>⌄ test</div>
+                    <div class="pl-3">refunds.test.ts</div>
+                  </aside>
+                  <div>
+                    <div class="border-b border-ink/10 px-3.5 py-2 font-mono text-[11px] text-ink-soft dark:border-white/10">
+                      refunds.ts
+                    </div>
+                    <pre class="m-0 overflow-x-auto px-4 py-3.5 font-mono text-[11.5px] leading-6 text-ink-soft"><code><span class="text-ink-faint">12 </span>export function requiresSecondApproval(amountEur: number) &#123;
+<span class="text-ink-faint">13 </span><span class="rounded bg-success/16 px-1 text-success">+ return amountEur &gt; 500;</span>
+<span class="text-ink-faint">14 </span>&#125;</code></pre>
+                  </div>
+                </div>
+                <div class="border-t border-ink/10 px-4 py-3 dark:border-white/10">
+                  <div class="flex items-center justify-between font-mono text-[10.5px] text-ink-muted">
+                    <span class="font-semibold text-ink">Terminal · Workspace</span>
+                    <span class="text-success">● Web app running</span>
+                  </div>
+                  <p data-build-status class="mt-2 text-xs font-medium text-river-deep">{c.building}</p>
+                  <ol class="mt-2 grid list-none gap-1.5 p-0">
+                    {
+                      c.buildLines.map((line, i) => (
+                        <li
+                          data-build-line={i}
+                          class="build-line flex items-center gap-2 rounded-lg px-2 py-1 font-mono text-[11px] text-ink-soft"
+                        >
+                          <span class="build-check text-success">✓</span>
+                          <span>{line}</span>
+                        </li>
+                      ))
+                    }
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <!-- STAGE 2: Real Kabiro Review, App QA & Human Delivery Approval -->
+            <div data-story-panel="2" hidden class="min-h-[260px]">
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/25 bg-success/10 px-3.5 py-2.5 text-xs">
+                <strong class="text-success">● {c.ciPassed}</strong>
+                <span class="font-mono text-[11px] text-ink-muted">App QA · <span data-chapter-num>01 / 03</span></span>
+              </div>
+
+              <div class="mt-3.5 rounded-xl border border-ink/10 bg-paper-elevated/92 p-4 dark:border-white/12">
+                <p class="m-0 font-mono text-[10px] uppercase tracking-wider text-ink-muted">{c.project} · App QA</p>
+                <p data-chapter-result class="mt-2 text-[0.98rem] font-semibold text-ink">{c.outcomes[0]}</p>
+                <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="QA scenarios">
+                  {
+                    c.chapters.map((ch, i) => (
+                      <button
+                        type="button"
+                        data-chapter={i}
+                        aria-pressed={i === 0 ? "true" : "false"}
+                        class="qa-chapter glass-pill touch-manipulation cursor-pointer min-h-9 rounded-full px-3 text-[11px] font-medium text-ink"
+                      >
+                        ▷ {ch}
+                      </button>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  data-approve
+                  class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-10 items-center rounded-full px-5 text-xs font-semibold"
+                >
+                  {c.approveBtn}
+                </button>
+                <span data-approved hidden role="status" class="rounded-full bg-success/15 px-3.5 py-1.5 text-xs font-semibold text-success">
+                  ✓ {c.approvedMsg}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-        <div data-story-panel="2" class="story-panel" hidden>
-          <p class="mb-4 text-sm leading-relaxed">{c.requirement}</p>
-          <div class="glass-pill flex flex-wrap justify-between gap-2 rounded-xl px-3 py-3 text-[11px]"><strong class="text-success">● CI & review passed</strong><span>{c.checks} · <span class="font-mono">a7f21c9</span></span></div>
-          <div class="mt-3 flex items-center justify-between text-[11px]"><span class="glass-pill rounded-lg px-3 py-2">▷ {de?"Aufnahme":"Recording"}</span><span class="text-ink-muted">App QA · <span data-chapter-number>01 / 03</span></span></div>
-          <div class="mt-3 rounded-2xl border border-ink/10 bg-paper p-5"><p class="text-[10px] uppercase tracking-wider text-ink-muted">{c.project} · Refunds</p><p data-chapter-result class="mt-3 text-base font-semibold">{c.outcomes[0]}</p><div class="mt-4 border-t border-ink/10 pt-3 text-xs text-success">✓ {de?"Erwartetes Verhalten bestätigt":"Expected behavior verified"}</div></div>
-          <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label={de?"QA-Szenarien":"QA scenarios"}>{c.chapters.map((s,i)=><button data-chapter={i} aria-pressed={i===0?"true":"false"} class="qa-chapter glass-pill min-h-11 rounded-full px-3 text-[11px]">{s}</button>)}</div>
-        </div>
-        <div data-story-panel="3" class="story-panel" hidden>
-          <span class="inline-flex rounded-full bg-success/15 px-3 py-1 text-xs text-success">✓ {c.checks} · a7f21c9</span>
-          <p class="mt-5 text-lg font-medium">{c.waiting}</p>
-          <button data-approve class="glass-primary mt-6 min-h-11 rounded-full px-5 text-sm font-semibold">{c.approve}</button>
-          <p data-approved hidden tabindex="-1" class="mt-5 rounded-xl bg-success/15 p-4 text-sm font-medium text-success" role="status">✓ {c.approved}</p>
+
+        <!-- Clean Floating Walkthrough Switcher below Window -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="factory-glass inline-flex items-center gap-1 rounded-full p-1" role="group" aria-label="Stages">
+            {
+              c.stages.map((label, i) => (
+                <button
+                  type="button"
+                  data-story-step={i}
+                  aria-pressed={i === 0 ? "true" : "false"}
+                  class="story-step touch-manipulation cursor-pointer min-h-9 rounded-full px-3.5 text-xs font-medium text-ink transition-colors"
+                >
+                  <span class="hidden sm:inline">{label}</span>
+                  <span class="sm:hidden">{c.shortStages[i]}</span>
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              data-story-play
+              class="factory-glass touch-manipulation cursor-pointer inline-flex min-h-9 items-center rounded-full px-3.5 text-xs font-medium text-ink"
+            >
+              ▶ {c.play}
+            </button>
+            <button
+              type="button"
+              data-story-reset
+              class="factory-glass touch-manipulation cursor-pointer inline-flex min-h-9 items-center rounded-full px-3 text-xs text-ink-muted hover:text-ink"
+            >
+              {c.resetBtn}
+            </button>
+          </div>
         </div>
       </div>
     </div>
-    <!-- Walkthrough controls stay outside the product window: these are website controls, not invented Kabiro chrome. -->
-    <div class="factory-glass mx-auto mt-4 max-w-[920px] rounded-2xl px-3 py-2 sm:px-5">
-      <div class="grid grid-cols-4 gap-1" role="group" aria-label={de ? "Demo-Phasen" : "Demo stages"}>
-        {c.stages.map((s, i) => <button data-story-step={i} aria-pressed={i===0?"true":"false"} class="story-step min-h-11 rounded-full px-1 text-xs font-medium sm:text-sm"><span class="hidden font-mono opacity-60 sm:inline">0{i+1} · </span>{s}</button>)}
-      </div>
-      <div class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 pt-2">
-        <button data-story-play class="glass-pill min-h-11 rounded-full px-4 text-xs font-medium">▶ {c.play}</button>
-        <div class="flex gap-2"><button data-story-prev disabled aria-label={c.previous} class="glass-pill h-11 w-11 rounded-full">←</button><button data-story-next aria-label={c.next} class="glass-pill h-11 w-11 rounded-full">→</button><button data-story-reset class="min-h-11 px-2 text-xs text-ink-muted">{c.reset}</button></div>
-      </div>
+
+    <!-- Calm 1-line stage caption + art credit -->
+    <div class="mx-auto mt-3.5 flex max-w-[1060px] flex-wrap items-baseline justify-between gap-2 px-4 sm:px-6">
+      <p data-story-caption class="m-0 text-sm text-ink-soft" aria-live="polite">{c.captions[0]}</p>
+      <span class="font-mono text-[11px] text-ink-faint">{c.artCredit}</span>
     </div>
   </div>
-  <div class="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-ink-soft" aria-live="polite" data-story-caption>{c.captions[0]}</div>
 </section>
 
-<section id="lifecycle" class="mx-auto max-w-[1100px] px-4 py-20 sm:px-6 sm:py-28">
-  <div class="mx-auto max-w-2xl text-center"><h2 data-reveal class="font-serif text-3xl leading-tight tracking-tight sm:text-5xl">{c.loopTitle}</h2><p class="mt-4 text-base leading-relaxed text-ink-muted">{c.loopIntro}</p></div>
-  <div class="mt-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-    <div class="relative mx-auto aspect-square w-full max-w-[400px]" role="img" aria-label={de?"Triage, Spec, Implement, Verify, Ship, Monitor: geschlossener Zyklus mit vier menschlichen Entscheidungspunkten.":"Triage, Spec, Implement, Verify, Ship, Monitor: a continuous cycle with four human decision points."}>
-      <svg viewBox="0 0 400 400" class="h-full w-full text-river/45" aria-hidden="true"><defs><marker id="loop-direction" markerWidth="7" markerHeight="7" refX="4" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="currentColor" /></marker></defs><circle cx="200" cy="200" r="145" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M200 55 A145 145 0 0 1 345 200" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#loop-direction)"/><path d="M200 345 A145 145 0 0 1 55 200" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#loop-direction)"/></svg>
-      <div class="absolute inset-0 flex items-center justify-center"><div class="glass-card flex h-28 w-28 flex-col items-center justify-center rounded-full"><img src="/favicon.svg" width="28" height="28" alt=""/><span class="mt-2 font-brand text-xl italic">Kabiro</span></div></div>
-      {phases.map((s,i)=><span class="glass-pill absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-2 text-[11px] font-medium sm:text-xs" style={`left:${50+36.25*Math.cos(angles[i]*Math.PI/180)}%;top:${50+36.25*Math.sin(angles[i]*Math.PI/180)}%`}>{s}</span>)}
-      {c.gates.map((s,i)=><span class:list={["loop-gate absolute rounded-xl border border-amber/35 bg-paper px-2 py-2 text-center text-[10px] font-medium leading-tight text-amber sm:text-xs",i===0&&"top-0 left-1/2 -translate-x-1/2",i===1&&"right-0 top-1/2 -translate-y-1/2",i===2&&"bottom-0 left-1/2 -translate-x-1/2",i===3&&"left-0 top-1/2 -translate-y-1/2"]}><svg class="mx-auto mb-1 h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>{s}</span>)}
-    </div>
-    <ol class="grid gap-5">{c.gates.map((g,i)=><li class="border-b border-ink/10 pb-5 last:border-0"><h3 class="flex items-center gap-3 text-sm font-semibold"><span class="font-mono text-xs text-amber">0{i+1}</span>{g}</h3><p class="mt-2 text-sm leading-relaxed text-ink-muted">{c.loopDetails[i]}</p></li>)}</ol>
+<!-- 02. CONCISE EDITORIAL MANIFESTO (Crisp ink — zero ghosted fade!) -->
+<section class="py-16 sm:py-24">
+  <div class="mx-auto grid max-w-[860px] gap-2 px-4 sm:px-6">
+    {
+      c.manifesto.map((line, i) => (
+        <p
+          class:list={[
+            "m-0 font-serif text-[clamp(1.75rem,4.6vw,3.6rem)] font-normal leading-[1.1] tracking-[-0.028em]",
+            i === 2 ? "text-river-deep" : "text-ink",
+          ]}
+        >
+          {line}
+        </p>
+      ))
+    }
   </div>
 </section>
 
-<section id="governance" class="mx-auto max-w-[1160px] px-4 pb-20 sm:px-6 sm:pb-28">
-  <h2 data-reveal class="mx-auto max-w-2xl text-center font-serif text-3xl leading-tight sm:text-5xl">{c.proofTitle}</h2>
-  <div class="mt-9 grid gap-4 md:grid-cols-3">{c.proofs.map(([title,body],i)=><article data-reveal class="glass-card rounded-[24px] p-6"><span class="font-mono text-xs text-river">0{i+1}</span><h3 class="mt-4 text-lg font-semibold">{title}</h3><p class="mt-3 text-sm leading-relaxed text-ink-muted">{body}</p></article>)}</div>
+<!-- 03. UNCLUTTERED SLIDE-INSPIRED LIFECYCLE LOOP (4 Crisp Human Gates · Clean Typographic Ring) -->
+<section id="lifecycle" class="border-t border-ink/[0.08] py-16 dark:border-white/[0.08] sm:py-24">
+  <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+    <div class="max-w-[680px]">
+      <p class="m-0 font-mono text-xs uppercase tracking-[0.1em] text-river">{c.loopEyebrow}</p>
+      <h2 class="mt-2.5 font-serif text-[clamp(1.9rem,3.8vw,3.1rem)] font-normal leading-[1.08] tracking-[-0.026em] text-ink">
+        {c.loopTitle}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-ink-muted">{c.loopIntro}</p>
+    </div>
+
+    <div class="mt-12 grid items-center gap-10 lg:grid-cols-[440px_1fr] lg:gap-16">
+      <!-- Clean, Spacious Orbital Ring (NO 10 crammed boxes — typographic phase markers + 4 cardinal Human Gates!) -->
+      <div class="relative mx-auto aspect-square w-full max-w-[350px] sm:max-w-[430px]">
+        <svg viewBox="0 0 420 420" class="h-full w-full" aria-hidden="true">
+          <defs>
+            <marker id="dir-arrow" markerWidth="7" markerHeight="7" refX="4.5" refY="3.5" orient="auto">
+              <path d="M0 0.5 L6 3.5 L0 6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            </marker>
+          </defs>
+          <!-- Clean thin circle -->
+          <circle cx="210" cy="210" r="142" fill="none" stroke="currentColor" stroke-width="1.5" class="text-ink/15 dark:text-white/15" />
+          <!-- Subtle directional arcs -->
+          <path d="M 210 68 A 142 142 0 0 1 352 210" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#dir-arrow)" class="text-river/65" />
+          <path d="M 210 352 A 142 142 0 0 1 68 210" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#dir-arrow)" class="text-river/65" />
+          <!-- 4 Cardinal Human Checkpoint dots on the ring -->
+          <circle cx="210" cy="68" r="5" fill="var(--brand-amber)" />
+          <circle cx="352" cy="210" r="5" fill="var(--brand-amber)" />
+          <circle cx="210" cy="352" r="5" fill="var(--brand-amber)" />
+          <circle cx="68" cy="210" r="5" fill="var(--brand-amber)" />
+        </svg>
+
+        <!-- Center Kabiro Medallion -->
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div class="glass-card flex h-24 w-24 flex-col items-center justify-center rounded-full sm:h-28 sm:w-28">
+            <img src="/favicon.svg" alt="" width="26" height="26" class="rounded-[7px]" />
+            <span class="mt-1 font-brand text-lg italic leading-none text-ink sm:text-xl">Kabiro</span>
+          </div>
+        </div>
+
+        <!-- 6 Quiet Typographic Phase Labels (no heavy boxes!) -->
+        {
+          phases.map((phase, i) => {
+            const rad = (phaseAngles[i] * Math.PI) / 180;
+            const left = (50 + 25.5 * Math.cos(rad)).toFixed(1);
+            const top = (50 + 25.5 * Math.sin(rad)).toFixed(1);
+            return (
+              <span
+                style={`left:${left}%;top:${top}%;`}
+                class="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] font-medium text-ink-muted sm:text-[11px]"
+              >
+                {phase}
+              </span>
+            );
+          })
+        }
+
+        <!-- 4 Cardinal Human-in-the-Loop Gate Pills (12, 3, 6, 9 o'clock — airy, zero overlap!) -->
+        {
+          c.gates.map((gate, i) => (
+            <span
+              class:list={[
+                "glass-pill absolute inline-flex items-center gap-1.5 rounded-full border-amber/40 px-2.5 py-1 text-[10.5px] font-semibold text-ink sm:px-3 sm:py-1.5 sm:text-xs",
+                i === 0 && "top-0 left-1/2 -translate-x-1/2 whitespace-nowrap",
+                i === 1 && "top-1/2 right-0 -translate-y-1/2 max-w-[106px] leading-tight sm:max-w-[132px]",
+                i === 2 && "bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap",
+                i === 3 && "top-1/2 left-0 -translate-y-1/2 max-w-[102px] leading-tight sm:max-w-[126px]",
+              ]}
+            >
+              <span class="h-2 w-2 shrink-0 rounded-full bg-amber"></span>
+              <span>{gate.title}</span>
+            </span>
+          ))
+        }
+      </div>
+
+      <!-- Clean 4-Checkpoint Editorial Breakdown -->
+      <ol class="m-0 grid list-none gap-5 p-0">
+        {
+          c.gates.map((gate, i) => (
+            <li class="border-b border-ink/[0.08] pb-5 last:border-b-0 last:pb-0 dark:border-white/[0.08]">
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono text-xs font-semibold text-amber">0{i + 1}</span>
+                <h3 class="m-0 text-base font-semibold text-ink">{gate.title}</h3>
+              </div>
+              <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{gate.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
 </section>
 
-<section id="architecture" class="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
-  <div class="pointer-events-none absolute inset-0 bg-cover bg-center opacity-20 dark:opacity-10" style="background-image:url('/art/seaport-at-sunrise.jpg')"></div>
-  <div class="glass-card relative mx-auto max-w-[920px] rounded-[28px] p-6 text-center sm:p-12"><h2 data-reveal class="font-serif text-3xl leading-tight sm:text-5xl">{c.ownTitle}</h2><p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-muted">{c.ownBody}</p><div class="mt-7 flex flex-wrap justify-center gap-3"><a class="glass-primary inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold" href={repo}>{c.github} ↗</a><a class="glass-pill inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium" href={`${repo}/blob/main/deploy/helm/kabiro/README.md`}>{c.install} ↗</a></div><details class="mx-auto mt-8 max-w-lg text-sm text-ink-muted"><summary class="cursor-pointer py-3">{c.why}</summary><p class="mt-2 leading-relaxed">{c.origin}</p></details></div>
+<!-- 04. THREE VISUAL LIQUID GLASS PROOF CARDS (Cohesive Refund Story · Real Paintings) -->
+<section id="governance" class="border-t border-ink/[0.08] py-16 dark:border-white/[0.08] sm:py-24">
+  <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+    <h2 class="mb-9 max-w-[780px] font-serif text-[clamp(2rem,4.4vw,3.6rem)] font-normal leading-[1.06] tracking-[-0.03em] text-ink">
+      <span class="text-ink-faint">{c.bentoMuted}</span>{" "}
+      <span>{c.bentoStrong}</span>
+    </h2>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      <!-- BENTO 1 (Full-width): Agree on what to build -->
+      <article class="glass-card grid items-center gap-6 overflow-hidden rounded-[24px] p-5 sm:gap-8 sm:p-8 md:col-span-2 lg:grid-cols-[0.78fr_1.22fr]">
+        <div>
+          <span class="font-mono text-xs text-river">01</span>
+          <h3 class="mt-2 text-xl font-semibold tracking-tight text-ink">{c.bento1Title}</h3>
+          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-ink-muted">{c.bento1Body}</p>
+        </div>
+        <div
+          class="relative flex min-h-[250px] items-center justify-center overflow-hidden rounded-[18px] bg-cover bg-center p-4 sm:p-6"
+          style="background-image: url('/art/grand-canal-venice.jpg');"
+        >
+          <div class="factory-glass-strong w-full max-w-[500px] rounded-2xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 pb-3 dark:border-white/10">
+              <span class="font-brand text-xl italic leading-none text-ink">{c.specTitle}</span>
+              <button
+                type="button"
+                data-bento-lock
+                data-done-text={c.bento1Done}
+                class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-8 items-center rounded-full px-3.5 text-[11px] font-semibold"
+              >
+                {c.bento1Action}
+              </button>
+            </div>
+            <p class="mt-3 text-sm font-medium text-ink">{c.requirement}</p>
+            <p class="mt-1.5 text-xs text-ink-muted">{c.outOfScope}</p>
+            <p data-bento-locked hidden class="mt-3 font-mono text-[11px] font-semibold text-success">
+              ✓ {c.bento1Done}
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- BENTO 2: Build together, in isolated Workspaces -->
+      <article class="glass-card flex flex-col justify-between gap-5 overflow-hidden rounded-[24px] p-5 sm:p-7">
+        <div>
+          <span class="font-mono text-xs text-river">02</span>
+          <h3 class="mt-2 text-xl font-semibold tracking-tight text-ink">{c.bento2Title}</h3>
+          <p class="mt-2 text-[0.94rem] leading-relaxed text-ink-muted">{c.bento2Body}</p>
+        </div>
+        <div
+          class="relative flex min-h-[250px] items-center justify-center overflow-hidden rounded-[18px] bg-cover bg-center p-4"
+          style="background-image: url('/art/keelmen-by-moonlight.jpg');"
+        >
+          <div class="factory-glass-strong relative w-full overflow-hidden rounded-2xl">
+            <div class="flex items-center justify-between border-b border-ink/10 px-3.5 py-2 dark:border-white/10">
+              <span class="font-mono text-[11px] font-medium text-ink">‹/› IDE · refunds.ts</span>
+              <button
+                type="button"
+                data-suspend-toggle
+                data-suspend={c.suspendBtn}
+                data-resume={c.resumeBtn}
+                data-running={c.runningState}
+                data-paused={c.pausedState}
+                class="glass-primary touch-manipulation cursor-pointer rounded-full px-3 py-1 font-mono text-[10.5px] font-semibold"
+              >
+                {c.suspendBtn}
+              </button>
+            </div>
+            <div class="relative">
+              <div class="animate-yjs-cursor pointer-events-none absolute top-2 left-4 z-10 flex items-center gap-1">
+                <span class="inline-block h-4 w-[2px] rounded bg-river-deep"></span>
+                <span class="rounded bg-river-deep px-1.5 py-0.5 font-mono text-[8.5px] font-semibold text-white dark:text-[#0e1212]">
+                  L. Klein
+                </span>
+              </div>
+              <pre data-ide-code class="m-0 overflow-x-auto bg-paper-elevated/70 px-4 py-3.5 font-mono text-[11px] leading-6 text-ink-soft transition-all"><code>12 function needsApproval(eur) &#123;
+13 <span class="rounded bg-success/16 px-1 text-success">+ return eur &gt; 500;</span>
+14 &#125;</code></pre>
+            </div>
+            <div class="flex items-center gap-2 border-t border-ink/10 px-3.5 py-2 font-mono text-[10.5px] text-ink-soft dark:border-white/10">
+              <span data-ide-dot class="h-2 w-2 rounded-full bg-success"></span>
+              <span data-ide-status>{c.runningState}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BENTO 3: Review evidence before delivery -->
+      <article class="glass-card flex flex-col justify-between gap-5 overflow-hidden rounded-[24px] p-5 sm:p-7">
+        <div>
+          <span class="font-mono text-xs text-river">03</span>
+          <h3 class="mt-2 text-xl font-semibold tracking-tight text-ink">{c.bento3Title}</h3>
+          <p class="mt-2 text-[0.94rem] leading-relaxed text-ink-muted">{c.bento3Body}</p>
+        </div>
+        <div
+          class="relative flex min-h-[250px] items-center justify-center overflow-hidden rounded-[18px] bg-cover bg-center p-4"
+          style="background-image: url('/art/vesuvius-from-portici.jpg');"
+        >
+          <div class="factory-glass-strong w-full rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <strong class="text-ink">{c.task}</strong>
+              <span class="font-mono text-[10.5px] text-success">a7f21c9</span>
+            </div>
+            <div class="mt-2.5 rounded-lg bg-success/14 px-3 py-1.5 font-mono text-[11px] text-success">
+              ✓ {c.ciPassed}
+            </div>
+            <div class="mt-3.5 flex items-center justify-between gap-2">
+              <span class="text-xs text-ink-muted">App QA · 3/3</span>
+              <button
+                type="button"
+                data-bento-approve
+                class="glass-primary touch-manipulation cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold"
+              >
+                {c.approveBtn}
+              </button>
+            </div>
+            <p data-bento-approved hidden class="mt-2.5 mb-0 font-mono text-[11px] font-semibold text-success">
+              ✓ {c.approvedMsg}
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
 
-<script type="application/json" id="story-copy" set:html={JSON.stringify({captions:c.captions,outcomes:c.outcomes})} />
+<!-- 05. SOVEREIGNTY & SELF-HOSTING -->
+<section id="architecture" class="border-t border-ink/[0.08] py-16 dark:border-white/[0.08] sm:py-24">
+  <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
+    <div class="max-w-[680px]">
+      <p class="m-0 font-mono text-xs uppercase tracking-[0.1em] text-river">{c.ownEyebrow}</p>
+      <h2 class="mt-2.5 font-serif text-[clamp(1.9rem,3.8vw,3.1rem)] font-normal leading-[1.08] tracking-[-0.026em] text-ink">
+        {c.ownTitle}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-ink-muted">{c.ownBody}</p>
+    </div>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+      {
+        c.pillars.map(([title, body], i) => (
+          <article class="glass-card rounded-[20px] p-5.5">
+            <span class="font-mono text-[11px] text-river">0{i + 1}</span>
+            <h3 class="mt-2 text-base font-semibold text-ink">{title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{body}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+      <a
+        href={`${repo}/blob/main/deploy/helm/kabiro/README.md`}
+        target="_blank"
+        rel="noreferrer"
+        class="glass-pill inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium text-ink"
+      >
+        {c.installCta}&nbsp;↗
+      </a>
+      <details class="max-w-xl text-sm text-ink-muted">
+        <summary class="cursor-pointer py-2 font-medium text-ink-soft">{c.whyTitle}</summary>
+        <p class="mt-1.5 leading-relaxed">{c.whyBody}</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 06. PAINTERLY CANALETTO FINALE (Crisp, bright, Vesence signature ending!) -->
+<section
+  class="relative flex min-h-[460px] flex-col items-center justify-center overflow-hidden border-t border-ink/[0.08] bg-cover bg-[center_52%] px-4 py-16 text-center dark:border-white/[0.08] sm:min-h-[540px] sm:px-6"
+  style="background-image: url('/art/grand-canal-venice.jpg');"
+>
+  <div class="pointer-events-none absolute inset-0 bg-black/10 dark:bg-[#0b1011]/45"></div>
+  <div class="factory-glass-strong relative z-10 mx-auto max-w-[680px] rounded-[28px] px-6 py-10 sm:px-12 sm:py-12">
+    <h2 class="m-0 font-serif text-[clamp(2.2rem,5vw,3.8rem)] font-normal leading-[1.05] tracking-[-0.03em] text-ink">
+      {c.finaleTitle}
+    </h2>
+    <p class="mx-auto mt-3.5 max-w-[520px] text-base leading-relaxed text-ink-soft">{c.finaleSub}</p>
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <a
+        href={repo}
+        target="_blank"
+        rel="noreferrer"
+        class="glass-primary inline-flex min-h-11 items-center rounded-full px-6 text-sm font-semibold"
+      >
+        {c.github}&nbsp;↗
+      </a>
+      <a
+        href={`${repo}/blob/main/deploy/helm/kabiro/README.md`}
+        target="_blank"
+        rel="noreferrer"
+        class="glass-pill inline-flex min-h-11 items-center rounded-full px-6 text-sm font-medium text-ink"
+      >
+        {c.installCta}&nbsp;↗
+      </a>
+    </div>
+  </div>
+  <p class="factory-glass relative z-10 mt-6 rounded-full px-3.5 py-1 font-mono text-[11px] text-ink-soft">
+    {c.finaleCredit}
+  </p>
+</section>
+
+<script type="application/json" id="story-copy" set:html={JSON.stringify({ captions: c.captions, outcomes: c.outcomes })} />
 <script>
-  const root = document.querySelector<HTMLElement>('[data-story]');
-  const copy = JSON.parse(document.getElementById('story-copy')?.textContent || '{}');
+  const root = document.querySelector<HTMLElement>("[data-story]");
+  const copy = JSON.parse(document.getElementById("story-copy")?.textContent || "{}");
+
   if (root) {
-    const panels = [...root.querySelectorAll<HTMLElement>('[data-story-panel]')];
-    const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-story-step]')];
-    const play = root.querySelector<HTMLButtonElement>('[data-story-play]')!;
-    const approve = root.querySelector<HTMLButtonElement>('[data-approve]')!;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let stage = 0, chapter = 0, elapsed = 0, playing = false, visible = false, last = 0;
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-story-panel]")];
+    const steps = [...root.querySelectorAll<HTMLButtonElement>("[data-story-step]")];
+    const playBtn = root.querySelector<HTMLButtonElement>("[data-story-play]");
+    const approveBtn = root.querySelector<HTMLButtonElement>("[data-approve]");
+    const approvedEl = root.querySelector<HTMLElement>("[data-approved]");
+    const docHead = root.querySelector<HTMLElement>("[data-doc-head]");
+    const winTitle = root.querySelector<HTMLElement>("[data-window-title]");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let stage = 0;
+    let elapsed = 0;
+    let playing = false;
+    let visible = true;
+    let last = 0;
+
     function setChapter(n: number) {
-      chapter = n;
-      root!.querySelector('[data-chapter-result]')!.textContent = copy.outcomes[n];
-      root!.querySelector('[data-chapter-number]')!.textContent = `0${n+1} / 03`;
-      root!.querySelectorAll('[data-chapter]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+      const res = root!.querySelector("[data-chapter-result]");
+      const num = root!.querySelector("[data-chapter-num]");
+      if (res) res.textContent = copy.outcomes[n] ?? "";
+      if (num) num.textContent = `0${n + 1} / 03`;
+      root!.querySelectorAll<HTMLButtonElement>("[data-chapter]").forEach((b, i) => {
+        b.setAttribute("aria-pressed", String(i === n));
+      });
     }
-    function pause() { playing = false; play.textContent = `▶ ${stage===3 ? root!.dataset.replay : root!.dataset.play}`; root!.classList.remove('story-playing'); }
+
+    function pause() {
+      playing = false;
+      if (playBtn) playBtn.textContent = `▶ ${root!.dataset.play}`;
+    }
+
     function show(n: number) {
-      stage = Math.max(0, Math.min(3,n)); elapsed = 0;
-      panels.forEach((p,i)=>{p.hidden=i!==stage;});
-      root!.dataset.stage=String(stage);
-      root!.querySelector('[data-window-title]')!.textContent=stage===1?'‹/› IDE   ·   My Workspace (main)':'▤ TCK-24F1C';
-      root!.querySelectorAll('[data-native-plan],[data-native-build],[data-native-review]').forEach((el,i)=>el.classList.toggle('text-river-deep',i===(stage===0?0:stage===1?1:2)));
-      steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===stage)));
-      root!.querySelector<HTMLButtonElement>('[data-story-prev]')!.disabled=stage===0;
-      root!.querySelector<HTMLButtonElement>('[data-story-next]')!.disabled=stage===3;
-      root!.querySelector('[data-story-caption]')!.textContent = copy.captions[stage];
-      root!.querySelectorAll<HTMLElement>('[data-build-line]').forEach(l=>l.classList.remove('is-complete'));
-      root!.querySelector('[data-build-status]')!.textContent = root!.dataset.building!;
+      stage = Math.max(0, Math.min(2, n));
+      elapsed = 0;
+      panels.forEach((p, i) => { p.hidden = i !== stage; });
+      steps.forEach((b, i) => b.setAttribute("aria-pressed", String(i === stage)));
+      if (docHead) docHead.hidden = stage === 1;
+      if (winTitle) winTitle.textContent = stage === 1 ? "‹/› IDE · My Workspace (main)" : "TCK-24F1C";
+
+      root!.querySelectorAll<HTMLElement>("[data-step-crumb]").forEach((el, i) => {
+        el.classList.toggle("text-river-deep", i === stage);
+        el.classList.toggle("font-semibold", i === stage);
+      });
+      const cap = root!.querySelector("[data-story-caption]");
+      if (cap) cap.textContent = copy.captions[stage] ?? "";
+
+      root!.querySelectorAll<HTMLElement>("[data-build-line]").forEach((l) => l.classList.remove("is-complete"));
+      const bs = root!.querySelector("[data-build-status]");
+      if (bs) bs.textContent = root!.dataset.building ?? "";
       setChapter(0);
-      if (!reduced.matches) panels[stage].animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});
-      if(stage===3) pause(); // Never simulate a human delivery approval automatically.
+
+      if (stage === 2) pause();
     }
-    function start() { if(stage===3) show(0); playing = true; play.textContent = `Ⅱ ${root!.dataset.pause}`; }
-    steps.forEach((b,i)=>b.addEventListener('click',()=>{pause();show(i);}));
-    root.querySelector('[data-start-build]')?.addEventListener('click',()=>{show(1);start();});
-    play.addEventListener('click',()=>playing?pause():start());
-    root.querySelector('[data-story-next]')?.addEventListener('click',()=>{pause();show(stage+1);});
-    root.querySelector('[data-story-prev]')?.addEventListener('click',()=>{pause();show(stage-1);});
-    root.querySelector('[data-story-reset]')?.addEventListener('click',()=>{pause();show(0);approve.hidden=false;root.querySelector<HTMLElement>('[data-approved]')!.hidden=true;});
-    root.querySelectorAll<HTMLButtonElement>('[data-chapter]').forEach((b,i)=>b.addEventListener('click',()=>{pause();setChapter(i);}));
-    approve.addEventListener('click',()=>{approve.hidden=true;const result=root.querySelector<HTMLElement>('[data-approved]')!;result.hidden=false;result.focus({preventScroll:true});});
-    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;root.classList.toggle('is-visible',visible);},{threshold:0.15}).observe(root);
+
+    function start() {
+      if (stage === 2) show(0);
+      playing = true;
+      if (playBtn) playBtn.textContent = `Ⅱ ${root!.dataset.pause}`;
+    }
+
+    steps.forEach((b, i) => b.addEventListener("click", () => { pause(); show(i); }));
+    root.querySelector("[data-start-build]")?.addEventListener("click", () => { show(1); start(); });
+    playBtn?.addEventListener("click", () => (playing ? pause() : start()));
+    root.querySelector("[data-story-reset]")?.addEventListener("click", () => {
+      pause();
+      show(0);
+      if (approveBtn) approveBtn.hidden = false;
+      if (approvedEl) approvedEl.hidden = true;
+    });
+    root.querySelectorAll<HTMLButtonElement>("[data-chapter]").forEach((b, i) => {
+      b.addEventListener("click", () => { pause(); setChapter(i); });
+    });
+    approveBtn?.addEventListener("click", () => {
+      approveBtn.hidden = true;
+      if (approvedEl) approvedEl.hidden = false;
+    });
+
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.15 }).observe(root);
+
     function tick(now: number) {
-      const dt=last?Math.min(now-last,1000):0;last=now;
-      const active=playing&&visible&&!document.hidden;
-      root!.classList.toggle('story-playing',active);
-      if(active){
-        elapsed+=dt;
-        if(stage===1){root!.querySelectorAll<HTMLElement>('[data-build-line]').forEach((l,i)=>l.classList.toggle('is-complete',elapsed>(i+1)*900));if(elapsed>2800)root!.querySelector('[data-build-status]')!.textContent=root!.dataset.built!;}
-        if(stage===2){const n=Math.min(2,Math.floor(elapsed/1600));if(n!==chapter)setChapter(n);}
-        if(elapsed>(stage===2?5000:3800))show(stage+1);
+      const dt = last ? Math.min(now - last, 500) : 0;
+      last = now;
+      if (playing && visible && !document.hidden && !reduced.matches) {
+        elapsed += dt;
+        if (stage === 1) {
+          root!.querySelectorAll<HTMLElement>("[data-build-line]").forEach((l, i) => {
+            l.classList.toggle("is-complete", elapsed > (i + 1) * 750);
+          });
+          if (elapsed > 2400) {
+            const bs = root!.querySelector("[data-build-status]");
+            if (bs) bs.textContent = root!.dataset.built ?? "";
+          }
+        }
+        if (elapsed > 3400) show(stage + 1);
       }
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
-    reduced.addEventListener('change',()=>pause());
   }
+
+  // Bento 1: Lock spec revision
+  const lockBtn = document.querySelector<HTMLButtonElement>("[data-bento-lock]");
+  const lockedEl = document.querySelector<HTMLElement>("[data-bento-locked]");
+  lockBtn?.addEventListener("click", () => {
+    if (lockedEl) lockedEl.hidden = false;
+  });
+
+  // Bento 2: Suspend / Resume Workspace
+  const suspendBtn = document.querySelector<HTMLButtonElement>("[data-suspend-toggle]");
+  const ideCode = document.querySelector<HTMLElement>("[data-ide-code]");
+  const ideStatus = document.querySelector<HTMLElement>("[data-ide-status]");
+  const ideDot = document.querySelector<HTMLElement>("[data-ide-dot]");
+  let suspended = false;
+  suspendBtn?.addEventListener("click", () => {
+    suspended = !suspended;
+    ideCode?.classList.toggle("opacity-45", suspended);
+    ideCode?.classList.toggle("grayscale", suspended);
+    suspendBtn.textContent = suspended ? (suspendBtn.dataset.resume ?? "Resume") : (suspendBtn.dataset.suspend ?? "Suspend");
+    if (ideStatus) ideStatus.textContent = suspended ? (suspendBtn.dataset.paused ?? "") : (suspendBtn.dataset.running ?? "");
+    if (ideDot) {
+      ideDot.classList.toggle("bg-amber", suspended);
+      ideDot.classList.toggle("bg-success", !suspended);
+    }
+  });
+
+  // Bento 3: Approve delivery
+  const bentoApprove = document.querySelector<HTMLButtonElement>("[data-bento-approve]");
+  const bentoApproved = document.querySelector<HTMLElement>("[data-bento-approved]");
+  bentoApprove?.addEventListener("click", () => {
+    bentoApprove.hidden = true;
+    if (bentoApproved) bentoApproved.hidden = false;
+  });
 </script>
 
 <style>
-  section { scroll-margin-top: 90px; }
-  .story-scene { background: linear-gradient(120deg, rgb(245 243 237 / 10%),rgb(38 65 70 / 16%)),url('/art/seaport-at-sunrise.jpg') center 48% / cover; }
-  :global(.dark) .story-scene { background-image:linear-gradient(rgb(10 20 20 / 40%),rgb(10 20 20 / 55%)),url('/art/seaport-at-sunrise.jpg'); }
-  .story-document { max-width:740px; }
-  [data-stage="1"] .story-document-heading { display:none; }
-  [data-stage="1"] .story-panels { max-width:none;padding:0; }
-  .story-panels { min-height: 350px; }
-  .story-step[aria-pressed="true"], .qa-chapter[aria-pressed="true"] { background:var(--brand-river-deep);color:var(--surface-page);box-shadow:var(--glass-shadow-pill); }
-  .build-check { opacity:.2; }
-  .is-complete .build-check { opacity:1; }
-  .build-line { transition:background .3s; }
-  .is-complete { background:color-mix(in srgb,var(--brand-success) 12%,transparent); }
-  .demo-cursor { opacity:0; }
-  .story-playing .demo-cursor { animation:story-pointer 3.8s ease-in-out infinite; }
-  .loop-gate { max-width:110px; }
-  button, a, summary { touch-action:manipulation; }
-  button { cursor:pointer; }
-  button:disabled { opacity:.4;cursor:default;transform:none; }
-  button:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid var(--brand-river);outline-offset:4px; }
-  [hidden] { display:none !important; }
-  @keyframes story-pointer { 0% { opacity:0;transform:translate(100px,-60px); } 25%,90% { opacity:1; } 65% { transform:translate(0,0); } 84% { transform:translate(0,0) scale(.8); } 94%,100% { opacity:0;transform:translate(0,0); } }
-  @media(max-width:639px) { .story-panels { min-height:350px; } .loop-gate { max-width:90px; } }
-  @media(prefers-reduced-motion:reduce) { .story-playing .demo-cursor { animation:none; } .build-line { transition:none; } }
+  section { scroll-margin-top: 84px; }
+  .story-step[aria-pressed="true"],
+  .qa-chapter[aria-pressed="true"] {
+    background: var(--brand-river-deep);
+    color: var(--surface-page);
+  }
+  .build-check { opacity: 0.25; transition: opacity 220ms ease; }
+  .is-complete .build-check { opacity: 1; }
+  .is-complete { background: color-mix(in srgb, var(--brand-success) 12%, transparent); }
+  [hidden] { display: none !important; }
 </style>

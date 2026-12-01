@@ -59,20 +59,6 @@ const landing = canonicalPath === "/" || canonicalPath === "/de/";
     <Header lang={lang} content={content.nav} alternatePath={alternatePath} />
     <main id="main"><slot /></main>
     <Footer lang={lang} content={content.footer} />
-    <script>
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      if (!reduced.matches) {
-        const observer = new IntersectionObserver(entries=>{
-          for(const entry of entries) if(entry.isIntersecting) {
-            // Text stays readable before JavaScript and while scrolling quickly.
-            entry.target.animate([{transform:'translateY(12px)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.75,.2,1)'});
-            observer.unobserve(entry.target);
-          }
-        },{threshold:.2});
-        document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));
-        reduced.addEventListener('change',()=>{observer.disconnect();document.getAnimations().forEach(a=>a.finish());},{once:true});
-      }
-    </script>
   </body>
 </html>
 <style is:global>
