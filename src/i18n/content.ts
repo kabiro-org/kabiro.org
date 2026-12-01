@@ -61,10 +61,16 @@ export interface LandingContent {
     title: string;
     subtitle: string;
     loopLabel: string;
+    legendHuman: string;
+    legendAgent: string;
+    humanTag: string;
+    agentTag: string;
     prevLabel: string;
     nextLabel: string;
     steps: {
       name: string;
+      kind: "human" | "agent";
+      humanAction?: string;
       owner: string;
       summary: string;
       gate?: string;
@@ -280,56 +286,68 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     },
     lifecycleStrip: {
       eyebrow: "Software Factory Development Lifecycle",
-      title: "One continuous cycle — with human accountability at every critical gate.",
+      title: "One continuous cycle — with Human-in-the-Loop at every critical gate.",
       subtitle:
-        "AI agents accelerate every turn around the loop, while explicit sign-offs, isolated execution, and policy-bound delegation keep risk and audit teams in control.",
-      loopLabel: "Continuous loop · Learn feeds the next Idea",
+        "Agents execute autonomously inside hardened sandboxes, while humans define business boundaries, ratify requirements, verify changes, and approve every release.",
+      loopLabel: "Continuous loop · Monitor feeds insights back into Triage",
+      legendHuman: "Human-in-the-Loop Gate",
+      legendAgent: "Autonomous Agent inside Boundaries",
+      humanTag: "Human-in-the-Loop",
+      agentTag: "Isolated Agent",
       prevLabel: "Previous stage",
       nextLabel: "Next stage",
       steps: [
         {
-          name: "Idea",
+          name: "Triage",
+          kind: "human",
+          humanAction: "Define business goal & boundaries",
           owner: "Business & Product",
-          summary: "Capture initiatives, compliance mandates, and customer pain points in shared Epics and Tickets — without triggering unintended AI work.",
+          summary:
+            "Humans set priorities, compliance scope, and explicit out-of-scope boundaries in shared Epics and Tickets — without triggering unintended AI calls.",
+          gate: "Human · Goal & Scope",
         },
         {
-          name: "Interview",
+          name: "Spec",
+          kind: "human",
+          humanAction: "Review & ratify requirements",
           owner: "Human × AI",
-          summary: "Optional structured AI interviews surface missing edge cases, regulatory boundaries, and dependencies grounded in your verified Wiki.",
+          summary:
+            "Optional AI interviews surface edge cases grounded in your verified Wiki. Humans review and ratify the exact specification revision before build starts.",
+          gate: "Human · Spec Sign-Off",
         },
         {
-          name: "Requirements",
-          owner: "Human Sign-Off",
-          summary: "Ratify versioned acceptance criteria and explicit out-of-scope rules. Confirming Implement locks the exact specification revision.",
-          gate: "Spec Sign-Off",
+          name: "Implement",
+          kind: "agent",
+          owner: "gVisor Sandbox",
+          summary:
+            "Autonomous coding agents and developers implement inside isolated, non-root Kubernetes Workspaces with browser IDE, live previews, and MEMORY Suspend.",
+          gate: "Isolated Sandbox",
         },
         {
-          name: "Design",
-          owner: "Engineering × AI",
-          summary: "Draft a concise technical design tied to your real repository structure and manager-pinned compliance Skills before modifying code.",
+          name: "Verify",
+          kind: "human",
+          humanAction: "Inspect change & QA evidence",
+          owner: "Human × Independent QA",
+          summary:
+            "Automated suites and chaptered App QA recordings bind cryptographically to the exact commit SHA so humans inspect real evidence, never stale logs.",
+          gate: "Human · Change Review",
         },
         {
-          name: "Build",
-          owner: "Isolated Workspace",
-          summary: "Coding agents and developers pair inside hardened, non-root Kubernetes Workspaces with browser IDE, live previews, and MEMORY Suspend.",
-          gate: "gVisor Sandbox",
-        },
-        {
-          name: "Review",
-          owner: "Independent QA",
-          summary: "Automated checks and chaptered browser QA recordings bind cryptographically to the exact commit SHA — never stale test results.",
-          gate: "Exact-Commit QA",
-        },
-        {
-          name: "Deliver",
+          name: "Ship",
+          kind: "human",
+          humanAction: "Approve release or delegation",
           owner: "Human / Policy Gate",
-          summary: "Humans approve every Staging promotion by default, or Project Managers enable explicit delegation for eligible low-risk scopes.",
-          gate: "Approval / Delegation",
+          summary:
+            "Humans approve every promotion to Staging by default, or Project Managers grant explicit policy-bound delegation for eligible low-risk scopes.",
+          gate: "Human · Release Approval",
         },
         {
-          name: "Learn",
-          owner: "Factory Memory",
-          summary: "Delivered changes update the citation-checked Wiki and propose reusable compliance Skills — closing the loop into the next cycle.",
+          name: "Monitor",
+          kind: "agent",
+          owner: "Observability & Learning",
+          summary:
+            "Delivered changes update the citation-checked Project Wiki, propose reusable compliance Skills, and feed operational signals back into Triage.",
+          gate: "Wiki & Skill Loop",
         },
       ],
     },
@@ -589,8 +607,8 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           links: [
             { label: "Kabiro Factory", href: "#overview" },
             { label: "Development Lifecycle", href: "#lifecycle" },
-            { label: "Platform Modules", href: "#capabilities" },
             { label: "Enterprise Governance", href: "#governance" },
+            { label: "Sovereign Self-Hosting", href: "#architecture" },
           ],
         },
         {
@@ -703,57 +721,69 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       ],
     },
     lifecycleStrip: {
-      eyebrow: "Software Factory Development Lifecycle",
-      title: "Ein geschlossener Zyklus — mit menschlicher Verantwortung an jedem Gate.",
+      eyebrow: "Der KI-gestützte SDLC",
+      title: "Ein geschlossener Zyklus — mit Human-in-the-Loop an jedem Gate.",
       subtitle:
-        "KI-Agenten beschleunigen jede Runde im Entwicklungszyklus, während Freigaben, isolierte Laufzeiten und regelbasierte Delegation Risiko- und Prüfanforderungen sichern.",
-      loopLabel: "Geschlossener Zyklus · Learn speist die nächste Idea",
+        "Agenten arbeiten autonom in isolierten Sandboxes, während Menschen Geschäftsziele und Grenzen festlegen, Anforderungen prüfen, Änderungen abnehmen und Releases freigeben.",
+      loopLabel: "Geschlossener Zyklus · Monitor speist Erkenntnisse zurück in Triage",
+      legendHuman: "Human-in-the-Loop Gate",
+      legendAgent: "Autonomer Agent in Grenzen",
+      humanTag: "Human-in-the-Loop",
+      agentTag: "Isolierter Agent",
       prevLabel: "Vorherige Phase",
       nextLabel: "Nächste Phase",
       steps: [
         {
-          name: "Idea",
+          name: "Triage",
+          kind: "human",
+          humanAction: "Geschäftsziel & Grenzen festlegen",
           owner: "Fachbereich & Produkt",
-          summary: "Erfassen Sie Vorhaben, regulatorische Anforderungen und Ideen in gemeinsamen Epics und Tickets — ohne ungewollte KI-Aufrufe auszulösen.",
+          summary:
+            "Menschen legen Prioritäten, Compliance-Rahmen und klare Out-of-Scope-Grenzen in gemeinsamen Epics und Tickets fest — ohne ungewollte KI-Aufrufe.",
+          gate: "Mensch · Ziel & Grenzen",
         },
         {
-          name: "Interview",
+          name: "Spec",
+          kind: "human",
+          humanAction: "Anforderungen prüfen",
           owner: "Mensch × KI",
-          summary: "Optionale strukturierte KI-Interviews decken Randfälle, Compliance-Grenzen und Abhängigkeiten auf Basis Ihres verifizierten Wikis auf.",
+          summary:
+            "Optionale KI-Interviews klären Randfälle auf Basis Ihres verifizierten Wikis. Menschen prüfen und fixieren exakt die freigegebene Spezifikation vor dem Bau.",
+          gate: "Mensch · Spec-Freigabe",
         },
         {
-          name: "Requirements",
-          owner: "Menschliche Freigabe",
-          summary: "Bestätigen Sie versionierte Akzeptanzkriterien und Out-of-Scope-Grenzen. Implement fixiert exakt diese freigegebene Revision.",
-          gate: "Spec-Freigabe",
+          name: "Implement",
+          kind: "agent",
+          owner: "gVisor-Sandbox",
+          summary:
+            "Autonome Coding-Agenten und Entwickler implementieren in gehärteten Non-Root-Kubernetes-Workspaces mit Browser-IDE, Live-Previews und MEMORY Suspend.",
+          gate: "Isolierte Sandbox",
         },
         {
-          name: "Design",
-          owner: "Engineering × KI",
-          summary: "Erstellen Sie ein kompaktes technisches Design auf Basis der echten Codebase und vom Management gepinnter Compliance-Skills.",
+          name: "Verify",
+          kind: "human",
+          humanAction: "Änderung prüfen",
+          owner: "Mensch × Unabhängige QA",
+          summary:
+            "Automatisierte Checks und kapitelbasierte App-QA-Aufnahmen binden kryptografisch an exakt den Commit-SHA — Menschen prüfen echte Nachweise statt veralteter Logs.",
+          gate: "Mensch · Änderungsprüfung",
         },
         {
-          name: "Build",
-          owner: "Isolierter Workspace",
-          summary: "Entwickler und Coding-Agenten arbeiten in gehärteten Non-Root-Kubernetes-Workspaces mit Browser-IDE, Live-Previews und MEMORY Suspend.",
-          gate: "gVisor-Sandbox",
-        },
-        {
-          name: "Review",
-          owner: "Unabhängige QA",
-          summary: "Automatisierte Checks und kapitelbasierte Browser-QA-Aufnahmen binden kryptografisch an exakt den Commit-SHA — keine veralteten Nachweise.",
-          gate: "Commit-genaue QA",
-        },
-        {
-          name: "Deliver",
+          name: "Ship",
+          kind: "human",
+          humanAction: "Ergebnis freigeben",
           owner: "Mensch / Policy-Gate",
-          summary: "Standardmäßig geben Menschen jede Staging-Übergabe frei; optional definieren Project Managers klare Delegationsregeln für Low-Risk-Scopes.",
-          gate: "Freigabe / Delegation",
+          summary:
+            "Standardmäßig geben Menschen jede Staging-Übergabe frei; optional erlauben Project Managers explizite, regelbasierte Delegation für Low-Risk-Änderungen.",
+          gate: "Mensch · Release-Freigabe",
         },
         {
-          name: "Learn",
-          owner: "Factory-Wissen",
-          summary: "Ausgelieferte Änderungen aktualisieren das zitatgeprüfte Wiki und schlagen wiederverwendbare Skills vor — direkt zurück in die nächste Runde.",
+          name: "Monitor",
+          kind: "agent",
+          owner: "Observability & Lernen",
+          summary:
+            "Ausgelieferte Änderungen aktualisieren das zitatgeprüfte Projekt-Wiki, schlagen wiederverwendbare Skills vor und liefern Signale zurück in Triage.",
+          gate: "Wiki- & Skill-Loop",
         },
       ],
     },
@@ -1013,8 +1043,8 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           links: [
             { label: "Kabiro Factory", href: "#overview" },
             { label: "Development Lifecycle", href: "#lifecycle" },
-            { label: "Plattform-Module", href: "#capabilities" },
             { label: "Enterprise-Governance", href: "#governance" },
+            { label: "Self-Hosting & Helm", href: "#architecture" },
           ],
         },
         {
