@@ -14,7 +14,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.2.3",
     "@astrojs/sitemap": "^3.7.3",
     "astro": "^7.2.4",
     "gsap": "^3.15.0",
