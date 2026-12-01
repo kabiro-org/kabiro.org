@@ -19,7 +19,7 @@ helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
 ---
 
 <!-- 05. ENTERPRISE ARCHITECTURE & GOVERNANCE -->
-<section id="governance" class="border-t border-ink/[0.08] bg-paper-elevated py-14 dark:border-white/[0.08] sm:py-24">
+<section id="governance" class="border-t border-ink/[0.06] py-14 dark:border-white/[0.07] sm:py-24">
   <div class="mx-auto max-w-[1160px] px-4 sm:px-6">
     <div data-reveal class="max-w-[740px]">
       <p class="mb-2 font-mono text-[11px] uppercase tracking-[0.09em] text-river sm:mb-2.5 sm:text-xs">{governance.eyebrow}</p>
@@ -32,12 +32,12 @@ helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
     <h3 data-reveal class="mt-8 mb-4 text-base font-semibold tracking-tight text-ink sm:mt-11 sm:mb-5">
       {governance.rolesTitle}
     </h3>
-    <div data-stagger-group class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+    <div data-stagger-group class="grid gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
       {
         governance.roles.map((r) => (
           <article
             data-stagger-item
-            class="flex flex-col justify-between gap-3.5 rounded-2xl border border-ink/[0.08] bg-paper p-4.5 transition-all hover:-translate-y-0.5 hover:border-river/35 dark:border-white/[0.09] dark:bg-[#171d1e] sm:gap-4 sm:p-5.5"
+            class="glass-card flex flex-col justify-between gap-3.5 rounded-[22px] p-5 hover:-translate-y-0.5 sm:gap-4 sm:p-5.5"
           >
             <div>
               <h4 class="m-0 text-base font-semibold text-ink">{r.role}</h4>
@@ -62,7 +62,7 @@ helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
         governance.topologyLayers.map((layer) => (
           <div
             data-stagger-item
-            class="grid items-center gap-3 rounded-2xl border border-ink/[0.08] bg-paper px-5 py-4 transition-all hover:translate-x-1 hover:border-river/35 dark:border-white/[0.09] dark:bg-[#171d1e] lg:grid-cols-[96px_1.15fr_1fr] lg:gap-5"
+            class="glass-card grid items-center gap-3 rounded-[20px] px-5 py-4 hover:translate-x-0.5 lg:grid-cols-[96px_1.15fr_1fr] lg:gap-5"
           >
             <span class="justify-self-start rounded-lg bg-river/12 px-2.5 py-1 text-center font-mono text-xs font-medium text-river-deep lg:w-full">
               {layer.step}
@@ -110,7 +110,7 @@ helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
     <div data-stagger-group class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
         architecture.pillars.map((pillar) => (
-          <article data-stagger-item class="rounded-2xl border border-ink/[0.08] bg-paper-elevated p-5.5 dark:border-white/[0.09]">
+          <article data-stagger-item class="glass-card rounded-[22px] p-5.5">
             <p class="mb-2 font-mono text-[11px] text-river">{pillar.eyebrow}</p>
             <h3 class="m-0 text-base font-semibold text-ink">{pillar.title}</h3>
             <p class="mt-2 text-sm leading-relaxed text-ink-muted">{pillar.body}</p>
@@ -121,7 +121,7 @@ helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
 
     <div
       data-reveal
-      class="mt-6 rounded-[20px] border border-ink/[0.08] bg-paper-elevated px-7 py-6 dark:border-white/[0.09] sm:px-9"
+      class="glass-card mt-6 rounded-[24px] px-6 py-6 sm:px-9"
     >
       <p class="mb-1.5 font-mono text-xs uppercase tracking-[0.08em] text-river">
         {architecture.origin.eyebrow}
@@ -135,8 +135,7 @@ helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
     <div
       id="enterprise"
       data-reveal
-      class="mt-8 flex flex-wrap items-center justify-between gap-6 rounded-[20px] border border-river/25 p-7 sm:p-9"
-      style="background: linear-gradient(135deg, rgba(63,94,99,0.10), rgba(165,140,89,0.10));"
+      class="glass-card mt-6 flex flex-wrap items-center justify-between gap-6 rounded-[24px] p-6 sm:p-9"
     >
       <div class="max-w-[650px]">
         <p class="mb-2 font-mono text-xs uppercase tracking-[0.08em] text-river">{architecture.aeaBridge.eyebrow}</p>
@@ -144,7 +143,7 @@ helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
         <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{architecture.aeaBridge.body}</p>
       </div>
       <a
-        class="inline-flex h-[46px] items-center justify-center rounded-full bg-ink px-6 text-sm font-medium text-paper transition-all hover:-translate-y-0.5 hover:bg-river-deep dark:hover:text-[#0c1010]"
+        class="glass-primary inline-flex h-[46px] items-center justify-center rounded-full px-6 text-sm font-semibold"
         href={architecture.aeaBridge.href}
         target="_blank"
         rel="noreferrer"
@@ -174,7 +173,7 @@ helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
     </p>
     <div class="mt-6 flex flex-col items-center justify-center gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
       <a
-        class="inline-flex h-[46px] w-full max-w-[260px] items-center justify-center rounded-full bg-ink px-6 text-sm font-medium text-paper shadow-[0_8px_22px_rgba(17,19,17,0.18)] transition-all hover:-translate-y-0.5 hover:bg-river-deep dark:hover:text-[#0c1010] sm:w-auto sm:max-w-none"
+        class="glass-primary inline-flex h-[46px] w-full max-w-[260px] items-center justify-center rounded-full px-6 text-sm font-semibold sm:w-auto sm:max-w-none"
         href="https://github.com/kabiro-org/kabiro"
         target="_blank"
         rel="noreferrer"
@@ -182,7 +181,7 @@ helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
         {finale.primaryCta}
       </a>
       <a
-        class="inline-flex h-[46px] w-full max-w-[260px] items-center justify-center rounded-full border border-ink/10 bg-paper/85 px-6 text-sm font-medium text-ink backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-paper dark:border-white/16 sm:w-auto sm:max-w-none"
+        class="glass-pill inline-flex h-[46px] w-full max-w-[260px] items-center justify-center rounded-full px-6 text-sm font-medium text-ink sm:w-auto sm:max-w-none"
         href={architecture.aeaBridge.href}
         target="_blank"
         rel="noreferrer"
@@ -192,7 +191,7 @@ helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
     </div>
   </div>
 
-  <p class="relative z-10 mt-12 rounded-full bg-paper/82 px-3.5 py-1 font-mono text-[11px] text-ink-soft backdrop-blur-md">
+  <p class="glass-pill relative z-10 mt-12 rounded-full px-4 py-1.5 font-mono text-[11px] text-ink-soft">
     {finale.artCredit}
   </p>
 </section>

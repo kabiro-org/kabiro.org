@@ -19,16 +19,26 @@ const navItems = [
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-ink/[0.08] bg-paper/86 backdrop-blur-xl dark:border-white/[0.08]">
-  <div class="mx-auto flex h-15 max-w-[1160px] items-center justify-between gap-4 px-4 sm:h-16 sm:px-6">
-    <a class="inline-flex shrink-0 items-center gap-2" href={homeHref} aria-label="Kabiro Home">
-      <img src="/favicon.svg" alt="" width="26" height="26" class="rounded-[7px]" />
+<!-- Floating Kabiro Liquid Glass Top Dock (matches apps/kabiro Top Dock!) -->
+<header class="sticky top-0 z-50 px-3 pt-2.5 sm:px-6 sm:pt-3">
+  <div class="glass-bar mx-auto flex h-13 max-w-[1160px] items-center justify-between gap-4 rounded-full px-3.5 sm:h-14 sm:px-4.5">
+    <a class="inline-flex shrink-0 items-center gap-2 pl-0.5" href={homeHref} aria-label="Kabiro Home">
+      <img src="/favicon.svg" alt="" width="26" height="26" class="rounded-[7px] shadow-xs" />
       <span class="font-brand text-2xl italic leading-none text-ink">Kabiro</span>
     </a>
 
     <!-- Desktop Nav -->
-    <nav class="hidden items-center gap-7 text-[0.9rem] text-ink-soft md:flex" aria-label="Primary">
-      {navItems.map((item) => <a class="transition-colors hover:text-river-deep" href={item.href}>{item.label}</a>)}
+    <nav class="hidden items-center gap-1 text-[0.88rem] font-medium text-ink-soft md:flex" aria-label="Primary">
+      {
+        navItems.map((item) => (
+          <a
+            class="rounded-full px-3.5 py-1.5 transition-colors hover:bg-river/10 hover:text-river-deep"
+            href={item.href}
+          >
+            {item.label}
+          </a>
+        ))
+      }
     </nav>
 
     <!-- Desktop Controls -->
@@ -38,7 +48,7 @@ const navItems = [
         data-theme-toggle
         aria-label={themeLabel}
         title={themeLabel}
-        class="inline-grid h-8 w-8 place-items-center rounded-full border border-ink/10 bg-paper-elevated text-ink-muted transition-colors hover:border-ink/25 hover:text-ink dark:border-white/12 dark:hover:border-white/25"
+        class="glass-pill touch-manipulation cursor-pointer inline-grid h-8.5 w-8.5 place-items-center rounded-full text-ink-muted hover:text-ink"
       >
         <svg class="h-3.5 w-3.5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
@@ -50,14 +60,14 @@ const navItems = [
       </button>
 
       <a
-        class="inline-flex h-8 items-center justify-center rounded-full border border-ink/10 bg-paper-elevated px-2.5 font-mono text-xs font-medium text-ink-muted transition-colors hover:border-ink/25 hover:text-ink dark:border-white/12 dark:hover:border-white/25"
+        class="glass-pill inline-flex h-8.5 items-center justify-center rounded-full px-3 font-mono text-xs font-medium text-ink-muted hover:text-ink"
         href={alternatePath}
         hreflang={lang === "en" ? "de" : "en"}
       >
         {content.switchLabel}
       </a>
       <a
-        class="inline-flex h-8.5 items-center rounded-full px-3.5 text-sm font-medium text-ink transition-colors hover:bg-paper-soft"
+        class="glass-primary inline-flex h-8.5 items-center rounded-full px-4 text-xs font-semibold"
         href="https://github.com/kabiro-org/kabiro"
         target="_blank"
         rel="noreferrer"
@@ -66,14 +76,14 @@ const navItems = [
       </a>
     </div>
 
-    <!-- Vesence-calm Mobile Controls (Theme + Hamburger only) -->
-    <div class="flex shrink-0 items-center gap-2 md:hidden">
+    <!-- Vesence-calm Mobile Controls (Liquid Glass Theme + Hamburger) -->
+    <div class="flex shrink-0 items-center gap-1.5 md:hidden">
       <button
         type="button"
         data-theme-toggle
         aria-label={themeLabel}
         title={themeLabel}
-        class="inline-grid h-9 w-9 place-items-center rounded-full border border-ink/10 bg-paper-elevated text-ink-muted dark:border-white/12"
+        class="glass-pill touch-manipulation cursor-pointer inline-grid h-9 w-9 place-items-center rounded-full text-ink-muted"
       >
         <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
@@ -90,24 +100,24 @@ const navItems = [
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
         aria-label={menuOpenLabel}
-        class="inline-grid h-9 w-9 place-items-center rounded-full text-ink transition-colors hover:bg-paper-soft"
+        class="glass-pill touch-manipulation cursor-pointer inline-grid h-9 w-9 place-items-center rounded-full text-ink"
       >
-        <svg data-icon-open class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <svg data-icon-open class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
-        <svg data-icon-close class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <svg data-icon-close class="hidden h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
           <path d="M6 6l12 12M18 6l-12 12" />
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- Clean Mobile Slide-Down Navigation Drawer -->
+  <!-- Floating Liquid Glass Mobile Drawer -->
   <div
     id="mobile-nav-drawer"
     data-mobile-drawer
     hidden
-    class="border-t border-ink/[0.08] bg-paper/96 px-4 pt-3 pb-5 backdrop-blur-2xl dark:border-white/[0.08] md:hidden"
+    class="glass-card mx-auto mt-2 max-w-[1160px] rounded-[24px] px-4 pt-3 pb-4.5 md:hidden"
   >
     <nav class="grid gap-1" aria-label="Mobile Primary">
       {
@@ -115,18 +125,18 @@ const navItems = [
           <a
             data-mobile-nav-link
             href={item.href}
-            class="rounded-xl px-3 py-2.5 text-[0.98rem] font-medium text-ink transition-colors hover:bg-paper-soft"
+            class="rounded-2xl px-3.5 py-2.5 text-[0.98rem] font-medium text-ink transition-colors hover:bg-river/10"
           >
             {item.label}
           </a>
         ))
       }
     </nav>
-    <div class="mt-4 flex items-center gap-2.5 border-t border-ink/[0.08] pt-4 dark:border-white/[0.08]">
+    <div class="mt-3.5 flex items-center gap-2.5 border-t border-ink/[0.08] pt-3.5 dark:border-white/[0.08]">
       <a
         href={alternatePath}
         hreflang={lang === "en" ? "de" : "en"}
-        class="inline-flex h-10 items-center justify-center rounded-full border border-ink/12 bg-paper-elevated px-4 font-mono text-xs font-medium text-ink dark:border-white/15"
+        class="glass-pill inline-flex h-10 items-center justify-center rounded-full px-4 font-mono text-xs font-medium text-ink"
       >
         {lang === "en" ? "Deutsch (DE)" : "English (EN)"}
       </a>
@@ -134,7 +144,7 @@ const navItems = [
         href="https://github.com/kabiro-org/kabiro"
         target="_blank"
         rel="noreferrer"
-        class="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-paper"
+        class="glass-primary inline-flex h-10 flex-1 items-center justify-center rounded-full px-4 text-sm font-semibold"
       >
         {content.github}&nbsp;↗
       </a>

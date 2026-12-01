@@ -10,8 +10,8 @@ const { lang, content } = Astro.props;
 const homeHref = lang === "de" ? "/de/" : "/";
 ---
 
-<footer class="border-t border-ink/[0.08] bg-paper py-16 dark:border-white/[0.08]">
-  <div class="mx-auto grid max-w-[1160px] gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_2.2fr]">
+<footer class="border-t border-ink/[0.06] px-4 py-14 dark:border-white/[0.07] sm:px-6 sm:py-16">
+  <div class="glass-card mx-auto grid max-w-[1160px] gap-10 rounded-[28px] px-6 py-10 sm:px-10 lg:grid-cols-[1.15fr_2.2fr]">
     <div>
       <a class="mb-4 inline-flex items-center gap-2" href={homeHref}>
         <img src="/favicon.svg" alt="" width="28" height="28" class="rounded-[7px]" />
@@ -20,7 +20,7 @@ const homeHref = lang === "de" ? "/de/" : "/";
       <p class="m-0 text-[0.95rem] font-medium text-ink">{content.tagline}</p>
       <p class="mt-1.5 mb-5 text-sm leading-relaxed text-ink-muted">{content.subtagline}</p>
       <a
-        class="inline-flex h-10 items-center rounded-full bg-ink px-5 text-sm font-medium text-paper transition-all hover:-translate-y-0.5 hover:bg-river-deep dark:hover:text-[#0c1010]"
+        class="glass-primary inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold"
         href="https://github.com/kabiro-org/kabiro"
         target="_blank"
         rel="noreferrer"
