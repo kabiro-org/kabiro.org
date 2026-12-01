@@ -20,12 +20,13 @@ const c = de
       proofBar: "Self-hosted auf Kubernetes · Apache-2.0 · Null Telemetrie",
       project: "Kundenservice",
       task: "Freigabe für hohe Rückerstattungen ergänzen",
-      stages: ["01 · Definieren", "02 · Bauen", "03 · Prüfen & Freigeben"],
-      shortStages: ["01 · Spec", "02 · Build", "03 · Review"],
+      stages: ["01 · Definieren", "02 · Bauen", "03 · Prüfen", "04 · Freigeben"],
+      shortStages: ["01 Spec", "02 Build", "03 QA", "04 Ship"],
       captions: [
-        "Fachbereich und Engineering einigen sich auf Ziel und Grenzen — erst Ihre Freigabe startet den Bau.",
-        "Ein Agent implementiert den freigegebenen Umfang im isolierten Workspace, während Entwickler live mitarbeiten können.",
-        "Tests und App-QA gehören exakt zu diesem Commit. Ihr Team entscheidet über die Übergabe.",
+        "Fachbereich legt Ziel und Grenzen fest — erst die menschliche Freigabe startet den Agenten.",
+        "Im isolierten Workspace schreibt der Agent Code und führt die Testsuite aus.",
+        "Unabhängige App-QA prüft genau diesen Commit (a7f21c9) an echten Fällen.",
+        "Der Agent stoppt am Gate — Ihr Team entscheidet über die Übergabe an Staging.",
       ],
       specTitle: "Spec",
       requirement: "Rückerstattungen über 500 € benötigen eine zweite Freigabe.",
@@ -35,9 +36,9 @@ const c = de
       ],
       outOfScope: "Bestehende Erstattungen unter 500 € bleiben unverändert.",
       queueBuild: "Zum Bauen freigeben",
-      building: "Agent implementiert die Freigaberegel",
-      built: "Implementierung abgeschlossen · bereit zur Prüfung",
-      buildLines: ["Freigaberegel ergänzen", "Bestehenden Ablauf erhalten", "Testsuite ausführen (14/14 bestanden)"],
+      building: "Agent implementiert im isolierten gVisor-Workspace…",
+      built: "14/14 Tests bestanden · bereit für App-QA",
+      buildLines: ["Freigaberegel in refunds.ts ergänzt", "Bestehenden Ablauf < 500 € erhalten", "Testsuite bestanden (14/14)"],
       ciPassed: "CI & Review bestanden · Commit a7f21c9",
       chapters: ["120 € · Standard", "750 € · 2. Freigabe", "Protokoll"],
       outcomes: [
@@ -45,10 +46,12 @@ const c = de
         "750 € · Zweite Freigabe durch Risiko-Prüfer erforderlich",
         "Entscheidung mit Zeitstempel und Commit a7f21c9 protokolliert",
       ],
+      waitingGate: "Agent pausiert am Delivery-Gate",
+      waitingSub: "Alle 14 Tests und 3/3 App-QA-Szenarien für Commit a7f21c9 bestanden.",
       approveBtn: "Delivery freigeben",
-      approvedMsg: "Freigegeben für Staging (Demo)",
-      resetBtn: "Zurücksetzen",
-      play: "Ablauf starten",
+      approvedMsg: "Für Staging freigegeben (Demo)",
+      resetBtn: "Neu starten",
+      play: "Weiter",
       pause: "Pause",
       artCredit: "Claude Lorrain, Seaport at Sunrise (1674) · Public Domain",
       manifesto: [
@@ -111,12 +114,13 @@ const c = de
       proofBar: "Self-hosted on Kubernetes · Apache-2.0 · Zero telemetry",
       project: "Customer service",
       task: "Add approval for high-value refunds",
-      stages: ["01 · Define", "02 · Build", "03 · Verify & Ship"],
-      shortStages: ["01 · Spec", "02 · Build", "03 · Review"],
+      stages: ["01 · Define", "02 · Build", "03 · Verify", "04 · Approve"],
+      shortStages: ["01 Spec", "02 Build", "03 QA", "04 Ship"],
       captions: [
-        "Business and engineering agree on scope and boundaries — approval starts the build.",
-        "An agent implements the approved requirement inside an isolated Workspace while developers can step in live.",
-        "Tests and App QA bind to the exact commit. Your team decides when to deliver.",
+        "Business defines goal and boundaries — human sign-off starts the agent.",
+        "Inside an isolated Workspace, the agent writes code and runs the test suite.",
+        "Independent App QA verifies the exact commit (a7f21c9) against real scenarios.",
+        "The agent pauses at the gate — your team decides when to promote to Staging.",
       ],
       specTitle: "Spec",
       requirement: "Refunds over €500 require a second approval.",
@@ -126,9 +130,9 @@ const c = de
       ],
       outOfScope: "Existing refunds under €500 remain unchanged.",
       queueBuild: "Queue build",
-      building: "Agent implements the approval rule",
-      built: "Implementation complete · ready for review",
-      buildLines: ["Add approval rule", "Preserve existing refund flow", "Run test suite (14/14 passed)"],
+      building: "Agent implementing inside isolated gVisor Workspace…",
+      built: "14/14 tests passed · ready for App QA",
+      buildLines: ["Added approval rule in refunds.ts", "Preserved existing flow < €500", "Test suite passed (14/14)"],
       ciPassed: "CI & review passed · Commit a7f21c9",
       chapters: ["€120 · Standard", "€750 · 2nd Approval", "Audit record"],
       outcomes: [
@@ -136,10 +140,12 @@ const c = de
         "€750 · Second approval required from risk reviewer",
         "Approval decision recorded with timestamp & commit a7f21c9",
       ],
+      waitingGate: "Agent paused at Delivery Gate",
+      waitingSub: "All 14 tests and 3/3 App QA scenarios verified for commit a7f21c9.",
       approveBtn: "Approve delivery",
       approvedMsg: "Approved for Staging (demo)",
-      resetBtn: "Reset",
-      play: "Play walkthrough",
+      resetBtn: "Replay",
+      play: "Play",
       pause: "Pause",
       artCredit: "Claude Lorrain, Seaport at Sunrise (1674) · Public Domain",
       manifesto: [
@@ -296,15 +302,25 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
               <h2 class="mt-2 text-lg font-semibold tracking-tight text-ink sm:text-2xl">{c.task}</h2>
             </div>
 
-            <!-- STAGE 0: Real Kabiro Spec Window -->
-            <div data-story-panel="0" class="min-h-[260px]">
-              <button
-                type="button"
-                data-start-build
-                class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-10 items-center rounded-full px-4.5 text-xs font-semibold"
-              >
-                {c.queueBuild}&nbsp;→
-              </button>
+            <!-- STAGE 0: Real Kabiro Spec Window with live PM cursor gliding to Queue build -->
+            <div data-story-panel="0" class="relative min-h-[268px]">
+              <div class="relative inline-block">
+                <button
+                  type="button"
+                  data-start-build
+                  class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-10 items-center rounded-full px-4.5 text-xs font-semibold"
+                >
+                  {c.queueBuild}&nbsp;→
+                </button>
+                <span data-hero-cursor class="hero-cursor pointer-events-none absolute -right-4 -bottom-5 hidden items-start gap-1 sm:inline-flex" aria-hidden="true">
+                  <svg class="h-5 w-5 drop-shadow-[0_3px_8px_rgba(0,0,0,0.28)]" viewBox="0 0 24 24" fill="none">
+                    <path d="M5.5 3.5L19 11.2L12.6 13.1L9.6 19.2L5.5 3.5Z" fill="#a87624" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
+                  </svg>
+                  <span class="mt-3 rounded-full bg-amber px-2 py-0.5 font-mono text-[9px] font-semibold text-white shadow">
+                    M. Weber · PM
+                  </span>
+                </span>
+              </div>
 
               <div class="mt-5 border-t border-ink/10 pt-5 dark:border-white/10">
                 <p class="m-0 font-brand text-2xl italic leading-none text-ink">{c.specTitle}</p>
@@ -313,7 +329,7 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
                   {
                     c.criteria.map((item) => (
                       <li class="flex items-center gap-2.5">
-                        <span class="h-3.5 w-3.5 shrink-0 rounded-xs border border-ink/30 dark:border-white/30"></span>
+                        <span class="grid h-4 w-4 shrink-0 place-items-center rounded-xs bg-success/16 text-[10px] font-bold text-success">✓</span>
                         <span>{item}</span>
                       </li>
                     ))
@@ -324,8 +340,8 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
             </div>
 
             <!-- STAGE 1: Real Kabiro Workspace IDE + Terminal -->
-            <div data-story-panel="1" hidden class="min-h-[260px]">
-              <div class="overflow-hidden rounded-xl border border-ink/10 bg-paper-elevated/90 dark:border-white/12">
+            <div data-story-panel="1" hidden class="min-h-[268px]">
+              <div class="overflow-hidden rounded-xl border border-ink/10 bg-paper-elevated/92 dark:border-white/12">
                 <div class="grid sm:grid-cols-[130px_1fr]">
                   <aside class="hidden border-r border-ink/10 bg-river/[0.04] p-3 font-mono text-[10.5px] leading-6 text-ink-muted dark:border-white/10 sm:block">
                     <div class="text-[9.5px] uppercase tracking-wider opacity-65">Explorer</div>
@@ -335,8 +351,9 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
                     <div class="pl-3">refunds.test.ts</div>
                   </aside>
                   <div>
-                    <div class="border-b border-ink/10 px-3.5 py-2 font-mono text-[11px] text-ink-soft dark:border-white/10">
-                      refunds.ts
+                    <div class="flex items-center justify-between border-b border-ink/10 px-3.5 py-2 font-mono text-[11px] text-ink-soft dark:border-white/10">
+                      <span>refunds.ts</span>
+                      <span class="rounded-full bg-river/12 px-2 py-0.5 text-[10px] text-river-deep">gVisor Sandbox</span>
                     </div>
                     <pre class="m-0 overflow-x-auto px-4 py-3.5 font-mono text-[11.5px] leading-6 text-ink-soft"><code><span class="text-ink-faint">12 </span>export function requiresSecondApproval(amountEur: number) &#123;
 <span class="text-ink-faint">13 </span><span class="rounded bg-success/16 px-1 text-success">+ return amountEur &gt; 500;</span>
@@ -366,17 +383,17 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
               </div>
             </div>
 
-            <!-- STAGE 2: Real Kabiro Review, App QA & Human Delivery Approval -->
-            <div data-story-panel="2" hidden class="min-h-[260px]">
+            <!-- STAGE 2: Independent Verification & App QA Recording -->
+            <div data-story-panel="2" hidden class="min-h-[268px]">
               <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/25 bg-success/10 px-3.5 py-2.5 text-xs">
                 <strong class="text-success">● {c.ciPassed}</strong>
                 <span class="font-mono text-[11px] text-ink-muted">App QA · <span data-chapter-num>01 / 03</span></span>
               </div>
 
-              <div class="mt-3.5 rounded-xl border border-ink/10 bg-paper-elevated/92 p-4 dark:border-white/12">
-                <p class="m-0 font-mono text-[10px] uppercase tracking-wider text-ink-muted">{c.project} · App QA</p>
-                <p data-chapter-result class="mt-2 text-[0.98rem] font-semibold text-ink">{c.outcomes[0]}</p>
-                <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="QA scenarios">
+              <div class="mt-3.5 rounded-xl border border-ink/10 bg-paper-elevated/92 p-4 sm:p-5 dark:border-white/12">
+                <p class="m-0 font-mono text-[10px] uppercase tracking-wider text-ink-muted">{c.project} · App QA Recording</p>
+                <p data-chapter-result class="mt-2.5 text-base font-semibold text-ink">{c.outcomes[0]}</p>
+                <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="QA scenarios">
                   {
                     c.chapters.map((ch, i) => (
                       <button
@@ -391,18 +408,33 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
                   }
                 </div>
               </div>
+            </div>
 
-              <div class="mt-4 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  data-approve
-                  class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-10 items-center rounded-full px-5 text-xs font-semibold"
-                >
-                  {c.approveBtn}
-                </button>
-                <span data-approved hidden role="status" class="rounded-full bg-success/15 px-3.5 py-1.5 text-xs font-semibold text-success">
-                  ✓ {c.approvedMsg}
-                </span>
+            <!-- STAGE 3: Explicit Human Delivery Approval Gate -->
+            <div data-story-panel="3" hidden class="min-h-[268px]">
+              <div class="rounded-2xl border border-amber/35 bg-amber/[0.08] p-5 sm:p-6">
+                <div class="flex items-center gap-2.5">
+                  <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-amber text-white">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M5 20a7 7 0 0 1 14 0" />
+                    </svg>
+                  </span>
+                  <strong class="text-base text-ink">{c.waitingGate}</strong>
+                </div>
+                <p class="mt-2.5 text-sm leading-relaxed text-ink-soft">{c.waitingSub}</p>
+                <div class="mt-5 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    data-approve
+                    class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-10 items-center rounded-full px-5 text-xs font-semibold"
+                  >
+                    {c.approveBtn}
+                  </button>
+                  <span data-approved hidden role="status" class="rounded-full bg-success/16 px-3.5 py-1.5 text-xs font-semibold text-success">
+                    ✓ {c.approvedMsg}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -454,18 +486,23 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
   </div>
 </section>
 
-<!-- 02. CONCISE EDITORIAL MANIFESTO (Crisp ink — zero ghosted fade!) -->
-<section class="py-16 sm:py-24">
-  <div class="mx-auto grid max-w-[860px] gap-2 px-4 sm:px-6">
+<!-- 02. WORD-BY-WORD SCROLL-LIT STATEMENT (Native JS — 0 KB dependency, crisp Vesence cadence!) -->
+<section class="py-18 sm:py-28">
+  <div data-statement-wrap class="mx-auto grid max-w-[860px] gap-2.5 px-4 sm:px-6">
     {
       c.manifesto.map((line, i) => (
         <p
           class:list={[
-            "m-0 font-serif text-[clamp(1.75rem,4.6vw,3.6rem)] font-normal leading-[1.1] tracking-[-0.028em]",
+            "m-0 font-serif text-[clamp(1.75rem,4.6vw,3.65rem)] font-normal leading-[1.1] tracking-[-0.028em]",
             i === 2 ? "text-river-deep" : "text-ink",
           ]}
         >
-          {line}
+          {line.split(" ").map((word, idx, arr) => (
+            <>
+              <span data-statement-word class="statement-word inline-block">{word}</span>
+              {idx < arr.length - 1 ? " " : ""}
+            </>
+          ))}
         </p>
       ))
     }
@@ -529,19 +566,24 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
           })
         }
 
-        <!-- 4 Cardinal Human-in-the-Loop Gate Pills (12, 3, 6, 9 o'clock — airy, zero overlap!) -->
+        <!-- 4 Cardinal Human-in-the-Loop Gate Pills with explicit Human Icon (12, 3, 6, 9 o'clock) -->
         {
           c.gates.map((gate, i) => (
             <span
               class:list={[
-                "glass-pill absolute inline-flex items-center gap-1.5 rounded-full border-amber/40 px-2.5 py-1 text-[10.5px] font-semibold text-ink sm:px-3 sm:py-1.5 sm:text-xs",
+                "glass-pill absolute inline-flex items-center gap-1.5 rounded-full border-amber/45 px-2.5 py-1 text-[10.5px] font-semibold text-ink sm:px-3 sm:py-1.5 sm:text-xs",
                 i === 0 && "top-0 left-1/2 -translate-x-1/2 whitespace-nowrap",
-                i === 1 && "top-1/2 right-0 -translate-y-1/2 max-w-[106px] leading-tight sm:max-w-[132px]",
+                i === 1 && "top-1/2 right-0 -translate-y-1/2 max-w-[116px] leading-tight sm:max-w-[146px]",
                 i === 2 && "bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap",
-                i === 3 && "top-1/2 left-0 -translate-y-1/2 max-w-[102px] leading-tight sm:max-w-[126px]",
+                i === 3 && "top-1/2 left-0 -translate-y-1/2 max-w-[112px] leading-tight sm:max-w-[138px]",
               ]}
             >
-              <span class="h-2 w-2 shrink-0 rounded-full bg-amber"></span>
+              <span class="grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full bg-amber text-white" aria-hidden="true">
+                <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M5 20a7 7 0 0 1 14 0" />
+                </svg>
+              </span>
               <span>{gate.title}</span>
             </span>
           ))
@@ -782,12 +824,14 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let stage = 0;
+    let chapter = 0;
     let elapsed = 0;
-    let playing = false;
+    let playing = !reduced.matches;
     let visible = true;
     let last = 0;
 
     function setChapter(n: number) {
+      chapter = n;
       const res = root!.querySelector("[data-chapter-result]");
       const num = root!.querySelector("[data-chapter-num]");
       if (res) res.textContent = copy.outcomes[n] ?? "";
@@ -799,11 +843,12 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
 
     function pause() {
       playing = false;
+      root!.classList.remove("story-playing");
       if (playBtn) playBtn.textContent = `▶ ${root!.dataset.play}`;
     }
 
     function show(n: number) {
-      stage = Math.max(0, Math.min(2, n));
+      stage = Math.max(0, Math.min(3, n));
       elapsed = 0;
       panels.forEach((p, i) => { p.hidden = i !== stage; });
       steps.forEach((b, i) => b.setAttribute("aria-pressed", String(i === stage)));
@@ -822,23 +867,30 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
       if (bs) bs.textContent = root!.dataset.building ?? "";
       setChapter(0);
 
-      if (stage === 2) pause();
+      // Pause automatically at stage 3 (Human Delivery Gate) so the agent never self-approves!
+      if (stage === 3) pause();
     }
 
     function start() {
-      if (stage === 2) show(0);
+      if (stage === 3) show(0);
       playing = true;
+      root!.classList.add("story-playing");
       if (playBtn) playBtn.textContent = `Ⅱ ${root!.dataset.pause}`;
+    }
+
+    if (playing && playBtn) {
+      root.classList.add("story-playing");
+      playBtn.textContent = `Ⅱ ${root.dataset.pause}`;
     }
 
     steps.forEach((b, i) => b.addEventListener("click", () => { pause(); show(i); }));
     root.querySelector("[data-start-build]")?.addEventListener("click", () => { show(1); start(); });
     playBtn?.addEventListener("click", () => (playing ? pause() : start()));
     root.querySelector("[data-story-reset]")?.addEventListener("click", () => {
-      pause();
-      show(0);
       if (approveBtn) approveBtn.hidden = false;
       if (approvedEl) approvedEl.hidden = true;
+      show(0);
+      start();
     });
     root.querySelectorAll<HTMLButtonElement>("[data-chapter]").forEach((b, i) => {
       b.addEventListener("click", () => { pause(); setChapter(i); });
@@ -864,11 +916,39 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
             if (bs) bs.textContent = root!.dataset.built ?? "";
           }
         }
-        if (elapsed > 3400) show(stage + 1);
+        if (stage === 2) {
+          const nextCh = Math.min(2, Math.floor(elapsed / 1400));
+          if (nextCh !== chapter) setChapter(nextCh);
+        }
+        const duration = stage === 0 ? 3200 : stage === 1 ? 3600 : 4200;
+        if (elapsed > duration) show(stage + 1);
       }
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
+  }
+
+  // Native Word-by-Word Scroll-Lit Statement (Vesence cadence, 0 KB library)
+  const statementWrap = document.querySelector<HTMLElement>("[data-statement-wrap]");
+  const statementWords = [...document.querySelectorAll<HTMLElement>("[data-statement-word]")];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (statementWrap && statementWords.length > 0 && !reducedMotion) {
+    const updateStatement = () => {
+      const rect = statementWrap.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const raw = (vh * 0.82 - rect.top) / (rect.height + vh * 0.34);
+      const progress = Math.max(0, Math.min(1, raw));
+      const total = statementWords.length;
+      statementWords.forEach((word, i) => {
+        const threshold = i / total;
+        const lit = Math.max(0, Math.min(1, (progress - threshold * 0.85) / 0.18));
+        word.style.opacity = String(0.24 + lit * 0.76);
+      });
+    };
+    updateStatement();
+    window.addEventListener("scroll", updateStatement, { passive: true });
+    window.addEventListener("resize", updateStatement, { passive: true });
   }
 
   // Bento 1: Lock spec revision
@@ -915,5 +995,14 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
   .build-check { opacity: 0.25; transition: opacity 220ms ease; }
   .is-complete .build-check { opacity: 1; }
   .is-complete { background: color-mix(in srgb, var(--brand-success) 12%, transparent); }
+  .statement-word { transition: opacity 140ms linear; }
+  .story-playing .hero-cursor { animation: hero-cursor-click 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes hero-cursor-click {
+    0% { opacity: 0; transform: translate(110px, 64px) scale(1); }
+    20% { opacity: 1; }
+    68% { opacity: 1; transform: translate(-18px, -12px) scale(1); }
+    80% { opacity: 1; transform: translate(-18px, -12px) scale(0.86); }
+    92%, 100% { opacity: 1; transform: translate(-18px, -12px) scale(1); }
+  }
   [hidden] { display: none !important; }
 </style>
