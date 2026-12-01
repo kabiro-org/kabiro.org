@@ -235,12 +235,18 @@ const ui =
             data-factory-veil
             class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-gradient-to-b from-white/35 via-white/15 to-white/35 backdrop-blur-[6px] dark:from-[#0c1112]/45 dark:via-[#0c1112]/20 dark:to-[#0c1112]/50"
           >
-            <span
-              class="select-none font-serif text-[128px] font-normal leading-none tracking-tight text-transparent sm:text-[156px]"
-              style="background-image: linear-gradient(180deg, #ffffff 0%, #f5f3ec 55%, rgba(255,255,255,0.68) 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 14px rgba(17,25,27,0.32));"
+            <svg
+              class="h-32 w-32 select-none drop-shadow-[0_4px_18px_rgba(17,25,27,0.34)] sm:h-40 sm:w-40"
+              viewBox="0 0 64 64"
+              fill="none"
+              aria-hidden="true"
             >
-              K
-            </span>
+              <path d="M15 11H24.2V29.4H15V11Z" fill="#F7F5EF" fill-opacity="0.92" />
+              <path d="M15 34.6H24.2V53H15V34.6Z" fill="#F7F5EF" fill-opacity="0.92" />
+              <path d="M27 29.4C33.8 23.6 39.2 17.5 43.2 11H52.5C47.4 18.8 41.2 25.4 33.4 30.8L27 29.4Z" fill="#F7F5EF" fill-opacity="0.92" />
+              <path d="M27 34.6L34.4 33C41.8 38.6 47.6 45.2 52.5 53H42.6C38.4 45.8 33.2 39.8 27 34.6Z" fill="#F7F5EF" fill-opacity="0.92" />
+              <path d="M47.5 27.6L51.8 32L47.5 36.4L43.2 32L47.5 27.6Z" fill="#E6C78A" />
+            </svg>
             <p class="mt-4 rounded-full border border-white/75 bg-white/80 px-4 py-1.5 font-mono text-[11px] font-medium text-river-deep shadow-sm backdrop-blur-md dark:border-white/18 dark:bg-[#161c1d]/82 dark:text-[#a5cfd4]">
               {content.scrollHint}&nbsp;↓
             </p>
