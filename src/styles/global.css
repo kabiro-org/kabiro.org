@@ -16,10 +16,10 @@
   --color-ink-faint: var(--text-faint);
   --color-river: var(--brand-river);
   --color-river-deep: var(--brand-river-deep);
-  --color-wheat: #a58c59;
-  --color-wheat-light: #e3c98d;
+  --color-wheat: #667f82;
+  --color-wheat-light: #85cbd3;
   --color-success: var(--brand-success);
-  --color-amber: var(--brand-amber);
+  --color-amber: var(--brand-river-deep);
 }
 
 :root {
@@ -27,14 +27,14 @@
   --surface-page: #f7f5ef;
   --surface-soft: #efede6;
   --surface-elevated: #ffffff;
-  --text-primary: #171b17;
+  --text-primary: #1d211d;
   --text-soft: #2a302a;
-  --text-muted: #565f56;
-  --text-faint: #848d84;
-  --brand-river: #3f5e63;
+  --text-muted: #515a52;
+  --text-faint: #7d867e;
+  --brand-river: #517075;
   --brand-river-deep: #264146;
-  --brand-success: #2f6f4f;
-  --brand-amber: #a87624;
+  --brand-success: #3e6b54;
+  --brand-amber: #264146;
 
   /* Crisp Kabiro Liquid Glass tokens (Light — clean contrast, no muddy fog) */
   --glass-bg-card: rgb(255 255 253 / 84%);
@@ -85,7 +85,7 @@
   --brand-river: #6ca8af;
   --brand-river-deep: #85cbd3;
   --brand-success: #6bc496;
-  --brand-amber: #e2b45e;
+  --brand-amber: #85cbd3;
 
   --glass-bg-card: rgb(22 28 28 / 82%);
   --glass-bg-card-hover: rgb(28 36 36 / 92%);
