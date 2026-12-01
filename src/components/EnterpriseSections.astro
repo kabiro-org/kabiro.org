@@ -149,6 +149,19 @@ helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \\
     </div>
 
     <div
+      data-reveal
+      class="mt-6 rounded-[20px] border border-ink/[0.08] bg-paper-elevated px-7 py-6 dark:border-white/[0.09] sm:px-9"
+    >
+      <p class="mb-1.5 font-mono text-xs uppercase tracking-[0.08em] text-river">
+        {architecture.origin.eyebrow}
+      </p>
+      <div class="grid gap-3 lg:grid-cols-[220px_1fr] lg:items-baseline">
+        <h3 class="m-0 font-serif text-2xl font-normal text-ink">{architecture.origin.title}</h3>
+        <p class="m-0 text-[0.94rem] leading-relaxed text-ink-soft">{architecture.origin.body}</p>
+      </div>
+    </div>
+
+    <div
       id="enterprise"
       data-reveal
       class="mt-8 flex flex-wrap items-center justify-between gap-6 rounded-[20px] border border-river/25 p-7 sm:p-9"

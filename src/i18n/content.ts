@@ -165,6 +165,11 @@ export interface LandingContent {
       cta: string;
       href: string;
     };
+    origin: {
+      eyebrow: string;
+      title: string;
+      body: string;
+    };
   };
   finale: {
     headline: string;
@@ -511,6 +516,11 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         body: "Kabiro is built alongside Agentic Enterprise Architecture — uniting open-source Software Factory engineering with regulatory AI governance, operating models, and independent research.",
         cta: "Visit Agentic Enterprise Architecture",
         href: "https://agentic-enterprise-architecture.com/en/",
+      },
+      origin: {
+        eyebrow: "Etymology · Kabeirô & the Kabeiroi",
+        title: "Why “Kabiro”?",
+        body: "Named after Kabeirô — sea nymph and consort of Hephaestus, god of the forge — and their children, the Kabeiroi of Greek antiquity: divine master smiths and protectors of seafarers. Kabiro unites both archetypes for modern engineering: disciplined craft inside isolated build environments, and safe navigation through clear governance and human approval gates.",
       },
     },
     finale: {
@@ -891,6 +901,11 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         body: "Kabiro entsteht parallel zu Agentic Enterprise Architecture — und verbindet konkrete Open-Source-Plattformtechnik mit regulatorischer KI-Governance, Betriebsmodellen und unabhängiger Forschung.",
         cta: "Zu Agentic Enterprise Architecture",
         href: "https://agentic-enterprise-architecture.com/de/",
+      },
+      origin: {
+        eyebrow: "Namensherkunft · Kabeirô & die Kabeiroi",
+        title: "Warum „Kabiro“?",
+        body: "Benannt nach Kabeirô — Meeresnymphe und Gefährtin des Hephaistos, des Gottes der Schmiedekunst — sowie den Kabeiroi der griechischen Antike: göttlichen Meisterschmieden und Beschützern der Seefahrer. Kabiro vereint beide Prinzipien für regulierte Softwareentwicklung: präzises Handwerk in isolierten Workspaces und sichere Navigation durch klare Governance und menschliche Freigabe-Gates.",
       },
     },
     finale: {
