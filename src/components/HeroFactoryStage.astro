@@ -155,25 +155,25 @@ const ui =
       };
 ---
 
-<section id="overview" class="pt-16 sm:pt-24">
+<section id="overview" class="pt-10 sm:pt-18 lg:pt-24">
   <!-- Executive Regulated-Enterprise Hero Copy -->
   <div class="mx-auto max-w-[880px] px-4 text-center sm:px-6">
     <h1
       data-hero-stagger
-      class="m-0 font-serif text-[clamp(2.7rem,5.7vw,4.95rem)] font-normal leading-[1.03] tracking-[-0.034em] text-ink"
+      class="m-0 font-serif text-[2.38rem] font-normal leading-[1.06] tracking-[-0.032em] text-ink sm:text-[clamp(2.9rem,5.7vw,4.95rem)] sm:leading-[1.03] sm:tracking-[-0.034em]"
     >
       {content.headline}
     </h1>
     <p
       data-hero-stagger
-      class="mx-auto mt-5 max-w-[650px] text-[clamp(1.02rem,1.5vw,1.18rem)] leading-relaxed text-ink-muted"
+      class="mx-auto mt-4 max-w-[650px] text-[0.98rem] leading-relaxed text-ink-muted sm:mt-5 sm:text-[clamp(1.02rem,1.5vw,1.18rem)]"
     >
       {content.subtitle}
     </p>
 
-    <div data-hero-stagger class="mt-8 flex flex-wrap items-center justify-center gap-3">
+    <div data-hero-stagger class="mt-6 flex flex-col items-center justify-center gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
       <a
-        class="inline-flex h-[46px] items-center justify-center rounded-full bg-ink px-6 text-[0.93rem] font-medium text-paper shadow-[0_8px_22px_rgba(17,19,17,0.14)] transition-all hover:-translate-y-0.5 hover:bg-river-deep dark:hover:text-[#0c1010]"
+        class="inline-flex h-[46px] w-full max-w-[260px] items-center justify-center rounded-full bg-ink px-6 text-[0.93rem] font-medium text-paper shadow-[0_8px_22px_rgba(17,19,17,0.14)] transition-all hover:-translate-y-0.5 hover:bg-river-deep dark:hover:text-[#0c1010] sm:w-auto sm:max-w-none"
         href="https://github.com/kabiro-org/kabiro"
         target="_blank"
         rel="noreferrer"
@@ -181,7 +181,7 @@ const ui =
         {content.primaryCta}
       </a>
       <a
-        class="inline-flex h-[46px] items-center justify-center gap-1.5 rounded-full border border-ink/[0.08] bg-paper-soft px-6 text-[0.93rem] font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-ink/20 dark:border-white/12 dark:hover:border-white/25"
+        class="inline-flex h-[46px] w-full max-w-[260px] items-center justify-center gap-1.5 rounded-full border border-ink/[0.08] bg-paper-soft px-6 text-[0.93rem] font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-ink/20 dark:border-white/12 dark:hover:border-white/25 sm:w-auto sm:max-w-none"
         href="#architecture"
       >
         {content.secondaryCta}
@@ -189,23 +189,141 @@ const ui =
       </a>
     </div>
 
-    <div data-hero-stagger class="mt-10 grid gap-1.5">
-      <p class="m-0 text-xs text-ink-faint">{content.foundationLabel}</p>
-      <ul class="m-0 flex list-none flex-wrap justify-center gap-x-7 gap-y-1.5 p-0 text-[0.92rem] font-semibold tracking-tight text-ink-soft">
+    <div data-hero-stagger class="mt-7 grid gap-1.5 sm:mt-10">
+      <p class="m-0 text-[11px] text-ink-faint sm:text-xs">{content.foundationLabel}</p>
+      <ul class="m-0 flex list-none flex-wrap justify-center gap-x-4 gap-y-1 p-0 text-[0.82rem] font-semibold tracking-tight text-ink-soft sm:gap-x-7 sm:gap-y-1.5 sm:text-[0.92rem]">
         {content.foundationItems.map((item) => <li>{item}</li>)}
       </ul>
-      <p class="mt-2 mb-0 text-xs text-ink-faint">{content.runtimeLabel}</p>
-      <ul class="m-0 flex list-none flex-wrap justify-center gap-x-5 gap-y-1 p-0 font-mono text-xs text-ink-muted">
+      <p class="mt-2 mb-0 hidden text-xs text-ink-faint sm:block">{content.runtimeLabel}</p>
+      <ul class="m-0 hidden list-none flex-wrap justify-center gap-x-5 gap-y-1 p-0 font-mono text-xs text-ink-muted sm:flex">
         {content.runtimeItems.map((item) => <li>{item}</li>)}
       </ul>
     </div>
   </div>
 
   <!-- ======================================================================
-       VESENCE-STYLE EMPTY GLASS 'K' -> PINNED CURRENT LIQUID GLASS KABIRO FACTORY
+       VESENCE-CALM MOBILE FACTORY SHOWCASE (< 768px):
+       Real Light & Dark Kabiro screenshots framed inside Seaport at Sunrise
+       with crisp 3-pill stage selector cleanly below (zero cramped cards!).
+       ====================================================================== -->
+  <div class="mt-8 w-full md:hidden">
+    <div class="relative overflow-hidden py-5">
+      <div
+        data-stage-art-mobile
+        class="pointer-events-none absolute inset-0 bg-cover bg-[center_45%] transition-[background-image] duration-500"
+        style="background-image: url('/art/seaport-at-sunrise.jpg');"
+      >
+      </div>
+      <div class="pointer-events-none absolute inset-0" style="background: var(--edge-fade-top);"></div>
+
+      <div class="relative z-10 mx-auto max-w-[540px] px-3.5">
+        <div class="overflow-hidden rounded-[18px] border border-white/75 bg-white/75 shadow-[0_20px_50px_rgba(10,16,18,0.28)] backdrop-blur-md dark:border-white/16 dark:bg-[#141a1b]/80">
+          <!-- Stage 0: Real Board -->
+          <div data-mobile-stage="0">
+            <img
+              src="/screens/board-light.jpg"
+              alt="Kabiro Factory board in Light Mode"
+              width="1500"
+              height="938"
+              class="block aspect-[16/10] w-full object-cover object-top dark:hidden"
+            />
+            <img
+              src="/screens/board-dark.jpg"
+              alt="Kabiro Factory board in Dark Mode"
+              width="1500"
+              height="938"
+              class="hidden aspect-[16/10] w-full object-cover object-top dark:block"
+            />
+          </div>
+          <!-- Stage 1: Real Spec + Technical Design -->
+          <div data-mobile-stage="1" hidden>
+            <img
+              src="/screens/spec-light.jpg"
+              alt="Kabiro specification and technical design in Light Mode"
+              width="1500"
+              height="938"
+              class="block aspect-[16/10] w-full object-cover object-top dark:hidden"
+              loading="lazy"
+            />
+            <img
+              src="/screens/spec-dark.jpg"
+              alt="Kabiro specification and technical design in Dark Mode"
+              width="1500"
+              height="938"
+              class="hidden aspect-[16/10] w-full object-cover object-top dark:block"
+              loading="lazy"
+            />
+          </div>
+          <!-- Stage 2: Real Review & CI Evidence -->
+          <div data-mobile-stage="2" hidden>
+            <img
+              src="/screens/review-light.jpg"
+              alt="Kabiro verification and delivery review in Light Mode"
+              width="1500"
+              height="938"
+              class="block aspect-[16/10] w-full object-cover object-top dark:hidden"
+              loading="lazy"
+            />
+            <img
+              src="/screens/review-dark.jpg"
+              alt="Kabiro verification and delivery review in Dark Mode"
+              width="1500"
+              height="938"
+              class="hidden aspect-[16/10] w-full object-cover object-top dark:block"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean 3-tab selector + concise caption below the painting -->
+    <div class="mx-auto max-w-[540px] px-4 pt-3">
+      <div class="grid grid-cols-3 gap-1 rounded-full border border-ink/10 bg-paper-elevated p-1 dark:border-white/12" role="tablist" aria-label="Kabiro Factory mobile stages">
+        {
+          (lang === "de"
+            ? ["01 · Board", "02 · Konzept", "03 · Review"]
+            : ["01 · Board", "02 · Spec", "03 · Review"]
+          ).map((shortLabel, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-mobile-dock={idx}
+              aria-selected={idx === 0 ? "true" : "false"}
+              class:list={[
+                "rounded-full px-2 py-2 text-center text-xs font-medium transition-colors",
+                idx === 0
+                  ? "bg-river-deep text-white dark:text-[#0c1010]"
+                  : "text-ink-muted hover:text-ink",
+              ]}
+            >
+              {shortLabel}
+            </button>
+          ))
+        }
+      </div>
+      <div class="mt-3 text-left">
+        <span
+          data-mobile-stage-badge
+          class="mb-1.5 inline-block rounded-full bg-river/12 px-2.5 py-0.5 font-mono text-[10.5px] text-river-deep"
+        >
+          {content.stages[0].badge}
+        </span>
+        <strong data-mobile-stage-title class="block text-sm font-semibold leading-snug text-ink">
+          {content.stages[0].title}
+        </strong>
+        <p data-mobile-stage-caption class="mt-1 text-[0.86rem] leading-relaxed text-ink-muted">
+          {content.stages[0].caption}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       DESKTOP VESENCE-STYLE EMPTY GLASS 'K' -> PINNED CURRENT LIQUID GLASS KABIRO FACTORY
        Adapts automatically to Light Liquid Glass & Dark Liquid Glass!
        ====================================================================== -->
-  <div data-factory-pin-wrapper class="relative mt-12 w-full sm:mt-16">
+  <div data-factory-pin-wrapper class="relative mt-12 hidden w-full md:block sm:mt-16">
     <div data-factory-pin class="relative w-full overflow-hidden py-8 sm:py-10">
       <div
         data-stage-art
@@ -682,6 +800,31 @@ const ui =
       if (captionEl) captionEl.textContent = st.caption;
     }
   };
+
+  document.querySelectorAll("[data-mobile-dock]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-mobile-dock") || "0");
+      const safeIdx = Math.max(0, Math.min(stages.length - 1, idx));
+      document.querySelectorAll<HTMLElement>("[data-mobile-stage]").forEach((panel, i) => {
+        panel.hidden = i !== safeIdx;
+      });
+      document.querySelectorAll<HTMLElement>("[data-mobile-dock]").forEach((tab, i) => {
+        const active = i === safeIdx;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.classList.toggle("bg-river-deep", active);
+        tab.classList.toggle("text-white", active);
+        tab.classList.toggle("dark:text-[#0c1010]", active);
+        tab.classList.toggle("text-ink-muted", !active);
+      });
+      const st = stages[safeIdx];
+      const badgeEl = document.querySelector("[data-mobile-stage-badge]");
+      const titleEl = document.querySelector("[data-mobile-stage-title]");
+      const captionEl = document.querySelector("[data-mobile-stage-caption]");
+      if (badgeEl) badgeEl.textContent = st.badge;
+      if (titleEl) titleEl.textContent = st.title;
+      if (captionEl) captionEl.textContent = st.caption;
+    });
+  });
 
   document.querySelectorAll("[data-factory-dock]").forEach((btn) => {
     btn.addEventListener("click", () => {

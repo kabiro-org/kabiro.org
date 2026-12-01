@@ -10,25 +10,30 @@ interface Props {
 const { lang, content, alternatePath } = Astro.props;
 const homeHref = lang === "de" ? "/de/" : "/";
 const themeLabel = lang === "de" ? "Hell-/Dunkelmodus umschalten" : "Toggle light or dark mode";
+const menuOpenLabel = lang === "de" ? "Menü öffnen" : "Open menu";
+const navItems = [
+  { label: content.factory, href: `${homeHref}#overview` },
+  { label: content.lifecycle, href: `${homeHref}#lifecycle` },
+  { label: content.capabilities, href: `${homeHref}#capabilities` },
+  { label: content.governance, href: `${homeHref}#governance` },
+  { label: content.selfHosting, href: `${homeHref}#architecture` },
+];
 ---
 
-<header class="sticky top-0 z-50 h-16 border-b border-ink/[0.08] bg-paper/82 backdrop-blur-xl dark:border-white/[0.08]">
-  <div class="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-6 px-4 sm:px-6">
+<header class="sticky top-0 z-50 border-b border-ink/[0.08] bg-paper/86 backdrop-blur-xl dark:border-white/[0.08]">
+  <div class="mx-auto flex h-15 max-w-[1160px] items-center justify-between gap-4 px-4 sm:h-16 sm:px-6">
     <a class="inline-flex shrink-0 items-center gap-2" href={homeHref} aria-label="Kabiro Home">
       <img src="/favicon.svg" alt="" width="26" height="26" class="rounded-[7px]" />
       <span class="font-brand text-2xl italic leading-none text-ink">Kabiro</span>
     </a>
 
+    <!-- Desktop Nav -->
     <nav class="hidden items-center gap-7 text-[0.9rem] text-ink-soft md:flex" aria-label="Primary">
-      <a class="transition-colors hover:text-river-deep" href={`${homeHref}#overview`}>{content.factory}</a>
-      <a class="transition-colors hover:text-river-deep" href={`${homeHref}#lifecycle`}>{content.lifecycle}</a>
-      <a class="transition-colors hover:text-river-deep" href={`${homeHref}#capabilities`}>{content.capabilities}</a>
-      <a class="transition-colors hover:text-river-deep" href={`${homeHref}#governance`}>{content.governance}</a>
-      <a class="transition-colors hover:text-river-deep" href={`${homeHref}#architecture`}>{content.selfHosting}</a>
+      {navItems.map((item) => <a class="transition-colors hover:text-river-deep" href={item.href}>{item.label}</a>)}
     </nav>
 
-    <div class="flex shrink-0 items-center gap-2">
-      <!-- Light / Dark Theme Toggle (syncs entire page + Hero Factory + Bento Liquid Glass!) -->
+    <!-- Desktop Controls -->
+    <div class="hidden shrink-0 items-center gap-2 md:flex">
       <button
         type="button"
         data-theme-toggle
@@ -61,6 +66,80 @@ const themeLabel = lang === "de" ? "Hell-/Dunkelmodus umschalten" : "Toggle ligh
         {content.github}<span aria-hidden="true">&nbsp;↗</span>
       </a>
     </div>
+
+    <!-- Vesence-calm Mobile Controls (Theme + Hamburger only) -->
+    <div class="flex shrink-0 items-center gap-2 md:hidden">
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label={themeLabel}
+        title={themeLabel}
+        class="inline-grid h-9 w-9 place-items-center rounded-full border border-ink/10 bg-paper-elevated text-ink-muted dark:border-white/12"
+      >
+        <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+        <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        data-mobile-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label={menuOpenLabel}
+        class="inline-grid h-9 w-9 place-items-center rounded-full text-ink transition-colors hover:bg-paper-soft"
+      >
+        <svg data-icon-open class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg data-icon-close class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6l-12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Clean Mobile Slide-Down Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    data-mobile-drawer
+    hidden
+    class="border-t border-ink/[0.08] bg-paper/96 px-4 pt-3 pb-5 backdrop-blur-2xl dark:border-white/[0.08] md:hidden"
+  >
+    <nav class="grid gap-1" aria-label="Mobile Primary">
+      {
+        navItems.map((item) => (
+          <a
+            data-mobile-nav-link
+            href={item.href}
+            class="rounded-xl px-3 py-2.5 text-[0.98rem] font-medium text-ink transition-colors hover:bg-paper-soft"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="mt-4 flex items-center gap-2.5 border-t border-ink/[0.08] pt-4 dark:border-white/[0.08]">
+      <a
+        href={alternatePath}
+        hreflang={lang === "en" ? "de" : "en"}
+        class="inline-flex h-10 items-center justify-center rounded-full border border-ink/12 bg-paper-elevated px-4 font-mono text-xs font-medium text-ink dark:border-white/15"
+      >
+        {lang === "en" ? "Deutsch (DE)" : "English (EN)"}
+      </a>
+      <a
+        href="https://github.com/kabiro-org/kabiro"
+        target="_blank"
+        rel="noreferrer"
+        class="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-paper"
+      >
+        {content.github}&nbsp;↗
+      </a>
+    </div>
   </div>
 </header>
 
@@ -73,5 +152,26 @@ const themeLabel = lang === "de" ? "Hell-/Dunkelmodus umschalten" : "Toggle ligh
         localStorage.setItem("kabiro-site:theme", nextDark ? "dark" : "light");
       } catch {}
     });
+  });
+
+  const menuToggle = document.querySelector<HTMLButtonElement>("[data-mobile-menu-toggle]");
+  const drawer = document.querySelector<HTMLElement>("[data-mobile-drawer]");
+  const iconOpen = document.querySelector<SVGElement>("[data-icon-open]");
+  const iconClose = document.querySelector<SVGElement>("[data-icon-close]");
+
+  const setMenuOpen = (open: boolean) => {
+    if (!menuToggle || !drawer) return;
+    drawer.hidden = !open;
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+  };
+
+  menuToggle?.addEventListener("click", () => {
+    setMenuOpen(Boolean(drawer?.hidden));
+  });
+
+  document.querySelectorAll("[data-mobile-nav-link]").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
   });
 </script>

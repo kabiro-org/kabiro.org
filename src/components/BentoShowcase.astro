@@ -47,11 +47,11 @@ const dotToneClass = {
 ---
 
 <!-- 02. WORD-BY-WORD SCROLL-LIT MANIFESTO -->
-<section id="manifesto" class="py-24 sm:py-36">
+<section id="manifesto" class="py-14 sm:py-28 lg:py-36">
   <div data-manifesto-wrap class="mx-auto grid max-w-[920px] gap-2 px-4 sm:px-6">
     {
       manifesto.lines.map((line) => (
-        <p class="m-0 font-serif text-[clamp(2.15rem,4.9vw,4.25rem)] font-normal leading-[1.1] tracking-[-0.03em] text-ink">
+        <p class="m-0 font-serif text-[clamp(1.72rem,7vw,4.25rem)] font-normal leading-[1.12] tracking-[-0.028em] text-ink sm:leading-[1.1] sm:tracking-[-0.03em]">
           {line.split(" ").map((word, idx, arr) => (
             <>
               <span data-manifesto-word>{word}</span>
@@ -65,23 +65,23 @@ const dotToneClass = {
 </section>
 
 <!-- 03. SOFTWARE FACTORY DEVELOPMENT LIFECYCLE -->
-<section id="lifecycle" class="border-t border-ink/[0.08] bg-paper-elevated py-16 dark:border-white/[0.08] sm:py-20">
+<section id="lifecycle" class="border-t border-ink/[0.08] bg-paper-elevated py-12 dark:border-white/[0.08] sm:py-20">
   <div class="mx-auto max-w-[1160px] px-4 sm:px-6">
     <div data-reveal class="max-w-[760px]">
-      <p class="mb-2.5 font-mono text-xs uppercase tracking-[0.09em] text-river">
+      <p class="mb-2 font-mono text-[11px] uppercase tracking-[0.09em] text-river sm:mb-2.5 sm:text-xs">
         {lifecycleStrip.eyebrow}
       </p>
-      <h2 class="m-0 font-serif text-[clamp(1.9rem,3.6vw,2.9rem)] font-normal leading-[1.1] tracking-[-0.025em] text-ink">
+      <h2 class="m-0 font-serif text-[clamp(1.75rem,3.6vw,2.9rem)] font-normal leading-[1.1] tracking-[-0.025em] text-ink">
         {lifecycleStrip.title}
       </h2>
-      <p class="mt-3 text-[0.98rem] leading-relaxed text-ink-muted">
+      <p class="mt-2.5 text-[0.94rem] leading-relaxed text-ink-muted sm:mt-3 sm:text-[0.98rem]">
         {lifecycleStrip.subtitle}
       </p>
     </div>
 
     <ol
       data-stagger-group
-      class="mt-9 grid list-none gap-2.5 p-0 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8"
+      class="mt-7 grid list-none grid-cols-2 gap-2.5 p-0 sm:mt-9 lg:grid-cols-4 xl:grid-cols-8"
     >
       {
         lifecycleStrip.steps.map((step, idx) => (
@@ -111,21 +111,21 @@ const dotToneClass = {
 </section>
 
 <!-- 04. AUTHENTIC LIGHT & DARK LIQUID GLASS BENTO SHOWCASE -->
-<section class="py-20 sm:py-24">
+<section class="py-14 sm:py-24">
   <div class="mx-auto max-w-[1160px] px-4 sm:px-6">
     <h2
       data-reveal
-      class="mb-10 max-w-[820px] font-serif text-[clamp(2.3rem,4.7vw,3.95rem)] font-normal leading-[1.06] tracking-[-0.032em] text-ink"
+      class="mb-7 max-w-[820px] font-serif text-[clamp(1.95rem,4.7vw,3.95rem)] font-normal leading-[1.08] tracking-[-0.03em] text-ink sm:mb-10 sm:leading-[1.06] sm:tracking-[-0.032em]"
     >
       <span class="text-ink-faint">{bento.headingMuted}</span>{" "}
       <span>{bento.headingStrong}</span>
     </h2>
 
-    <div class="grid gap-5 md:grid-cols-2">
+    <div class="grid gap-4 sm:gap-5 md:grid-cols-2">
       <!-- CARD 1 (Full-width): FRESH REAL LIGHT/DARK KABIRO SPEC SCREENSHOT -->
       <article
         data-reveal
-        class="grid items-center gap-8 overflow-hidden rounded-[20px] border border-ink/[0.08] bg-paper-elevated p-6 transition-shadow hover:shadow-[0_18px_46px_rgba(17,25,27,0.08)] dark:border-white/[0.09] sm:p-8 md:col-span-2 lg:grid-cols-[0.76fr_1.24fr]"
+        class="grid items-center gap-6 overflow-hidden rounded-[20px] border border-ink/[0.08] bg-paper-elevated p-5 transition-shadow hover:shadow-[0_18px_46px_rgba(17,25,27,0.08)] dark:border-white/[0.09] sm:gap-8 sm:p-8 md:col-span-2 lg:grid-cols-[0.76fr_1.24fr]"
       >
         <div>
           <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">
@@ -298,8 +298,8 @@ const dotToneClass = {
 <span class="block" data-diff-line><span class="inline-block w-6 select-none text-ink-faint">40</span><span class="rounded bg-emerald-700/12 px-1 text-emerald-950 dark:bg-emerald-500/20 dark:text-emerald-200">+ return constantTimeEqual(digest, code);</span></span></code></pre>
 
             <!-- Exact Cursor-Style Unified Bottom Panel with SERVICES + TERMINALS sidebar! -->
-            <div class="grid grid-cols-[1fr_132px] border-t border-ink/[0.08] bg-[#f8f9f7] text-[10.5px] dark:border-white/10 dark:bg-[#192021]">
-              <div class="border-r border-ink/[0.08] p-2.5 dark:border-white/10">
+            <div class="grid grid-cols-1 border-t border-ink/[0.08] bg-[#f8f9f7] text-[10.5px] dark:border-white/10 dark:bg-[#192021] sm:grid-cols-[1fr_132px]">
+              <div class="border-b border-ink/[0.08] p-2.5 dark:border-white/10 sm:border-r sm:border-b-0">
                 <div class="flex items-center gap-3 font-mono text-[10px] text-ink-muted">
                   <span>Problems</span>
                   <span class="font-semibold text-ink">Terminal ×</span>
