@@ -291,7 +291,7 @@ const ui =
               data-mobile-dock={idx}
               aria-selected={idx === 0 ? "true" : "false"}
               class:list={[
-                "rounded-full px-2 py-2 text-center text-xs font-medium transition-colors",
+                "touch-manipulation cursor-pointer rounded-full px-2 py-2.5 text-center text-xs font-medium transition-colors",
                 idx === 0
                   ? "bg-river-deep text-white dark:text-[#0c1010]"
                   : "text-ink-muted hover:text-ink",
@@ -805,10 +805,10 @@ const ui =
     btn.addEventListener("click", () => {
       const idx = Number(btn.getAttribute("data-mobile-dock") || "0");
       const safeIdx = Math.max(0, Math.min(stages.length - 1, idx));
-      document.querySelectorAll<HTMLElement>("[data-mobile-stage]").forEach((panel, i) => {
+      document.querySelectorAll("[data-mobile-stage]").forEach((panel, i) => {
         panel.hidden = i !== safeIdx;
       });
-      document.querySelectorAll<HTMLElement>("[data-mobile-dock]").forEach((tab, i) => {
+      document.querySelectorAll("[data-mobile-dock]").forEach((tab, i) => {
         const active = i === safeIdx;
         tab.setAttribute("aria-selected", active ? "true" : "false");
         tab.classList.toggle("bg-river-deep", active);

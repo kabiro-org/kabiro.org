@@ -44,6 +44,16 @@ const dotToneClass = {
   amber: "bg-amber",
   muted: "bg-ink-faint",
 } as const;
+
+// Compute real circular coordinates (clockwise starting at 12 o'clock) for the 8-node Software Factory Cycle
+const cycleNodes = lifecycleStrip.steps.map((step, idx) => {
+  const angleDeg = -90 + idx * 45;
+  const rad = (angleDeg * Math.PI) / 180;
+  // Position in % on a 40% radius around center (50%, 50%)
+  const leftPct = (50 + 40.5 * Math.cos(rad)).toFixed(2);
+  const topPct = (50 + 40.5 * Math.sin(rad)).toFixed(2);
+  return { ...step, idx, leftPct, topPct };
+});
 ---
 
 <!-- 02. WORD-BY-WORD SCROLL-LIT MANIFESTO -->
@@ -64,8 +74,8 @@ const dotToneClass = {
   </div>
 </section>
 
-<!-- 03. SOFTWARE FACTORY DEVELOPMENT LIFECYCLE -->
-<section id="lifecycle" class="border-t border-ink/[0.08] bg-paper-elevated py-12 dark:border-white/[0.08] sm:py-20">
+<!-- 03. REAL CIRCULAR SOFTWARE FACTORY DEVELOPMENT LIFECYCLE -->
+<section id="lifecycle" class="border-t border-ink/[0.08] bg-paper-elevated py-14 dark:border-white/[0.08] sm:py-22">
   <div class="mx-auto max-w-[1160px] px-4 sm:px-6">
     <div data-reveal class="max-w-[760px]">
       <p class="mb-2 font-mono text-[11px] uppercase tracking-[0.09em] text-river sm:mb-2.5 sm:text-xs">
@@ -79,34 +89,140 @@ const dotToneClass = {
       </p>
     </div>
 
-    <ol
-      data-stagger-group
-      class="mt-7 grid list-none grid-cols-2 gap-2.5 p-0 sm:mt-9 lg:grid-cols-4 xl:grid-cols-8"
-    >
-      {
-        lifecycleStrip.steps.map((step, idx) => (
-          <li
-            data-stagger-item
-            class:list={[
-              "flex flex-col justify-between rounded-2xl border p-3.5 transition-all hover:-translate-y-0.5",
-              step.gate
-                ? "border-river/35 bg-paper shadow-[0_10px_26px_rgba(38,65,70,0.08)] dark:border-river/40 dark:bg-[#171f20]"
-                : "border-ink/[0.08] bg-paper/75 dark:border-white/[0.08] dark:bg-[#141a1b]",
-            ]}
-          >
-            <span class="font-mono text-[10px] text-ink-faint">0{idx + 1}</span>
-            <strong class="mt-2 block text-sm font-semibold text-ink">{step.name}</strong>
-            {step.gate ? (
-              <span class="mt-3 inline-block rounded-full bg-river/12 px-2 py-0.5 font-mono text-[10px] font-medium text-river-deep">
-                {step.gate}
+    <!-- Real Orbital 8-Stage Cycle + Interactive Active-Stage Detail Panel -->
+    <div class="mt-9 grid items-center gap-8 lg:mt-12 lg:grid-cols-[440px_1fr] lg:gap-12">
+      <!-- Orbital Circular Ring -->
+      <div class="relative mx-auto aspect-square w-full max-w-[332px] sm:max-w-[410px]">
+        <!-- SVG Continuous Ring + Clockwise Flow Chevrons + Return Arrow (08 Learn -> 01 Idea) -->
+        <svg viewBox="0 0 400 400" class="pointer-events-none h-full w-full" aria-hidden="true">
+          <defs>
+            <linearGradient id="cycleLoopGrad" x1="120" y1="40" x2="220" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c69b4e" />
+              <stop offset="100%" stop-color="#3f5e63" />
+            </linearGradient>
+          </defs>
+          <!-- Outer soft halo -->
+          <circle cx="200" cy="200" r="162" fill="none" stroke="currentColor" stroke-width="1.5" class="text-ink/12 dark:text-white/14" />
+          <circle cx="200" cy="200" r="162" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" class="text-river/40" />
+          <!-- Highlighted Learn -> Idea continuous return arc (top-left quadrant) -->
+          <path d="M 86 86 A 162 162 0 0 1 196 38" fill="none" stroke="url(#cycleLoopGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Subtle clockwise directional ticks at the 8 midpoints -->
+          {
+            [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map((deg) => {
+              const r = ((deg - 90) * Math.PI) / 180;
+              const x = 200 + 162 * Math.cos(r);
+              const y = 200 + 162 * Math.sin(r);
+              return (
+                <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg})`}>
+                  <path d="M -4 -3.5 L 2 0 L -4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class={deg === 337.5 ? "text-wheat-light" : "text-river/60"} />
+                </g>
+              );
+            })
+          }
+          <!-- Inner calm hub ring -->
+          <circle cx="200" cy="200" r="82" fill="none" stroke="currentColor" stroke-width="1" class="text-ink/8 dark:text-white/10" />
+        </svg>
+
+        <!-- Center Hub readout -->
+        <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-20 text-center">
+          <img src="/favicon.svg" alt="" width="26" height="26" class="mb-1 rounded-[7px] opacity-90 sm:mb-1.5 sm:h-7 sm:w-7" />
+          <span data-cycle-hub-num class="font-mono text-[10px] uppercase tracking-[0.12em] text-river sm:text-[10.5px]">
+            01 / 08
+          </span>
+          <strong data-cycle-hub-name class="mt-0.5 font-serif text-lg font-normal text-ink sm:text-2xl">
+            {lifecycleStrip.steps[0].name}
+          </strong>
+          <span data-cycle-hub-owner class="mt-0.5 text-[10px] leading-tight text-ink-muted sm:text-[11px]">
+            {lifecycleStrip.steps[0].owner}
+          </span>
+        </div>
+
+        <!-- 8 Interactive Circular Nodes Positioned Around the Ring -->
+        {
+          cycleNodes.map((node) => (
+            <button
+              type="button"
+              data-cycle-node={node.idx}
+              aria-pressed={node.idx === 0 ? "true" : "false"}
+              style={`left: ${node.leftPct}%; top: ${node.topPct}%;`}
+              class:list={[
+                "touch-manipulation cursor-pointer absolute -translate-x-1/2 -translate-y-1/2 flex min-h-[42px] min-w-[68px] flex-col items-center justify-center rounded-2xl border px-2 py-1.5 text-center shadow-sm transition-all sm:min-w-[84px] sm:px-2.5",
+                node.idx === 0
+                  ? "z-20 scale-105 border-river-deep bg-river-deep text-white shadow-[0_10px_24px_rgba(38,65,70,0.28)] dark:text-[#0c1010]"
+                  : node.gate
+                    ? "z-10 border-river/40 bg-paper text-ink hover:border-river-deep dark:border-river/45 dark:bg-[#171f20]"
+                    : "z-10 border-ink/12 bg-paper text-ink hover:border-ink/30 dark:border-white/14 dark:bg-[#141a1b]",
+              ]}
+            >
+              <span data-cycle-num class:list={["font-mono text-[9.5px] leading-none", node.idx === 0 ? "opacity-80" : "text-ink-faint"]}>
+                0{node.idx + 1}
               </span>
-            ) : (
-              <span class="mt-3 block h-4" aria-hidden="true" />
-            )}
-          </li>
-        ))
-      }
-    </ol>
+              <span class="mt-0.5 text-[11px] font-semibold leading-tight sm:text-xs">{node.name}</span>
+              {node.gate ? (
+                <span
+                  data-cycle-gate-dot
+                  class:list={[
+                    "mt-1 h-1.5 w-1.5 rounded-full",
+                    node.idx === 0 ? "bg-wheat-light" : "bg-river",
+                  ]}
+                  title={node.gate}
+                />
+              ) : null}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Active Stage Detail Card + Step Navigation -->
+      <div class="flex flex-col justify-between gap-6 rounded-[22px] border border-ink/[0.08] bg-paper p-6 shadow-[0_14px_38px_rgba(17,25,27,0.06)] dark:border-white/[0.09] dark:bg-[#141a1b] sm:p-8">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span data-cycle-detail-step class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-river">
+              01 · {lifecycleStrip.steps[0].owner}
+            </span>
+            <span
+              data-cycle-detail-gate
+              hidden={!lifecycleStrip.steps[0].gate}
+              class="rounded-full bg-river/12 px-3 py-1 font-mono text-[11px] font-medium text-river-deep"
+            >
+              {lifecycleStrip.steps[0].gate ?? ""}
+            </span>
+          </div>
+
+          <h3 data-cycle-detail-name class="mt-3 font-serif text-3xl font-normal tracking-tight text-ink sm:text-[2.2rem]">
+            {lifecycleStrip.steps[0].name}
+          </h3>
+          <p data-cycle-detail-summary class="mt-3 text-[0.96rem] leading-relaxed text-ink-soft sm:text-base">
+            {lifecycleStrip.steps[0].summary}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink/[0.08] pt-5 dark:border-white/[0.08]">
+          <span class="inline-flex items-center gap-2 font-mono text-[11px] text-ink-muted">
+            <span class="h-2 w-2 rounded-full bg-river"></span>
+            <span>{lifecycleStrip.loopLabel}</span>
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              data-cycle-prev
+              aria-label={lifecycleStrip.prevLabel}
+              class="touch-manipulation cursor-pointer inline-grid h-10 w-10 place-items-center rounded-full border border-ink/12 bg-paper-elevated text-sm text-ink transition hover:border-ink/30 dark:border-white/14"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              data-cycle-next
+              aria-label={lifecycleStrip.nextLabel}
+              class="touch-manipulation cursor-pointer inline-grid h-10 w-10 place-items-center rounded-full bg-river-deep text-sm text-white transition hover:opacity-90 dark:text-[#0c1010]"
+            >
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -437,8 +553,78 @@ const dotToneClass = {
   </div>
 </section>
 
-<script define:vars={{ composerLoop, suspendLabels }}>
+<script define:vars={{ composerLoop, suspendLabels, cycleSteps: lifecycleStrip.steps }}>
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Interactive 8-node Circular Software Factory Cycle
+  let cycleIdx = 0;
+  const cycleNodes = [...document.querySelectorAll("[data-cycle-node]")];
+  const hubNum = document.querySelector("[data-cycle-hub-num]");
+  const hubName = document.querySelector("[data-cycle-hub-name]");
+  const hubOwner = document.querySelector("[data-cycle-hub-owner]");
+  const detailStep = document.querySelector("[data-cycle-detail-step]");
+  const detailGate = document.querySelector("[data-cycle-detail-gate]");
+  const detailName = document.querySelector("[data-cycle-detail-name]");
+  const detailSummary = document.querySelector("[data-cycle-detail-summary]");
+
+  const setCycleStage = (nextIdx) => {
+    const total = cycleSteps.length;
+    cycleIdx = ((nextIdx % total) + total) % total;
+    const step = cycleSteps[cycleIdx];
+    const numStr = `0${cycleIdx + 1}`;
+
+    if (hubNum) hubNum.textContent = `${numStr} / 0${total}`;
+    if (hubName) hubName.textContent = step.name;
+    if (hubOwner) hubOwner.textContent = step.owner;
+    if (detailStep) detailStep.textContent = `${numStr} · ${step.owner}`;
+    if (detailName) detailName.textContent = step.name;
+    if (detailSummary) detailSummary.textContent = step.summary;
+    if (detailGate) {
+      detailGate.hidden = !step.gate;
+      detailGate.textContent = step.gate || "";
+    }
+
+    cycleNodes.forEach((btn, i) => {
+      const active = i === cycleIdx;
+      const hasGate = Boolean(cycleSteps[i].gate);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.classList.toggle("z-20", active);
+      btn.classList.toggle("z-10", !active);
+      btn.classList.toggle("scale-105", active);
+      btn.classList.toggle("border-river-deep", active);
+      btn.classList.toggle("bg-river-deep", active);
+      btn.classList.toggle("text-white", active);
+      btn.classList.toggle("dark:text-[#0c1010]", active);
+      btn.classList.toggle("shadow-[0_10px_24px_rgba(38,65,70,0.28)]", active);
+      btn.classList.toggle("bg-paper", !active);
+      btn.classList.toggle("text-ink", !active);
+      if (hasGate) {
+        btn.classList.toggle("border-river/40", !active);
+        btn.classList.toggle("dark:border-river/45", !active);
+        btn.classList.toggle("dark:bg-[#171f20]", !active);
+      } else {
+        btn.classList.toggle("border-ink/12", !active);
+        btn.classList.toggle("dark:border-white/14", !active);
+        btn.classList.toggle("dark:bg-[#141a1b]", !active);
+      }
+      const numEl = btn.querySelector("[data-cycle-num]");
+      if (numEl) {
+        numEl.classList.toggle("opacity-80", active);
+        numEl.classList.toggle("text-ink-faint", !active);
+      }
+      const dotEl = btn.querySelector("[data-cycle-gate-dot]");
+      if (dotEl) {
+        dotEl.classList.toggle("bg-wheat-light", active);
+        dotEl.classList.toggle("bg-river", !active);
+      }
+    });
+  };
+
+  cycleNodes.forEach((btn, idx) => {
+    btn.addEventListener("click", () => setCycleStage(idx));
+  });
+  document.querySelector("[data-cycle-prev]")?.addEventListener("click", () => setCycleStage(cycleIdx - 1));
+  document.querySelector("[data-cycle-next]")?.addEventListener("click", () => setCycleStage(cycleIdx + 1));
 
   const typeTarget = document.querySelector("[data-typewriter-target]");
   if (typeTarget && !reducedMotion && composerLoop.length > 1) {

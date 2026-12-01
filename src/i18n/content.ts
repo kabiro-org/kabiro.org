@@ -60,7 +60,15 @@ export interface LandingContent {
     eyebrow: string;
     title: string;
     subtitle: string;
-    steps: { name: string; gate?: string }[];
+    loopLabel: string;
+    prevLabel: string;
+    nextLabel: string;
+    steps: {
+      name: string;
+      owner: string;
+      summary: string;
+      gate?: string;
+    }[];
   };
   bento: {
     headingMuted: string;
@@ -193,9 +201,9 @@ export interface LandingContent {
 export const LANDING_CONTENT: Record<Locale, LandingContent> = {
   en: {
     meta: {
-      title: "Kabiro — The Sovereign Software Factory for Regulated Enterprises",
+      title: "Kabiro — Sovereign Open-Source Software Factory on Kubernetes",
       description:
-        "Self-hosted, requirements-first Software Factory on Kubernetes where product, compliance, engineering, and autonomous coding agents collaborate under clear Governance, Delegation, and gVisor isolation. Apache-2.0. Zero telemetry.",
+        "Self-hosted, requirements-first Software Factory for regulated enterprises. Govern AI coding agents in isolated Kubernetes Workspaces. Apache-2.0, zero telemetry.",
     },
     nav: {
       factory: "Factory",
@@ -210,7 +218,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     hero: {
       headline: "The Sovereign Software Factory for Regulated Enterprises.",
       subtitle:
-        "Where business, compliance, engineering, and autonomous coding agents deliver software inside one governed SDLC. Self-hosted on Kubernetes. Isolated by gVisor. Apache-2.0. Zero telemetry.",
+        "One self-hosted platform where business, compliance, engineering, and AI coding agents take software from signed-off specification to verified release — on your own Kubernetes cluster.",
       primaryCta: "Explore on GitHub",
       secondaryCta: "Deploy with Helm",
       foundationLabel: "Compliance, supply chain & sovereignty",
@@ -272,18 +280,57 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     },
     lifecycleStrip: {
       eyebrow: "Software Factory Development Lifecycle",
-      title: "Human accountability and explicit delegation across every critical boundary.",
+      title: "One continuous cycle — with human accountability at every critical gate.",
       subtitle:
-        "Autonomous agents accelerate delivery across the SDLC, while four-eyes approval gates, isolated execution, and policy-bound delegation satisfy enterprise risk and audit requirements.",
+        "AI agents accelerate every turn around the loop, while explicit sign-offs, isolated execution, and policy-bound delegation keep risk and audit teams in control.",
+      loopLabel: "Continuous loop · Learn feeds the next Idea",
+      prevLabel: "Previous stage",
+      nextLabel: "Next stage",
       steps: [
-        { name: "Idea" },
-        { name: "Interview" },
-        { name: "Requirements", gate: "Spec Sign-Off" },
-        { name: "Design" },
-        { name: "Build", gate: "gVisor Sandbox" },
-        { name: "Review", gate: "Exact-Commit QA" },
-        { name: "Deliver", gate: "Approval / Delegation" },
-        { name: "Learn" },
+        {
+          name: "Idea",
+          owner: "Business & Product",
+          summary: "Capture initiatives, compliance mandates, and customer pain points in shared Epics and Tickets — without triggering unintended AI work.",
+        },
+        {
+          name: "Interview",
+          owner: "Human × AI",
+          summary: "Optional structured AI interviews surface missing edge cases, regulatory boundaries, and dependencies grounded in your verified Wiki.",
+        },
+        {
+          name: "Requirements",
+          owner: "Human Sign-Off",
+          summary: "Ratify versioned acceptance criteria and explicit out-of-scope rules. Confirming Implement locks the exact specification revision.",
+          gate: "Spec Sign-Off",
+        },
+        {
+          name: "Design",
+          owner: "Engineering × AI",
+          summary: "Draft a concise technical design tied to your real repository structure and manager-pinned compliance Skills before modifying code.",
+        },
+        {
+          name: "Build",
+          owner: "Isolated Workspace",
+          summary: "Coding agents and developers pair inside hardened, non-root Kubernetes Workspaces with browser IDE, live previews, and MEMORY Suspend.",
+          gate: "gVisor Sandbox",
+        },
+        {
+          name: "Review",
+          owner: "Independent QA",
+          summary: "Automated checks and chaptered browser QA recordings bind cryptographically to the exact commit SHA — never stale test results.",
+          gate: "Exact-Commit QA",
+        },
+        {
+          name: "Deliver",
+          owner: "Human / Policy Gate",
+          summary: "Humans approve every Staging promotion by default, or Project Managers enable explicit delegation for eligible low-risk scopes.",
+          gate: "Approval / Delegation",
+        },
+        {
+          name: "Learn",
+          owner: "Factory Memory",
+          summary: "Delivered changes update the citation-checked Wiki and propose reusable compliance Skills — closing the loop into the next cycle.",
+        },
       ],
     },
     bento: {
@@ -578,9 +625,9 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
   },
   de: {
     meta: {
-      title: "Kabiro — Die souveräne Software Factory für regulierte Unternehmen",
+      title: "Kabiro — Souveräne Open-Source Software Factory auf Kubernetes",
       description:
-        "Self-hosted, anforderungsgetriebene Software Factory auf Kubernetes, in der Fachbereich, Compliance, Engineering und autonome Coding-Agenten mit klarer Governance, Delegation und gVisor-Isolation zusammenarbeiten. Apache-2.0. Null Telemetrie.",
+        "Self-hosted, anforderungsgetriebene Software Factory für regulierte Unternehmen. KI-Coding-Agenten sicher in isolierten Kubernetes-Workspaces steuern. Apache-2.0.",
     },
     nav: {
       factory: "Factory",
@@ -595,7 +642,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     hero: {
       headline: "Die souveräne Software Factory für regulierte Unternehmen.",
       subtitle:
-        "Wo Fachbereich, Compliance, Engineering und autonome Coding-Agenten gemeinsam in einem gesteuerten SDLC liefern. Self-hosted auf Kubernetes. Isoliert durch gVisor. Apache-2.0. Null Telemetrie.",
+        "Eine selbstgehostete Plattform, auf der Fachbereich, Compliance, Engineering und KI-Coding-Agenten Software von der freigegebenen Spezifikation bis zum geprüften Release liefern — auf Ihrem Kubernetes-Cluster.",
       primaryCta: "Auf GitHub ansehen",
       secondaryCta: "Mit Helm deployen",
       foundationLabel: "Compliance, Supply Chain & Souveränität",
@@ -657,18 +704,57 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     },
     lifecycleStrip: {
       eyebrow: "Software Factory Development Lifecycle",
-      title: "Menschliche Verantwortung und explizite Delegation an jeder kritischen Grenze.",
+      title: "Ein geschlossener Zyklus — mit menschlicher Verantwortung an jedem Gate.",
       subtitle:
-        "Autonome Agenten beschleunigen den gesamten SDLC, während Vier-Augen-Freigaben, isolierte Laufzeiten und regelbasierte Delegation Risiko- und Prüfungsanforderungen erfüllen.",
+        "KI-Agenten beschleunigen jede Runde im Entwicklungszyklus, während Freigaben, isolierte Laufzeiten und regelbasierte Delegation Risiko- und Prüfanforderungen sichern.",
+      loopLabel: "Geschlossener Zyklus · Learn speist die nächste Idea",
+      prevLabel: "Vorherige Phase",
+      nextLabel: "Nächste Phase",
       steps: [
-        { name: "Idea" },
-        { name: "Interview" },
-        { name: "Requirements", gate: "Spec-Freigabe" },
-        { name: "Design" },
-        { name: "Build", gate: "gVisor-Sandbox" },
-        { name: "Review", gate: "Commit-genaue QA" },
-        { name: "Deliver", gate: "Freigabe / Delegation" },
-        { name: "Learn" },
+        {
+          name: "Idea",
+          owner: "Fachbereich & Produkt",
+          summary: "Erfassen Sie Vorhaben, regulatorische Anforderungen und Ideen in gemeinsamen Epics und Tickets — ohne ungewollte KI-Aufrufe auszulösen.",
+        },
+        {
+          name: "Interview",
+          owner: "Mensch × KI",
+          summary: "Optionale strukturierte KI-Interviews decken Randfälle, Compliance-Grenzen und Abhängigkeiten auf Basis Ihres verifizierten Wikis auf.",
+        },
+        {
+          name: "Requirements",
+          owner: "Menschliche Freigabe",
+          summary: "Bestätigen Sie versionierte Akzeptanzkriterien und Out-of-Scope-Grenzen. Implement fixiert exakt diese freigegebene Revision.",
+          gate: "Spec-Freigabe",
+        },
+        {
+          name: "Design",
+          owner: "Engineering × KI",
+          summary: "Erstellen Sie ein kompaktes technisches Design auf Basis der echten Codebase und vom Management gepinnter Compliance-Skills.",
+        },
+        {
+          name: "Build",
+          owner: "Isolierter Workspace",
+          summary: "Entwickler und Coding-Agenten arbeiten in gehärteten Non-Root-Kubernetes-Workspaces mit Browser-IDE, Live-Previews und MEMORY Suspend.",
+          gate: "gVisor-Sandbox",
+        },
+        {
+          name: "Review",
+          owner: "Unabhängige QA",
+          summary: "Automatisierte Checks und kapitelbasierte Browser-QA-Aufnahmen binden kryptografisch an exakt den Commit-SHA — keine veralteten Nachweise.",
+          gate: "Commit-genaue QA",
+        },
+        {
+          name: "Deliver",
+          owner: "Mensch / Policy-Gate",
+          summary: "Standardmäßig geben Menschen jede Staging-Übergabe frei; optional definieren Project Managers klare Delegationsregeln für Low-Risk-Scopes.",
+          gate: "Freigabe / Delegation",
+        },
+        {
+          name: "Learn",
+          owner: "Factory-Wissen",
+          summary: "Ausgelieferte Änderungen aktualisieren das zitatgeprüfte Wiki und schlagen wiederverwendbare Skills vor — direkt zurück in die nächste Runde.",
+        },
       ],
     },
     bento: {

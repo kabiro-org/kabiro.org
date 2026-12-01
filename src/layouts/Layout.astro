@@ -33,7 +33,12 @@ const content = LANDING_CONTENT[lang];
     <link rel="alternate" hreflang={lang === "en" ? "de" : "en"} href={alternateUrl} />
     <link rel="alternate" hreflang="x-default" href={`${site}/`} />
 
+    <meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1314" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kabiro" />
+    <meta property="og:locale" content={lang === "de" ? "de_DE" : "en_US"} />
+    <meta property="og:locale:alternate" content={lang === "de" ? "en_US" : "de_DE"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -42,6 +47,40 @@ const content = LANDING_CONTENT[lang];
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${site}/og-image.png`} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            name: "Kabiro",
+            url: site,
+            logo: `${site}/favicon.svg`,
+            sameAs: [
+              "https://github.com/kabiro-org/kabiro",
+              "https://codeberg.org/kabiro/kabiro",
+            ],
+          },
+          {
+            "@type": "SoftwareApplication",
+            name: "Kabiro",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Kubernetes (Linux arm64, amd64)",
+            license: "https://www.apache.org/licenses/LICENSE-2.0",
+            isAccessibleForFree: true,
+            url: canonicalUrl,
+            description,
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "EUR",
+            },
+          },
+        ],
+      })}
+    />
 
     <Font cssVariable="--font-serif" preload />
     <Font cssVariable="--font-brand" preload />
