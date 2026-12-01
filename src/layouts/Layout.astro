@@ -4,22 +4,13 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { LANDING_CONTENT, type Locale } from "../i18n/content";
-
-interface Props {
-  lang: Locale;
-  title: string;
-  description: string;
-  canonicalPath: string;
-  alternatePath: string;
-}
-
-const { lang, title, description, canonicalPath, alternatePath } = Astro.props;
+interface Props { lang: Locale; title: string; description: string; canonicalPath: string; alternatePath: string; }
+const {lang,title,description,canonicalPath,alternatePath} = Astro.props;
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://kabiro.org";
 const canonicalUrl = `${site}${canonicalPath}`;
-const alternateUrl = `${site}${alternatePath}`;
 const content = LANDING_CONTENT[lang];
+const landing = canonicalPath === "/" || canonicalPath === "/de/";
 ---
-
 <!doctype html>
 <html lang={lang}>
   <head>
@@ -30,11 +21,10 @@ const content = LANDING_CONTENT[lang];
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang={lang} href={canonicalUrl} />
-    <link rel="alternate" hreflang={lang === "en" ? "de" : "en"} href={alternateUrl} />
+    <link rel="alternate" hreflang={lang === "en" ? "de" : "en"} href={`${site}${alternatePath}`} />
     <link rel="alternate" hreflang="x-default" href={`${site}/`} />
-
-    <meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1314" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f3ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1111" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kabiro" />
     <meta property="og:locale" content={lang === "de" ? "de_DE" : "en_US"} />
@@ -47,295 +37,47 @@ const content = LANDING_CONTENT[lang];
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${site}/og-image.png`} />
-
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            name: "Kabiro",
-            url: site,
-            logo: `${site}/favicon.svg`,
-            sameAs: [
-              "https://github.com/kabiro-org/kabiro",
-              "https://codeberg.org/kabiro/kabiro",
-            ],
-          },
-          {
-            "@type": "SoftwareApplication",
-            name: "Kabiro",
-            applicationCategory: "DeveloperApplication",
-            operatingSystem: "Kubernetes (Linux arm64, amd64)",
-            license: "https://www.apache.org/licenses/LICENSE-2.0",
-            isAccessibleForFree: true,
-            url: canonicalUrl,
-            description,
-            offers: {
-              "@type": "Offer",
-              price: "0",
-              priceCurrency: "EUR",
-            },
-          },
-        ],
-      })}
-    />
-
+    {landing && <script type="application/ld+json" set:html={JSON.stringify({
+      "@context":"https://schema.org", "@graph":[
+        {"@type":"Organization",name:"Kabiro",url:site,logo:`${site}/favicon.svg`,sameAs:["https://github.com/kabiro-org/kabiro"]},
+        {"@type":"SoftwareApplication",name:"Kabiro",applicationCategory:"DeveloperApplication",operatingSystem:"Kubernetes (Linux)",license:"https://www.apache.org/licenses/LICENSE-2.0",isAccessibleForFree:true,url:canonicalUrl,description,offers:{"@type":"Offer",price:"0",priceCurrency:"EUR"}}
+      ]
+    })} />}
     <Font cssVariable="--font-serif" preload />
     <Font cssVariable="--font-brand" preload />
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" />
-
-    <!-- Zero-flash Light / Dark theme initialization respecting OS preference -->
     <script is:inline>
-      (function () {
-        try {
-          var saved = localStorage.getItem("kabiro-site:theme");
-          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var dark = saved === "dark" || (!saved && prefersDark);
-          document.documentElement.classList.toggle("dark", dark);
-        } catch (e) {}
-      })();
+      try {
+        const saved=localStorage.getItem('kabiro-site:theme');
+        document.documentElement.classList.toggle('dark',saved==='dark'||(!saved&&matchMedia('(prefers-color-scheme: dark)').matches));
+      } catch {}
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">{lang === "de" ? "Zum Inhalt" : "Skip to content"}</a>
     <Header lang={lang} content={content.nav} alternatePath={alternatePath} />
-    <main>
-      <slot />
-    </main>
+    <main id="main"><slot /></main>
     <Footer lang={lang} content={content.footer} />
-
     <script>
-      import Lenis from "lenis";
-      import gsap from "gsap";
-      import ScrollTrigger from "gsap/ScrollTrigger";
-
-      declare global {
-        interface Window {
-          __kabiroSetStage?: (index: number) => void;
-          __kabiroManualStage?: boolean;
-        }
-      }
-
-      gsap.registerPlugin(ScrollTrigger);
-
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const veil = document.querySelector<HTMLElement>("[data-factory-veil]");
-      const factoryUi = document.querySelector<HTMLElement>("[data-factory-ui]");
-      const pinTarget = document.querySelector<HTMLElement>("[data-factory-pin]");
-
-      if (reducedMotion) {
-        if (veil) {
-          veil.style.opacity = "0";
-          veil.style.pointerEvents = "none";
-        }
-        if (factoryUi) factoryUi.style.opacity = "1";
-        window.__kabiroSetStage?.(0);
-      } else {
-        const lenis = new Lenis({
-          lerp: 0.1,
-          smoothWheel: true,
-          syncTouch: false,
-        });
-
-        lenis.on("scroll", ScrollTrigger.update);
-        gsap.ticker.add((time) => lenis.raf(time * 1000));
-        gsap.ticker.lagSmoothing(0);
-
-        document.addEventListener("click", (event) => {
-          const rawTarget = event.target;
-          if (!(rawTarget instanceof Element)) return;
-          const anchor = rawTarget.closest<HTMLAnchorElement>('a[href^="#"]');
-          if (!anchor) return;
-          const id = anchor.getAttribute("href")?.slice(1);
-          if (!id) return;
-          const target = document.getElementById(id);
-          if (!target) return;
-          event.preventDefault();
-          lenis.scrollTo(target, { offset: -72, duration: 1.15 });
-          history.replaceState(null, "", `#${id}`);
-        });
-
-        // Hero entrance (crisp Apple/Vesence blur-clear rise)
-        const heroItems = gsap.utils.toArray<HTMLElement>("[data-hero-stagger]");
-        if (heroItems.length > 0) {
-          gsap.fromTo(
-            heroItems,
-            { opacity: 0, y: 26, filter: "blur(6px)" },
-            {
-              opacity: 1,
-              y: 0,
-              filter: "blur(0px)",
-              duration: 0.9,
-              stagger: 0.1,
-              ease: "power3.out",
-              clearProps: "transform,filter",
-            },
-          );
-        }
-
-        // Vesence-style empty glass window ('K') -> pinned Kabiro Factory 3-stage choreography
-        if (pinTarget && veil && factoryUi) {
-          const mm = gsap.matchMedia();
-
-          mm.add("(min-width: 960px)", () => {
-            let lastStage = -1;
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: pinTarget,
-                start: "top 68px",
-                end: "+=1750",
-                pin: true,
-                scrub: 0.55,
-                anticipatePin: 1,
-                onUpdate: (self) => {
-                  const p = self.progress;
-                  if (p < 0.18) {
-                    window.__kabiroManualStage = false;
-                    veil.style.pointerEvents = "auto";
-                    return;
-                  }
-                  veil.style.pointerEvents = "none";
-                  if (window.__kabiroManualStage) return;
-                  const stage = p < 0.52 ? 0 : p < 0.78 ? 1 : 2;
-                  if (stage !== lastStage) {
-                    lastStage = stage;
-                    window.__kabiroSetStage?.(stage);
-                  }
-                },
-              },
-            });
-
-            tl.fromTo(veil, { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.94, duration: 0.24, ease: "power2.out" }, 0);
-            tl.fromTo(factoryUi, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 0.08);
-            tl.to({}, { duration: 0.76 });
-          });
-
-          mm.add("(max-width: 959px)", () => {
-            ScrollTrigger.create({
-              trigger: pinTarget,
-              start: "top 68%",
-              once: true,
-              onEnter: () => {
-                gsap.to(veil, { opacity: 0, duration: 0.5, onComplete: () => { veil.style.pointerEvents = "none"; } });
-                gsap.to(factoryUi, { opacity: 1, duration: 0.55 });
-                window.__kabiroSetStage?.(0);
-              },
-            });
-          });
-        }
-
-        // Word-by-word Scroll-Lit Manifesto (unmissable Vesence lighting sweep in Light & Dark)
-        const manifestoWrap = document.querySelector<HTMLElement>("[data-manifesto-wrap]");
-        const manifestoWords = gsap.utils.toArray<HTMLElement>("[data-manifesto-word]");
-        if (manifestoWrap && manifestoWords.length > 0) {
-          gsap.fromTo(
-            manifestoWords,
-            { opacity: 0.14, y: 6 },
-            {
-              opacity: 1,
-              y: 0,
-              stagger: 0.08,
-              ease: "none",
-              scrollTrigger: {
-                trigger: manifestoWrap,
-                start: "top 82%",
-                end: "bottom 42%",
-                scrub: 0.45,
-              },
-            },
-          );
-        }
-
-        // Staggered reveals (snappy trigger so mobile cards never appear faded)
-        gsap.utils.toArray<HTMLElement>("[data-stagger-group]").forEach((group) => {
-          const children = group.querySelectorAll<HTMLElement>("[data-stagger-item]");
-          if (children.length === 0) return;
-          gsap.fromTo(
-            children,
-            { opacity: 0, y: 16 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.45,
-              stagger: 0.04,
-              ease: "power2.out",
-              clearProps: "transform",
-              scrollTrigger: { trigger: group, start: "top 94%", once: true },
-            },
-          );
-        });
-
-        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { opacity: 0, y: 16 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.5,
-              ease: "power2.out",
-              clearProps: "transform",
-              scrollTrigger: { trigger: el, start: "top 94%", once: true },
-            },
-          );
-        });
-
-        // Stacked governance cards fan-out
-        const gateCards = gsap.utils.toArray<HTMLElement>("[data-gate-fan]");
-        if (gateCards.length > 1) {
-          gsap.fromTo(
-            gateCards,
-            { y: (i) => -i * 18, scale: (i) => 1 - i * 0.03, opacity: (i) => (i === 0 ? 1 : 0.45) },
-            {
-              y: 0,
-              scale: 1,
-              opacity: (i) => (i === 2 ? 0.85 : 1),
-              stagger: 0.09,
-              duration: 0.82,
-              ease: "power3.out",
-              scrollTrigger: { trigger: gateCards[0], start: "top 84%", once: true },
-            },
-          );
-        }
-
-        // Diff line entrance
-        const diffLines = gsap.utils.toArray<HTMLElement>("[data-diff-line]");
-        if (diffLines.length > 0) {
-          gsap.fromTo(
-            diffLines,
-            { opacity: 0, x: -10 },
-            {
-              opacity: 1,
-              x: 0,
-              duration: 0.45,
-              stagger: 0.13,
-              ease: "power2.out",
-              scrollTrigger: { trigger: diffLines[0], start: "top 86%", once: true },
-            },
-          );
-        }
-
-        // Finale painting parallax
-        gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { yPercent: -6, scale: 1.05 },
-            {
-              yPercent: 6,
-              scale: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: el.parentElement ?? el,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            },
-          );
-        });
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!reduced.matches) {
+        const observer = new IntersectionObserver(entries=>{
+          for(const entry of entries) if(entry.isIntersecting) {
+            // Text stays readable before JavaScript and while scrolling quickly.
+            entry.target.animate([{transform:'translateY(12px)'},{transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.75,.2,1)'});
+            observer.unobserve(entry.target);
+          }
+        },{threshold:.2});
+        document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));
+        reduced.addEventListener('change',()=>{observer.disconnect();document.getAnimations().forEach(a=>a.finish());},{once:true});
       }
     </script>
   </body>
 </html>
+<style is:global>
+  html { scroll-padding-top:90px; }
+  @media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+  .skip-link { position:fixed;left:1rem;top:-5rem;z-index:100;padding:1rem;background:var(--surface-page); }
+  .skip-link:focus { top:1rem; }
+</style>

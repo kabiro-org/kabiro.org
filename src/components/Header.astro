@@ -14,7 +14,7 @@ const menuOpenLabel = lang === "de" ? "Menü öffnen" : "Open menu";
 const navItems = [
   { label: content.factory, href: `${homeHref}#overview` },
   { label: content.lifecycle, href: `${homeHref}#lifecycle` },
-  { label: content.governance, href: `${homeHref}#governance` },
+  { label: lang === "de" ? "Vorteile" : "Benefits", href: `${homeHref}#governance` },
   { label: content.selfHosting, href: `${homeHref}#architecture` },
 ];
 ---
@@ -83,7 +83,7 @@ const navItems = [
         data-theme-toggle
         aria-label={themeLabel}
         title={themeLabel}
-        class="glass-pill touch-manipulation cursor-pointer inline-grid h-9 w-9 place-items-center rounded-full text-ink-muted"
+        class="glass-pill touch-manipulation cursor-pointer inline-grid h-11 w-11 place-items-center rounded-full text-ink-muted"
       >
         <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
@@ -100,7 +100,7 @@ const navItems = [
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
         aria-label={menuOpenLabel}
-        class="glass-pill touch-manipulation cursor-pointer inline-grid h-9 w-9 place-items-center rounded-full text-ink"
+        class="glass-pill touch-manipulation cursor-pointer inline-grid h-11 w-11 place-items-center rounded-full text-ink"
       >
         <svg data-icon-open class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
           <path d="M4 7h16M4 12h16M4 17h16" />
@@ -182,5 +182,11 @@ const navItems = [
 
   document.querySelectorAll("[data-mobile-nav-link]").forEach((link) => {
     link.addEventListener("click", () => setMenuOpen(false));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && drawer && !drawer.hidden) {
+      setMenuOpen(false);
+      menuToggle?.focus();
+    }
   });
 </script>

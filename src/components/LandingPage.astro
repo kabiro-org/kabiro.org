@@ -1,8 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import HeroFactoryStage from "./HeroFactoryStage.astro";
-import BentoShowcase from "./BentoShowcase.astro";
-import EnterpriseSections from "./EnterpriseSections.astro";
+import ProductStory from "./ProductStory.astro";
 import { LANDING_CONTENT, type Locale } from "../i18n/content";
 
 interface Props {
@@ -22,16 +20,5 @@ const alternatePath = lang === "de" ? "/" : "/de/";
   canonicalPath={canonicalPath}
   alternatePath={alternatePath}
 >
-  <HeroFactoryStage lang={lang} content={content.hero} />
-  <BentoShowcase
-    lang={lang}
-    manifesto={content.manifesto}
-    lifecycleStrip={content.lifecycleStrip}
-    bento={content.bento}
-  />
-  <EnterpriseSections
-    governance={content.governance}
-    architecture={content.architecture}
-    finale={content.finale}
-  />
+  <ProductStory lang={lang} />
 </Layout>

@@ -1,58 +1,18 @@
 ---
 import type { LandingContent, Locale } from "../i18n/content";
-
-interface Props {
-  lang: Locale;
-  content: LandingContent["footer"];
-}
-
-const { lang, content } = Astro.props;
-const homeHref = lang === "de" ? "/de/" : "/";
+interface Props { lang: Locale; content: LandingContent["footer"]; }
+const {lang, content} = Astro.props;
+const de = lang === "de";
 ---
-
-<footer class="border-t border-ink/[0.06] px-4 py-14 dark:border-white/[0.07] sm:px-6 sm:py-16">
-  <div class="glass-card mx-auto grid max-w-[1160px] gap-10 rounded-[28px] px-6 py-10 sm:px-10 lg:grid-cols-[1.15fr_2.2fr]">
-    <div>
-      <a class="mb-4 inline-flex items-center gap-2" href={homeHref}>
-        <img src="/favicon.svg" alt="" width="28" height="28" class="rounded-[7px]" />
-        <span class="font-brand text-2xl italic leading-none text-ink">Kabiro</span>
-      </a>
-      <p class="m-0 text-[0.95rem] font-medium text-ink">{content.tagline}</p>
-      <p class="mt-1.5 mb-5 text-sm leading-relaxed text-ink-muted">{content.subtagline}</p>
-      <a
-        class="glass-primary inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold"
-        href="https://github.com/kabiro-org/kabiro"
-        target="_blank"
-        rel="noreferrer"
-      >
-        {content.cta}
-      </a>
-      <p class="mt-8 text-xs text-ink-faint">{content.copyright}</p>
-    </div>
-
-    <div class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
-      {
-        content.columns.map((column) => (
-          <div>
-            <h2 class="mb-3.5 text-xs font-semibold tracking-wide text-ink-muted">{column.heading}</h2>
-            <ul class="m-0 grid list-none gap-2.5 p-0">
-              {column.links.map((link) => (
-                <li>
-                  <a
-                    class="inline-block text-sm text-ink-soft transition-colors hover:text-river-deep"
-                    href={link.href.startsWith("#") ? `${homeHref}${link.href}` : link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noreferrer" : undefined}
-                  >
-                    {link.label}
-                    {link.external ? <span class="whitespace-nowrap text-[0.8em] opacity-55" aria-hidden="true">&nbsp;↗</span> : null}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-  </div>
+<footer class="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-5 px-4 py-10 text-xs text-ink-muted sm:px-6">
+  <a class="inline-flex items-center gap-2 text-ink" href={de?"/de/":"/"}><img src="/favicon.svg" width="24" height="24" alt=""/><span class="font-brand text-xl italic">Kabiro</span></a>
+  <nav class="flex flex-wrap gap-x-5 gap-y-4" aria-label="Footer">
+    <a href="https://github.com/kabiro-org/kabiro">GitHub ↗</a>
+    <a href="https://github.com/kabiro-org/kabiro/blob/main/SECURITY.md">{de?"Sicherheit":"Security"}</a>
+    <a href="https://agentic-enterprise-architecture.com/">{de?"Enterprise-Begleitung":"Enterprise advisory"} ↗</a>
+    <a href={de?"/de/impressum/":"/imprint/"}>{de?"Impressum":"Imprint"}</a>
+    <a href={de?"/de/datenschutz/":"/privacy/"}>{de?"Datenschutz":"Privacy"}</a>
+    <a href="mailto:hello@kabiro.org">{de?"Kontakt":"Contact"}</a>
+  </nav>
+  <span>{content.copyright}</span>
 </footer>

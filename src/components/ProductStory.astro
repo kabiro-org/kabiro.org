@@ -1,0 +1,229 @@
+---
+import type { Locale } from "../i18n/content";
+const { lang } = Astro.props as { lang: Locale };
+const de = lang === "de";
+const c = de ? {
+  eyebrow: "Open-Source Software Factory für regulierte Unternehmen",
+  headline: ["KI-Agenten entwickeln.", "Ihr Team behält die Kontrolle."],
+  intro: "Von freigegebenen Anforderungen bis zur geprüften Delivery. Mit isolierten Workspaces und klaren menschlichen Entscheidungen.",
+  watch: "So funktioniert’s", github: "Quellcode ansehen", demo: "Interaktive Produktillustration · Keine echten Änderungen",
+  task: "Freigabe für hohe Rückerstattungen ergänzen", project: "Kundenservice", stages: ["Definieren", "Bauen", "Prüfen", "Freigeben"],
+  captions: ["Sie legen Ziel und Grenzen fest. Erst die Freigabe startet den Bau.", "Ein Agent setzt die freigegebene Anforderung im isolierten Workspace um.", "Sie prüfen Tests und App-QA für genau dieselbe Änderung.", "Ihr Team entscheidet, ob die geprüfte Änderung ausgeliefert wird."],
+  spec: "Anforderung", requirement: "Rückerstattungen über 500 € benötigen eine zweite Freigabe.", boundaries: "Bestehende Erstattungen bleiben unverändert. Jede Entscheidung wird protokolliert.",
+  start: "Anforderung freigeben", building: "Agent implementiert die Freigaberegel", built: "Änderung bereit zur Prüfung", buildLines: ["Freigaberegel ergänzen", "Bestehenden Ablauf erhalten", "Tests ausführen"],
+  review: "Nachweise zur Änderung", checks: "Tests bestanden", chapters: ["Kleine Erstattung", "Zweite Freigabe", "Entscheidungsprotokoll"],
+  outcomes: ["120 € · Bestehender Ablauf bleibt erhalten", "750 € · Zweite Freigabe erforderlich", "Freigabeentscheidung im Protokoll erfasst"],
+  approve: "Demo: Delivery freigeben", approved: "Demo: Delivery freigegeben. Keine echte Auslieferung.", waiting: "Geprüft. Wartet auf Ihre Entscheidung.", reset: "Neu starten", play: "Ablauf abspielen", pause: "Pausieren", next: "Weiter", previous: "Zurück", replay: "Erneut ansehen",
+  loopTitle: "Autonome Arbeit. Klare menschliche Entscheidungen.", loopIntro: "Menschen setzen Grenzen und geben Ergebnisse frei. Agenten arbeiten innerhalb dieses Rahmens.",
+  gates: ["Ziel & Grenzen festlegen", "Anforderungen prüfen", "Änderung prüfen", "Ergebnis freigeben"],
+  loopDetails: ["Triage bündelt Vorhaben. Spec macht daraus prüfbare Anforderungen.", "Implement setzt nur den freigegebenen Umfang um.", "Verify verbindet Tests und App-QA mit der konkreten Änderung.", "Ship braucht eine Freigabe. Monitor führt Erkenntnisse zurück in die nächste Runde."],
+  proofTitle: "Weniger Übergaben. Mehr gemeinsame Klarheit.",
+  proofs: [["Gemeinsamer Auftrag", "Fachbereich und Engineering einigen sich auf Anforderungen, bevor Agenten Code ändern."], ["Isolierte Zusammenarbeit", "Entwickler und Agenten arbeiten im selben Workspace — getrennt von anderen Änderungen."], ["Nachweise statt Vertrauen", "Tests und App-QA gehören zum geprüften Commit. Delivery bleibt eine bewusste Entscheidung."]],
+  ownTitle: "Ihre Infrastruktur. Ihre Modelle. Ihr Quellcode.", ownBody: "Betreiben Sie Kabiro auf Ihrem Kubernetes-Cluster und wählen Sie Ihre Modellanbieter. Der offene Kern steht unter Apache-2.0.", install: "Installationsanleitung", why: "Warum Kabiro?", origin: "Der Name verbindet die Schmiedekunst der Kabeiroi mit ihrem Schutz der Seefahrt: sorgfältig bauen, sicher navigieren.",
+} : {
+  eyebrow: "Open-source software factory for regulated enterprises",
+  headline: ["AI agents build.", "Your team stays in control."],
+  intro: "From approved requirements to reviewed delivery. With isolated Workspaces and explicit human decisions.",
+  watch: "See how it works", github: "Explore GitHub", demo: "Interactive product illustration · No real changes",
+  task: "Add approval for high-value refunds", project: "Customer service", stages: ["Define", "Build", "Verify", "Approve"],
+  captions: ["You define the goal and boundaries. Approval starts the build.", "An agent implements the approved requirement in an isolated Workspace.", "You inspect tests and App QA for the exact same change.", "Your team decides whether the reviewed change is ready for delivery."],
+  spec: "Requirement", requirement: "Refunds over €500 require a second approval.", boundaries: "Preserve the existing refund flow. Record every approval decision.",
+  start: "Approve requirement", building: "Agent implements the approval rule", built: "Change ready for review", buildLines: ["Add approval rule", "Preserve existing flow", "Run tests"],
+  review: "Evidence for this change", checks: "Tests passed", chapters: ["Small refund", "Second approval", "Decision record"],
+  outcomes: ["€120 · Existing refund flow preserved", "€750 · Second approval required", "Approval decision captured in the record"],
+  approve: "Demo: approve delivery", approved: "Demo: delivery approved. Nothing was deployed.", waiting: "Reviewed. Waiting for your decision.", reset: "Start again", play: "Play walkthrough", pause: "Pause", next: "Next", previous: "Previous", replay: "Replay",
+  loopTitle: "Autonomous work. Explicit human decisions.", loopIntro: "People set boundaries and approve outcomes. Agents work within that authority.",
+  gates: ["Define goal & boundaries", "Review requirements", "Inspect change", "Approve release"],
+  loopDetails: ["Triage gathers ideas. Spec turns them into requirements you can review.", "Implement works within the approved scope, in isolation.", "Verify ties tests and App QA to the exact change.", "Ship requires approval. Monitor feeds learning into the next cycle."],
+  proofTitle: "Fewer handovers. More shared understanding.",
+  proofs: [["Shared intent", "Business and engineering agree on requirements before agents change code."], ["Isolated collaboration", "Developers and agents share a Workspace — separate from other changes."], ["Evidence before delivery", "Tests and App QA belong to the reviewed commit. Delivery remains a deliberate decision."]],
+  ownTitle: "Your infrastructure. Your models. Your source.", ownBody: "Run Kabiro on your Kubernetes cluster and choose your model providers. The open-source core is licensed under Apache-2.0.", install: "Read the installation guide", why: "Why Kabiro?", origin: "The name brings together the Kabeiroi’s craft of forging and protection of seafarers: build carefully, navigate safely.",
+};
+const repo = "https://github.com/kabiro-org/kabiro";
+const phases = ["Triage", "Spec", "Implement", "Verify", "Ship", "Monitor"];
+const angles = [-54, -24, 45, 135, 206, 236];
+---
+
+<section id="overview" class="mx-auto max-w-[1160px] px-4 pt-12 text-center sm:px-6 sm:pt-20">
+  <p class="mx-auto max-w-xl text-xs font-medium tracking-wide text-river">{c.eyebrow}</p>
+  <h1 class="mt-5 font-serif text-[clamp(2.4rem,5.8vw,5rem)] leading-[1.04] tracking-tight">
+    {c.headline[0]}<br /><span class="text-river-deep">{c.headline[1]}</span>
+  </h1>
+  <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">{c.intro}</p>
+  <div class="mt-7 flex flex-wrap justify-center gap-3">
+    <a class="glass-primary inline-flex min-h-11 items-center rounded-full px-6 text-sm font-semibold" href="#story">{c.watch} ↓</a>
+    <a class="glass-pill inline-flex min-h-11 items-center rounded-full px-6 text-sm font-medium" href={repo}>{c.github} ↗</a>
+  </div>
+  <p class="mt-5 text-xs text-ink-muted">Self-hosted on Kubernetes · Apache-2.0</p>
+</section>
+
+<section id="story" data-story class="mx-auto mt-10 max-w-[1160px] px-4 sm:mt-14 sm:px-6" data-play={c.play} data-pause={c.pause} data-replay={c.replay} data-building={c.building} data-built={c.built}>
+  <p class="mb-3 text-center text-xs text-ink-muted">{c.demo}</p>
+  <div class="story-scene relative overflow-hidden rounded-[26px] p-2.5 sm:p-5">
+    <!-- Match Kabiro's actual floating Project / Workspace dock, not a fictional app toolbar. -->
+    <div class="relative mb-3 flex items-center justify-between gap-2" aria-hidden="true">
+      <div class="flex items-center gap-1.5"><span class="factory-glass grid h-8 w-8 place-items-center rounded-full text-sm">✧</span><span class="factory-glass inline-flex h-8 items-center rounded-full px-3 text-xs font-semibold">{c.project}<span class="ml-2 opacity-50">⌄</span></span></div>
+      <div class="factory-glass absolute left-1/2 hidden -translate-x-1/2 items-center gap-3 rounded-full px-4 py-2 text-[11px] lg:flex"><span>⌂ Home</span><span>◫ Wiki</span><span data-dock-ide>‹/› IDE</span><span data-dock-preview>▣ Preview</span><span class="border-l border-ink/15 pl-3 font-mono text-[10px]">▤ TCK-24F1C</span></div>
+      <span class="factory-glass grid h-8 w-8 place-items-center rounded-full font-mono text-[10px] font-medium">MH</span>
+    </div>
+    <div class="factory-glass-strong relative overflow-hidden rounded-[18px]">
+      <header class="flex h-9 items-center justify-between border-b border-ink/10 px-4 text-xs"><span data-window-title class="font-semibold">▤ TCK-24F1C</span><span class="text-ink-muted" aria-hidden="true">×</span></header>
+      <div class="story-document story-document-heading mx-auto px-4 pt-5 sm:px-8 sm:pt-7">
+        <div class="mb-3 flex items-center gap-2 text-[10px] font-medium text-ink-muted" aria-hidden="true"><span data-native-plan>● Plan</span><span class="opacity-40">›</span><span data-native-build>Build</span><span class="opacity-40">›</span><span data-native-review>Review</span><span class="opacity-40">›</span><span data-native-published>Published</span></div>
+        <h2 class="max-w-xl text-lg font-semibold leading-tight sm:text-2xl">{c.task}</h2>
+      </div>
+      <div class="story-document story-panels relative mx-auto px-4 py-5 sm:px-8 sm:py-6">
+        <div data-story-panel="0" class="story-panel">
+          <button data-start-build class="glass-primary relative mb-5 min-h-10 rounded-full px-4 text-xs font-semibold">{de?"Zum Bauen vormerken":"Queue build"}<span data-demo-cursor class="demo-cursor pointer-events-none absolute -bottom-4 right-2 hidden text-river-deep sm:block" aria-hidden="true"><svg width="25" height="30" viewBox="0 0 24 30"><path d="M3 2L21 15L12 17L8 26Z" fill="currentColor" stroke="white" stroke-width="2" /></svg></span></button>
+          <div class="border-t border-ink/10 pt-5"><p class="font-brand text-2xl italic">Spec</p>
+          <p class="mt-3 text-sm leading-relaxed">{c.requirement}</p>
+          <p class="mt-4 text-xs font-semibold">{de?"Akzeptanzkriterien":"Acceptance criteria"}</p>
+          <div class="mt-2 grid gap-2 text-xs leading-relaxed text-ink-soft"><p class="flex gap-2"><span class="mt-0.5 h-3 w-3 shrink-0 rounded-xs border border-ink/35"></span>{de?"Hohe Erstattungen erfordern eine zweite Freigabe.":"High-value refunds require a second approval."}</p><p class="flex gap-2"><span class="mt-0.5 h-3 w-3 shrink-0 rounded-xs border border-ink/35"></span>{de?"Die Entscheidung ist im Protokoll nachvollziehbar.":"The decision is traceable in the record."}</p></div>
+          <p class="mt-4 text-xs font-semibold">{de?"Nicht im Umfang":"Out of scope"}</p><p class="mt-2 text-xs leading-relaxed text-ink-muted">{c.boundaries}</p></div>
+        </div>
+        <div data-story-panel="1" class="story-panel" hidden>
+          <div class="overflow-hidden rounded-xl border border-ink/10 bg-paper/90">
+            <div class="grid sm:grid-cols-[110px_1fr]"><aside class="hidden border-r border-ink/10 bg-river/5 p-3 text-[10px] leading-7 text-ink-muted sm:block">EXPLORER<br/>⌄ src<br/><span class="text-river-deep">　refunds.ts</span><br/>⌄ test<br/>　refunds.test.ts</aside><div><div class="border-b border-ink/10 px-3 py-2 font-mono text-[10px] italic">refunds.ts ×</div><pre class="overflow-x-auto px-4 py-4 font-mono text-[11px] leading-7"><code><span class="text-ink-faint">12 </span>function needsApproval(amount) &#123;
+<span class="text-ink-faint">13 </span><span class="bg-success/15 text-success">+ return amount &gt; 500;</span>
+<span class="text-ink-faint">14 </span>&#125;</code></pre></div></div>
+            <div class="border-t border-ink/10 p-3"><div class="flex gap-4 text-[10px] text-ink-muted"><span>Problems</span><strong class="text-ink">Terminal ×</strong><span>Git</span><span class="ml-auto text-success">● Web app</span></div><p data-build-status class="mt-3 text-xs font-medium text-river-deep">{c.building}</p><ol class="mt-2 grid gap-1">{c.buildLines.map((s,i)=><li data-build-line={i} class="build-line flex items-center gap-2 rounded px-2 py-1 font-mono text-[10px]"><span class="build-check text-success">✓</span>{s}</li>)}</ol></div>
+          </div>
+        </div>
+        <div data-story-panel="2" class="story-panel" hidden>
+          <p class="mb-4 text-sm leading-relaxed">{c.requirement}</p>
+          <div class="glass-pill flex flex-wrap justify-between gap-2 rounded-xl px-3 py-3 text-[11px]"><strong class="text-success">● CI & review passed</strong><span>{c.checks} · <span class="font-mono">a7f21c9</span></span></div>
+          <div class="mt-3 flex items-center justify-between text-[11px]"><span class="glass-pill rounded-lg px-3 py-2">▷ {de?"Aufnahme":"Recording"}</span><span class="text-ink-muted">App QA · <span data-chapter-number>01 / 03</span></span></div>
+          <div class="mt-3 rounded-2xl border border-ink/10 bg-paper p-5"><p class="text-[10px] uppercase tracking-wider text-ink-muted">{c.project} · Refunds</p><p data-chapter-result class="mt-3 text-base font-semibold">{c.outcomes[0]}</p><div class="mt-4 border-t border-ink/10 pt-3 text-xs text-success">✓ {de?"Erwartetes Verhalten bestätigt":"Expected behavior verified"}</div></div>
+          <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label={de?"QA-Szenarien":"QA scenarios"}>{c.chapters.map((s,i)=><button data-chapter={i} aria-pressed={i===0?"true":"false"} class="qa-chapter glass-pill min-h-11 rounded-full px-3 text-[11px]">{s}</button>)}</div>
+        </div>
+        <div data-story-panel="3" class="story-panel" hidden>
+          <span class="inline-flex rounded-full bg-success/15 px-3 py-1 text-xs text-success">✓ {c.checks} · a7f21c9</span>
+          <p class="mt-5 text-lg font-medium">{c.waiting}</p>
+          <button data-approve class="glass-primary mt-6 min-h-11 rounded-full px-5 text-sm font-semibold">{c.approve}</button>
+          <p data-approved hidden tabindex="-1" class="mt-5 rounded-xl bg-success/15 p-4 text-sm font-medium text-success" role="status">✓ {c.approved}</p>
+        </div>
+      </div>
+    </div>
+    <!-- Walkthrough controls stay outside the product window: these are website controls, not invented Kabiro chrome. -->
+    <div class="factory-glass mx-auto mt-4 max-w-[920px] rounded-2xl px-3 py-2 sm:px-5">
+      <div class="grid grid-cols-4 gap-1" role="group" aria-label={de ? "Demo-Phasen" : "Demo stages"}>
+        {c.stages.map((s, i) => <button data-story-step={i} aria-pressed={i===0?"true":"false"} class="story-step min-h-11 rounded-full px-1 text-xs font-medium sm:text-sm"><span class="hidden font-mono opacity-60 sm:inline">0{i+1} · </span>{s}</button>)}
+      </div>
+      <div class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 pt-2">
+        <button data-story-play class="glass-pill min-h-11 rounded-full px-4 text-xs font-medium">▶ {c.play}</button>
+        <div class="flex gap-2"><button data-story-prev disabled aria-label={c.previous} class="glass-pill h-11 w-11 rounded-full">←</button><button data-story-next aria-label={c.next} class="glass-pill h-11 w-11 rounded-full">→</button><button data-story-reset class="min-h-11 px-2 text-xs text-ink-muted">{c.reset}</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-ink-soft" aria-live="polite" data-story-caption>{c.captions[0]}</div>
+</section>
+
+<section id="lifecycle" class="mx-auto max-w-[1100px] px-4 py-20 sm:px-6 sm:py-28">
+  <div class="mx-auto max-w-2xl text-center"><h2 data-reveal class="font-serif text-3xl leading-tight tracking-tight sm:text-5xl">{c.loopTitle}</h2><p class="mt-4 text-base leading-relaxed text-ink-muted">{c.loopIntro}</p></div>
+  <div class="mt-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+    <div class="relative mx-auto aspect-square w-full max-w-[400px]" role="img" aria-label={de?"Triage, Spec, Implement, Verify, Ship, Monitor: geschlossener Zyklus mit vier menschlichen Entscheidungspunkten.":"Triage, Spec, Implement, Verify, Ship, Monitor: a continuous cycle with four human decision points."}>
+      <svg viewBox="0 0 400 400" class="h-full w-full text-river/45" aria-hidden="true"><defs><marker id="loop-direction" markerWidth="7" markerHeight="7" refX="4" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="currentColor" /></marker></defs><circle cx="200" cy="200" r="145" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M200 55 A145 145 0 0 1 345 200" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#loop-direction)"/><path d="M200 345 A145 145 0 0 1 55 200" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#loop-direction)"/></svg>
+      <div class="absolute inset-0 flex items-center justify-center"><div class="glass-card flex h-28 w-28 flex-col items-center justify-center rounded-full"><img src="/favicon.svg" width="28" height="28" alt=""/><span class="mt-2 font-brand text-xl italic">Kabiro</span></div></div>
+      {phases.map((s,i)=><span class="glass-pill absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-2 text-[11px] font-medium sm:text-xs" style={`left:${50+36.25*Math.cos(angles[i]*Math.PI/180)}%;top:${50+36.25*Math.sin(angles[i]*Math.PI/180)}%`}>{s}</span>)}
+      {c.gates.map((s,i)=><span class:list={["loop-gate absolute rounded-xl border border-amber/35 bg-paper px-2 py-2 text-center text-[10px] font-medium leading-tight text-amber sm:text-xs",i===0&&"top-0 left-1/2 -translate-x-1/2",i===1&&"right-0 top-1/2 -translate-y-1/2",i===2&&"bottom-0 left-1/2 -translate-x-1/2",i===3&&"left-0 top-1/2 -translate-y-1/2"]}><svg class="mx-auto mb-1 h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>{s}</span>)}
+    </div>
+    <ol class="grid gap-5">{c.gates.map((g,i)=><li class="border-b border-ink/10 pb-5 last:border-0"><h3 class="flex items-center gap-3 text-sm font-semibold"><span class="font-mono text-xs text-amber">0{i+1}</span>{g}</h3><p class="mt-2 text-sm leading-relaxed text-ink-muted">{c.loopDetails[i]}</p></li>)}</ol>
+  </div>
+</section>
+
+<section id="governance" class="mx-auto max-w-[1160px] px-4 pb-20 sm:px-6 sm:pb-28">
+  <h2 data-reveal class="mx-auto max-w-2xl text-center font-serif text-3xl leading-tight sm:text-5xl">{c.proofTitle}</h2>
+  <div class="mt-9 grid gap-4 md:grid-cols-3">{c.proofs.map(([title,body],i)=><article data-reveal class="glass-card rounded-[24px] p-6"><span class="font-mono text-xs text-river">0{i+1}</span><h3 class="mt-4 text-lg font-semibold">{title}</h3><p class="mt-3 text-sm leading-relaxed text-ink-muted">{body}</p></article>)}</div>
+</section>
+
+<section id="architecture" class="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
+  <div class="pointer-events-none absolute inset-0 bg-cover bg-center opacity-20 dark:opacity-10" style="background-image:url('/art/seaport-at-sunrise.jpg')"></div>
+  <div class="glass-card relative mx-auto max-w-[920px] rounded-[28px] p-6 text-center sm:p-12"><h2 data-reveal class="font-serif text-3xl leading-tight sm:text-5xl">{c.ownTitle}</h2><p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-muted">{c.ownBody}</p><div class="mt-7 flex flex-wrap justify-center gap-3"><a class="glass-primary inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold" href={repo}>{c.github} ↗</a><a class="glass-pill inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium" href={`${repo}/blob/main/deploy/helm/kabiro/README.md`}>{c.install} ↗</a></div><details class="mx-auto mt-8 max-w-lg text-sm text-ink-muted"><summary class="cursor-pointer py-3">{c.why}</summary><p class="mt-2 leading-relaxed">{c.origin}</p></details></div>
+</section>
+
+<script type="application/json" id="story-copy" set:html={JSON.stringify({captions:c.captions,outcomes:c.outcomes})} />
+<script>
+  const root = document.querySelector<HTMLElement>('[data-story]');
+  const copy = JSON.parse(document.getElementById('story-copy')?.textContent || '{}');
+  if (root) {
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-story-panel]')];
+    const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-story-step]')];
+    const play = root.querySelector<HTMLButtonElement>('[data-story-play]')!;
+    const approve = root.querySelector<HTMLButtonElement>('[data-approve]')!;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let stage = 0, chapter = 0, elapsed = 0, playing = false, visible = false, last = 0;
+    function setChapter(n: number) {
+      chapter = n;
+      root!.querySelector('[data-chapter-result]')!.textContent = copy.outcomes[n];
+      root!.querySelector('[data-chapter-number]')!.textContent = `0${n+1} / 03`;
+      root!.querySelectorAll('[data-chapter]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+    }
+    function pause() { playing = false; play.textContent = `▶ ${stage===3 ? root!.dataset.replay : root!.dataset.play}`; root!.classList.remove('story-playing'); }
+    function show(n: number) {
+      stage = Math.max(0, Math.min(3,n)); elapsed = 0;
+      panels.forEach((p,i)=>{p.hidden=i!==stage;});
+      root!.dataset.stage=String(stage);
+      root!.querySelector('[data-window-title]')!.textContent=stage===1?'‹/› IDE   ·   My Workspace (main)':'▤ TCK-24F1C';
+      root!.querySelectorAll('[data-native-plan],[data-native-build],[data-native-review]').forEach((el,i)=>el.classList.toggle('text-river-deep',i===(stage===0?0:stage===1?1:2)));
+      steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===stage)));
+      root!.querySelector<HTMLButtonElement>('[data-story-prev]')!.disabled=stage===0;
+      root!.querySelector<HTMLButtonElement>('[data-story-next]')!.disabled=stage===3;
+      root!.querySelector('[data-story-caption]')!.textContent = copy.captions[stage];
+      root!.querySelectorAll<HTMLElement>('[data-build-line]').forEach(l=>l.classList.remove('is-complete'));
+      root!.querySelector('[data-build-status]')!.textContent = root!.dataset.building!;
+      setChapter(0);
+      if (!reduced.matches) panels[stage].animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});
+      if(stage===3) pause(); // Never simulate a human delivery approval automatically.
+    }
+    function start() { if(stage===3) show(0); playing = true; play.textContent = `Ⅱ ${root!.dataset.pause}`; }
+    steps.forEach((b,i)=>b.addEventListener('click',()=>{pause();show(i);}));
+    root.querySelector('[data-start-build]')?.addEventListener('click',()=>{show(1);start();});
+    play.addEventListener('click',()=>playing?pause():start());
+    root.querySelector('[data-story-next]')?.addEventListener('click',()=>{pause();show(stage+1);});
+    root.querySelector('[data-story-prev]')?.addEventListener('click',()=>{pause();show(stage-1);});
+    root.querySelector('[data-story-reset]')?.addEventListener('click',()=>{pause();show(0);approve.hidden=false;root.querySelector<HTMLElement>('[data-approved]')!.hidden=true;});
+    root.querySelectorAll<HTMLButtonElement>('[data-chapter]').forEach((b,i)=>b.addEventListener('click',()=>{pause();setChapter(i);}));
+    approve.addEventListener('click',()=>{approve.hidden=true;const result=root.querySelector<HTMLElement>('[data-approved]')!;result.hidden=false;result.focus({preventScroll:true});});
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;root.classList.toggle('is-visible',visible);},{threshold:0.15}).observe(root);
+    function tick(now: number) {
+      const dt=last?Math.min(now-last,1000):0;last=now;
+      const active=playing&&visible&&!document.hidden;
+      root!.classList.toggle('story-playing',active);
+      if(active){
+        elapsed+=dt;
+        if(stage===1){root!.querySelectorAll<HTMLElement>('[data-build-line]').forEach((l,i)=>l.classList.toggle('is-complete',elapsed>(i+1)*900));if(elapsed>2800)root!.querySelector('[data-build-status]')!.textContent=root!.dataset.built!;}
+        if(stage===2){const n=Math.min(2,Math.floor(elapsed/1600));if(n!==chapter)setChapter(n);}
+        if(elapsed>(stage===2?5000:3800))show(stage+1);
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    reduced.addEventListener('change',()=>pause());
+  }
+</script>
+
+<style>
+  section { scroll-margin-top: 90px; }
+  .story-scene { background: linear-gradient(120deg, rgb(245 243 237 / 10%),rgb(38 65 70 / 16%)),url('/art/seaport-at-sunrise.jpg') center 48% / cover; }
+  :global(.dark) .story-scene { background-image:linear-gradient(rgb(10 20 20 / 40%),rgb(10 20 20 / 55%)),url('/art/seaport-at-sunrise.jpg'); }
+  .story-document { max-width:740px; }
+  [data-stage="1"] .story-document-heading { display:none; }
+  [data-stage="1"] .story-panels { max-width:none;padding:0; }
+  .story-panels { min-height: 350px; }
+  .story-step[aria-pressed="true"], .qa-chapter[aria-pressed="true"] { background:var(--brand-river-deep);color:var(--surface-page);box-shadow:var(--glass-shadow-pill); }
+  .build-check { opacity:.2; }
+  .is-complete .build-check { opacity:1; }
+  .build-line { transition:background .3s; }
+  .is-complete { background:color-mix(in srgb,var(--brand-success) 12%,transparent); }
+  .demo-cursor { opacity:0; }
+  .story-playing .demo-cursor { animation:story-pointer 3.8s ease-in-out infinite; }
+  .loop-gate { max-width:110px; }
+  button, a, summary { touch-action:manipulation; }
+  button { cursor:pointer; }
+  button:disabled { opacity:.4;cursor:default;transform:none; }
+  button:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid var(--brand-river);outline-offset:4px; }
+  [hidden] { display:none !important; }
+  @keyframes story-pointer { 0% { opacity:0;transform:translate(100px,-60px); } 25%,90% { opacity:1; } 65% { transform:translate(0,0); } 84% { transform:translate(0,0) scale(.8); } 94%,100% { opacity:0;transform:translate(0,0); } }
+  @media(max-width:639px) { .story-panels { min-height:350px; } .loop-gate { max-width:90px; } }
+  @media(prefers-reduced-motion:reduce) { .story-playing .demo-cursor { animation:none; } .build-line { transition:none; } }
+</style>
