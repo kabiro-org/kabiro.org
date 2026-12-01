@@ -15,89 +15,148 @@ const wallpapers = [
   { id: "keelmen", label: "J. M. W. Turner, Keelmen Heaving in Coals (1835)", src: "/art/keelmen-by-moonlight.jpg" },
 ];
 
-const f =
+const ui =
   lang === "de"
     ? {
-        newTicket: "Neues Ticket",
-        tabSpec: "OAuth 2.1 PKCE für MCP...",
-        tabIde: "IDE · Mein Workspace",
-        tabReview: "OAuth 2.1 PKCE für MCP...",
-        confirmSpec: "Produktspezifikation bestätigen",
-        peopleBtn: "+ Personen",
+        dock: { home: "Start", wiki: "Wiki", ide: "IDE", preview: "Vorschau" },
+        cols: [
+          {
+            head: "IDEEN",
+            count: "1",
+            plus: true,
+            epic: { title: "Identity & Access Governance", sub: "Passwortloses OIDC-Sign-in mit PKCE unterstützen", count: "1" },
+          },
+          {
+            head: "KONZEPTE",
+            count: "1",
+            card: {
+              ref: "TCK-64A8ED",
+              cta: "Prüfen →",
+              title: "OAuth 2.1 PKCE für Remote-MCP erzwingen",
+              blocked: "Blockiert durch",
+              dep: "TCK-64A7C0 · Helm NetworkPolicy",
+            },
+          },
+          {
+            head: "IN ARBEIT",
+            count: "1",
+            card: {
+              ref: "TCK-64A912",
+              cta: "Antworten →",
+              title: "Revisionssicheren Audit-Trail-Export ergänzen",
+              meta: "gVisor-Actor · 2m aktiv",
+            },
+          },
+          {
+            head: "REVIEW",
+            count: "1",
+            card: {
+              ref: "TCK-64A7C0",
+              cta: "Prüfen →",
+              title: "Default-Deny NetworkPolicy im Helm-Chart härten",
+              ready: "Bereit",
+            },
+          },
+        ],
+        askPlaceholder: "Core Banking API fragen…",
+        stepper: ["Planen", "Bauen", "Review", "Veröffentlicht"],
         specTitle: "OAuth 2.1 PKCE für Remote-MCP-Endpunkt erzwingen",
-        specMeta: "TCK-64A8ED   Anforderungen   Vorschlag prüfen",
-        specHint: "Prüfen Sie diesen Vorschlag. Ihre Änderungen bleiben privat, bis Sie bestätigen.",
-        specSection: "Product",
-        specDetails: "Anfragedetails",
+        queueBuild: "Zum Bauen vormerken",
+        refineAi: "Mit KI ausarbeiten",
+        specHeading: "Konzept",
         specSummary:
-          "Stellt einen OAuth-2.1-PKCE-Flow unter /api/mcp bereit, damit lokale Coding-Agenten sicher auf isolierte Kubernetes-Workspaces zugreifen — ohne Import persönlicher API-Keys oder Cookies.",
-        specAcTitle: "Akzeptanzkriterien",
-        specAc: [
-          { pre: "Endpunkt ", code: "POST /api/mcp", post: " erfordert gültige PKCE-S256-Verifikation." },
-          { pre: "Bei ungültigem Verifier liefert die API strikt ", code: "HTTP 401", post: " ohne Diagnosedetails." },
-          { pre: "Berechtigungen folgen exakt den Projekt-Scopes ", code: "kabiro:read", post: " und ", code2: "kabiro:work", post2: "." },
+          "Stellt OAuth 2.1 PKCE unter /api/mcp bereit, damit lokale Coding-Agenten sicher in isolierten Kubernetes-Workspaces arbeiten — ohne Import persönlicher API-Keys oder Browser-Cookies.",
+        acHeading: "Akzeptanzkriterien",
+        acItems: [
+          "Endpunkt POST /api/mcp erfordert eine gültige PKCE-S256-Verifikation.",
+          "Ungültige Verifier liefern strikt HTTP 401 mit revisionssicherem Audit-Log.",
         ],
-        specOutTitle: "Out of scope",
-        specOut: "Statische langlebige Service-Tokens oder Übergabe lokaler Browser-Cookies.",
-        reviewBanner:
-          "Checks und unabhängiges Review bestanden · Keine offenen Threads",
-        reviewSub:
-          "Delivery bereit. Kabiro behält das laufende Staging-Preview bis zur verifizierten Ablösung.",
-        openPreview: "Live-Preview öffnen",
-        checks: [
-          { name: "OAuth PKCE S256 Verifier-Suite", meta: "Source check · Commit 9f4c2a1" },
-          { name: "Default-Deny NetworkPolicy", meta: "Helm kubeconform · 47/47 valide" },
-          { name: "Unabhängiges App-QA-Video", meta: "4 Kapitel · 00:42" },
-        ],
-        reviewCommentAuthor: "A. Richter · Compliance",
-        reviewCommentBody:
-          "Bei 0:14 sauber nachgewiesen: Abgelehnte PKCE-Anfragen schreiben einen revisionssicheren Audit-Eintrag ohne Token-Leaks.",
-        reviewLeadAuthor: "M. Weber · Tech Lead",
-        reviewLeadBody: "Diff, Checks und QA-Video geprüft — Freigabe für Staging erteilt.",
-        approveDelivery: "Delivery an Staging freigeben",
+        tdHeading: "Technisches Design",
+        tdMeta: "Entwurf · Version 1 · Basis 9a0c1b47 · Entwicklerzugriff",
+        tdBody: "Erweitert packages/auth/src/oidc-mcp.ts um konstante S256-Prüfung und bindet kabiro:read / kabiro:work Scopes an die aktive Actor-Session.",
+        reviewTitle: "Default-Deny NetworkPolicy im Helm-Chart härten",
+        publish: "Veröffentlichen",
+        openPreview: "Live-Vorschau",
+        openIde: "IDE öffnen",
+        addFeedback: "Feedback geben",
+        ciBanner: "CI & Review bestanden · 3/3 Kriterien geprüft · UI geprüft",
+        recTab: "Aufnahme",
+        prevTab: "Live-Vorschau",
+        fullscreen: "Vollbild",
+        comment: "Kommentieren",
       }
     : {
-        newTicket: "New ticket",
-        tabSpec: "Enforce OAuth 2.1 PKCE...",
-        tabIde: "IDE · My workspace",
-        tabReview: "Enforce OAuth 2.1 PKCE...",
-        confirmSpec: "Confirm product spec",
-        peopleBtn: "+ People",
+        dock: { home: "Home", wiki: "Wiki", ide: "IDE", preview: "Preview" },
+        cols: [
+          {
+            head: "IDEAS",
+            count: "1",
+            plus: true,
+            epic: { title: "Identity & Access Governance", sub: "Support passwordless OIDC sign-in with PKCE", count: "1" },
+          },
+          {
+            head: "REQUIREMENTS",
+            count: "1",
+            card: {
+              ref: "TCK-64A8ED",
+              cta: "Review →",
+              title: "Enforce OAuth 2.1 PKCE on remote MCP endpoint",
+              blocked: "Blocked by",
+              dep: "TCK-64A7C0 · Helm NetworkPolicy",
+            },
+          },
+          {
+            head: "IMPLEMENTATION",
+            count: "1",
+            card: {
+              ref: "TCK-64A912",
+              cta: "Reply →",
+              title: "Add tamper-evident audit trail export",
+              meta: "gVisor Actor · active 2m",
+            },
+          },
+          {
+            head: "REVIEW",
+            count: "1",
+            card: {
+              ref: "TCK-64A7C0",
+              cta: "Review →",
+              title: "Harden default-deny NetworkPolicy in Helm chart",
+              ready: "Ready",
+            },
+          },
+        ],
+        askPlaceholder: "Ask Core Banking API…",
+        stepper: ["Plan", "Build", "Review", "Published"],
         specTitle: "Enforce OAuth 2.1 PKCE on remote MCP endpoint",
-        specMeta: "TCK-64A8ED   Requirements   Review proposal",
-        specHint: "Review this proposal. Your edits stay private until you confirm.",
-        specSection: "Product",
-        specDetails: "Request details",
+        queueBuild: "Queue for build",
+        refineAi: "Refine with AI",
+        specHeading: "Specification",
         specSummary:
-          "Expose an OAuth 2.1 PKCE flow at /api/mcp so local coding agents operate inside isolated Kubernetes Workspaces without importing personal API keys or browser cookies.",
-        specAcTitle: "Acceptance criteria",
-        specAc: [
-          { pre: "Requests to ", code: "POST /api/mcp", post: " require a valid S256 PKCE code verifier." },
-          { pre: "Invalid verifiers return ", code: "HTTP 401", post: " with zero diagnostic or credential details." },
-          { pre: "Workspace permissions strictly enforce ", code: "kabiro:read", post: " and ", code2: "kabiro:work", post2: " role scopes." },
+          "Expose OAuth 2.1 PKCE at /api/mcp so local coding agents operate inside isolated Kubernetes Workspaces without importing personal API keys or browser cookies.",
+        acHeading: "Acceptance criteria",
+        acItems: [
+          "Require a valid S256 PKCE verifier on every POST /api/mcp authorization exchange.",
+          "Return strict HTTP 401 with an audit-ready log entry and zero credential disclosure.",
         ],
-        specOutTitle: "Out of scope",
-        specOut: "Static long-lived shared tokens or importing local developer credentials.",
-        reviewBanner: "Checks and independent review passed · No open Threads",
-        reviewSub:
-          "Delivery ready. Kabiro retains the existing Staging Preview until the verified replacement is live.",
-        openPreview: "Open Live Preview",
-        checks: [
-          { name: "OAuth PKCE S256 verifier assertions", meta: "Source check · Commit 9f4c2a1" },
-          { name: "Default-deny NetworkPolicy", meta: "Helm kubeconform · 47/47 valid" },
-          { name: "Independent App QA walkthrough", meta: "4 chapters · 00:42" },
-        ],
-        reviewCommentAuthor: "A. Richter · Compliance",
-        reviewCommentBody:
-          "Verified at 0:14: rejected PKCE verifiers write an audit-ready log entry with zero credential disclosure.",
-        reviewLeadAuthor: "M. Weber · Tech Lead",
-        reviewLeadBody: "Diff, automated checks, and QA video reviewed — cleared for Staging promotion.",
-        approveDelivery: "Approve delivery to Staging",
+        tdHeading: "Technical Design",
+        tdMeta: "Draft · Version 1 · Base 9a0c1b47 · Developer access",
+        tdBody: "Extends packages/auth/src/oidc-mcp.ts with constant-time S256 verification and binds kabiro:read / kabiro:work scopes to the active Actor session.",
+        reviewTitle: "Harden default-deny NetworkPolicy in Helm chart",
+        publish: "Publish",
+        openPreview: "Open live preview",
+        openIde: "Open IDE",
+        addFeedback: "Add feedback",
+        ciBanner: "CI & review passed · 3/3 criteria verified · UI checked",
+        recTab: "Recording",
+        prevTab: "Live Preview",
+        fullscreen: "Fullscreen",
+        comment: "Comment",
       };
 ---
 
 <section id="overview" class="pt-16 sm:pt-24">
-  <!-- Clean airy Vesence-style Executive Hero Copy -->
+  <!-- Executive Regulated-Enterprise Hero Copy -->
   <div class="mx-auto max-w-[880px] px-4 text-center sm:px-6">
     <h1
       data-hero-stagger
@@ -114,7 +173,7 @@ const f =
 
     <div data-hero-stagger class="mt-8 flex flex-wrap items-center justify-center gap-3">
       <a
-        class="inline-flex h-[46px] items-center justify-center rounded-full bg-ink px-6 text-[0.93rem] font-medium text-white shadow-[0_8px_22px_rgba(17,19,17,0.14)] transition-all hover:-translate-y-0.5 hover:bg-river-deep"
+        class="inline-flex h-[46px] items-center justify-center rounded-full bg-ink px-6 text-[0.93rem] font-medium text-paper shadow-[0_8px_22px_rgba(17,19,17,0.14)] transition-all hover:-translate-y-0.5 hover:bg-river-deep dark:hover:text-[#0c1010]"
         href="https://github.com/kabiro-org/kabiro"
         target="_blank"
         rel="noreferrer"
@@ -122,7 +181,7 @@ const f =
         {content.primaryCta}
       </a>
       <a
-        class="inline-flex h-[46px] items-center justify-center gap-1.5 rounded-full border border-ink/[0.08] bg-[#f3f2ee] px-6 text-[0.93rem] font-medium text-ink transition-all hover:-translate-y-0.5 hover:bg-[#eae8e1]"
+        class="inline-flex h-[46px] items-center justify-center gap-1.5 rounded-full border border-ink/[0.08] bg-paper-soft px-6 text-[0.93rem] font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-ink/20 dark:border-white/12 dark:hover:border-white/25"
         href="#architecture"
       >
         {content.secondaryCta}
@@ -143,141 +202,103 @@ const f =
   </div>
 
   <!-- ======================================================================
-       VESENCE-SIGNATURE PINNED HERO STAGE -> AUTHENTIC KABIRO LIQUID GLASS FACTORY
+       VESENCE-STYLE EMPTY GLASS 'K' -> PINNED CURRENT LIQUID GLASS KABIRO FACTORY
+       Adapts automatically to Light Liquid Glass & Dark Liquid Glass!
        ====================================================================== -->
   <div data-factory-pin-wrapper class="relative mt-12 w-full sm:mt-16">
     <div data-factory-pin class="relative w-full overflow-hidden py-8 sm:py-10">
-      <!-- Full-bleed painting behind the glass Factory bezel -->
       <div
         data-stage-art
         class="pointer-events-none absolute inset-0 bg-cover bg-[center_45%] transition-[background-image] duration-500"
         style="background-image: url('/art/seaport-at-sunrise.jpg');"
       >
       </div>
-      <div
-        class="pointer-events-none absolute inset-0"
-        style="background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.16) 16%, rgba(255,255,255,0.06) 66%, rgba(255,255,255,0.88) 92%, #ffffff 100%);"
-      >
-      </div>
+      <div class="pointer-events-none absolute inset-0" style="background: var(--edge-fade-top);"></div>
 
       <div class="relative z-10 mx-auto max-w-[1160px] px-4 sm:px-6">
-        <!-- The authentic Kabiro Factory viewport frame (starts EMPTY with luminous 'K'!) -->
+        <!-- The centered frosted-glass Kabiro Factory viewport -->
         <div
           data-factory-bezel
-          class="relative h-[620px] overflow-hidden rounded-[22px] border border-white/70 shadow-[0_32px_90px_rgba(17,25,27,0.24),inset_0_1px_0_rgba(255,255,255,0.82)] sm:h-[670px]"
+          class="relative h-[620px] overflow-hidden rounded-[22px] border border-white/70 shadow-[0_32px_90px_rgba(10,16,18,0.32),inset_0_1px_0_rgba(255,255,255,0.75)] dark:border-white/15 sm:h-[670px]"
         >
-          <!-- Inner Factory Painting Wallpaper (softly veiled like real Kabiro!) -->
+          <!-- Authentic inner Kabiro painting wallpaper (adapts Light/Dark filter!) -->
           <div
             data-inner-art
-            class="pointer-events-none absolute inset-0 scale-[1.02] bg-cover bg-[center_45%] transition-[background-image] duration-500"
-            style="background-image: url('/art/seaport-at-sunrise.jpg'); filter: saturate(0.88) brightness(1.06);"
+            class="pointer-events-none absolute inset-0 scale-[1.02] bg-cover bg-[center_45%] transition-[background-image,filter] duration-500 brightness-[1.04] saturate-[0.9] dark:brightness-[0.68] dark:saturate-[0.82]"
+            style="background-image: url('/art/seaport-at-sunrise.jpg');"
           >
           </div>
-          <div
-            class="pointer-events-none absolute inset-0"
-            style="background: linear-gradient(180deg, rgba(235,241,243,0.42) 0%, rgba(235,241,243,0.22) 50%, rgba(226,233,235,0.34) 100%);"
-          >
-          </div>
+          <div class="pointer-events-none absolute inset-0 bg-white/18 dark:bg-[#0b1011]/45"></div>
 
-          <!-- LAYER A: SERENE EMPTY FROSTED GLASS WINDOW + LUMINOUS 'K' (y = 0!) -->
+          <!-- LAYER A: SERENE EMPTY FROSTED GLASS WINDOW + MONUMENTAL LUMINOUS 'K' (y = 0!) -->
           <div
             data-factory-veil
-            class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-gradient-to-b from-white/35 via-white/15 to-white/35 backdrop-blur-[6px]"
+            class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-gradient-to-b from-white/35 via-white/15 to-white/35 backdrop-blur-[6px] dark:from-[#0c1112]/45 dark:via-[#0c1112]/20 dark:to-[#0c1112]/50"
           >
             <span
               class="select-none font-serif text-[128px] font-normal leading-none tracking-tight text-transparent sm:text-[156px]"
-              style="background-image: linear-gradient(180deg, #ffffff 0%, #f5f3ec 55%, rgba(255,255,255,0.68) 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 14px rgba(38,65,70,0.22));"
+              style="background-image: linear-gradient(180deg, #ffffff 0%, #f5f3ec 55%, rgba(255,255,255,0.68) 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 14px rgba(17,25,27,0.32));"
             >
               K
             </span>
-            <p class="mt-4 rounded-full border border-white/75 bg-white/78 px-4 py-1.5 font-mono text-[11px] font-medium text-river-deep shadow-sm backdrop-blur-md">
+            <p class="mt-4 rounded-full border border-white/75 bg-white/80 px-4 py-1.5 font-mono text-[11px] font-medium text-river-deep shadow-sm backdrop-blur-md dark:border-white/18 dark:bg-[#161c1d]/82 dark:text-[#a5cfd4]">
               {content.scrollHint}&nbsp;↓
             </p>
           </div>
 
-          <!-- LAYER B: PIXEL-FAITHFUL KABIRO FACTORY (Top Dock + Blurred Background Board + Frosted Window!) -->
+          <!-- LAYER B: 1:1 CURRENT KABIRO LIQUID GLASS FACTORY (Light & Dark!) -->
           <div
             data-factory-ui
-            class="relative z-20 flex h-full flex-col justify-between p-3.5 opacity-0 sm:p-4"
+            class="relative z-20 flex h-full flex-col justify-between p-3 opacity-0 sm:p-4"
           >
-            <!-- Softly blurred Kanban Board cards peeking behind the open window (EXACT Kabiro spatial depth!) -->
-            <div class="pointer-events-none absolute inset-x-4 top-16 bottom-14 z-0 hidden justify-between opacity-75 blur-[1.2px] lg:flex" aria-hidden="true">
-              <div class="flex w-44 flex-col gap-2.5">
-                <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/60 bg-white/65 px-2.5 py-1 text-[11px] font-medium text-ink-soft backdrop-blur-md">
-                  History <span class="rounded-full bg-ink/10 px-1.5 text-[10px]">2</span>
-                </span>
-                <span class="inline-flex w-fit rounded-full border border-white/60 bg-white/65 px-2.5 py-1 text-[11px] font-medium text-ink-soft backdrop-blur-md">
-                  Ideas
-                </span>
-                <div class="rounded-xl border border-white/65 bg-white/62 p-2.5 backdrop-blur-md">
-                  <div class="font-mono text-[9px] text-ink-muted">TCK-64A912</div>
-                  <div class="mt-0.5 text-[11px] font-medium text-ink">Audit trail export</div>
-                </div>
-                <div class="rounded-xl border border-white/65 bg-white/62 p-2.5 backdrop-blur-md">
-                  <div class="font-mono text-[9px] text-ink-muted">TCK-64A7C0</div>
-                  <div class="mt-0.5 text-[11px] font-medium text-ink">Helm NetworkPolicy</div>
-                </div>
-              </div>
-              <div class="flex w-40 flex-col items-end gap-2.5 pt-8">
-                <div class="w-full rounded-xl border border-white/65 bg-white/58 p-2.5 backdrop-blur-md">
-                  <div class="font-mono text-[9px] text-ink-muted">TCK-64A504</div>
-                  <div class="mt-0.5 text-[11px] font-medium text-ink">5-part backup check</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- AUTHENTIC KABIRO FLOATING TOP DOCK (matches top-dock.tsx & spec.jpg/ide.jpg/review.jpg!) -->
+            <!-- 1:1 CURRENT KABIRO TOP DOCK (matches board/spec/ide/review-light & dark.jpg!) -->
             <header class="relative z-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-              <!-- Left: Sparkle Orchestrator circle + Project Switcher pill -->
+              <!-- Left: Sparkle Assistant button with amber badge 3 + Project pill -->
               <div class="flex items-center gap-1.5">
-                <span
-                  class="relative inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/75 bg-white/78 text-ink shadow-[0_4px_14px_rgba(20,30,32,0.1)] backdrop-blur-xl"
-                  title="Kabiro Assistant"
-                >
+                <span class="relative inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/75 bg-white/78 text-[#1d211d] shadow-[0_4px_14px_rgba(0,0,0,0.12)] backdrop-blur-xl dark:border-white/16 dark:bg-[#192021]/78 dark:text-[#f2f3ef]">
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                     <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
                   </svg>
+                  <span class="absolute -top-0.5 -right-0.5 grid h-4 min-w-4 place-items-center rounded-full border-2 border-[#f2f5f5] bg-[#a87624] px-0.5 font-mono text-[9px] font-semibold leading-none text-white dark:border-[#192021]">
+                    3
+                  </span>
                 </span>
-                <span class="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/75 bg-white/78 px-3.5 text-xs font-semibold text-ink shadow-[0_4px_14px_rgba(20,30,32,0.1)] backdrop-blur-xl">
+                <span class="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/75 bg-white/78 px-3.5 text-xs font-semibold text-[#1d211d] shadow-[0_4px_14px_rgba(0,0,0,0.12)] backdrop-blur-xl dark:border-white/16 dark:bg-[#192021]/78 dark:text-[#f2f3ef]">
                   <span>{content.projectTitle}</span>
-                  <svg class="h-3 w-3 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg class="h-3 w-3 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M6 9l6 6 6-6" />
                   </svg>
                 </span>
               </div>
 
-              <!-- Center: Iconic Kabiro Capsule Dock (line icons + badge — exact match to real screenshots!) -->
-              <div class="hidden items-center gap-1 rounded-full border border-white/75 bg-white/80 px-1.5 py-1 shadow-[0_6px_20px_rgba(20,30,32,0.11)] backdrop-blur-xl sm:inline-flex">
-                <!-- Home/Board -->
-                <span data-top-icon="home" class="grid h-7 w-7 place-items-center rounded-full text-ink-muted transition-colors">
+              <!-- Center: EXACT Current Kabiro Workspace-Dock Capsule (Home · Wiki · IDE · Preview | TCK-64A8ED ×) -->
+              <div class="hidden items-center gap-0.5 rounded-full border border-white/75 bg-white/80 p-1 text-xs font-medium text-[#2e342e] shadow-[0_6px_22px_rgba(0,0,0,0.14)] backdrop-blur-xl dark:border-white/16 dark:bg-[#192021]/82 dark:text-[#cfd6d2] sm:inline-flex">
+                <span data-top-pill="0" class="inline-flex items-center gap-1.5 rounded-full bg-[#3f5e63]/16 px-3 py-1 text-[#264146] transition-colors dark:bg-[#a5cfd4]/20 dark:text-[#d7eef0]">
                   <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+                  <span>{ui.dock.home}</span>
                 </span>
-                <!-- Wiki -->
-                <span data-top-icon="wiki" class="grid h-7 w-7 place-items-center rounded-full text-ink-muted transition-colors">
+                <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 opacity-80">
                   <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V5a2 2 0 0 1 2-2h14v14H6.5A2.5 2.5 0 0 0 4 19.5z"/></svg>
+                  <span>{ui.dock.wiki}</span>
                 </span>
-                <!-- Tickets/Spec -->
-                <span data-top-icon="spec" class="grid h-7 w-7 place-items-center rounded-full bg-river/15 text-river-deep transition-colors">
-                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
-                </span>
-                <!-- IDE </> -->
-                <span data-top-icon="ide" class="grid h-7 w-7 place-items-center rounded-full text-ink-muted transition-colors">
+                <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 opacity-80">
                   <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 7l-2 10"/></svg>
+                  <span>{ui.dock.ide}</span>
                 </span>
-                <!-- Preview -->
-                <span data-top-icon="preview" class="grid h-7 w-7 place-items-center rounded-full text-ink-muted transition-colors">
+                <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 opacity-80">
                   <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>
+                  <span>{ui.dock.preview}</span>
                 </span>
-                <!-- Inbox with Real Deep-River Badge -->
-                <span data-top-icon="inbox" class="relative grid h-7 w-7 place-items-center rounded-full text-ink-muted transition-colors">
-                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7l-2 6H6l-2-6z"/><path d="M4 13h5l1.5 2h3L15 13h5"/></svg>
-                  <span class="absolute -top-0.5 -right-0.5 grid h-4 w-4 place-items-center rounded-full bg-river-deep font-mono text-[9px] font-semibold text-white">3</span>
+                <span class="mx-1 h-4 w-px bg-black/12 dark:bg-white/15"></span>
+                <span data-top-pill="1" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] opacity-80 transition-colors">
+                  <span>TCK-64A8ED</span>
+                  <span class="opacity-55">×</span>
                 </span>
               </div>
 
-              <!-- Right: Search + New ticket + Wallpaper dots + Sliders -->
+              <!-- Right: Wallpaper switcher + User Avatar circle (LA/MH) -->
               <div class="flex items-center justify-end gap-1.5">
-                <div class="hidden items-center gap-1 rounded-full border border-white/75 bg-white/78 p-1 shadow-[0_4px_14px_rgba(20,30,32,0.08)] backdrop-blur-xl md:inline-flex" aria-label="Kabiro artwork">
+                <div class="hidden items-center gap-1 rounded-full border border-white/75 bg-white/78 p-1 shadow-sm backdrop-blur-xl dark:border-white/16 dark:bg-[#192021]/78 md:inline-flex" aria-label="Kabiro artwork">
                   {
                     wallpapers.map((wp, idx) => (
                       <button
@@ -296,284 +317,274 @@ const f =
                     ))
                   }
                 </div>
-                <span class="hidden h-9 items-center rounded-full border border-white/75 bg-white/78 px-3.5 text-xs font-medium text-ink shadow-[0_4px_14px_rgba(20,30,32,0.1)] backdrop-blur-xl sm:inline-flex">
-                  {f.newTicket}
-                </span>
-                <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/75 bg-white/78 text-ink shadow-[0_4px_14px_rgba(20,30,32,0.1)] backdrop-blur-xl">
-                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2" fill="white"/><circle cx="15" cy="16" r="2" fill="white"/></svg>
+                <span class="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/75 bg-white/78 font-mono text-xs font-semibold text-[#1d211d] shadow-[0_4px_14px_rgba(0,0,0,0.12)] backdrop-blur-xl dark:border-white/16 dark:bg-[#192021]/78 dark:text-[#f2f3ef]">
+                  MH
                 </span>
               </div>
             </header>
 
-            <!-- CENTER FLOATING KABIRO WORKSPACE WINDOW (.glass-window — exact match to real Kabiro!) -->
-            <div class="relative z-10 mx-auto my-3 min-h-0 w-full max-w-[920px] flex-1">
-              <!-- STAGE 01: AUTHENTIC KABIRO PRODUCT SPEC WINDOW (mirrors spec.jpg!) -->
+            <!-- 3 SCROLL-PINNED REAL KABIRO STAGES -->
+            <div class="relative z-10 my-3 min-h-0 flex-1">
+              <!-- STAGE 01: REAL CURRENT LIQUID GLASS BOARD + ORCHESTRATOR COMPOSER (matches board-light & board-dark.jpg!) -->
               <div
                 data-factory-stage="0"
-                class="absolute inset-0 flex flex-col overflow-hidden rounded-[18px] border border-white/75 bg-[#f1f4f5]/[0.90] shadow-[0_26px_64px_rgba(20,32,34,0.22)] backdrop-blur-2xl transition-all duration-500"
+                class="absolute inset-0 flex flex-col justify-between transition-all duration-500"
               >
-                <!-- Authentic Window Tabbar -->
-                <div class="flex h-10 shrink-0 items-center justify-between border-b border-ink/[0.08] bg-white/45 pr-3">
-                  <div class="flex h-full items-center gap-2 border-r border-ink/[0.08] border-b-2 border-b-river bg-white/55 px-4 text-xs font-medium text-ink">
-                    <span>{f.tabSpec}</span>
-                    <span class="text-ink-faint">×</span>
-                  </div>
-                  <div class="flex items-center gap-2 text-ink-muted">
-                    <span class="grid h-6 w-6 place-items-center rounded-full border border-ink/10 bg-white/60 text-[11px]">⧉</span>
-                    <span class="grid h-6 w-6 place-items-center rounded-full border border-ink/10 bg-white/60 text-xs">−</span>
-                  </div>
+                <div class="grid gap-3 pt-1 sm:grid-cols-2 lg:grid-cols-4">
+                  {
+                    ui.cols.map((col) => (
+                      <div class="flex flex-col gap-2.5">
+                        <!-- Column header pill -->
+                        <div class="flex items-center justify-between rounded-xl border border-white/65 bg-white/72 px-3 py-2 text-[11px] font-semibold tracking-wider text-[#2e342e] shadow-sm backdrop-blur-xl dark:border-white/14 dark:bg-[#181e1f]/78 dark:text-[#d0d7d3]">
+                          <span class="inline-flex items-center gap-2">
+                            <span>{col.head}</span>
+                            <span class="rounded-full bg-black/8 px-1.5 py-0.5 font-mono text-[10px] dark:bg-white/10">
+                              {col.count}
+                            </span>
+                          </span>
+                          {col.plus ? <span class="text-base leading-none opacity-75">+</span> : null}
+                        </div>
+
+                        {col.epic ? (
+                          <div class="rounded-2xl border border-white/70 bg-white/78 p-3.5 text-left shadow-[0_12px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl dark:border-white/14 dark:bg-[#192021]/82">
+                            <div class="flex items-center justify-between">
+                              <span class="text-xs font-semibold text-[#1d211d] dark:text-[#f2f3ef]">{col.epic.title}</span>
+                              <span class="rounded-full bg-black/8 px-1.5 py-0.5 font-mono text-[10px] text-[#5d645c] dark:bg-white/10 dark:text-[#98a6a0]">{col.epic.count}</span>
+                            </div>
+                            <p class="mt-1.5 text-[11.5px] leading-snug text-[#5d645c] dark:text-[#9ba8a3]">{col.epic.sub}</p>
+                          </div>
+                        ) : null}
+
+                        {col.card ? (
+                          <div class="rounded-2xl border border-[#b37618]/45 bg-white/84 p-3.5 text-left shadow-[0_12px_32px_rgba(0,0,0,0.14)] backdrop-blur-xl dark:border-[#e2a94c]/40 dark:bg-[#1b2223]/86">
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="font-mono text-[10px] text-[#5d645c] dark:text-[#9ba8a3]">{col.card.ref}</span>
+                              <span class="inline-flex items-center gap-1 rounded-full bg-[#b37618]/14 px-2 py-0.5 text-[10px] font-semibold text-[#8c5a0d] dark:bg-[#e2a94c]/18 dark:text-[#f0c06d]">
+                                <span class="h-1.5 w-1.5 rounded-full bg-[#b37618] dark:bg-[#e2a94c]"></span>
+                                {col.card.cta}
+                              </span>
+                            </div>
+                            <div class="mt-2 text-[13px] font-semibold leading-snug text-[#1d211d] dark:text-[#f2f3ef]">
+                              {col.card.title}
+                            </div>
+                            {col.card.blocked ? (
+                              <div class="mt-2.5 border-t border-black/8 pt-2 dark:border-white/10">
+                                <span class="block font-mono text-[9.5px] uppercase tracking-wide text-[#5d645c] dark:text-[#8d9a95]">
+                                  {col.card.blocked}
+                                </span>
+                                <span class="mt-0.5 block font-mono text-[10.5px] text-[#264146] dark:text-[#a5cfd4]">
+                                  {col.card.dep}
+                                </span>
+                              </div>
+                            ) : null}
+                            {col.card.meta ? (
+                              <div class="mt-2 font-mono text-[10px] text-[#3f5e63] dark:text-[#8bb9bf]">{col.card.meta}</div>
+                            ) : null}
+                            {col.card.ready ? (
+                              <div class="mt-2 inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[#2b7a53] dark:text-[#5cc38f]">
+                                <span class="h-1.5 w-1.5 rounded-full bg-[#2b7a53] dark:bg-[#5cc38f]"></span>
+                                {col.card.ready}
+                              </div>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </div>
+                    ))
+                  }
                 </div>
 
-                <!-- Spacious Real Kabiro Editorial Spec Body -->
-                <div class="mx-auto flex w-full max-w-[740px] flex-1 flex-col justify-between overflow-y-auto px-6 py-6 sm:px-10 sm:py-7">
+                <!-- Authentic Kabiro Floating Brain-Dump Orchestrator Composer at bottom of Board! -->
+                <div class="mx-auto mb-1 w-full max-w-[540px] rounded-2xl border border-white/75 bg-white/82 px-4 py-3 shadow-[0_18px_46px_rgba(0,0,0,0.18)] backdrop-blur-2xl dark:border-white/16 dark:bg-[#181f20]/86">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="text-sm text-[#5d645c] dark:text-[#9aa7a2]">{ui.askPlaceholder}</span>
+                    <div class="flex items-center gap-2">
+                      <span class="grid h-7 w-7 place-items-center rounded-full border border-black/10 bg-white/60 text-xs text-[#5d645c] dark:border-white/12 dark:bg-white/6 dark:text-[#cfd6d2]" title="Voice">
+                        🎙
+                      </span>
+                      <span class="grid h-7 w-7 place-items-center rounded-full bg-[#3f5e63] text-xs font-semibold text-white dark:bg-[#a5cfd4] dark:text-[#0d1213]">
+                        ↑
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STAGE 02: REAL CURRENT UNIFIED LIQUID GLASS SPEC + TECHNICAL DESIGN WINDOW (matches spec-light & spec-dark.jpg!) -->
+              <div
+                data-factory-stage="1"
+                class="pointer-events-none absolute inset-0 flex translate-y-4 flex-col overflow-hidden rounded-[18px] border border-white/75 bg-[#f4f6f5]/[0.88] opacity-0 shadow-[0_26px_64px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition-all duration-500 dark:border-white/14 dark:bg-[#151b1c]/[0.88]"
+              >
+                <!-- Thin real Kabiro window header -->
+                <div class="flex h-9 shrink-0 items-center justify-between border-b border-black/[0.08] px-4 text-xs text-[#2e342e] dark:border-white/[0.09] dark:text-[#cfd6d2]">
+                  <span class="inline-flex items-center gap-2 font-mono text-[11px] font-medium">
+                    <span>TCK-64A8ED</span>
+                  </span>
+                  <span class="opacity-60">×</span>
+                </div>
+
+                <div class="mx-auto flex min-h-0 w-full max-w-[740px] flex-1 flex-col justify-between overflow-y-auto px-6 py-5 sm:px-10">
                   <div>
-                    <div class="flex flex-wrap items-start justify-between gap-4">
-                      <div class="max-w-[490px]">
-                        <h3 class="m-0 text-lg font-semibold leading-snug tracking-tight text-ink sm:text-[1.22rem]">
-                          {f.specTitle}
-                        </h3>
-                        <p class="mt-1.5 font-mono text-[11px] text-ink-muted">{f.specMeta}</p>
-                        <p class="mt-2.5 text-xs text-ink-soft">{f.specHint}</p>
-                      </div>
-                      <div class="flex flex-col items-end gap-3">
-                        <span class="inline-flex items-center gap-3 text-xs font-semibold text-river-deep">
-                          <span class="text-ink-muted">···</span>
-                          <span>{f.confirmSpec}</span>
+                    <!-- Exact 4-Step Lifecycle Stepper -->
+                    <div class="flex items-center justify-between text-[11px] font-medium text-[#5d645c] dark:text-[#93a09b]">
+                      <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 font-semibold text-[#111311] dark:text-[#f2f3ef]">
+                          <span class="h-1.5 w-1.5 rounded-full bg-[#3f5e63] dark:bg-[#a5cfd4]"></span>
+                          {ui.stepper[0]}
                         </span>
-                        <span class="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white/65 px-2.5 py-1 text-[11px] font-medium text-ink-soft">
-                          {f.peopleBtn} <span class="font-mono text-[10px] text-river-deep">· 3</span>
-                        </span>
+                        <span class="opacity-40">›</span>
+                        <span>{ui.stepper[1]}</span>
+                        <span class="opacity-40">›</span>
+                        <span>{ui.stepper[2]}</span>
+                        <span class="opacity-40">›</span>
+                        <span>{ui.stepper[3]}</span>
                       </div>
+                      <span class="opacity-50">···</span>
                     </div>
 
-                    <!-- Signature Kabiro Sansita Italic Section Heading -->
-                    <div class="mt-6">
-                      <div class="font-brand text-[1.65rem] italic leading-none text-ink">
-                        {f.specSection}
-                      </div>
-                      <p class="mt-2.5 text-[11px] font-medium text-ink-muted">▸ {f.specDetails}</p>
-                      <p class="mt-2 text-[13px] leading-relaxed text-ink-soft">{f.specSummary}</p>
+                    <h3 class="mt-2.5 text-xl font-semibold tracking-tight text-[#111311] dark:text-[#f2f3ef] sm:text-2xl">
+                      {ui.specTitle}
+                    </h3>
 
-                      <div class="mt-4 text-xs font-semibold text-ink">{f.specAcTitle}</div>
-                      <ul class="mt-2 grid list-none gap-1.5 p-0 text-[12.5px] leading-relaxed text-ink-soft">
+                    <!-- Exact Kabiro Action Pill Bar (Queue for build + Refine with AI) -->
+                    <div class="mt-3.5 flex flex-wrap items-center gap-2">
+                      <span class="inline-flex h-8 items-center rounded-full bg-[#3f5e63] px-4 text-xs font-semibold text-white shadow-xs dark:bg-[#a5cfd4] dark:text-[#0d1213]">
+                        {ui.queueBuild}
+                      </span>
+                      <span class="inline-flex h-8 items-center rounded-full border border-black/10 bg-white/75 px-3.5 text-xs font-medium text-[#1d211d] dark:border-white/14 dark:bg-white/8 dark:text-[#e5eae7]">
+                        {ui.refineAi}
+                      </span>
+                    </div>
+
+                    <!-- Iconic Sansita Italic Specification -->
+                    <div class="mt-5">
+                      <div class="font-brand text-[1.45rem] italic leading-none text-[#111311] dark:text-[#f2f3ef]">
+                        {ui.specHeading}
+                      </div>
+                      <p class="mt-2 text-[12.5px] leading-relaxed text-[#2e342e] dark:text-[#cfd6d2]">
+                        {ui.specSummary}
+                      </p>
+                      <div class="mt-3 text-xs font-semibold text-[#111311] dark:text-[#f2f3ef]">{ui.acHeading}</div>
+                      <ul class="mt-1.5 grid list-none gap-1 p-0 text-[12px] text-[#2e342e] dark:text-[#cfd6d2]">
                         {
-                          f.specAc.map((row) => (
+                          ui.acItems.map((item) => (
                             <li class="flex items-start gap-2">
-                              <span class="text-ink-faint">·</span>
-                              <span>
-                                {row.pre}
-                                <code class="rounded bg-ink/[0.06] px-1 py-0.5 font-mono text-[11px] text-ink">{row.code}</code>
-                                {row.post}
-                                {row.code2 ? (
-                                  <>
-                                    <code class="rounded bg-ink/[0.06] px-1 py-0.5 font-mono text-[11px] text-ink">{row.code2}</code>
-                                    {row.post2}
-                                  </>
-                                ) : null}
-                              </span>
+                              <span class="mt-0.5 inline-block h-3.5 w-3.5 shrink-0 rounded border border-black/25 dark:border-white/25"></span>
+                              <span>{item}</span>
                             </li>
                           ))
                         }
                       </ul>
+                    </div>
 
-                      <div class="mt-3.5 text-xs font-semibold text-ink">{f.specOutTitle}</div>
-                      <p class="mt-1 text-[12.5px] text-ink-muted">· {f.specOut}</p>
+                    <!-- Iconic Sansita Italic Technical Design -->
+                    <div class="mt-5 border-t border-black/[0.08] pt-4 dark:border-white/[0.09]">
+                      <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <span class="font-brand text-[1.35rem] italic leading-none text-[#111311] dark:text-[#f2f3ef]">
+                          {ui.tdHeading}
+                        </span>
+                        <span class="font-mono text-[10px] text-[#5d645c] dark:text-[#8fa09a]">{ui.tdMeta}</span>
+                      </div>
+                      <p class="mt-1.5 text-[12px] leading-relaxed text-[#5d645c] dark:text-[#b2bdb8]">
+                        {ui.tdBody}
+                      </p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- STAGE 02: AUTHENTIC KABIRO BROWSER THEIA IDE + RUN PANEL (mirrors ide.jpg!) -->
+              <!-- STAGE 03: REAL CURRENT REVIEW, CI BANNER & LIVE PREVIEW WINDOW (matches review-light & review-dark.jpg!) -->
               <div
-                data-factory-stage="1"
-                class="pointer-events-none absolute inset-0 flex translate-y-4 flex-col overflow-hidden rounded-[18px] border border-white/75 bg-[#f4f6f5]/[0.94] opacity-0 shadow-[0_26px_64px_rgba(20,32,34,0.22)] backdrop-blur-2xl transition-all duration-500"
+                data-factory-stage="2"
+                class="pointer-events-none absolute inset-0 flex translate-y-4 flex-col overflow-hidden rounded-[18px] border border-white/75 bg-[#f4f6f5]/[0.88] opacity-0 shadow-[0_26px_64px_rgba(0,0,0,0.22)] backdrop-blur-2xl transition-all duration-500 dark:border-white/14 dark:bg-[#151b1c]/[0.88]"
               >
-                <!-- Authentic IDE Tabbar -->
-                <div class="flex h-10 shrink-0 items-center justify-between border-b border-ink/[0.08] bg-white/55 pr-3">
-                  <div class="flex h-full items-center gap-2 border-r border-ink/[0.08] border-b-2 border-b-river bg-white/75 px-4 text-xs font-medium text-ink">
-                    <span>{f.tabIde}</span>
-                    <span class="text-[10px] text-ink-muted">↗</span>
-                    <span class="text-ink-faint">×</span>
-                  </div>
-                  <span class="grid h-6 w-6 place-items-center rounded-full border border-ink/10 bg-white/60 text-xs text-ink-muted">−</span>
+                <div class="flex h-9 shrink-0 items-center justify-between border-b border-black/[0.08] px-4 text-xs text-[#2e342e] dark:border-white/[0.09] dark:text-[#cfd6d2]">
+                  <span class="font-mono text-[11px] font-medium">TCK-64A7C0</span>
+                  <span class="opacity-60">×</span>
                 </div>
 
-                <!-- Authentic Light Theia IDE Split -->
-                <div class="grid min-h-0 flex-1 grid-cols-[36px_190px_1fr] bg-white/85">
-                  <!-- Activity Rail -->
-                  <div class="flex flex-col items-center gap-3 border-r border-ink/[0.08] bg-[#f2f4f2] py-3 text-ink-muted">
-                    <span class="border-l-2 border-river-deep pl-1.5 text-ink">❐</span>
-                    <span>⌕</span>
-                  </div>
-
-                  <!-- Explorer Tree -->
-                  <div class="hidden flex-col border-r border-ink/[0.08] bg-[#f5f6f3] py-2.5 text-[11px] text-ink-soft sm:flex">
-                    <div class="px-3 font-mono text-[9.5px] uppercase tracking-wider text-ink-muted">Explorer</div>
-                    <div class="mt-2 bg-ink/[0.05] px-3 py-1 font-mono text-[9.5px] font-semibold uppercase text-ink">
-                      ▾ Personal · Core-Banking
+                <div class="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col justify-between px-6 py-4 sm:px-10">
+                  <div>
+                    <!-- Exact Stepper: ✓ Plan › ✓ Build › ● Review › ○ Published -->
+                    <div class="flex items-center justify-between text-[11px] font-medium text-[#5d645c] dark:text-[#93a09b]">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[#2b7a53] dark:text-[#5cc38f]">✓ {ui.stepper[0]}</span>
+                        <span class="opacity-40">›</span>
+                        <span class="text-[#2b7a53] dark:text-[#5cc38f]">✓ {ui.stepper[1]}</span>
+                        <span class="opacity-40">›</span>
+                        <span class="inline-flex items-center gap-1.5 font-semibold text-[#111311] dark:text-[#f2f3ef]">
+                          <span class="h-1.5 w-1.5 rounded-full bg-[#3f5e63] dark:bg-[#a5cfd4]"></span>
+                          {ui.stepper[2]}
+                        </span>
+                        <span class="opacity-40">›</span>
+                        <span>{ui.stepper[3]}</span>
+                      </div>
+                      <span class="opacity-50">···</span>
                     </div>
-                    <ul class="m-0 mt-1 grid list-none gap-0.5 p-0 font-mono text-[11px]">
-                      <li class="px-4 py-0.5 text-ink-muted">▸ .kabiro</li>
-                      <li class="px-4 py-0.5 text-ink-muted">▸ .forgejo</li>
-                      <li class="px-4 py-0.5 text-ink-muted">▸ drizzle</li>
-                      <li class="px-4 py-0.5 text-ink">▾ src</li>
-                      <li class="bg-river/14 px-6 py-0.5 font-medium text-river-deep">oidc-mcp.ts</li>
-                      <li class="px-6 py-0.5 text-ink-muted">policy-gate.ts</li>
-                      <li class="px-4 py-0.5 text-ink-muted">▸ test</li>
-                    </ul>
-                  </div>
 
-                  <!-- Editor + Bottom Run Panel -->
-                  <div class="col-span-2 flex min-w-0 flex-col sm:col-span-1">
-                    <div class="flex items-center justify-between border-b border-ink/[0.08] bg-[#f8f9f7] px-3 py-1.5 font-mono text-[11px] text-ink">
-                      <span>oidc-mcp.ts ×</span>
-                      <span class="rounded bg-river/12 px-2 py-0.5 text-[10px] text-river-deep">
-                        L. Klein (Yjs) · MEMORY ready
+                    <h3 class="mt-2 text-lg font-semibold tracking-tight text-[#111311] dark:text-[#f2f3ef] sm:text-[1.35rem]">
+                      {ui.reviewTitle}
+                    </h3>
+
+                    <!-- Exact 4-Pill Review Action Row -->
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                      <span class="inline-flex h-8 items-center rounded-full bg-[#3f5e63] px-4 text-xs font-semibold text-white shadow-xs dark:bg-[#a5cfd4] dark:text-[#0d1213]">
+                        {ui.publish}
+                      </span>
+                      <span class="inline-flex h-8 items-center rounded-full border border-black/10 bg-white/75 px-3 text-xs font-medium text-[#1d211d] dark:border-white/14 dark:bg-white/8 dark:text-[#e5eae7]">
+                        {ui.openPreview}
+                      </span>
+                      <span class="inline-flex h-8 items-center rounded-full border border-black/10 bg-white/75 px-3 text-xs font-medium text-[#1d211d] dark:border-white/14 dark:bg-white/8 dark:text-[#e5eae7]">
+                        {ui.openIde}
+                      </span>
+                      <span class="inline-flex h-8 items-center rounded-full border border-black/10 bg-white/75 px-3 text-xs font-medium text-[#1d211d] dark:border-white/14 dark:bg-white/8 dark:text-[#e5eae7]">
+                        {ui.addFeedback}
                       </span>
                     </div>
 
-                    <pre class="m-0 flex-1 overflow-x-auto bg-white px-4 py-3 font-mono text-[11.5px] leading-6 text-ink-soft"><code><span class="text-ink-faint">36</span>  export async function verifyMcpPkce(request: Request, session: OAuthSession) &#123;
-<span class="text-ink-faint">37</span>    const verifier = request.headers.get("x-pkce-verifier");
-<span class="text-ink-faint">38</span>    if (!verifier) return auditReject(session, 401);
-<span class="rounded bg-emerald-700/12 px-1 text-emerald-950">39  + const digest = await sha256Base64Url(verifier);</span>
-<span class="rounded bg-emerald-700/12 px-1 text-emerald-950">40  + if (!constantTimeEqual(digest, session.codeChallenge)) return auditReject(session, 401);</span>
-<span class="text-ink-faint">41</span>    return authorizeWorkspaceScope(session, ["kabiro:read", "kabiro:work"]);
-<span class="text-ink-faint">42</span>  &#125;</code></pre>
-
-                    <!-- Authentic Bottom Run Panel (matches ide.jpg!) -->
-                    <div class="border-t border-ink/[0.08] bg-[#fafbf9]">
-                      <div class="flex items-center gap-4 border-b border-ink/[0.07] px-3 py-1.5 text-[11px] text-ink-muted">
-                        <span>Problems</span>
-                        <span class="font-semibold text-ink">Run ×</span>
-                        <span>Git</span>
-                        <span>Terminal</span>
-                      </div>
-                      <div class="grid grid-cols-[150px_1fr] gap-3 p-3">
-                        <div class="rounded-lg bg-ink/[0.04] p-2.5 text-[11px]">
-                          <div class="font-semibold text-ink">Web app</div>
-                          <div class="mt-0.5 flex items-center gap-1.5 font-mono text-[10px] text-success">
-                            <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
-                            Running · 42m
-                          </div>
-                        </div>
-                        <div class="min-w-0">
-                          <div class="flex items-center gap-2 text-[11px]">
-                            <span class="rounded-md bg-river-deep px-2.5 py-0.5 font-medium text-white">Stop</span>
-                            <span class="text-ink-soft">Restart</span>
-                            <span class="text-ink-soft">Preview</span>
-                          </div>
-                          <div class="mt-2 font-mono text-[10.5px] leading-relaxed text-ink-muted">
-                            &gt; bun run dev · gVisor sandbox ready (non-root, read-only rootfs)<br />
-                            ✓ 14/14 PKCE &amp; audit boundary assertions passed
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Authentic Theia Status Bar -->
-                <div class="flex h-6 shrink-0 items-center justify-between border-t border-ink/[0.08] bg-[#eef1ee] px-3 font-mono text-[10px] text-ink-muted">
-                  <span>Editor settings · Save: manual · Following agent · You are editing...</span>
-                  <span>Ln 40, Col 1 · TypeScript</span>
-                </div>
-              </div>
-
-              <!-- STAGE 03: AUTHENTIC KABIRO REVIEW, APP QA VIDEO & GOVERNANCE DELIVERY (mirrors review.jpg!) -->
-              <div
-                data-factory-stage="2"
-                class="pointer-events-none absolute inset-0 flex translate-y-4 flex-col overflow-hidden rounded-[18px] border border-white/75 bg-[#f1f4f5]/[0.92] opacity-0 shadow-[0_26px_64px_rgba(20,32,34,0.22)] backdrop-blur-2xl transition-all duration-500"
-              >
-                <div class="flex h-10 shrink-0 items-center justify-between border-b border-ink/[0.08] bg-white/45 pr-3">
-                  <div class="flex h-full items-center gap-2 border-r border-ink/[0.08] border-b-2 border-b-river bg-white/55 px-4 text-xs font-medium text-ink">
-                    <span>{f.tabReview}</span>
-                    <span class="text-ink-faint">×</span>
-                  </div>
-                  <div class="flex items-center gap-2 text-ink-muted">
-                    <span class="grid h-6 w-6 place-items-center rounded-full border border-ink/10 bg-white/60 text-[11px]">⧉</span>
-                    <span class="grid h-6 w-6 place-items-center rounded-full border border-ink/10 bg-white/60 text-xs">−</span>
-                  </div>
-                </div>
-
-                <div class="mx-auto flex min-h-0 w-full max-w-[820px] flex-1 flex-col px-6 py-4 sm:px-9">
-                  <div class="flex flex-wrap items-start justify-between gap-3 border-b border-ink/[0.08] pb-3">
-                    <div>
-                      <h3 class="m-0 text-[1.08rem] font-semibold tracking-tight text-ink">{f.specTitle}</h3>
-                      <p class="mt-0.5 flex items-center gap-2 font-mono text-[10.5px] text-ink-muted">
-                        <span>TCK-64A8ED</span>
-                        <span class="text-success">✓ {f.reviewBanner}</span>
-                      </p>
-                      <p class="mt-1 text-[11.5px] text-ink-soft">{f.reviewSub}</p>
-                    </div>
-                    <span class="inline-flex items-center gap-2.5 text-xs font-medium text-ink">
-                      <span class="text-ink-muted">···</span>
-                      <span>{f.openPreview}</span>
-                    </span>
-                  </div>
-
-                  <!-- Exact 2-column Review Split (App QA Video + Passed Checks | Human & Compliance Sign-off) -->
-                  <div class="mt-3 grid min-h-0 flex-1 gap-5 sm:grid-cols-[1.08fr_0.92fr]">
-                    <div class="flex flex-col gap-2.5">
-                      <!-- Real App QA Video Player (exact review.jpg look!) -->
-                      <div class="overflow-hidden rounded-xl border border-ink/[0.08] bg-white p-2.5 shadow-xs">
-                        <div class="flex aspect-[16/7.4] flex-col items-center justify-center rounded-lg border border-ink/[0.06] bg-[#fafbf9] px-5 text-center">
-                          <div class="font-mono text-[10px] uppercase tracking-wider text-river">App QA Recording · Isolated Preview</div>
-                          <div class="mt-1 text-sm font-semibold text-ink">OAuth 2.1 PKCE Authorization Flow</div>
-                          <div class="mt-2 inline-flex items-center gap-2 rounded-full bg-river-deep px-3.5 py-1 text-[11px] font-medium text-white">
-                            ✓ S256 Verifier Validated · 200 OK
-                          </div>
-                        </div>
-                        <div class="mt-2 flex items-center gap-2">
-                          <span class="h-2.5 w-2.5 rounded-full bg-river-deep"></span>
-                          <div class="relative h-1 flex-1 rounded-full bg-ink/15">
-                            <div class="h-full w-1/3 rounded-full bg-river-deep"></div>
-                          </div>
-                          <span class="font-mono text-[10px] text-ink-muted">0:14 / 0:42</span>
-                        </div>
-                      </div>
-
-                      <!-- Authentic Kabiro Passed Check Cards -->
-                      <div class="grid gap-1.5">
-                        {
-                          f.checks.slice(0, 2).map((ck) => (
-                            <div class="flex items-center gap-3 rounded-xl border border-ink/[0.08] bg-white/75 px-3 py-1.5 text-xs">
-                              <span class="font-mono text-[11px] font-medium text-success">Passed</span>
-                              <div class="min-w-0">
-                                <div class="truncate font-semibold text-ink">{ck.name}</div>
-                                <div class="font-mono text-[10px] text-ink-muted">{ck.meta}</div>
-                              </div>
-                            </div>
-                          ))
-                        }
-                      </div>
+                    <!-- Exact Expandable CI & Review Passed Banner -->
+                    <div class="mt-3.5 flex items-center justify-between rounded-xl border border-black/[0.08] bg-white/68 px-3.5 py-2 text-xs text-[#1d211d] dark:border-white/12 dark:bg-white/6 dark:text-[#e5eae7]">
+                      <span class="inline-flex items-center gap-2">
+                        <span class="h-2 w-2 rounded-full bg-[#2b7a53] dark:bg-[#5cc38f]"></span>
+                        <span class="font-medium">{ui.ciBanner}</span>
+                      </span>
+                      <span class="opacity-60">⌄</span>
                     </div>
 
-                    <!-- Right Column: Compliance + Tech Lead Sign-off + Delivery Gate -->
-                    <div class="flex flex-col justify-between border-t border-ink/[0.08] pt-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
-                      <div class="grid gap-2.5">
-                        <div class="rounded-xl border border-ink/[0.07] bg-white/75 p-3">
-                          <div class="font-mono text-[10.5px] font-semibold text-river-deep">{f.reviewCommentAuthor}</div>
-                          <p class="mt-1 text-xs leading-relaxed text-ink-soft">{f.reviewCommentBody}</p>
-                        </div>
-                        <div class="rounded-xl border border-ink/[0.07] bg-white/75 p-3">
-                          <div class="font-mono text-[10.5px] font-semibold text-ink">{f.reviewLeadAuthor}</div>
-                          <p class="mt-1 text-xs leading-relaxed text-ink-soft">{f.reviewLeadBody}</p>
-                        </div>
-                      </div>
-
-                      <div class="mt-3 flex justify-end">
-                        <span class="inline-flex items-center rounded-full bg-river-deep px-4 py-2 text-xs font-medium text-white shadow-sm">
-                          {f.approveDelivery}
+                    <!-- Exact Recording / Live Preview Switch + Fullscreen -->
+                    <div class="mt-3 flex items-center justify-between text-xs">
+                      <div class="inline-flex rounded-lg border border-black/10 bg-white/60 p-0.5 dark:border-white/12 dark:bg-white/6">
+                        <span class="rounded-md bg-white px-2.5 py-1 font-medium text-[#111311] shadow-2xs dark:bg-white/14 dark:text-white">
+                          ▷ {ui.recTab}
                         </span>
+                        <span class="px-2.5 py-1 text-[#5d645c] dark:text-[#9aa7a2]">{ui.prevTab}</span>
                       </div>
+                      <span class="rounded-lg border border-black/10 bg-white/65 px-2.5 py-1 text-[11px] text-[#2e342e] dark:border-white/12 dark:bg-white/8 dark:text-[#cfd6d2]">
+                        [ ] {ui.fullscreen}
+                      </span>
+                    </div>
+
+                    <!-- Exact Elevated Live Preview / QA Recording Card with Floating Comment Pill! -->
+                    <div class="relative mt-2.5 flex h-[175px] flex-col items-center justify-center rounded-2xl border border-black/[0.08] bg-white px-6 text-center shadow-sm dark:border-white/12 dark:bg-[#1e2627]">
+                      <span class="font-mono text-[10px] uppercase tracking-wider text-river">
+                        gVisor Isolated Preview · Commit 9f4c2a1
+                      </span>
+                      <div class="mt-1.5 text-sm font-semibold text-[#111311] dark:text-[#f2f3ef]">
+                        47 / 47 Kubernetes Manifests Valid · Zero Policy Violations
+                      </div>
+                      <div class="mt-2.5 inline-flex items-center gap-2 rounded-full bg-[#3f5e63] px-4 py-1 text-[11px] font-medium text-white dark:bg-[#a5cfd4] dark:text-[#0d1213]">
+                        ✓ Default-Deny Ingress &amp; Egress Verified
+                      </div>
+                      <span class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-xl border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-[#1d211d] shadow-md dark:border-white/15 dark:bg-[#151b1c] dark:text-[#f2f3ef]">
+                        💬 {ui.comment}
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Single-row Floating Glass Stage Switcher at bottom of bezel -->
-            <div class="relative z-20 mx-auto inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/80 bg-white/88 p-1 shadow-[0_12px_32px_rgba(17,25,27,0.14)] backdrop-blur-xl" role="tablist" aria-label="Kabiro Factory stages">
+            <!-- Single-row Floating Glass Stage Switcher -->
+            <div class="relative z-20 mx-auto inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/75 bg-white/88 p-1 shadow-[0_12px_32px_rgba(0,0,0,0.16)] backdrop-blur-xl dark:border-white/16 dark:bg-[#181f20]/88" role="tablist" aria-label="Kabiro Factory stages">
               {
                 content.stages.map((st, idx) => (
                   <button
@@ -583,7 +594,9 @@ const f =
                     aria-selected={idx === 0 ? "true" : "false"}
                     class:list={[
                       "whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
-                      idx === 0 ? "bg-river-deep text-white" : "text-ink-muted hover:text-ink",
+                      idx === 0
+                        ? "bg-river-deep text-white dark:text-[#0c1010]"
+                        : "text-ink-muted hover:text-ink",
                     ]}
                   >
                     {st.step} · {st.label}
@@ -599,7 +612,7 @@ const f =
           <div>
             <span
               data-stage-badge
-              class="mr-2 inline-block rounded-full bg-river/10 px-2.5 py-0.5 font-mono text-[11px] text-river-deep"
+              class="mr-2 inline-block rounded-full bg-river/12 px-2.5 py-0.5 font-mono text-[11px] text-river-deep"
             >
               {content.stages[0].badge}
             </span>
@@ -639,18 +652,20 @@ const f =
       btn.setAttribute("aria-selected", active ? "true" : "false");
       btn.classList.toggle("bg-river-deep", active);
       btn.classList.toggle("text-white", active);
+      btn.classList.toggle("dark:text-[#0c1010]", active);
       btn.classList.toggle("text-ink-muted", !active);
     });
 
-    // Highlight matching authentic top-dock icon (spec / ide / inbox)
-    const iconKeys = ["spec", "ide", "inbox"];
-    const activeIcon = iconKeys[safeIdx];
-    document.querySelectorAll("[data-top-icon]").forEach((el) => {
-      const isMatch = el.getAttribute("data-top-icon") === activeIcon;
-      el.classList.toggle("bg-river/15", isMatch);
-      el.classList.toggle("text-river-deep", isMatch);
-      el.classList.toggle("text-ink-muted", !isMatch);
-    });
+    // Highlight Home pill on stage 0, Ticket pill on stages 1 & 2
+    const homePill = document.querySelector('[data-top-pill="0"]');
+    const ticketPill = document.querySelector('[data-top-pill="1"]');
+    if (homePill && ticketPill) {
+      const isBoard = safeIdx === 0;
+      homePill.classList.toggle("bg-[#3f5e63]/16", isBoard);
+      homePill.classList.toggle("dark:bg-[#a5cfd4]/20", isBoard);
+      ticketPill.classList.toggle("bg-[#3f5e63]/16", !isBoard);
+      ticketPill.classList.toggle("dark:bg-[#a5cfd4]/20", !isBoard);
+    }
 
     const st = stages[safeIdx];
     if (st) {

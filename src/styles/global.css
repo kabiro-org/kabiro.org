@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-serif: var(--font-serif), Georgia, serif;
@@ -6,25 +7,59 @@
   --font-sans: var(--font-sans), Inter, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 
-  --color-paper: #ffffff;
-  --color-paper-soft: #f6f5f1;
-  --color-paper-elevated: #faf9f6;
-  --color-ink: #111311;
-  --color-ink-soft: #2e342e;
-  --color-ink-muted: #5d645c;
-  --color-ink-faint: #98a096;
-  --color-river: #3f5e63;
-  --color-river-deep: #264146;
+  --color-paper: var(--surface-page);
+  --color-paper-soft: var(--surface-soft);
+  --color-paper-elevated: var(--surface-elevated);
+  --color-ink: var(--text-primary);
+  --color-ink-soft: var(--text-soft);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-faint: var(--text-faint);
+  --color-river: var(--brand-river);
+  --color-river-deep: var(--brand-river-deep);
   --color-wheat: #a58c59;
   --color-wheat-light: #e3c98d;
-  --color-success: #2b7a53;
-  --color-amber: #b37618;
+  --color-success: var(--brand-success);
+  --color-amber: var(--brand-amber);
+}
+
+:root {
+  color-scheme: light;
+  --surface-page: #ffffff;
+  --surface-soft: #f4f3ef;
+  --surface-elevated: #faf9f6;
+  --text-primary: #111311;
+  --text-soft: #2e342e;
+  --text-muted: #5d645c;
+  --text-faint: #98a096;
+  --brand-river: #3f5e63;
+  --brand-river-deep: #264146;
+  --brand-success: #2b7a53;
+  --brand-amber: #b37618;
+  --edge-fade-top: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.16) 16%, rgba(255, 255, 255, 0.05) 66%, rgba(255, 255, 255, 0.88) 92%, #ffffff 100%);
+  --finale-fade: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.88) 25%, rgba(255, 255, 255, 0.3) 54%, rgba(17, 25, 27, 0.28) 100%);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --surface-page: #0c1010;
+  --surface-soft: #171d1d;
+  --surface-elevated: #121717;
+  --text-primary: #f2f3ef;
+  --text-soft: #cfd6d2;
+  --text-muted: #93a09b;
+  --text-faint: #66736e;
+  --brand-river: #8bb9bf;
+  --brand-river-deep: #a5cfd4;
+  --brand-success: #5cc38f;
+  --brand-amber: #e2a94c;
+  --edge-fade-top: linear-gradient(180deg, #0c1010 0%, rgba(12, 16, 16, 0.28) 16%, rgba(12, 16, 16, 0.14) 66%, rgba(12, 16, 16, 0.9) 92%, #0c1010 100%);
+  --finale-fade: linear-gradient(180deg, #0c1010 0%, rgba(12, 16, 16, 0.88) 26%, rgba(12, 16, 16, 0.42) 58%, rgba(12, 16, 16, 0.55) 100%);
 }
 
 @layer base {
   html {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--surface-page);
+    color: var(--text-primary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -32,8 +67,8 @@
 
   body {
     margin: 0;
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--surface-page);
+    color: var(--text-primary);
     overflow-x: clip;
   }
 }
@@ -66,12 +101,6 @@
   }
 }
 
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .animate-pulse-ring {
   animation: pulse-ring 2.2s ease-out infinite;
 }
@@ -82,10 +111,6 @@
 
 .animate-voice {
   animation: voice-wave 0.95s ease-in-out infinite;
-}
-
-.animate-spin-slow {
-  animation: spin-slow 1.1s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

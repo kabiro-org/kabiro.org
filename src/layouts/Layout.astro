@@ -27,7 +27,6 @@ const content = LANDING_CONTENT[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang={lang} href={canonicalUrl} />
@@ -48,6 +47,18 @@ const content = LANDING_CONTENT[lang];
     <Font cssVariable="--font-brand" preload />
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" />
+
+    <!-- Zero-flash Light / Dark theme initialization respecting OS preference -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem("kabiro-site:theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var dark = saved === "dark" || (!saved && prefersDark);
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <Header lang={lang} content={content.nav} alternatePath={alternatePath} />
@@ -83,7 +94,6 @@ const content = LANDING_CONTENT[lang];
         if (factoryUi) factoryUi.style.opacity = "1";
         window.__kabiroSetStage?.(0);
       } else {
-        // 1. Buttery Lenis smooth scroll wired to GSAP ticker
         const lenis = new Lenis({
           lerp: 0.1,
           smoothWheel: true,
@@ -108,7 +118,7 @@ const content = LANDING_CONTENT[lang];
           history.replaceState(null, "", `#${id}`);
         });
 
-        // 2. Hero opening choreography
+        // Hero entrance
         const heroItems = gsap.utils.toArray<HTMLElement>("[data-hero-stagger]");
         if (heroItems.length > 0) {
           gsap.fromTo(
@@ -125,11 +135,10 @@ const content = LANDING_CONTENT[lang];
           );
         }
 
-        // 3. Vesence-style empty glass window ('K') -> pinned Kabiro Factory 3-stage choreography
+        // Vesence-style empty glass window ('K') -> pinned Kabiro Factory 3-stage choreography
         if (pinTarget && veil && factoryUi) {
           const mm = gsap.matchMedia();
 
-          // Desktop: pin the Factory frame and scrub empty 'K' -> Stage 01 -> Stage 02 -> Stage 03
           mm.add("(min-width: 960px)", () => {
             let lastStage = -1;
             const tl = gsap.timeline({
@@ -163,7 +172,6 @@ const content = LANDING_CONTENT[lang];
             tl.to({}, { duration: 0.76 });
           });
 
-          // Narrow / touch screens: fade 'K' smoothly on scroll into view without trapping scroll
           mm.add("(max-width: 959px)", () => {
             ScrollTrigger.create({
               trigger: pinTarget,
@@ -178,15 +186,15 @@ const content = LANDING_CONTENT[lang];
           });
         }
 
-        // 4. Word-by-word Scroll-Lit Manifesto
+        // Word-by-word Scroll-Lit Manifesto (using opacity so it works cleanly in BOTH Light & Dark mode!)
         const manifestoWrap = document.querySelector<HTMLElement>("[data-manifesto-wrap]");
         const manifestoWords = gsap.utils.toArray<HTMLElement>("[data-manifesto-word]");
         if (manifestoWrap && manifestoWords.length > 0) {
           gsap.fromTo(
             manifestoWords,
-            { color: "#cfd4cd" },
+            { opacity: 0.22 },
             {
-              color: "#111311",
+              opacity: 1,
               stagger: 0.08,
               ease: "none",
               scrollTrigger: {
@@ -199,7 +207,7 @@ const content = LANDING_CONTENT[lang];
           );
         }
 
-        // 5. Staggered reveals for Lifecycle, Modules, Governance Roles & Topology
+        // Staggered reveals
         gsap.utils.toArray<HTMLElement>("[data-stagger-group]").forEach((group) => {
           const children = group.querySelectorAll<HTMLElement>("[data-stagger-item]");
           if (children.length === 0) return;
@@ -233,7 +241,7 @@ const content = LANDING_CONTENT[lang];
           );
         });
 
-        // 6. Governance stacked cards fan-out
+        // Stacked governance cards fan-out
         const gateCards = gsap.utils.toArray<HTMLElement>("[data-gate-fan]");
         if (gateCards.length > 1) {
           gsap.fromTo(
@@ -251,7 +259,7 @@ const content = LANDING_CONTENT[lang];
           );
         }
 
-        // 7. Code diff line-by-line entrance
+        // Diff line entrance
         const diffLines = gsap.utils.toArray<HTMLElement>("[data-diff-line]");
         if (diffLines.length > 0) {
           gsap.fromTo(
@@ -268,7 +276,7 @@ const content = LANDING_CONTENT[lang];
           );
         }
 
-        // 8. Finale painting parallax
+        // Finale painting parallax
         gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
           gsap.fromTo(
             el,
