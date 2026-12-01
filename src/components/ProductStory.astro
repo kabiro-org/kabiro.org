@@ -41,7 +41,7 @@ const c = de
       chatUser: "Welche Grenzen gelten für hohe Rückerstattungen?",
       chatTool1: "Wiki geprüft · Freigabe-Richtlinie",
       chatTool2: "Ticket verknüpft · TCK-24F1C",
-      chatReply: "Ab 500 € greift das Vier-Augen-Prinzip. Ich habe TCK-24F1C mit 14 Tests und App-QA-Aufnahme vorbereitet — bereit für Ihr Review.",
+      chatReply: "Ab 500 € greift eine verbindliche menschliche Freigabe. Ich habe TCK-24F1C mit 14 Tests und App-QA-Aufnahme vorbereitet — bereit für Ihr Review.",
       chatChips: [
         { label: "Spec prüfen", target: 1, reply: "Spezifikation TCK-24F1C geöffnet — Akzeptanzkriterien liegen zur Freigabe bereit." },
         { label: "Code in IDE ansehen", target: 2, reply: "Workspace-IDE geöffnet — refunds.ts und 14/14 Tests laufen in gVisor." },
@@ -88,13 +88,19 @@ const c = de
         { title: "Änderung prüfen", detail: "Verify bindet Tests und App-QA-Videos an exakt denselben Commit." },
         { title: "Ergebnis freigeben", detail: "Ship erfordert Freigabe oder explizite Delegation; Monitor speist neue Erkenntnisse zurück." },
       ],
-      bentoMuted: "Eine Plattform für das ganze Team,",
-      bentoStrong: "gebaut für regulierte Softwareentwicklung.",
-      bento1Title: "Gemeinsam festlegen, was gebaut wird.",
+      bentoMuted: "Was eine Software Factory",
+      bentoStrong: "von lokalen KI-Tools unterscheidet.",
+      bento1Title: "Kontrollierte Delegation statt Alles-oder-Nichts.",
       bento1Body:
-        "Anforderungen bleiben manuell als Standard — Lesen oder Speichern startet niemals Inferenz. Erst Ihre Freigabe fixiert die Revision.",
-      bento1Action: "Revision fixieren",
-      bento1Done: "Rev 3 fixiert · bereit für Build",
+        "Definieren Sie pro Projekt klare Grenzen: Routine-Änderungen dürfen regelbasiert durchlaufen, kritische Geschäftslogik wartet zwingend auf menschliche Freigabe.",
+      delTabA: "Zahlungslogik (> 500 €)",
+      delTabB: "Doku & Low-Risk",
+      delTitleA: "Menschliche Freigabe zwingend",
+      delBodyA: "Agent führt 14 Tests und App-QA aus — und stoppt verbindlich am Delivery-Gate.",
+      delBadgeA: "Human-in-the-Loop · Aktiv",
+      delTitleB: "Policy-delegiert (Manager-Regel #4)",
+      delBodyB: "Nach grünen Checks und Zitatprüfung darf der Scope automatisch nach Staging übergeben.",
+      delBadgeB: "Delegation · Freigegebener Scope",
       bento2Title: "Isoliert und gemeinsam entwickeln.",
       bento2Body:
         "Jede Aufgabe läuft im eigenen Kubernetes-Workspace mit Browser-IDE, Live-Preview und nativem Pausieren ohne Quellcode-Kopie.",
@@ -102,9 +108,16 @@ const c = de
       resumeBtn: "Fortsetzen",
       runningState: "Workspace aktiv · Yjs live",
       pausedState: "Pausiert (MEMORY) · Inferenz aus",
-      bento3Title: "Nachweise prüfen statt blind vertrauen.",
+      bento3Title: "Wissen, das mit jeder Änderung wächst.",
       bento3Body:
-        "Commit-genaue Checks und App-QA-Aufnahmen liegen direkt im Review — vor menschlicher Freigabe oder regelbasierter Delegation.",
+        "Nach der Übergabe aktualisiert Kabiro das zitatgeprüfte Projekt-Wiki (menschliche Edits bleiben geschützt) und schlägt wiederverwendbare Skills vor.",
+      learnWikiMeta: "Wiki · Freigabe-Richtlinie · Rev 12 → 13 · 4 Dateien geprüft",
+      learnSkillTitle: "Skill-Vorschlag: refund-guardrails",
+      learnSkillSub: "Aus TCK-24F1C abgeleitet · wartet auf Freigabe",
+      learnAccept: "Skill übernehmen",
+      learnAccepted: "Skill im Projekt gepinnt (Demo)",
+      qaPause: "Video pausieren",
+      qaPlay: "Video abspielen",
       ownEyebrow: "Souveränes Self-Hosting",
       ownTitle: "Ihre Infrastruktur. Ihre Modelle. Ihr Quellcode.",
       ownBody:
@@ -154,7 +167,7 @@ const c = de
       chatUser: "What boundaries apply to high-value refunds?",
       chatTool1: "Verified Wiki · Refund Policy",
       chatTool2: "Linked Ticket · TCK-24F1C",
-      chatReply: "Refunds above €500 require four-eyes sign-off. I prepared TCK-24F1C with 14 passing tests and a recorded App QA walkthrough — ready for your review.",
+      chatReply: "Refunds above €500 require explicit human sign-off. I prepared TCK-24F1C with 14 passing tests and a recorded App QA walkthrough — ready for your review.",
       chatChips: [
         { label: "Review spec", target: 1, reply: "Opened TCK-24F1C specification — acceptance criteria ready for sign-off." },
         { label: "Inspect code in IDE", target: 2, reply: "Opened isolated Workspace IDE — refunds.ts and 14/14 tests running in gVisor." },
@@ -201,13 +214,19 @@ const c = de
         { title: "Inspect change", detail: "Verify binds automated tests and App QA recordings to one exact commit." },
         { title: "Approve release", detail: "Ship requires human approval or explicit delegation; Monitor feeds learning back." },
       ],
-      bentoMuted: "Built for real teams,",
-      bentoStrong: "engineered for regulated enterprises.",
-      bento1Title: "Agree on what to build before code is written.",
+      bentoMuted: "What separates a Software Factory",
+      bentoStrong: "from local AI coding wrappers.",
+      bento1Title: "Controlled delegation instead of all-or-nothing.",
       bento1Body:
-        "Requirements stay manual by default — reading or saving never triggers inference. Confirming locks the exact revision.",
-      bento1Action: "Lock revision",
-      bento1Done: "Rev 3 locked · ready to build",
+        "Set clear boundaries per project: routine scopes can ship under explicit policy, while critical business logic always pauses for human sign-off.",
+      delTabA: "Payment logic (> €500)",
+      delTabB: "Docs & low-risk",
+      delTitleA: "Human approval required",
+      delBodyA: "The agent runs 14 tests and App QA — then pauses at the Delivery Gate for your team.",
+      delBadgeA: "Human-in-the-Loop · Enforced",
+      delTitleB: "Policy-delegated (Manager Rule #4)",
+      delBodyB: "Once checks and citations pass, eligible low-risk scopes promote automatically to Staging.",
+      delBadgeB: "Delegation · Approved Scope",
       bento2Title: "Build together, in isolated Workspaces.",
       bento2Body:
         "Every task runs in its own Kubernetes Workspace with browser IDE, live previews, and durable Suspend without copying source.",
@@ -215,9 +234,16 @@ const c = de
       resumeBtn: "Resume",
       runningState: "Workspace running · Yjs live",
       pausedState: "Suspended (MEMORY) · Inference idle",
-      bento3Title: "Review real evidence before delivery.",
+      bento3Title: "Knowledge that compounds with every delivery.",
       bento3Body:
-        "Exact-commit checks and App QA recordings sit directly in Review — before human sign-off or policy-bound delegation.",
+        "Delivered changes update the citation-checked Project Wiki (preserving human edits) and propose reusable Skills for manager approval.",
+      learnWikiMeta: "Wiki · Refund Policy · Rev 12 → 13 · 4 files verified",
+      learnSkillTitle: "Skill proposal: refund-guardrails",
+      learnSkillSub: "Derived from TCK-24F1C · awaiting review",
+      learnAccept: "Approve Skill",
+      learnAccepted: "Pinned to Project Skills (demo)",
+      qaPause: "Pause video",
+      qaPlay: "Play video",
       ownEyebrow: "Sovereign Self-Hosting",
       ownTitle: "Your infrastructure. Your models. Your source.",
       ownBody:
@@ -577,8 +603,8 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
               </div>
 
               <div class="mt-3 grid gap-3 sm:grid-cols-[1.15fr_0.85fr] sm:items-center">
-                <!-- Real 1280x720 HD App QA Recording Video from Kabiro! -->
-                <div class="overflow-hidden rounded-xl border border-ink/12 bg-black/90 shadow-md dark:border-white/15">
+                <!-- Real 1280x720 HD App QA Recording Video from Kabiro with Play/Pause -->
+                <div class="relative overflow-hidden rounded-xl border border-ink/12 bg-black/90 shadow-md dark:border-white/15">
                   <video
                     data-qa-video
                     src="/media/qa-demo.webm"
@@ -588,6 +614,16 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
                     playsinline
                     class="block aspect-video w-full object-cover"
                   />
+                  <button
+                    type="button"
+                    data-qa-video-toggle
+                    data-pause-label={c.qaPause}
+                    data-play-label={c.qaPlay}
+                    aria-label={c.qaPause}
+                    class="factory-glass touch-manipulation cursor-pointer absolute right-2 bottom-2 grid h-7 w-7 place-items-center rounded-full text-[10px] font-semibold text-ink"
+                  >
+                    Ⅱ
+                  </button>
                 </div>
                 <div class="rounded-xl border border-ink/10 bg-paper-elevated/92 p-3.5 dark:border-white/12">
                   <p data-chapter-result class="m-0 text-xs font-semibold leading-snug text-ink sm:text-[13px]">{c.outcomes[0]}</p>
@@ -750,10 +786,16 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
           <circle cx="68" cy="210" r="5" fill="var(--brand-amber)" />
         </svg>
 
-        <!-- Center Kabiro Medallion -->
+        <!-- Center Kabiro Medallion with standalone K1 Monogram -->
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div class="glass-card flex h-24 w-24 flex-col items-center justify-center rounded-full sm:h-28 sm:w-28">
-            <img src="/favicon.svg" alt="" width="26" height="26" class="rounded-[7px]" />
+          <div class="glass-card flex h-24 w-24 flex-col items-center justify-center rounded-full text-ink sm:h-28 sm:w-28">
+            <svg class="h-6 w-6" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M15 11H24.2V29.4H15V11Z" fill="currentColor" />
+              <path d="M15 34.6H24.2V53H15V34.6Z" fill="currentColor" />
+              <path d="M27 29.4C33.8 23.6 39.2 17.5 43.2 11H52.5C47.4 18.8 41.2 25.4 33.4 30.8L27 29.4Z" fill="currentColor" />
+              <path d="M27 34.6L34.4 33C41.8 38.6 47.6 45.2 52.5 53H42.6C38.4 45.8 33.2 39.8 27 34.6Z" fill="currentColor" />
+              <path d="M47.5 27.6L51.8 32L47.5 36.4L43.2 32L47.5 27.6Z" fill="var(--brand-river)" />
+            </svg>
             <span class="mt-1 font-brand text-lg italic leading-none text-ink sm:text-xl">Kabiro</span>
           </div>
         </div>
@@ -824,7 +866,7 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
     </h2>
 
     <div class="grid gap-5 md:grid-cols-2">
-      <!-- BENTO 1 (Full-width): Agree on what to build -->
+      <!-- BENTO 1 (Full-width): Controlled Delegation & Policy Boundaries -->
       <article class="glass-card grid items-center gap-6 overflow-hidden rounded-[24px] p-5 sm:gap-8 sm:p-8 md:col-span-2 lg:grid-cols-[0.78fr_1.22fr]">
         <div>
           <span class="font-mono text-xs text-river">01</span>
@@ -835,23 +877,44 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
           class="relative flex min-h-[250px] items-center justify-center overflow-hidden rounded-[18px] bg-cover bg-center p-4 sm:p-6"
           style="background-image: url('/art/grand-canal-venice.jpg');"
         >
-          <div class="factory-glass-strong w-full max-w-[500px] rounded-2xl p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 pb-3 dark:border-white/10">
-              <span class="font-brand text-xl italic leading-none text-ink">{c.specTitle}</span>
+          <div class="factory-glass-strong w-full max-w-[520px] rounded-2xl p-4 sm:p-5">
+            <div class="flex flex-wrap gap-1.5 border-b border-ink/10 pb-3 dark:border-white/10" role="group" aria-label="Delegation scopes">
               <button
                 type="button"
-                data-bento-lock
-                data-done-text={c.bento1Done}
-                class="glass-primary touch-manipulation cursor-pointer inline-flex min-h-8 items-center rounded-full px-3.5 text-[11px] font-semibold"
+                data-del-tab="0"
+                aria-pressed="true"
+                class="del-tab glass-pill touch-manipulation cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold text-ink"
               >
-                {c.bento1Action}
+                {c.delTabA}
+              </button>
+              <button
+                type="button"
+                data-del-tab="1"
+                aria-pressed="false"
+                class="del-tab glass-pill touch-manipulation cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold text-ink"
+              >
+                {c.delTabB}
               </button>
             </div>
-            <p class="mt-3 text-sm font-medium text-ink">{c.requirement}</p>
-            <p class="mt-1.5 text-xs text-ink-muted">{c.outOfScope}</p>
-            <p data-bento-locked hidden class="mt-3 font-mono text-[11px] font-semibold text-success">
-              ✓ {c.bento1Done}
-            </p>
+
+            <div data-del-panel="0" class="mt-4">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-amber/16 px-3 py-1 font-mono text-[10.5px] font-semibold text-amber">
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" /><path d="M5 20a7 7 0 0 1 14 0" />
+                </svg>
+                {c.delBadgeA}
+              </span>
+              <div class="mt-2.5 text-base font-semibold text-ink">{c.delTitleA}</div>
+              <p class="mt-1 text-xs leading-relaxed text-ink-soft sm:text-[13px]">{c.delBodyA}</p>
+            </div>
+
+            <div data-del-panel="1" hidden class="mt-4">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-success/16 px-3 py-1 font-mono text-[10.5px] font-semibold text-success">
+                ✓ {c.delBadgeB}
+              </span>
+              <div class="mt-2.5 text-base font-semibold text-ink">{c.delTitleB}</div>
+              <p class="mt-1 text-xs leading-relaxed text-ink-soft sm:text-[13px]">{c.delBodyB}</p>
+            </div>
           </div>
         </div>
       </article>
@@ -901,7 +964,7 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
         </div>
       </article>
 
-      <!-- BENTO 3: Review REAL App QA Video evidence before delivery -->
+      <!-- BENTO 3: Recursive Learning — Self-Updating Wiki & Compliance Skills -->
       <article class="glass-card flex flex-col justify-between gap-5 overflow-hidden rounded-[24px] p-5 sm:p-7">
         <div>
           <span class="font-mono text-xs text-river">03</span>
@@ -912,30 +975,30 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
           class="relative flex min-h-[250px] items-center justify-center overflow-hidden rounded-[18px] bg-cover bg-center p-4"
           style="background-image: url('/art/vesuvius-from-portici.jpg');"
         >
-          <div class="factory-glass-strong w-full overflow-hidden rounded-2xl p-3.5">
-            <div class="overflow-hidden rounded-xl border border-ink/10 bg-black/90 dark:border-white/12">
-              <video
-                src="/media/qa-demo.webm"
-                autoplay
-                muted
-                loop
-                playsinline
-                class="block aspect-video w-full object-cover"
-              />
+          <div class="grid w-full gap-2.5">
+            <div class="factory-glass rounded-2xl p-3.5">
+              <div class="font-brand text-lg italic leading-none text-ink">Wiki</div>
+              <div class="mt-1 font-mono text-[10.5px] text-river-deep">{c.learnWikiMeta}</div>
+              <p class="mt-1.5 mb-0 text-xs leading-relaxed text-ink-soft">{c.wikiBody}</p>
             </div>
-            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono text-[11px] font-medium text-success">✓ {c.ciPassed}</span>
-              <button
-                type="button"
-                data-bento-approve
-                class="glass-primary touch-manipulation cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold"
-              >
-                {c.approveBtn}
-              </button>
+            <div class="factory-glass-strong rounded-2xl p-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold text-ink">{c.learnSkillTitle}</div>
+                  <div class="font-mono text-[10px] text-ink-muted">{c.learnSkillSub}</div>
+                </div>
+                <button
+                  type="button"
+                  data-bento-approve
+                  class="glass-primary touch-manipulation cursor-pointer rounded-full px-3.5 py-1.5 text-[11px] font-semibold"
+                >
+                  {c.learnAccept}
+                </button>
+              </div>
+              <p data-bento-approved hidden class="mt-2 mb-0 font-mono text-[11px] font-semibold text-success">
+                ✓ {c.learnAccepted}
+              </p>
             </div>
-            <p data-bento-approved hidden class="mt-2 mb-0 font-mono text-[11px] font-semibold text-success">
-              ✓ {c.approvedMsg}
-            </p>
           </div>
         </div>
       </article>
@@ -1002,14 +1065,6 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
         class="glass-primary inline-flex min-h-11 items-center rounded-full px-6 text-sm font-semibold"
       >
         {c.github}&nbsp;↗
-      </a>
-      <a
-        href={`${repo}/blob/main/deploy/helm/kabiro/README.md`}
-        target="_blank"
-        rel="noreferrer"
-        class="glass-pill inline-flex min-h-11 items-center rounded-full px-6 text-sm font-medium text-ink"
-      >
-        {c.installCta}&nbsp;↗
       </a>
     </div>
   </div>
@@ -1231,11 +1286,30 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
     window.addEventListener("resize", updateStatement, { passive: true });
   }
 
-  // Bento 1: Lock spec revision
-  const lockBtn = document.querySelector<HTMLButtonElement>("[data-bento-lock]");
-  const lockedEl = document.querySelector<HTMLElement>("[data-bento-locked]");
-  lockBtn?.addEventListener("click", () => {
-    if (lockedEl) lockedEl.hidden = false;
+  // QA Video Play/Pause button
+  const qaVid = document.querySelector<HTMLVideoElement>("[data-qa-video]");
+  const qaVidToggle = document.querySelector<HTMLButtonElement>("[data-qa-video-toggle]");
+  qaVidToggle?.addEventListener("click", () => {
+    if (!qaVid) return;
+    if (qaVid.paused) {
+      void qaVid.play();
+      qaVidToggle.textContent = "Ⅱ";
+      qaVidToggle.setAttribute("aria-label", qaVidToggle.dataset.pauseLabel ?? "Pause");
+    } else {
+      qaVid.pause();
+      qaVidToggle.textContent = "▶";
+      qaVidToggle.setAttribute("aria-label", qaVidToggle.dataset.playLabel ?? "Play");
+    }
+  });
+
+  // Bento 1: Controlled Delegation Policy Switcher
+  const delTabs = [...document.querySelectorAll<HTMLButtonElement>("[data-del-tab]")];
+  const delPanels = [...document.querySelectorAll<HTMLElement>("[data-del-panel]")];
+  delTabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => {
+      delTabs.forEach((t, i) => t.setAttribute("aria-pressed", String(i === idx)));
+      delPanels.forEach((p, i) => { p.hidden = i !== idx; });
+    });
   });
 
   // Bento 2: Suspend / Resume Workspace
@@ -1269,6 +1343,7 @@ const phaseAngles = [-55, -25, 45, 135, 205, 235];
   section { scroll-margin-top: 84px; }
   .story-step[aria-pressed="true"],
   .qa-chapter[aria-pressed="true"],
+  .del-tab[aria-pressed="true"],
   .dock-btn[aria-selected="true"] {
     background: var(--brand-river-deep);
     color: var(--surface-page);

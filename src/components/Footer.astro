@@ -5,7 +5,7 @@ const {lang, content} = Astro.props;
 const de = lang === "de";
 ---
 <footer class="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-5 px-4 py-10 text-xs text-ink-muted sm:px-6">
-  <a class="inline-flex items-center gap-2 text-ink" href={de?"/de/":"/"}><img src="/favicon.svg" width="24" height="24" alt=""/><span class="font-brand text-xl italic">Kabiro</span></a>
+  <a class="inline-flex items-center gap-2 text-ink" href={de?"/de/":"/"}><svg class="h-5 w-5 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M15 11H24.2V29.4H15V11Z" fill="currentColor"/><path d="M15 34.6H24.2V53H15V34.6Z" fill="currentColor"/><path d="M27 29.4C33.8 23.6 39.2 17.5 43.2 11H52.5C47.4 18.8 41.2 25.4 33.4 30.8L27 29.4Z" fill="currentColor"/><path d="M27 34.6L34.4 33C41.8 38.6 47.6 45.2 52.5 53H42.6C38.4 45.8 33.2 39.8 27 34.6Z" fill="currentColor"/><path d="M47.5 27.6L51.8 32L47.5 36.4L43.2 32L47.5 27.6Z" fill="var(--brand-river)"/></svg><span class="font-brand text-xl italic">Kabiro</span></a>
   <nav class="flex flex-wrap gap-x-5 gap-y-4" aria-label="Footer">
     <a href="https://github.com/kabiro-org/kabiro">GitHub ↗</a>
     <a href="https://github.com/kabiro-org/kabiro/blob/main/SECURITY.md">{de?"Sicherheit":"Security"}</a>
