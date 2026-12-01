@@ -1,0 +1,485 @@
+---
+import type { LandingContent, Locale } from "../i18n/content";
+
+interface Props {
+  lang: Locale;
+  manifesto: LandingContent["manifesto"];
+  lifecycleStrip: LandingContent["lifecycleStrip"];
+  bento: LandingContent["bento"];
+}
+
+const { lang, manifesto, lifecycleStrip, bento } = Astro.props;
+
+const composerLoop =
+  lang === "de"
+    ? [
+        "Akzeptanzkriterien für Egress-Pinning entwerfen und Wiki aktualisieren",
+        "App-QA-Aufzeichnung für Commit 9f4c2a1 gegen Ticket #142 prüfen",
+        "Lokalen OpenCode-Agenten per OAuth PKCE mit dem Workspace verbinden",
+      ]
+    : [
+        "Draft acceptance criteria for egress pinning and update the Wiki",
+        "Verify App QA recording for commit 9f4c2a1 against Ticket #142",
+        "Attach local OpenCode agent over OAuth PKCE to this Workspace",
+      ];
+
+const suspendLabels =
+  lang === "de"
+    ? {
+        suspendBtn: "Pausieren (MEMORY)",
+        resumeBtn: "Fortsetzen",
+        runningBadge: "Aktiv · 2 Menschen + 1 Agent (Yjs)",
+        suspendedBadge: "MEMORY-Snapshot · 0s Kopie · Inferenz aus",
+      }
+    : {
+        suspendBtn: "Suspend (MEMORY)",
+        resumeBtn: "Resume Actor",
+        runningBadge: "Active · 2 humans + 1 agent (Yjs)",
+        suspendedBadge: "MEMORY snapshot · 0s copy · Inference idle",
+      };
+
+const dotToneClass = {
+  green: "bg-success",
+  teal: "bg-river animate-pulse-ring",
+  amber: "bg-amber",
+  muted: "bg-ink-faint",
+} as const;
+---
+
+<!-- 02. WORD-BY-WORD SCROLL-LIT MANIFESTO -->
+<section id="manifesto" class="py-24 sm:py-36">
+  <div data-manifesto-wrap class="mx-auto grid max-w-[900px] gap-2 px-4 sm:px-6">
+    {
+      manifesto.lines.map((line) => (
+        <p class="m-0 font-serif text-[clamp(2.2rem,5vw,4.3rem)] font-normal leading-[1.1] tracking-[-0.03em] text-ink">
+          {line.split(" ").map((word, idx, arr) => (
+            <>
+              <span data-manifesto-word>{word}</span>
+              {idx < arr.length - 1 ? " " : ""}
+            </>
+          ))}
+        </p>
+      ))
+    }
+  </div>
+</section>
+
+<!-- 03. SOFTWARE FACTORY DEVELOPMENT LIFECYCLE (Theory + Human Approval & Delegation Gates) -->
+<section id="lifecycle" class="border-t border-ink/[0.08] bg-paper-elevated py-16 sm:py-20">
+  <div class="mx-auto max-w-[1160px] px-4 sm:px-6">
+    <div data-reveal class="max-w-[740px]">
+      <p class="mb-2.5 font-mono text-xs uppercase tracking-[0.09em] text-river">
+        {lifecycleStrip.eyebrow}
+      </p>
+      <h2 class="m-0 font-serif text-[clamp(1.9rem,3.6vw,2.9rem)] font-normal leading-[1.1] tracking-[-0.025em] text-ink">
+        {lifecycleStrip.title}
+      </h2>
+      <p class="mt-3 text-[0.98rem] leading-relaxed text-ink-muted">
+        {lifecycleStrip.subtitle}
+      </p>
+    </div>
+
+    <ol
+      data-stagger-group
+      class="mt-9 grid list-none gap-2.5 p-0 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8"
+    >
+      {
+        lifecycleStrip.steps.map((step, idx) => (
+          <li
+            data-stagger-item
+            class:list={[
+              "flex flex-col justify-between rounded-2xl border p-3.5 transition-all hover:-translate-y-0.5",
+              step.gate
+                ? "border-river/35 bg-white shadow-[0_10px_26px_rgba(38,65,70,0.08)]"
+                : "border-ink/[0.08] bg-white/75",
+            ]}
+          >
+            <span class="font-mono text-[10px] text-ink-faint">0{idx + 1}</span>
+            <strong class="mt-2 block text-sm font-semibold text-ink">{step.name}</strong>
+            {step.gate ? (
+              <span class="mt-3 inline-block rounded-full bg-river/10 px-2 py-0.5 font-mono text-[10px] font-medium text-river-deep">
+                {step.gate}
+              </span>
+            ) : (
+              <span class="mt-3 block h-4" aria-hidden="true" />
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- 04. LIVING TACTILE BENTO SHOWCASE (Pure Tailwind!) -->
+<section class="py-20 sm:py-24">
+  <div class="mx-auto max-w-[1160px] px-4 sm:px-6">
+    <h2
+      data-reveal
+      class="mb-10 max-w-[820px] font-serif text-[clamp(2.3rem,4.7vw,3.95rem)] font-normal leading-[1.06] tracking-[-0.032em] text-ink"
+    >
+      <span class="text-ink-faint">{bento.headingMuted}</span>{" "}
+      <span>{bento.headingStrong}</span>
+    </h2>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      <!-- CARD 1 (Full-width): Multi-Human x AI Collaboration + Real Spec UI -->
+      <article
+        data-reveal
+        class="grid items-center gap-8 overflow-hidden rounded-[20px] border border-ink/[0.08] bg-paper-elevated p-6 transition-shadow hover:shadow-[0_18px_46px_rgba(17,25,27,0.06)] sm:p-8 md:col-span-2 lg:grid-cols-[0.78fr_1.22fr]"
+      >
+        <div>
+          <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">
+            {bento.cards.multiHuman.title}
+          </h3>
+          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-ink-muted">
+            {bento.cards.multiHuman.body}
+          </p>
+          <ul class="mt-5 grid list-none gap-2 p-0 text-sm text-ink-soft">
+            {
+              bento.cards.multiHuman.callouts.map((c) => (
+                <li class="flex items-start gap-2">
+                  <span class="font-semibold text-river">→</span>
+                  <span>{c}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="overflow-hidden rounded-[14px] border border-ink/[0.08] bg-[#1a2122] shadow-[0_20px_46px_rgba(17,25,27,0.14)]">
+          <img
+            src="/screens/spec.jpg"
+            alt="Real Kabiro requirements and specification approval interface"
+            width="1440"
+            height="900"
+            class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.015]"
+            loading="lazy"
+          />
+        </div>
+      </article>
+
+      <!-- CARD 2: Context Composer + Wiki + Offline Cluster Voice -->
+      <article
+        data-reveal
+        class="flex flex-col justify-between gap-6 overflow-hidden rounded-[20px] border border-ink/[0.08] bg-paper-elevated p-6 sm:p-8"
+      >
+        <div>
+          <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{bento.cards.context.title}</h3>
+          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-ink-muted">{bento.cards.context.body}</p>
+        </div>
+        <div class="flex min-h-[320px] items-center justify-center rounded-[14px] border border-ink/[0.08] bg-[#f1f0ec] p-5">
+          <div class="grid w-full gap-3.5">
+            <div class="rounded-xl border border-ink/[0.07] bg-white p-4 shadow-sm">
+              <div class="text-sm font-semibold text-ink">{bento.cards.context.specSnippetTitle}</div>
+              <div class="mt-0.5 font-mono text-[11px] text-river">{bento.cards.context.specSnippetMeta}</div>
+              <div class="mt-3 grid gap-1.5">
+                <span class="block h-1.5 rounded bg-[#eceae4]"></span>
+                <span class="block h-1.5 rounded bg-[#eceae4]"></span>
+                <span class="block h-1.5 w-2/3 rounded bg-[#eceae4]"></span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-ink/12 bg-white p-4 shadow-[0_14px_34px_rgba(17,25,27,0.09)]">
+              <div class="flex flex-wrap gap-1.5">
+                {
+                  bento.cards.context.chips.map((chip) => (
+                    <span class="rounded-md bg-river/10 px-2 py-0.5 font-mono text-[11px] text-river-deep">
+                      {chip}
+                    </span>
+                  ))
+                }
+              </div>
+              <p class="mt-3 min-h-[2.7em] text-sm leading-relaxed text-ink">
+                <span data-typewriter-target>{bento.cards.context.typedPrompt}</span>
+                <span class="animate-caret ml-0.5 inline-block h-[1em] w-[2px] align-[-0.15em] bg-river-deep" aria-hidden="true"></span>
+              </p>
+              <div class="mt-3 flex items-center gap-2.5 border-t border-ink/[0.08] pt-3 font-mono text-[11px] text-river-deep">
+                <div class="inline-flex h-3.5 items-center gap-[2.5px]" aria-hidden="true">
+                  <span class="animate-voice h-1.5 w-[2.5px] rounded-sm bg-river"></span>
+                  <span class="animate-voice h-3.5 w-[2.5px] rounded-sm bg-river" style="animation-delay:0.14s"></span>
+                  <span class="animate-voice h-2.5 w-[2.5px] rounded-sm bg-river" style="animation-delay:0.28s"></span>
+                  <span class="animate-voice h-3.5 w-[2.5px] rounded-sm bg-river" style="animation-delay:0.42s"></span>
+                  <span class="animate-voice h-2 w-[2.5px] rounded-sm bg-river" style="animation-delay:0.56s"></span>
+                </div>
+                <span>{bento.cards.context.voiceLabel}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3: Living Parallel Workspaces Stack over Seaport at Sunrise -->
+      <article
+        data-reveal
+        class="flex flex-col justify-between gap-6 overflow-hidden rounded-[20px] border border-ink/[0.08] bg-paper-elevated p-6 sm:p-8"
+      >
+        <div>
+          <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{bento.cards.parallel.title}</h3>
+          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-ink-muted">{bento.cards.parallel.body}</p>
+        </div>
+        <div
+          class="flex min-h-[320px] items-center justify-center rounded-[14px] border border-ink/[0.08] bg-cover bg-center p-5"
+          style="background-image: linear-gradient(180deg, rgba(255,255,255,0.58), rgba(246,245,241,0.84)), url('/art/seaport-at-sunrise.jpg');"
+        >
+          <div class="w-full max-w-[340px] rounded-2xl border border-white/90 bg-white/92 py-1.5 shadow-[0_24px_56px_rgba(17,25,27,0.16)] backdrop-blur-xl">
+            <ul class="m-0 list-none p-0">
+              {
+                bento.cards.parallel.items.map((item, idx) => (
+                  <li
+                    data-ws-row
+                    class:list={[
+                      "flex items-center justify-between gap-3 border-b border-ink/[0.07] px-4 py-2.5 text-[13px] transition-all duration-300 last:border-b-0",
+                      idx === 0 && "translate-x-1 bg-river/[0.08]",
+                    ]}
+                  >
+                    <span class="font-medium text-ink">{item.name}</span>
+                    <span class="inline-flex shrink-0 items-center gap-2">
+                      <span class="font-mono text-[11px] text-ink-muted">{item.status}</span>
+                      <span class:list={["h-2 w-2 rounded-full", dotToneClass[item.tone]]} />
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="border-t border-ink/[0.07] px-4 pt-2.5 pb-1.5 text-xs font-medium text-river-deep">
+              {bento.cards.parallel.footerLabel}
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4: Multiplayer Yjs IDE + Animated Diff + Interactive MEMORY Suspend Toggle -->
+      <article
+        data-reveal
+        class="flex flex-col justify-between gap-6 overflow-hidden rounded-[20px] border border-ink/[0.08] bg-paper-elevated p-6 sm:p-8"
+      >
+        <div>
+          <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{bento.cards.durable.title}</h3>
+          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-ink-muted">{bento.cards.durable.body}</p>
+        </div>
+        <div class="flex min-h-[320px] items-center justify-center rounded-[14px] border border-ink/[0.08] bg-[#f1f0ec] p-5">
+          <div
+            data-ide-frame
+            class="w-full overflow-hidden rounded-2xl border border-ink/12 bg-white shadow-[0_18px_44px_rgba(17,25,27,0.1)] transition-all duration-300"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink/[0.08] bg-paper-elevated px-4 py-2.5">
+              <span class="inline-flex items-center gap-2 font-mono text-xs font-medium text-ink">
+                <span class="h-2 w-2 rounded-full bg-river"></span>
+                {bento.cards.durable.tabName}
+              </span>
+              <button
+                type="button"
+                data-suspend-toggle
+                class="rounded-full border border-river/25 bg-river/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-river-deep transition-colors hover:bg-river hover:text-white"
+              >
+                {suspendLabels.suspendBtn}
+              </button>
+            </div>
+            <div class="px-4 pt-2.5 pb-1 font-mono text-[11px] text-success">
+              {bento.cards.durable.diffHeader}
+            </div>
+            <pre data-ide-code class="m-0 overflow-x-auto px-4 pt-1 pb-3.5 font-mono text-xs leading-7 text-ink-soft transition-all duration-300"><code><span class="block" data-diff-line><span class="inline-block w-6 select-none text-ink-faint">41</span>export async function verifyPkce(code: string, v: string) &#123;</span>
+<span class="block" data-diff-line><span class="inline-block w-6 select-none text-ink-faint">42</span><span class="rounded bg-red-600/10 px-1 text-red-900">- return timingSafeEqual(hash(v), code);</span></span>
+<span class="block" data-diff-line><span class="inline-block w-6 select-none text-ink-faint">42</span><span class="rounded bg-emerald-700/12 px-1 text-emerald-950">+ const digest = await sha256Base64Url(v);</span></span>
+<span class="block" data-diff-line><span class="inline-block w-6 select-none text-ink-faint">43</span><span class="rounded bg-emerald-700/12 px-1 text-emerald-950">+ return constantTimeMatch(digest, code);</span></span>
+<span class="block" data-diff-line><span class="inline-block w-6 select-none text-ink-faint">44</span>&#125;</span></code></pre>
+            <div class="flex items-center gap-2 border-t border-ink/[0.08] bg-paper-elevated px-4 py-2.5 font-mono text-[11px] text-ink-muted">
+              <span data-ide-dot class="animate-pulse-ring h-2 w-2 shrink-0 rounded-full bg-success"></span>
+              <span data-ide-status>{suspendLabels.runningBadge} · {bento.cards.durable.snapshotBadge}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5: Stacked Governance & Delegation Gates -->
+      <article
+        data-reveal
+        class="flex flex-col justify-between gap-6 overflow-hidden rounded-[20px] border border-ink/[0.08] bg-paper-elevated p-6 sm:p-8"
+      >
+        <div>
+          <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{bento.cards.gates.title}</h3>
+          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-ink-muted">{bento.cards.gates.body}</p>
+        </div>
+        <div class="flex min-h-[320px] items-center justify-center rounded-[14px] border border-ink/[0.08] bg-[#f1f0ec] p-5">
+          <div class="grid w-full gap-2.5">
+            <div data-gate-fan class="grid gap-3 rounded-2xl border border-ink/12 bg-white p-4 shadow-[0_14px_34px_rgba(17,25,27,0.09)]">
+              <div class="flex items-center gap-2.5">
+                <img src="/favicon.svg" alt="" width="24" height="24" class="rounded-md" />
+                <div>
+                  <strong class="block text-sm text-ink">{bento.cards.gates.primaryTitle}</strong>
+                  <span class="block font-mono text-[11px] text-ink-muted">{bento.cards.gates.primarySub}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 rounded-lg bg-success/10 px-3 py-1.5 font-mono text-[11px] text-success">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-success"></span>
+                <span>{bento.cards.gates.primaryEvidence}</span>
+              </div>
+              <div class="flex flex-wrap justify-end gap-2">
+                <button type="button" data-gate-reset class="rounded-full border border-ink/12 bg-paper-elevated px-3.5 py-1.5 text-xs font-medium text-ink-soft transition hover:-translate-y-0.5">
+                  {bento.cards.gates.reject}
+                </button>
+                <button type="button" data-gate-reset class="rounded-full border border-ink/12 bg-paper-elevated px-3.5 py-1.5 text-xs font-medium text-ink-soft transition hover:-translate-y-0.5">
+                  {bento.cards.gates.changes}
+                </button>
+                <button type="button" data-gate-approve class="rounded-full bg-ink px-3.5 py-1.5 text-xs font-medium text-white transition hover:-translate-y-0.5 hover:bg-river-deep">
+                  {bento.cards.gates.approve}
+                </button>
+              </div>
+              <p data-gate-confirmed hidden class="m-0 font-mono text-[11px] text-river-deep">
+                ✓ {bento.cards.gates.approvedNote}
+              </p>
+            </div>
+
+            <div data-gate-fan class="flex items-center gap-3 rounded-xl border border-ink/10 bg-white px-4 py-3 shadow-xs">
+              <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-river/10 font-mono text-xs font-semibold text-river-deep">✓</span>
+              <div>
+                <strong class="block text-xs text-ink">{bento.cards.gates.secondaryTitle}</strong>
+                <span class="block text-xs text-ink-muted">{bento.cards.gates.secondarySub}</span>
+              </div>
+            </div>
+
+            <div data-gate-fan class="flex items-center gap-3 rounded-xl border border-ink/10 bg-white/85 px-4 py-3 shadow-xs">
+              <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-river/10 font-mono text-xs font-semibold text-river-deep">✦</span>
+              <div>
+                <strong class="block text-xs text-ink">{bento.cards.gates.tertiaryTitle}</strong>
+                <span class="block text-xs text-ink-muted">{bento.cards.gates.tertiarySub}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6 (Full-width): Real App QA Video + Remote MCP OAuth PKCE -->
+      <article
+        id="mcp"
+        data-reveal
+        class="grid items-center gap-8 overflow-hidden rounded-[20px] border border-ink/[0.08] bg-paper-elevated p-6 sm:p-8 md:col-span-2 lg:grid-cols-[1.15fr_0.85fr]"
+      >
+        <div class="overflow-hidden rounded-[14px] border border-ink/[0.08] bg-[#1a2122] shadow-[0_20px_46px_rgba(17,25,27,0.14)]">
+          <img
+            src="/screens/review.jpg"
+            alt="Real Kabiro verification checks and App QA video recording"
+            width="1440"
+            height="900"
+            class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.015]"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <p class="mb-2 font-mono text-xs uppercase tracking-[0.08em] text-river">
+            {bento.cards.verifyMcp.mcpEyebrow}
+          </p>
+          <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{bento.cards.verifyMcp.title}</h3>
+          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-ink-muted">{bento.cards.verifyMcp.body}</p>
+          <div class="mt-4 grid gap-1.5 overflow-x-auto rounded-xl bg-[#171f20] px-4 py-3 font-mono text-xs text-[#eef1ed]">
+            <div class="flex items-center gap-2">
+              <span class="select-none text-wheat-light">$</span>
+              <code>opencode mcp add kabiro https://kabiro.internal/api/mcp</code>
+            </div>
+            <div class="text-[11px] text-[#84d6a8]">
+              ✓ OAuth 2.1 PKCE verified · Connected to isolated Substrate Workspace
+            </div>
+          </div>
+          <ul class="mt-4 grid list-none gap-2 p-0 text-sm text-ink-soft">
+            {
+              bento.cards.verifyMcp.mcpPoints.map((pt) => (
+                <li class="flex items-start gap-2">
+                  <span class="font-semibold text-river">→</span>
+                  <span>{pt}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ composerLoop, suspendLabels }}>
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Typewriter prompt loop inside Context/Voice card
+  const typeTarget = document.querySelector("[data-typewriter-target]");
+  if (typeTarget && !reducedMotion && composerLoop.length > 1) {
+    let promptIdx = 0;
+    let charIdx = composerLoop[0].length;
+    let deleting = false;
+    let holdTicks = 28;
+    window.setInterval(() => {
+      if (document.hidden) return;
+      if (holdTicks > 0) {
+        holdTicks--;
+        return;
+      }
+      const full = composerLoop[promptIdx];
+      if (!deleting) {
+        charIdx++;
+        typeTarget.textContent = full.slice(0, charIdx);
+        if (charIdx >= full.length) {
+          deleting = true;
+          holdTicks = 38;
+        }
+      } else {
+        charIdx -= 2;
+        if (charIdx <= 0) {
+          charIdx = 0;
+          deleting = false;
+          promptIdx = (promptIdx + 1) % composerLoop.length;
+          holdTicks = 6;
+        }
+        typeTarget.textContent = full.slice(0, charIdx);
+      }
+    }, 52);
+  }
+
+  // Living active-row sweep on Parallel Workspaces stack
+  const wsRows = [...document.querySelectorAll("[data-ws-row]")];
+  if (wsRows.length > 1 && !reducedMotion) {
+    let wsIdx = 0;
+    window.setInterval(() => {
+      if (document.hidden) return;
+      wsIdx = (wsIdx + 1) % wsRows.length;
+      wsRows.forEach((r, i) => {
+        const active = i === wsIdx;
+        r.classList.toggle("bg-river/[0.08]", active);
+        r.classList.toggle("translate-x-1", active);
+      });
+    }, 2400);
+  }
+
+  // Interactive MEMORY Suspend / Resume toggle
+  const suspendBtn = document.querySelector("[data-suspend-toggle]");
+  const ideCode = document.querySelector("[data-ide-code]");
+  const ideStatus = document.querySelector("[data-ide-status]");
+  const ideDot = document.querySelector("[data-ide-dot]");
+  let suspended = false;
+  if (suspendBtn && ideCode && ideStatus) {
+    suspendBtn.addEventListener("click", () => {
+      suspended = !suspended;
+      ideCode.classList.toggle("opacity-45", suspended);
+      ideCode.classList.toggle("grayscale", suspended);
+      suspendBtn.textContent = suspended ? suspendLabels.resumeBtn : suspendLabels.suspendBtn;
+      ideStatus.textContent = suspended ? suspendLabels.suspendedBadge : suspendLabels.runningBadge;
+      if (ideDot) {
+        ideDot.classList.toggle("bg-amber", suspended);
+        ideDot.classList.toggle("bg-success", !suspended);
+        ideDot.classList.toggle("animate-pulse-ring", !suspended);
+      }
+    });
+  }
+
+  // Interactive Delivery Approval Gate
+  const approveBtn = document.querySelector("[data-gate-approve]");
+  const resetBtns = document.querySelectorAll("[data-gate-reset]");
+  const confirmed = document.querySelector("[data-gate-confirmed]");
+  if (approveBtn && confirmed) {
+    approveBtn.addEventListener("click", () => {
+      confirmed.hidden = false;
+    });
+    resetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        confirmed.hidden = true;
+      });
+    });
+  }
+</script>

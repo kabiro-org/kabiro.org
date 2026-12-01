@@ -15,13 +15,23 @@ export interface LegalPageContent {
   sections: LegalSection[];
 }
 
+export interface FactoryStageSlide {
+  id: "requirements" | "workspace" | "delivery";
+  step: string;
+  label: string;
+  badge: string;
+  title: string;
+  caption: string;
+}
+
 export interface LandingContent {
   meta: {
     title: string;
     description: string;
   };
   nav: {
-    platform: string;
+    factory: string;
+    lifecycle: string;
     capabilities: string;
     governance: string;
     selfHosting: string;
@@ -38,40 +48,25 @@ export interface LandingContent {
     foundationItems: string[];
     runtimeLabel: string;
     runtimeItems: string[];
-    dockTabs: {
-      id: "live" | "spec" | "ide" | "review";
-      label: string;
-      badge: string;
-      title: string;
-      caption: string;
-      src?: string;
-      alt?: string;
-    }[];
-    liveDesktop: {
-      projectTitle: string;
-      workspaceBadge: string;
-      ticketsTitle: string;
-      tickets: { id: string; title: string; stage: string; active?: boolean }[];
-      specEyebrow: string;
-      specTitle: string;
-      specCriteria: string[];
-      specApproved: string;
-      agentLabel: string;
-      agentPrompt: string;
-      agentStatus: string;
-      agentStep: string;
-      composerPlaceholder: string;
-    };
+    scrollHint: string;
+    projectTitle: string;
+    stages: FactoryStageSlide[];
     artCreditDefault: string;
   };
   manifesto: {
     lines: [string, string, string];
   };
+  lifecycleStrip: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    steps: { name: string; gate?: string }[];
+  };
   bento: {
     headingMuted: string;
     headingStrong: string;
     cards: {
-      everything: {
+      multiHuman: {
         title: string;
         body: string;
         callouts: string[];
@@ -118,7 +113,6 @@ export interface LandingContent {
         title: string;
         body: string;
         mcpEyebrow: string;
-        mcpHeadline: string;
         mcpPoints: string[];
       };
     };
@@ -196,11 +190,12 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     meta: {
       title: "Kabiro — The Sovereign Open Software Factory",
       description:
-        "Self-hosted, requirements-first software development with autonomous coding agents inside isolated Kubernetes Workspaces. Enterprise governance, gVisor isolation, Apache-2.0, zero telemetry.",
+        "Self-hosted, requirements-first Software Factory on Kubernetes where multiple humans and autonomous coding agents collaborate under clear Governance, Delegation, and gVisor isolation. Apache-2.0. Zero telemetry.",
     },
     nav: {
-      platform: "Platform",
-      capabilities: "Capabilities",
+      factory: "Factory",
+      lifecycle: "Lifecycle",
+      capabilities: "Modules",
       governance: "Governance",
       selfHosting: "Self-Hosting",
       github: "GitHub",
@@ -210,7 +205,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     hero: {
       headline: "The Sovereign Open Software Factory.",
       subtitle:
-        "A self-hosted software factory on Kubernetes that you share with autonomous coding agents. Define specs, isolate execution in gVisor sandboxes, and approve every release.",
+        "Built for teams of every size — architected for enterprise governance. Multiple humans and autonomous coding agents share one governed SDLC inside isolated Kubernetes sandboxes.",
       primaryCta: "Explore on GitHub",
       secondaryCta: "Deploy with Helm",
       foundationLabel: "Open standards & supply chain",
@@ -223,111 +218,94 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       ],
       runtimeLabel: "Built-in sovereign stack",
       runtimeItems: [
-        "Solid 2 + Zero Sync",
-        "Forgejo Git",
-        "OpenBao Secrets",
-        "Browser Theia IDE",
+        "Multi-Human × AI SDLC",
+        "Delegation & Governance",
+        "Forgejo + OpenBao",
+        "Browser Theia IDE + Yjs",
         "MCP + OAuth PKCE",
         "Offline Voice STT",
       ],
-      dockTabs: [
+      scrollHint: "Scroll to enter the Kabiro Factory",
+      projectTitle: "Mobility Core Platform",
+      stages: [
         {
-          id: "live",
-          label: "Live Desktop",
-          badge: "Interactive SDLC Desktop",
-          title: "One governed Liquid Glass desktop for tickets, agents, IDE & delivery",
+          id: "requirements",
+          step: "01",
+          label: "Board & Requirements",
+          badge: "Human Spec Gate",
+          title: "Contributors & Developers align on specs before an agent writes a line",
           caption:
-            "Switch tabs to inspect real screenshots captured directly from Kabiro running on Kubernetes.",
+            "Manual by default — reading and saving never trigger inference. Clicking Implement pins the exact approved revision.",
         },
         {
-          id: "spec",
-          label: "01 · Requirements",
-          badge: "Real Kabiro UI · Spec Gate",
-          title: "Manual-first specifications with optional AI Interview",
+          id: "workspace",
+          step: "02",
+          label: "Workspace, IDE & Yjs",
+          badge: "gVisor + Substrate",
+          title: "Multiple humans & coding agents collaborate inside isolated Workspaces",
           caption:
-            "Reading or saving never starts inference. Clicking Implement pins and approves the exact saved revision.",
-          src: "/screens/spec.jpg",
-          alt: "Real Kabiro requirements and specification approval interface",
+            "Native Project containers via .kabiro/actor-template.json, browser Theia IDE, live App Preview, Yjs multiplayer editing, and durable MEMORY Suspend / Resume.",
         },
         {
-          id: "ide",
-          label: "02 · Workspace & IDE",
-          badge: "Real Kabiro UI · Theia IDE",
-          title: "Browser Theia IDE & live preview inside isolated gVisor Actors",
+          id: "delivery",
+          step: "03",
+          label: "Verify, QA & Delivery",
+          badge: "Governance & Delegation",
+          title: "Exact-commit verification & App QA video before human Delivery or explicit delegation",
           caption:
-            "Direct native Project containers via .kabiro/actor-template.json, real-time Yjs collaboration, and durable Suspend / Resume.",
-          src: "/screens/ide.jpg",
-          alt: "Real Kabiro isolated Kubernetes Workspace with browser Theia IDE and live preview",
-        },
-        {
-          id: "review",
-          label: "03 · Verify & QA",
-          badge: "Real Kabiro UI · Delivery Gate",
-          title: "Exact-commit verification checks & App QA video before human Delivery",
-          caption:
-            "Automated checks and independent QA recordings bind to the exact commit SHA before explicit approval promotes to Staging.",
-          src: "/screens/review.jpg",
-          alt: "Real Kabiro verification checks and App QA recording awaiting human delivery approval",
+            "Automated checks and independent browser QA recordings bind to the exact commit SHA before promoting to Staging.",
         },
       ],
-      liveDesktop: {
-        projectTitle: "Mobility Core Platform",
-        workspaceBadge: "gVisor · MEMORY Resume",
-        ticketsTitle: "Active Changes",
-        tickets: [
-          { id: "#142", title: "OAuth PKCE remote MCP", stage: "Review ready", active: true },
-          { id: "#145", title: "Zero sync reconnect", stage: "Coding · 2m" },
-          { id: "#148", title: "Helm NetworkPolicy", stage: "Verified · 4/4" },
-          { id: "#151", title: "Wiki architecture diff", stage: "Spec draft" },
-        ],
-        specEyebrow: "APPROVED SPECIFICATION · REV 3",
-        specTitle: "Remote MCP authentication over OAuth 2.1 PKCE",
-        specCriteria: [
-          "Authenticate local agents without importing browser cookies or personal API keys",
-          "Enforce exact project role boundaries across kabiro:read and kabiro:work scopes",
-          "Bind every workspace action to an auditable user-owned Actor session",
-        ],
-        specApproved: "Pinned revision · Approved by M. Heichling",
-        agentLabel: "Coding Agent · Isolated Actor",
-        agentPrompt: "Implement PKCE verifier check and run exact-commit integration suite.",
-        agentStatus: "4/4 checks passed · Commit 9f4c2a1",
-        agentStep: "App QA video recorded (00:42) · Waiting for human Delivery approval",
-        composerPlaceholder: "Ask Kabiro or dictate offline…",
-      },
       artCreditDefault: "Claude Lorrain, Seaport at Sunrise (1674) · Public Domain",
     },
     manifesto: {
       lines: [
         "One developer. One local IDE.",
         "That was software engineering for 30 years.",
-        "Now coding agents arrived — without governance.",
+        "Now teams and agents build together — and need Governance.",
+      ],
+    },
+    lifecycleStrip: {
+      eyebrow: "Software Factory Development Lifecycle",
+      title: "Human authority and explicit delegation at every critical boundary.",
+      subtitle:
+        "Agents accelerate execution across the SDLC, while explicit human gates and policy-backed delegation preserve accountability from idea to release.",
+      steps: [
+        { name: "Idea" },
+        { name: "Interview" },
+        { name: "Requirements", gate: "Human Approval" },
+        { name: "Design" },
+        { name: "Build", gate: "gVisor Sandbox" },
+        { name: "Review", gate: "Exact-Commit QA" },
+        { name: "Deliver", gate: "Approval / Delegation" },
+        { name: "Learn" },
       ],
     },
     bento: {
       headingMuted: "So we built",
-      headingStrong: "a software factory you control.",
+      headingStrong: "a Software Factory built for humans and AI together.",
       cards: {
-        everything: {
-          title: "Everything in the SDLC, governed in one place.",
-          body: "Requirements, optional AI Interviews, technical design, isolated coding Workspaces, self-updating Wiki, exact-commit verification, and human Delivery — unified in one self-hosted desktop.",
+        multiHuman: {
+          title: "Multi-human × AI collaboration, governed end to end.",
+          body: "Product Contributors refine requirements, Developers pair with agents inside isolated Workspaces, and Project Managers govern policies and delegation — all in one coherent Factory.",
           callouts: [
-            "Manual editing by default — zero silent inference",
-            "Implement pins exact approved revision",
-            "Every check binds to exact commit SHA",
+            "Manual authoring by default — zero silent inference",
+            "Shared Tickets, Epics, Wiki revisions & unified Inbox",
+            "Explicit delegation rules without handing away accountability",
           ],
         },
         context: {
           title: "Context-aware Specs, Wiki & Offline Voice.",
-          body: "Reference tickets, Wiki pages, and manager-pinned Skills right in the composer — or speak directly using Kabiro's built-in cluster Speech-to-Text (`kabiro-voice`) with zero cloud audio.",
-          chips: ["#142 OAuth PKCE", "Wiki: Security Model", "Skill: helm-hardening"],
+          body: "Reference tickets, self-updating Wiki pages, and manager-pinned Skills in one composer — or dictate directly with built-in cluster Speech-to-Text (kabiro-voice) and zero cloud audio.",
+          chips: ["#142 OAuth PKCE", "Wiki: Governance Model", "Skill: helm-hardening"],
           typedPrompt: "Draft acceptance criteria for egress pinning and update the Wiki",
           voiceLabel: "kabiro-voice · Offline cluster STT active",
-          specSnippetTitle: "Wiki · Security Boundaries (Rev 12)",
-          specSnippetMeta: "Cited 6 source files · Human edit preserved",
+          specSnippetTitle: "Wiki · Enterprise Boundaries (Rev 12)",
+          specSnippetMeta: "Cited 6 source files · Human edits preserved",
         },
         parallel: {
-          title: "Dozens of Workspaces in parallel.",
-          body: "Run isolated coding, verification, and preview Actors side by side. Each Workspace retains its native Actor and canonical files across Pause and Resume.",
+          title: "Dozens of isolated Workspaces in parallel.",
+          body: "Run isolated coding, verification, and preview Actors side by side across your team. Each Workspace retains its native Actor and canonical files across Pause and Resume.",
           footerLabel: "+ New isolated Workspace",
           items: [
             { name: "OAuth PKCE remote MCP", status: "Review ready", tone: "amber" },
@@ -340,16 +318,16 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           ],
         },
         durable: {
-          title: "It suspends durably — and wakes without inference.",
-          body: "Pause compute with native Substrate MEMORY snapshots (clean ROOTFS fallback) without copying canonical source. Inspecting files or opening the browser Theia IDE wakes compute, never inference.",
+          title: "Multiplayer Yjs IDE & durable MEMORY Suspend.",
+          body: "Jump into the same isolated Workspace with teammates over Yjs, or suspend compute with native Substrate MEMORY snapshots (clean ROOTFS fallback) — zero source copying, zero unwanted inference on wake.",
           tabName: "packages/auth/src/oidc-mcp.ts",
-          diffHeader: "Update(packages/auth/src/oidc-mcp.ts) · Yjs 2 devs live",
-          snapshotBadge: "MEMORY snapshot · 0s source transfer",
+          diffHeader: "Update(packages/auth/src/oidc-mcp.ts) · 2 humans + 1 agent live",
+          snapshotBadge: "MEMORY snapshot · 0s source copy",
           statusFooter: "Theia IDE + Live Preview · Non-root read-only rootfs",
         },
         gates: {
-          title: "Agents stop at explicit human Governance Gates.",
-          body: "Give agents responsibilities inside strict sandbox bounds. They verify their commit, record an App QA walkthrough, and come back when they need your call.",
+          title: "Controlled Delegation & explicit Governance Gates.",
+          body: "Give agents real autonomy inside strict sandbox bounds — never blind trust. They verify their commit, record an App QA walkthrough, and pause for human approval or policy-verified delegation.",
           primaryTitle: "Delivery approval required",
           primarySub: "Ticket #142 · feat/remote-mcp-pkce",
           primaryEvidence: "Commit 9f4c2a1 · 4/4 checks passed · QA video 00:42",
@@ -357,16 +335,15 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           changes: "Request changes",
           approve: "Approve delivery",
           approvedNote: "Promoted to Staging · Exact-commit audit trail stored",
-          secondaryTitle: "AI Interview asks a question",
-          secondarySub: "Ticket #148 · Should staging promotion require manager sign-off?",
+          secondaryTitle: "Delegation policy check",
+          secondarySub: "Low-risk docs change eligible under Manager policy #4",
           tertiaryTitle: "Learning proposal captured",
           tertiarySub: "Reusable Skill drafted from verified delivery #139",
         },
         verifyMcp: {
-          title: "Exact-commit QA recordings & Remote MCP.",
-          body: "Inspect passed checks and real browser QA video recordings before promoting to Staging — or attach your own local agent (OpenCode, Claude Code, Codex) to Kabiro's remote compute over OAuth PKCE.",
+          title: "Exact-commit App QA video & Remote MCP.",
+          body: "Inspect passed checks and real chaptered browser QA recordings before promoting to Staging — or attach local agents (OpenCode, Claude Code, Codex) to Kabiro's remote compute over OAuth PKCE.",
           mcpEyebrow: "LOCAL AGENT · REMOTE COMPUTE",
-          mcpHeadline: "No custom IDE plugin. No credential sync.",
           mcpPoints: [
             "User OAuth 2.1 with PKCE at /api/mcp",
             "Never imports local browser sessions or personal API keys",
@@ -376,20 +353,20 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       },
     },
     modules: {
-      eyebrow: "Complete Platform Modules",
+      eyebrow: "Complete Factory Modules",
       title: "Every building block of an enterprise Software Factory.",
       subtitle:
-        "Kabiro is not a thin chat wrapper. It ships the full governed SDLC stack as one coherent, self-hosted Kubernetes appliance.",
+        "Kabiro is not a thin chat wrapper. It delivers the complete governed SDLC as one coherent, self-hosted Kubernetes platform.",
       items: [
         {
           tag: "01 · Planning",
           title: "Requirements, Epics & Revisions",
-          body: "Manual-first authoring with full revision diffs, non-goals, optional AI Interviews, technical design documents, and pinned Implement approval.",
+          body: "Manual-first authoring with revision diffs, non-goals, optional AI Interviews, technical design docs, and pinned Implement approval.",
         },
         {
           tag: "02 · Knowledge",
           title: "Self-Updating Project Wiki",
-          body: "Multi-agent planner, investigator, writer, and citation checker keep architecture docs in sync with source while preserving human edits.",
+          body: "Multi-agent planner, investigator, writer, and citation checker keep architecture docs synchronized with code while preserving human edits.",
         },
         {
           tag: "03 · Workspaces",
@@ -403,8 +380,8 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         },
         {
           tag: "05 · Governance",
-          title: "Scoped Skills & MCP Library",
-          body: "Keep private personal Skills separate from manager-pinned Project and System Skills. Govern external MCP servers with OAuth and monitoring.",
+          title: "Delegation, Skills & MCP Library",
+          body: "Separate private personal Skills from manager-pinned Project and System Skills. Govern external MCP servers and explicit Delivery delegation.",
         },
         {
           tag: "06 · Verification",
@@ -425,9 +402,9 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     },
     governance: {
       eyebrow: "Enterprise Architecture & Governance",
-      title: "Clear authority boundaries from day one.",
+      title: "Clear authority boundaries for humans and AI.",
       subtitle:
-        "Designed for regulated enterprises and sovereign engineering teams: human accountability, strict role separation, and fail-closed runtime isolation.",
+        "Built for small teams to start in minutes and architected for regulated enterprises: role separation, controlled delegation, and fail-closed runtime isolation.",
       rolesTitle: "Four-role Enterprise Authority Model",
       roles: [
         {
@@ -436,7 +413,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           can: [
             "Author & refine Tickets, Epics and Requirements",
             "Run optional AI Interviews & Wiki research",
-            "Review App QA recordings and comment in Inbox",
+            "Review App QA recordings and collaborate in Inbox",
           ],
           boundary: "No direct source writes, workspace shells, or coding execution.",
         },
@@ -445,18 +422,18 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           scope: "Source & Workspaces",
           can: [
             "Open isolated Workspaces, Theia IDE & live Previews",
-            "Launch Coding agents and attach local agents via MCP",
-            "Run exact-commit verification and share Workspaces via Yjs",
+            "Steer Coding agents and attach local agents via MCP",
+            "Run exact-commit verification and pair in real time via Yjs",
           ],
           boundary: "Scoped to assigned Projects; cannot alter system policy or org secrets.",
         },
         {
           role: "Project Manager",
-          scope: "Project Governance",
+          scope: "Governance & Delegation",
           can: [
             "Admit repositories & .kabiro/actor-template.json contracts",
             "Pin approved Skills, Models, MCP servers & Environments",
-            "Control access and explicit Delivery delegation policies",
+            "Define access and explicit Delivery delegation boundaries",
           ],
           boundary: "Separate from Developer status; background work never inherits personal keys.",
         },
@@ -468,15 +445,15 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
             "Operate Kubernetes, Substrate pools, TLS & OpenBao",
             "Verify backups, supply-chain pins and audit readiness",
           ],
-          boundary: "Full infrastructure authority with zero external telemetry or vendor backdoors.",
+          boundary: "Full infrastructure sovereignty with zero telemetry or vendor lock-in.",
         },
       ],
       topologyTitle: "Defense-in-Depth Runtime Architecture",
       topologyLayers: [
         {
           step: "Layer 01",
-          name: "Browser & Local MCP Clients",
-          components: "Liquid Glass Desktop (Solid 2) · Offline Voice · OAuth 2.1 PKCE /api/mcp",
+          name: "Factory UI & Local MCP Clients",
+          components: "Liquid Glass Factory (Solid 2) · Offline Voice · OAuth 2.1 PKCE /api/mcp",
           guarantee: "Managed HTTPS TLS, strict origin separation, zero cookie leakage to previews.",
         },
         {
@@ -495,7 +472,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           step: "Layer 04",
           name: "Verified Supply Chain & Delivery",
           components: "Exact-commit Verification · App QA Video · Cosign + SBOM + SLSA Multi-Arch",
-          guarantee: "Human Delivery approval (or explicit policy) gates every Staging & Release promotion.",
+          guarantee: "Human Delivery approval (or explicit delegation policy) gates every Staging promotion.",
         },
       ],
     },
@@ -503,7 +480,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       eyebrow: "Sovereign Self-Hosting",
       title: "One signed Helm chart. Zero vendor lock-in.",
       subtitle:
-        "Install Kabiro as a self-contained Kubernetes appliance in minutes — or connect your existing managed PostgreSQL, S3, and enterprise identity provider.",
+        "Install Kabiro as a self-contained Kubernetes appliance in minutes — or wire it to your managed PostgreSQL, S3, and enterprise identity provider.",
       quickstartLabel: "Install signed OCI Helm chart (Linux arm64 & amd64)",
       copyLabel: "Copy",
       copiedLabel: "Copied",
@@ -531,8 +508,8 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       ],
       aeaBridge: {
         eyebrow: "Enterprise Architecture & Research",
-        title: "Pairing the platform with Enterprise Architecture governance",
-        body: "Kabiro is developed alongside Agentic Enterprise Architecture — connecting hands-on open-source software engineering with board-level AI governance, SDLC operating models, and independent research.",
+        title: "Pairing the Factory with Enterprise Architecture governance",
+        body: "Kabiro is built alongside Agentic Enterprise Architecture — uniting open-source Software Factory engineering with board-level AI governance, delegation frameworks, and independent research.",
         cta: "Visit Agentic Enterprise Architecture",
         href: "https://agentic-enterprise-architecture.com/en/",
       },
@@ -552,10 +529,10 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       copyright: "© 2026 Kabiro Contributors · Apache-2.0 License",
       columns: [
         {
-          heading: "Platform",
+          heading: "Factory",
           links: [
-            { label: "Live Desktop", href: "#overview" },
-            { label: "SDLC & Workspaces", href: "#lifecycle" },
+            { label: "Kabiro Factory", href: "#overview" },
+            { label: "Development Lifecycle", href: "#lifecycle" },
             { label: "Platform Modules", href: "#capabilities" },
             { label: "Enterprise Governance", href: "#governance" },
           ],
@@ -594,10 +571,11 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     meta: {
       title: "Kabiro — Die souveräne Open Software Factory",
       description:
-        "Self-hosted, anforderungsgetriebene Softwareentwicklung mit autonomen Coding-Agenten in isolierten Kubernetes-Workspaces. Enterprise-Governance, gVisor-Isolation, Apache-2.0, null Telemetrie.",
+        "Self-hosted, anforderungsgetriebene Software Factory auf Kubernetes, in der mehrere Menschen und autonome Coding-Agenten mit klarer Governance, Delegation und gVisor-Isolation zusammenarbeiten. Apache-2.0. Null Telemetrie.",
     },
     nav: {
-      platform: "Plattform",
+      factory: "Factory",
+      lifecycle: "Lifecycle",
       capabilities: "Module",
       governance: "Governance",
       selfHosting: "Self-Hosting",
@@ -608,7 +586,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     hero: {
       headline: "Die souveräne Open Software Factory.",
       subtitle:
-        "Eine selbstgehostete Software Factory auf Kubernetes, die Sie mit autonomen Coding-Agenten teilen. Anforderungen schärfen, Code in gVisor-Sandboxes isolieren und jedes Release kontrolliert freigeben.",
+        "Für Teams jeder Größe — gebaut für Enterprise-Governance. Mehrere Menschen und autonome Coding-Agenten teilen einen gesteuerten SDLC in isolierten Kubernetes-Sandboxes.",
       primaryCta: "Auf GitHub ansehen",
       secondaryCta: "Mit Helm deployen",
       foundationLabel: "Offene Standards & Supply Chain",
@@ -621,111 +599,94 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       ],
       runtimeLabel: "Integrierter souveräner Stack",
       runtimeItems: [
-        "Solid 2 + Zero Sync",
-        "Forgejo Git",
-        "OpenBao Secrets",
-        "Browser-Theia-IDE",
+        "Mehrere Menschen × KI",
+        "Delegation & Governance",
+        "Forgejo + OpenBao",
+        "Browser-Theia-IDE + Yjs",
         "MCP + OAuth PKCE",
         "Offline Voice STT",
       ],
-      dockTabs: [
+      scrollHint: "Scrollen, um die Kabiro Factory zu öffnen",
+      projectTitle: "Mobility Core Platform",
+      stages: [
         {
-          id: "live",
-          label: "Live-Desktop",
-          badge: "Interaktiver SDLC-Desktop",
-          title: "Ein kontrollierter Liquid-Glass-Desktop für Tickets, Agenten, IDE & Delivery",
+          id: "requirements",
+          step: "01",
+          label: "Board & Anforderungen",
+          badge: "Menschliches Spec-Gate",
+          title: "Fachbereich & Entwicklung schärfen Anforderungen, bevor ein Agent Code schreibt",
           caption:
-            "Schalten Sie die Tabs um, um echte Screenshots direkt aus Kabiro auf Kubernetes anzusehen.",
+            "Manuell als Standard — Lesen und Speichern starten niemals Inferenz. Erst „Implementieren“ friert die exakte Revision ein.",
         },
         {
-          id: "spec",
-          label: "01 · Anforderungen",
-          badge: "Echte Kabiro UI · Spec-Gate",
-          title: "Manuelle Spezifikationen mit optionalem KI-Interview",
+          id: "workspace",
+          step: "02",
+          label: "Workspace, IDE & Yjs",
+          badge: "gVisor + Substrate",
+          title: "Mehrere Menschen & Coding-Agenten arbeiten gemeinsam in isolierten Workspaces",
           caption:
-            "Lesen und Speichern starten niemals Inferenz. „Implementieren“ friert die exakte gespeicherte Revision verbindlich ein.",
-          src: "/screens/spec.jpg",
-          alt: "Echte Kabiro Anforderungs- und Spezifikationsfreigabe",
+            "Native Projekt-Container via .kabiro/actor-template.json, Browser-Theia-IDE, Live-Preview, Yjs-Multiplayer und dauerhaftes MEMORY Suspend / Resume.",
         },
         {
-          id: "ide",
-          label: "02 · Workspace & IDE",
-          badge: "Echte Kabiro UI · Theia IDE",
-          title: "Browser-Theia-IDE & Live-Preview in isolierten gVisor-Actors",
+          id: "delivery",
+          step: "03",
+          label: "Verifikation, QA & Delivery",
+          badge: "Governance & Delegation",
+          title: "Commit-genaue Checks & App-QA-Video vor menschlicher Freigabe oder expliziter Delegation",
           caption:
-            "Direkte native Projekt-Container über .kabiro/actor-template.json, Echtzeit-Yjs-Kollaboration und dauerhaftes Suspend / Resume.",
-          src: "/screens/ide.jpg",
-          alt: "Echter Kabiro Kubernetes-Workspace mit Browser-Theia-IDE und Live-Preview",
-        },
-        {
-          id: "review",
-          label: "03 · Verifikation & QA",
-          badge: "Echte Kabiro UI · Delivery-Gate",
-          title: "Commit-genaue Checks & App-QA-Video vor menschlicher Freigabe",
-          caption:
-            "Automatisierte Prüfungen und unabhängige QA-Aufzeichnungen binden exakt an den Commit-SHA, bevor Staging freigegeben wird.",
-          src: "/screens/review.jpg",
-          alt: "Echte Kabiro Verifikations-Checks und App-QA-Aufzeichnung vor der menschlichen Delivery-Freigabe",
+            "Automatisierte Prüfungen und unabhängige Browser-QA-Videos binden exakt an den Commit-SHA vor der Staging-Übergabe.",
         },
       ],
-      liveDesktop: {
-        projectTitle: "Mobility Core Platform",
-        workspaceBadge: "gVisor · MEMORY Resume",
-        ticketsTitle: "Aktive Änderungen",
-        tickets: [
-          { id: "#142", title: "OAuth PKCE Remote-MCP", stage: "Review bereit", active: true },
-          { id: "#145", title: "Zero Sync Reconnect", stage: "Coding · 2m" },
-          { id: "#148", title: "Helm NetworkPolicy", stage: "Verifiziert · 4/4" },
-          { id: "#151", title: "Wiki Architektur-Diff", stage: "Spec-Entwurf" },
-        ],
-        specEyebrow: "FREIGEGEBENE SPEZIFIKATION · REV 3",
-        specTitle: "Remote-MCP-Authentifizierung über OAuth 2.1 PKCE",
-        specCriteria: [
-          "Lokale Agenten authentifizieren ohne Browser-Cookies oder persönliche API-Keys zu importieren",
-          "Exakte Projekt-Rollengrenzen über kabiro:read und kabiro:work Scopes durchsetzen",
-          "Jede Workspace-Aktion an eine auditierbare, nutzergebundene Actor-Session binden",
-        ],
-        specApproved: "Fixierte Revision · Freigegeben durch M. Heichling",
-        agentLabel: "Coding-Agent · Isolierter Actor",
-        agentPrompt: "PKCE-Verifier-Prüfung umsetzen und Commit-genaue Integrationstests ausführen.",
-        agentStatus: "4/4 Checks bestanden · Commit 9f4c2a1",
-        agentStep: "App-QA-Video aufgezeichnet (00:42) · Wartet auf menschliche Delivery-Freigabe",
-        composerPlaceholder: "Kabiro fragen oder offline diktieren…",
-      },
       artCreditDefault: "Claude Lorrain, Seaport at Sunrise (1674) · Public Domain",
     },
     manifesto: {
       lines: [
         "Ein Entwickler. Eine lokale IDE.",
         "So entstand Software seit 30 Jahren.",
-        "Jetzt sind Coding-Agenten da — ohne Governance.",
+        "Jetzt bauen Teams und KI gemeinsam — und brauchen Governance.",
+      ],
+    },
+    lifecycleStrip: {
+      eyebrow: "Software Factory Development Lifecycle",
+      title: "Menschliche Verantwortung und kontrollierte Delegation an jeder kritischen Grenze.",
+      subtitle:
+        "Agenten beschleunigen die Umsetzung über den gesamten SDLC, während explizite Freigabe-Gates und regelbasierte Delegation die Verantwortung von der Idee bis zum Release sichern.",
+      steps: [
+        { name: "Idea" },
+        { name: "Interview" },
+        { name: "Requirements", gate: "Freigabe-Gate" },
+        { name: "Design" },
+        { name: "Build", gate: "gVisor-Sandbox" },
+        { name: "Review", gate: "Commit-genaue QA" },
+        { name: "Deliver", gate: "Freigabe / Delegation" },
+        { name: "Learn" },
       ],
     },
     bento: {
       headingMuted: "Deshalb bauen wir",
-      headingStrong: "eine Software Factory unter Ihrer Kontrolle.",
+      headingStrong: "eine Software Factory für Menschen und KI gemeinsam.",
       cards: {
-        everything: {
-          title: "Der gesamte SDLC — kontrolliert an einem Ort.",
-          body: "Anforderungen, optionale KI-Interviews, technisches Design, isolierte Coding-Workspaces, selbstaktualisierendes Wiki, Commit-genaue Verifikation und menschliche Delivery — vereint in einem selbstgehosteten Desktop.",
+        multiHuman: {
+          title: "Zusammenspiel mehrerer Menschen & KI — durchgängig gesteuert.",
+          body: "Contributors schärfen Anforderungen, Developers arbeiten mit Agenten in isolierten Workspaces, und Project Managers steuern Richtlinien und Delegation — vereint in einer Factory.",
           callouts: [
-            "Manuell als Standard — null stille Inferenz",
-            "„Implementieren“ fixiert exakt geprüfte Revision",
-            "Jeder Check bindet an den exakten Commit-SHA",
+            "Manuelles Schreiben als Standard — null stille Inferenz",
+            "Gemeinsame Tickets, Epics, Wiki-Revisionen & zentrale Inbox",
+            "Explizite Delegationsregeln ohne Kontrollverlust",
           ],
         },
         context: {
           title: "Kontextstarke Specs, Wiki & Offline-Spracheingabe.",
-          body: "Referenzieren Sie Tickets, Wiki-Seiten und vom Management gepinnte Skills direkt im Composer — oder diktieren Sie über Kabiros cluster-lokale Spracherkennung (`kabiro-voice`) ganz ohne Audio-Cloud.",
-          chips: ["#142 OAuth PKCE", "Wiki: Sicherheitsmodell", "Skill: helm-hardening"],
+          body: "Referenzieren Sie Tickets, selbstaktualisierende Wiki-Seiten und gepinnte Skills in einem Composer — oder diktieren Sie über cluster-lokale Spracherkennung (kabiro-voice) ohne Audio-Cloud.",
+          chips: ["#142 OAuth PKCE", "Wiki: Governance-Modell", "Skill: helm-hardening"],
           typedPrompt: "Akzeptanzkriterien für Egress-Pinning entwerfen und Wiki aktualisieren",
           voiceLabel: "kabiro-voice · Offline Cluster-STT aktiv",
-          specSnippetTitle: "Wiki · Sicherheitsgrenzen (Rev 12)",
+          specSnippetTitle: "Wiki · Enterprise-Grenzen (Rev 12)",
           specSnippetMeta: "6 Quelldateien zitiert · Menschliche Edits erhalten",
         },
         parallel: {
-          title: "Dutzende Workspaces parallel.",
-          body: "Betreiben Sie isolierte Coding-, Verifikations- und Preview-Actors nebeneinander. Jeder Workspace behält seinen nativen Actor und kanonische Dateien über Pause und Resume hinweg.",
+          title: "Dutzende isolierte Workspaces parallel.",
+          body: "Betreiben Sie Coding-, Verifikations- und Preview-Actors für Ihr ganzes Team parallel. Jeder Workspace behält seinen nativen Actor und kanonische Dateien über Pause und Resume hinweg.",
           footerLabel: "+ Neuer isolierter Workspace",
           items: [
             { name: "OAuth PKCE Remote-MCP", status: "Review bereit", tone: "amber" },
@@ -738,16 +699,16 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           ],
         },
         durable: {
-          title: "Pausiert dauerhaft — weckt ohne Inferenz.",
-          body: "Compute per nativem Substrate-MEMORY-Snapshot (mit sauberem ROOTFS-Fallback) pausieren, ohne Quellcode zu kopieren. Dateizugriff oder Theia IDE wecken Compute, niemals ungewollte KI-Inferenz.",
+          title: "Multiplayer-Yjs-IDE & dauerhaftes MEMORY Suspend.",
+          body: "Springen Sie per Yjs gemeinsam mit Kollegen in denselben isolierten Workspace — oder pausieren Sie Compute per nativem Substrate-MEMORY-Snapshot (mit ROOTFS-Fallback) ohne Quellcode-Kopie und ohne Inferenz beim Aufwecken.",
           tabName: "packages/auth/src/oidc-mcp.ts",
-          diffHeader: "Update(packages/auth/src/oidc-mcp.ts) · Yjs 2 Devs live",
+          diffHeader: "Update(packages/auth/src/oidc-mcp.ts) · 2 Menschen + 1 Agent live",
           snapshotBadge: "MEMORY-Snapshot · 0s Quellcode-Kopie",
           statusFooter: "Theia IDE + Live-Preview · Non-Root Read-Only Rootfs",
         },
         gates: {
-          title: "Agenten stoppen an expliziten Governance-Gates.",
-          body: "Übergeben Sie Verantwortung innerhalb harter Sandbox-Grenzen. Agenten verifizieren ihren Commit, nehmen ein App-QA-Video auf und melden sich zurück, sobald Ihre Entscheidung nötig ist.",
+          title: "Kontrollierte Delegation & explizite Governance-Gates.",
+          body: "Übergeben Sie echte Autonomie innerhalb harter Sandbox-Grenzen — niemals blindes Vertrauen. Agenten verifizieren ihren Commit, nehmen ein App-QA-Video auf und stoppen an Ihrer Freigabe oder Delegations-Policy.",
           primaryTitle: "Delivery-Freigabe erforderlich",
           primarySub: "Ticket #142 · feat/remote-mcp-pkce",
           primaryEvidence: "Commit 9f4c2a1 · 4/4 Checks bestanden · QA-Video 00:42",
@@ -755,16 +716,15 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           changes: "Änderungen anfordern",
           approve: "Delivery freigeben",
           approvedNote: "An Staging übergeben · Commit-genauer Audit-Trail gespeichert",
-          secondaryTitle: "KI-Interview stellt Rückfrage",
-          secondarySub: "Ticket #148 · Soll Staging-Promotion eine Manager-Freigabe erfordern?",
+          secondaryTitle: "Delegations-Policy greift",
+          secondarySub: "Low-Risk-Doku-Änderung zulässig unter Manager-Policy #4",
           tertiaryTitle: "Learning-Vorschlag erfasst",
           tertiarySub: "Wiederverwendbarer Skill aus verifiziertem Release #139 abgeleitet",
         },
         verifyMcp: {
-          title: "Commit-genaue QA-Videos & Remote-MCP.",
-          body: "Prüfen Sie bestandene Checks und echte Browser-QA-Aufzeichnungen vor Staging — oder verbinden Sie Ihren lokalen Agenten (OpenCode, Claude Code, Codex) per OAuth PKCE direkt mit Kabiros Remote-Compute.",
+          title: "Commit-genaue App-QA-Videos & Remote-MCP.",
+          body: "Prüfen Sie bestandene Checks und echte kapitelbasierte Browser-QA-Aufzeichnungen vor Staging — oder verbinden Sie lokale Agenten (OpenCode, Claude Code, Codex) per OAuth PKCE mit Kabiros Remote-Compute.",
           mcpEyebrow: "LOKALER AGENT · REMOTE-COMPUTE",
-          mcpHeadline: "Kein eigenes IDE-Plugin. Kein Credential-Import.",
           mcpPoints: [
             "Nutzer-OAuth-2.1 mit PKCE unter /api/mcp",
             "Importiert niemals lokale Browser-Sessions oder persönliche API-Keys",
@@ -774,10 +734,10 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       },
     },
     modules: {
-      eyebrow: "Alle Plattform-Bausteine",
+      eyebrow: "Alle Factory-Bausteine",
       title: "Jedes Modul einer Enterprise Software Factory — aus einem Guss.",
       subtitle:
-        "Kabiro ist kein dünner Chat-Wrapper, sondern liefert den gesamten governierten SDLC als konsistente, selbstgehostete Kubernetes-Plattform.",
+        "Kabiro ist kein dünner Chat-Wrapper, sondern liefert den gesamten gesteuerten SDLC als konsistente, selbstgehostete Kubernetes-Plattform.",
       items: [
         {
           tag: "01 · Planung",
@@ -801,8 +761,8 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         },
         {
           tag: "05 · Governance",
-          title: "Gekapselte Skills & MCP-Bibliothek",
-          body: "Persönliche Skills sauber getrennt von vom Management gepinnten Projekt- und System-Skills. Externe MCP-Server mit OAuth & Monitoring.",
+          title: "Delegation, Skills & MCP-Bibliothek",
+          body: "Persönliche Skills sauber getrennt von gepinnten Projekt- und System-Skills. Externe MCP-Server und explizite Delivery-Delegation steuern.",
         },
         {
           tag: "06 · Verifikation",
@@ -823,9 +783,9 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     },
     governance: {
       eyebrow: "Enterprise Architecture & Governance",
-      title: "Klare Verantwortlichkeiten ab Tag eins.",
+      title: "Klare Verantwortlichkeiten für Menschen und KI.",
       subtitle:
-        "Entwickelt für regulierte Unternehmen und souveräne Engineering-Organisationen: menschliche Verantwortung, strikte Rollentrennung und Fail-Closed-Isolation.",
+        "In Minuten einsatzbereit für kleine Teams — architektonisch gebaut für regulierte Unternehmen: Rollentrennung, kontrollierte Delegation und Fail-Closed-Isolation.",
       rolesTitle: "Vier-Rollen-Autoritätsmodell für Unternehmen",
       roles: [
         {
@@ -834,7 +794,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           can: [
             "Tickets, Epics und Anforderungen definieren & schärfen",
             "Optionale KI-Interviews und Wiki-Recherchen starten",
-            "App-QA-Videos prüfen und in der Inbox kommentieren",
+            "App-QA-Videos prüfen und in der Inbox zusammenarbeiten",
           ],
           boundary: "Kein direkter Schreibzugriff auf Quellcode, Workspaces oder Coding-Ausführung.",
         },
@@ -844,17 +804,17 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           can: [
             "Isolierte Workspaces, Theia-IDE & Live-Previews öffnen",
             "Coding-Agenten steuern und lokale Agenten per MCP verbinden",
-            "Commit-genaue Verifikation starten und Workspaces via Yjs teilen",
+            "Commit-genaue Verifikation starten und live via Yjs pairen",
           ],
           boundary: "Auf zugewiesene Projekte begrenzt; ändert keine System-Policies oder Org-Secrets.",
         },
         {
           role: "Project Manager",
-          scope: "Projekt-Governance",
+          scope: "Governance & Delegation",
           can: [
             "Repositories & .kabiro/actor-template.json Verträge zulassen",
             "Freigegebene Skills, Modelle, MCP-Server & Environments pinnen",
-            "Zugriffe und explizite Delivery-Delegation steuern",
+            "Zugriffe und explizite Delivery-Delegationsgrenzen definieren",
           ],
           boundary: "Getrennt vom Developer-Status; Hintergrundjobs erben nie persönliche Keys.",
         },
@@ -866,15 +826,15 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
             "Kubernetes, Substrate-Worker-Pools, TLS & OpenBao betreiben",
             "Backups, Supply-Chain-Pins und Audit-Readiness überwachen",
           ],
-          boundary: "Volle Infrastrukturhoheit ohne Telemetrie oder Hersteller-Hintertüren.",
+          boundary: "Volle Infrastrukturhoheit ohne Telemetrie oder Hersteller-Lock-in.",
         },
       ],
       topologyTitle: "Defense-in-Depth Laufzeit-Architektur",
       topologyLayers: [
         {
           step: "Ebene 01",
-          name: "Browser & Lokale MCP-Clients",
-          components: "Liquid Glass Desktop (Solid 2) · Offline Voice · OAuth 2.1 PKCE /api/mcp",
+          name: "Factory UI & Lokale MCP-Clients",
+          components: "Liquid Glass Factory (Solid 2) · Offline Voice · OAuth 2.1 PKCE /api/mcp",
           guarantee: "Managed HTTPS TLS, strikte Origin-Trennung, kein Cookie-Leak in App-Previews.",
         },
         {
@@ -893,7 +853,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           step: "Ebene 04",
           name: "Verifizierte Supply Chain & Delivery",
           components: "Commit-genaue Verifikation · App-QA-Video · Cosign + SBOM + SLSA Multi-Arch",
-          guarantee: "Menschliche Delivery-Freigabe (oder explizite Policy) schützt jede Staging- & Release-Stufe.",
+          guarantee: "Menschliche Delivery-Freigabe (oder explizite Delegations-Policy) schützt jede Staging-Stufe.",
         },
       ],
     },
@@ -929,8 +889,8 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       ],
       aeaBridge: {
         eyebrow: "Enterprise Architecture & Forschung",
-        title: "Plattform und Enterprise-Architecture-Governance zusammengedacht",
-        body: "Kabiro entsteht parallel zu Agentic Enterprise Architecture — und verbindet konkrete Open-Source-Plattformtechnik mit KI-Governance auf Management-Ebene, SDLC-Betriebsmodellen und unabhängiger Forschung.",
+        title: "Factory und Enterprise-Architecture-Governance zusammengedacht",
+        body: "Kabiro entsteht parallel zu Agentic Enterprise Architecture — und verbindet konkrete Open-Source-Plattformtechnik mit KI-Governance auf Management-Ebene, Delegationsmodellen und unabhängiger Forschung.",
         cta: "Zu Agentic Enterprise Architecture",
         href: "https://agentic-enterprise-architecture.com/de/",
       },
@@ -950,10 +910,10 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       copyright: "© 2026 Kabiro Contributors · Apache-2.0-Lizenz",
       columns: [
         {
-          heading: "Plattform",
+          heading: "Factory",
           links: [
-            { label: "Live-Desktop", href: "#overview" },
-            { label: "SDLC & Workspaces", href: "#lifecycle" },
+            { label: "Kabiro Factory", href: "#overview" },
+            { label: "Development Lifecycle", href: "#lifecycle" },
             { label: "Plattform-Module", href: "#capabilities" },
             { label: "Enterprise-Governance", href: "#governance" },
           ],
@@ -1035,7 +995,7 @@ export const LEGAL_CONTENT: Record<Locale, { imprint: LegalPageContent; privacy:
       title: "Privacy Policy",
       description: "Privacy information for kabiro.org — zero cookies, zero tracking.",
       eyebrow: "Privacy",
-      updated: "Last updated: 30 November 2026",
+      updated: "Last updated: 1 December 2026",
       sections: [
         {
           title: "Controller",
@@ -1123,7 +1083,7 @@ export const LEGAL_CONTENT: Record<Locale, { imprint: LegalPageContent; privacy:
       title: "Datenschutzerklärung",
       description: "Datenschutzhinweise für kabiro.org — keine Cookies, kein Tracking.",
       eyebrow: "Datenschutz",
-      updated: "Stand: 30. November 2026",
+      updated: "Stand: 1. Dezember 2026",
       sections: [
         {
           title: "Verantwortlicher",
