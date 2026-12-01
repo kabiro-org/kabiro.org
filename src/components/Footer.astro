@@ -1,18 +1,30 @@
 ---
 import type { LandingContent, Locale } from "../i18n/content";
 interface Props { lang: Locale; content: LandingContent["footer"]; }
-const {lang, content} = Astro.props;
+const { lang, content } = Astro.props;
 const de = lang === "de";
 ---
-<footer class="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-5 px-4 py-10 text-xs text-ink-muted sm:px-6">
-  <a class="inline-flex items-center gap-2 text-ink" href={de?"/de/":"/"}><svg class="h-5 w-5 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M15 11H24.2V29.4H15V11Z" fill="currentColor"/><path d="M15 34.6H24.2V53H15V34.6Z" fill="currentColor"/><path d="M27 29.4C33.8 23.6 39.2 17.5 43.2 11H52.5C47.4 18.8 41.2 25.4 33.4 30.8L27 29.4Z" fill="currentColor"/><path d="M27 34.6L34.4 33C41.8 38.6 47.6 45.2 52.5 53H42.6C38.4 45.8 33.2 39.8 27 34.6Z" fill="currentColor"/><path d="M47.5 27.6L51.8 32L47.5 36.4L43.2 32L47.5 27.6Z" fill="var(--brand-river)"/></svg><span class="font-brand text-xl italic">Kabiro</span></a>
-  <nav class="flex flex-wrap gap-x-5 gap-y-4" aria-label="Footer">
-    <a href="https://github.com/kabiro-org/kabiro">GitHub ↗</a>
-    <a href="https://github.com/kabiro-org/kabiro/blob/main/SECURITY.md">{de?"Sicherheit":"Security"}</a>
-    <a href="https://agentic-enterprise-architecture.com/">{de?"Enterprise-Begleitung":"Enterprise advisory"} ↗</a>
-    <a href={de?"/de/impressum/":"/imprint/"}>{de?"Impressum":"Imprint"}</a>
-    <a href={de?"/de/datenschutz/":"/privacy/"}>{de?"Datenschutz":"Privacy"}</a>
-    <a href="mailto:hello@kabiro.org">{de?"Kontakt":"Contact"}</a>
-  </nav>
-  <span>{content.copyright}</span>
+<footer class="border-t border-ink/[0.08] dark:border-white/[0.08]">
+  <div class="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-5 px-4 py-10 text-xs text-ink-muted sm:px-6">
+    <a class="inline-flex items-center gap-2 text-ink transition-opacity hover:opacity-80" href={de ? "/de/" : "/"}>
+      <svg class="h-5 w-5 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M15 11H24.2V29.4H15V11Z" fill="currentColor" />
+        <path d="M15 34.6H24.2V53H15V34.6Z" fill="currentColor" />
+        <path d="M27 29.4C33.8 23.6 39.2 17.5 43.2 11H52.5C47.4 18.8 41.2 25.4 33.4 30.8L27 29.4Z" fill="currentColor" />
+        <path d="M27 34.6L34.4 33C41.8 38.6 47.6 45.2 52.5 53H42.6C38.4 45.8 33.2 39.8 27 34.6Z" fill="currentColor" />
+        <path d="M47.5 27.6L51.8 32L47.5 36.4L43.2 32L47.5 27.6Z" fill="var(--brand-river)" />
+      </svg>
+      <span class="font-brand text-xl italic">Kabiro</span>
+    </a>
+    <nav class="flex flex-wrap gap-x-5 gap-y-3" aria-label="Footer">
+      <a class="transition-colors hover:text-ink" href={de ? "/de/enterprise/" : "/enterprise/"}>{de ? "Enterprise & Sicherheit" : "Enterprise & Security"}</a>
+      <a class="transition-colors hover:text-ink" href="https://github.com/kabiro-org/kabiro" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="transition-colors hover:text-ink" href="https://github.com/kabiro-org/kabiro/blob/main/SECURITY.md" target="_blank" rel="noreferrer">SECURITY.md ↗</a>
+      <a class="transition-colors hover:text-ink" href="https://agentic-enterprise-architecture.com/" target="_blank" rel="noreferrer">{de ? "Enterprise-Begleitung" : "Enterprise advisory"} ↗</a>
+      <a class="transition-colors hover:text-ink" href={de ? "/de/impressum/" : "/imprint/"}>{de ? "Impressum" : "Imprint"}</a>
+      <a class="transition-colors hover:text-ink" href={de ? "/de/datenschutz/" : "/privacy/"}>{de ? "Datenschutz" : "Privacy"}</a>
+      <a class="transition-colors hover:text-ink" href="mailto:hello@kabiro.org">{de ? "Kontakt" : "Contact"}</a>
+    </nav>
+    <span>{content.copyright}</span>
+  </div>
 </footer>

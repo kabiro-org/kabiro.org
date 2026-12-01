@@ -12,9 +12,9 @@ const homeHref = lang === "de" ? "/de/" : "/";
 const themeLabel = lang === "de" ? "Hell-/Dunkelmodus umschalten" : "Toggle light or dark mode";
 const menuOpenLabel = lang === "de" ? "Menü öffnen" : "Open menu";
 const navItems = [
-  { label: content.factory, href: `${homeHref}#overview` },
   { label: content.lifecycle, href: `${homeHref}#lifecycle` },
   { label: lang === "de" ? "Plattform" : "Platform", href: `${homeHref}#governance` },
+  { label: "Enterprise", href: lang === "de" ? "/de/enterprise/" : "/enterprise/" },
   { label: content.selfHosting, href: `${homeHref}#architecture` },
 ];
 ---
@@ -73,7 +73,7 @@ const navItems = [
         {content.switchLabel}
       </a>
       <a
-        class="glass-primary inline-flex h-8.5 items-center rounded-full px-4 text-xs font-semibold"
+        class="glass-pill inline-flex h-8.5 items-center rounded-full px-3.5 text-xs font-medium text-ink"
         href="https://github.com/kabiro-org/kabiro"
         target="_blank"
         rel="noreferrer"
