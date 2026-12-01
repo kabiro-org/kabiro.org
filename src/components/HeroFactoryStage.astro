@@ -189,14 +189,10 @@ const ui =
       </a>
     </div>
 
-    <div data-hero-stagger class="mt-7 grid gap-2 sm:mt-10">
+    <div data-hero-stagger class="mt-7 grid gap-2 sm:mt-9">
       <p class="m-0 text-[11px] text-ink-faint sm:text-xs">{content.foundationLabel}</p>
       <ul class="m-0 flex list-none flex-wrap justify-center gap-2 p-0 text-[0.78rem] font-semibold tracking-tight text-ink-soft sm:gap-2.5 sm:text-[0.84rem]">
-        {content.foundationItems.map((item) => <li class="glass-pill rounded-full px-3 py-1">{item}</li>)}
-      </ul>
-      <p class="mt-1.5 mb-0 hidden text-xs text-ink-faint sm:block">{content.runtimeLabel}</p>
-      <ul class="m-0 hidden list-none flex-wrap justify-center gap-x-5 gap-y-1 p-0 font-mono text-xs text-ink-muted sm:flex">
-        {content.runtimeItems.map((item) => <li>{item}</li>)}
+        {content.foundationItems.map((item) => <li class="glass-pill rounded-full px-3.5 py-1">{item}</li>)}
       </ul>
     </div>
   </div>
@@ -430,17 +426,26 @@ const ui =
 
             <!-- 3 SCROLL-PINNED REAL KABIRO STAGES -->
             <div class="relative z-10 my-3 min-h-0 flex-1">
-              <!-- STAGE 01: REAL CURRENT LIQUID GLASS BOARD + ORCHESTRATOR COMPOSER (matches board-light & board-dark.jpg!) -->
+              <!-- STAGE 01: REAL CURRENT LIQUID GLASS BOARD + ORCHESTRATOR COMPOSER + ANIMATED CURSOR -->
               <div
                 data-factory-stage="0"
                 class="absolute inset-0 flex flex-col justify-between transition-all duration-500"
               >
+                <!-- Subtle animated Human × AI cursor gliding across the live Factory board -->
+                <div class="animate-cursor-hero pointer-events-none absolute top-0 left-0 z-30 flex items-start gap-1">
+                  <svg class="h-5 w-5 drop-shadow-[0_3px_8px_rgba(0,0,0,0.28)]" viewBox="0 0 24 24" fill="none">
+                    <path d="M5.5 3.5L19 11.2L12.6 13.1L9.6 19.2L5.5 3.5Z" fill="#264146" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
+                  </svg>
+                  <span class="mt-3 rounded-full bg-[#264146] px-2 py-0.5 font-mono text-[9.5px] font-medium text-[#f8f7f2] shadow-md">
+                    M. Weber · PM
+                  </span>
+                </div>
                 <div class="grid gap-3 pt-1 sm:grid-cols-2 lg:grid-cols-4">
                   {
                     ui.cols.map((col) => (
                       <div class="flex flex-col gap-2.5">
                         <!-- Column header pill -->
-                        <div class="flex items-center justify-between rounded-xl border border-white/65 bg-white/72 px-3 py-2 text-[11px] font-semibold tracking-wider text-[#2e342e] shadow-sm backdrop-blur-xl dark:border-white/14 dark:bg-[#181e1f]/78 dark:text-[#d0d7d3]">
+                        <div class="factory-glass flex items-center justify-between rounded-xl px-3 py-2 text-[11px] font-semibold tracking-wider text-ink-soft">
                           <span class="inline-flex items-center gap-2">
                             <span>{col.head}</span>
                             <span class="rounded-full bg-black/8 px-1.5 py-0.5 font-mono text-[10px] dark:bg-white/10">
@@ -451,17 +456,17 @@ const ui =
                         </div>
 
                         {col.epic ? (
-                          <div class="rounded-2xl border border-white/70 bg-white/78 p-3.5 text-left shadow-[0_12px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl dark:border-white/14 dark:bg-[#192021]/82">
+                          <div class="factory-glass rounded-2xl p-3.5 text-left">
                             <div class="flex items-center justify-between">
-                              <span class="text-xs font-semibold text-[#1d211d] dark:text-[#f2f3ef]">{col.epic.title}</span>
-                              <span class="rounded-full bg-black/8 px-1.5 py-0.5 font-mono text-[10px] text-[#5d645c] dark:bg-white/10 dark:text-[#98a6a0]">{col.epic.count}</span>
+                              <span class="text-xs font-semibold text-ink">{col.epic.title}</span>
+                              <span class="rounded-full bg-black/8 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted dark:bg-white/10">{col.epic.count}</span>
                             </div>
-                            <p class="mt-1.5 text-[11.5px] leading-snug text-[#5d645c] dark:text-[#9ba8a3]">{col.epic.sub}</p>
+                            <p class="mt-1.5 text-[11.5px] leading-snug text-ink-muted">{col.epic.sub}</p>
                           </div>
                         ) : null}
 
                         {col.card ? (
-                          <div class="rounded-2xl border border-[#b37618]/45 bg-white/84 p-3.5 text-left shadow-[0_12px_32px_rgba(0,0,0,0.14)] backdrop-blur-xl dark:border-[#e2a94c]/40 dark:bg-[#1b2223]/86">
+                          <div class="factory-glass-strong rounded-2xl border-amber/45 p-3.5 text-left">
                             <div class="flex items-center justify-between gap-2">
                               <span class="font-mono text-[10px] text-[#5d645c] dark:text-[#9ba8a3]">{col.card.ref}</span>
                               <span class="inline-flex items-center gap-1 rounded-full bg-[#b37618]/14 px-2 py-0.5 text-[10px] font-semibold text-[#8c5a0d] dark:bg-[#e2a94c]/18 dark:text-[#f0c06d]">

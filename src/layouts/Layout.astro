@@ -157,19 +157,20 @@ const content = LANDING_CONTENT[lang];
           history.replaceState(null, "", `#${id}`);
         });
 
-        // Hero entrance
+        // Hero entrance (crisp Apple/Vesence blur-clear rise)
         const heroItems = gsap.utils.toArray<HTMLElement>("[data-hero-stagger]");
         if (heroItems.length > 0) {
           gsap.fromTo(
             heroItems,
-            { opacity: 0, y: 20 },
+            { opacity: 0, y: 26, filter: "blur(6px)" },
             {
               opacity: 1,
               y: 0,
-              duration: 0.8,
-              stagger: 0.08,
+              filter: "blur(0px)",
+              duration: 0.9,
+              stagger: 0.1,
               ease: "power3.out",
-              clearProps: "transform",
+              clearProps: "transform,filter",
             },
           );
         }
@@ -225,22 +226,23 @@ const content = LANDING_CONTENT[lang];
           });
         }
 
-        // Word-by-word Scroll-Lit Manifesto (using opacity so it works cleanly in BOTH Light & Dark mode!)
+        // Word-by-word Scroll-Lit Manifesto (unmissable Vesence lighting sweep in Light & Dark)
         const manifestoWrap = document.querySelector<HTMLElement>("[data-manifesto-wrap]");
         const manifestoWords = gsap.utils.toArray<HTMLElement>("[data-manifesto-word]");
         if (manifestoWrap && manifestoWords.length > 0) {
           gsap.fromTo(
             manifestoWords,
-            { opacity: 0.22 },
+            { opacity: 0.14, y: 6 },
             {
               opacity: 1,
+              y: 0,
               stagger: 0.08,
               ease: "none",
               scrollTrigger: {
                 trigger: manifestoWrap,
-                start: "top 78%",
+                start: "top 82%",
                 end: "bottom 42%",
-                scrub: 0.55,
+                scrub: 0.45,
               },
             },
           );
