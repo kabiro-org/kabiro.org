@@ -20,16 +20,8 @@ const wallpapers = [
   { key: "gulf-of-marseille", src: "/art/gulf-of-marseille.jpg", title: "Gulf of Marseille", credit: "Paul Cézanne, c. 1885" },
 ];
 
-// Modal-inspired 12x5 sandbox grid (60 cells), 4 parallel active agent cells
-const sandboxCells = Array.from({ length: 60 }, (_, idx) => {
-  const activeMap: Record<number, { id: string; color: "river" | "success" }> = {
-    14: { id: "A1", color: "river" },
-    20: { id: "A2", color: "success" },
-    38: { id: "A3", color: "river" },
-    44: { id: "A4", color: "success" },
-  };
-  return { idx, active: activeMap[idx] };
-});
+// 20x6 = 120 sandbox cells for ate.dev-style dynamic Substrate matrix
+const actorCells = Array.from({ length: 120 }, (_, i) => i);
 
 const c = de
   ? {
@@ -46,18 +38,18 @@ const c = de
       dockHome: "Home",
       dockWiki: "Wiki",
       dockIde: "IDE",
-      dockPreview: "Review",
+      dockPreview: "Preview",
       sceneTabs: [
         { id: 0, label: "Board" },
         { id: 1, label: "Interview" },
-        { id: 2, label: "Workspaces" },
-        { id: 3, label: "Video-Review" },
+        { id: 2, label: "IDE" },
+        { id: 3, label: "Review" },
       ],
       callouts: [
-        "Alle Aufgaben auf einem Blick, von der Idee bis zum Review.",
-        "Die KI klärt offene Fragen per Auswahl und schreibt das klare Konzept.",
-        "Mehrere Agenten arbeiten parallel in isolierten Sandboxes, das Team steigt jederzeit ein.",
-        "Das Team kommentiert direkt in der Video-Aufnahme und gibt erst frei, wenn alles stimmt.",
+        "Alle Aufgaben auf einen Blick. Ein Klick öffnet Ticket und Assistent gleichzeitig.",
+        "Die KI klärt offene Punkte per Auswahl im Chat, parallel wächst die Spec mit.",
+        "Mehrere Agenten programmieren gleichzeitig in der IDE, das Team arbeitet live mit.",
+        "Das Team kommentiert direkt in der Live-Preview, die KI bessert sofort nach.",
       ],
       tourPause: "Pause",
       tourPlay: "Tour",
@@ -70,43 +62,37 @@ const c = de
       ],
       composerPlaceholder: "Mitgliederportal fragen oder neue Aufgabe anlegen...",
       chatTitle: "Kabiro Assistent",
-      interviewQ: "Welche Regeln gelten für Adressänderungen im Portal?",
-      interviewHint: "Mehrfachauswahl",
+      chatInitUser: "Plane KBR-142: Adressänderung mit PLZ-Prüfung.",
+      chatSpinner: "Anforderungen werden geschärft...",
+      interviewQ: "Welche Regeln sollen wir verbindlich festlegen?",
       interviewOptions: [
-        { label: "PLZ vor dem Speichern gegen Referenz prüfen", checked: true },
-        { label: "Vorher- und Nachher-Anschrift protokollieren", checked: true },
-        { label: "Hinweis bei ungültiger PLZ direkt am Feld zeigen", checked: true },
-        { label: "Bestehende Vertragsdaten zusätzlich sperren", checked: false },
+        "PLZ vor dem Speichern gegen Referenz prüfen",
+        "Vorher- und Nachher-Anschrift protokollieren",
+        "Hinweis bei ungültiger PLZ direkt am Feld zeigen",
       ],
-      interviewSubmit: "Konzept freigeben",
-      specHeading: "Konzept",
-      specBody: "Mitglieder ändern ihre Anschrift direkt im Portal. Ungültige PLZ werden sofort am Feld abgefangen; jede gespeicherte Änderung landet mit Vorher/Nachher-Stand im Protokoll.",
-      specBullets: [
-        "PLZ-Prüfung vor dem Speichern",
-        "Vorher/Nachher im Änderungsprotokoll",
-        "Vertrags- und Zahlungsdaten unverändert",
+      chatStartCodeUser: "Umsetzung starten",
+      chatStartCodeAi: "Verstanden. 4 Agenten programmieren jetzt parallel in der Sandbox.",
+      specTitle: "Konzept",
+      specLead: "Mitglieder aktualisieren ihre Anschrift direkt im Portal, abgesichert durch klare Regeln:",
+      specLines: [
+        "PLZ-Prüfung gegen offizielle Referenz vor jedem Speichern",
+        "Unveränderliches Änderungsprotokoll (Vorher / Nachher + Zeitstempel)",
+        "Direkter Inline-Hinweis am Eingabefeld bei ungültiger PLZ",
       ],
-      wsChatPrompt: "Starte Umsetzung parallel für Validierung, Protokoll und Tests.",
-      wsChatReply: "4 isolierte Sandboxes gestartet. Ihr könnt in jedem Workspace live mitarbeiten.",
-      wsAgents: [
-        { name: "Agent 01", task: "PLZ-Validierung", file: "validate.ts", pct: "100%" },
-        { name: "Agent 02", task: "Änderungsprotokoll", file: "audit-log.ts", pct: "94%" },
-        { name: "Agent 03", task: "Formular-Hinweis", file: "address-form.tsx", pct: "88%" },
-        { name: "Agent 04", task: "Regressionstests", file: "address.test.ts", pct: "100%" },
-      ],
-      wsJoinBtn: "Mitarbeiten",
-      wsToReview: "Zum Video-Review",
-      videoLabel: "QA-Aufnahme",
-      videoCommentBtn: "Kommentieren",
-      qaPreviewHeading: "Anschrift aktualisieren",
-      qaStatusOk: "PLZ 80331 München geprüft · Protokoll #4821",
-      reviewPin1Author: "M. Weber",
-      reviewPin1Role: "Fachbereich",
-      reviewPin1Body: "Hinweis bei 4-stelliger PLZ direkt unter dem Feld anzeigen.",
-      reviewPin2Author: "L. Klein",
-      reviewPin2Role: "Entwicklung",
-      reviewPin2Body: "Führende Null (01067) im Test abgesichert.",
-      reviewResolved: "Erledigt",
+      ideFile: "src/address/validate.ts",
+      ideHumanLabel: "L. Klein",
+      previewUrl: "https://preview.mitgliederportal.internal/adresse",
+      previewHeading: "Anschrift aktualisieren",
+      previewHintBefore: "Eingabe prüfen...",
+      previewHintFixed: "Hinweis am Feld: Bitte 5-stellige PLZ eingeben",
+      previewHintVerified: "✓ 80331 München geprüft · Protokoll #4821",
+      comment1Author: "M. Weber",
+      comment1Text: "Hinweis bei 4-stelliger PLZ direkt am Feld anzeigen.",
+      comment1Ai: "Fixed · Inline-Hinweis im Formular ergänzt",
+      comment2Author: "L. Klein",
+      comment2Text: "Führende Null (01067) im Test absichern.",
+      comment2Ai: "Solved · Testfall 01067 bestanden",
+      allResolved: "Alle Kommentare erledigt · Bereit",
       publishBtn: "Veröffentlichen",
       publishedMsg: "Nach Staging übergeben",
       manifesto: [
@@ -140,7 +126,7 @@ const c = de
         {
           phase: "Am Ergebnis",
           title: "Prüfung am Ergebnis",
-          detail: "Tests, unabhängiges Auto-Review und gemeinsames Video-QA prüfen exakt denselben Stand. Kommentare gehen direkt zurück an den Agenten.",
+          detail: "Tests, unabhängiges Auto-Review und gemeinsames Live-Preview-QA prüfen exakt denselben Stand. Kommentare gehen direkt zurück an den Agenten.",
         },
         {
           phase: "Vor Übergabe",
@@ -151,14 +137,23 @@ const c = de
       bentoLead: "Gebaut für echte Zusammenarbeit",
       bentoMuted: "zwischen Team und KI.",
       b1Title: "Isolierte Sandboxes. Parallel statt nacheinander.",
-      b1Sub: "Jede Aufgabe startet in ihrer eigenen gVisor-Sandbox. Mehrere Agenten liefern gleichzeitig, Ihr Team schaltet sich nahtlos dazu.",
-      b1CenterBadge: "gVisor Sandbox · 4 Agenten parallel · 0 lokale Secrets",
-      b2Title: "Video-Review direkt an der App.",
-      b2Sub: "Fachbereich und Entwicklung kommentieren exakt im Frame. Offene Punkte laufen direkt zurück in die nächste Iteration.",
-      b2LoopLabel: "Kommentar → Agent iteriert → Freigabe",
+      b1Sub: "Auf Substrate startet jede Aufgabe in ihrer eigenen gVisor- oder microVM-Sandbox, wacht in Millisekunden auf und pausiert ohne Rechenkosten.",
+      b1GridTitle: "SANDBOXES",
+      b1Running: "aktiv",
+      b1Resuming: "starten",
+      b1Suspended: "pausiert",
+      b1ZeroSecrets: "0 lokale Secrets",
+      b2Title: "Klare Rollen und verbindliche Freigaben.",
+      b2Sub: "Routine-Änderungen dürfen nach grüner Prüfung weiterlaufen. Infrastruktur, Migrationen und Policies bleiben immer beim Menschen.",
+      b2Roles: ["Fachbereich", "Entwicklung", "Leitung", "Admin"],
+      b2AutoLane: "Routine-Tickets · Auto-Publish",
+      b2GateLane: "Infrastruktur · Migrationen · Policies",
+      b2HumanLock: "Mensch entscheidet",
       b3Title: "Wissen, das mit jedem Release wächst.",
-      b3Sub: "Das Projekt-Wiki speist jedes KI-Interview und lernt nach jedem Release sauber mit.",
-      b3Nodes: ["Projekt-Wiki", "KI-Interview", "Self-Learning"],
+      b3Sub: "Abgeschlossene Tickets aktualisieren euer Projekt-Wiki, schützen menschliche Edits und speisen künftige KI-Interviews.",
+      b3LegendWiki: "Wiki-Knoten",
+      b3LegendHuman: "Mensch geschützt",
+      b3LegendSkill: "Neue Skills",
       ownEyebrow: "Souveränes Self-Hosting",
       ownTitle: "Gebaut für regulierte Unternehmen. 100 % Apache-2.0.",
       ownBody:
@@ -190,18 +185,18 @@ const c = de
       dockHome: "Home",
       dockWiki: "Wiki",
       dockIde: "IDE",
-      dockPreview: "Review",
+      dockPreview: "Preview",
       sceneTabs: [
         { id: 0, label: "Board" },
         { id: 1, label: "Interview" },
-        { id: 2, label: "Workspaces" },
-        { id: 3, label: "Video Review" },
+        { id: 2, label: "IDE" },
+        { id: 3, label: "Review" },
       ],
       callouts: [
-        "Every task in one place, from first idea to review.",
-        "AI clarifies open questions via multi-select and drafts a crisp spec.",
-        "Multiple agents work in parallel inside isolated sandboxes while your team can jump in anytime.",
-        "Your team comments directly on the QA video recording and publishes only when ready.",
+        "Every task in one place. One click opens the ticket and assistant side by side.",
+        "AI clarifies open questions inside the chat while the spec grows live alongside it.",
+        "Multiple agents code concurrently in the IDE while your team collaborates live.",
+        "Your team comments directly on the live browser preview and AI resolves each point immediately.",
       ],
       tourPause: "Pause",
       tourPlay: "Tour",
@@ -214,43 +209,37 @@ const c = de
       ],
       composerPlaceholder: "Ask Member Portal or describe a new task...",
       chatTitle: "Kabiro Assistant",
-      interviewQ: "Which rules apply to member address changes?",
-      interviewHint: "Select all that apply",
+      chatInitUser: "Plan KBR-142: Address update with postal validation.",
+      chatSpinner: "Sharpening specification...",
+      interviewQ: "Which rules should we lock into the spec?",
       interviewOptions: [
-        { label: "Validate postal code against reference data", checked: true },
-        { label: "Record before-and-after values in history", checked: true },
-        { label: "Show invalid postal-code hint right below field", checked: true },
-        { label: "Lock contract data during pending edits", checked: false },
+        "Validate postal code against reference data",
+        "Record before-and-after values in history",
+        "Show invalid postal-code hint right below field",
       ],
-      interviewSubmit: "Approve spec",
-      specHeading: "Spec",
-      specBody: "Members update their postal address directly in the portal. Invalid codes are caught inline; every saved change records before-and-after values in the audit history.",
-      specBullets: [
-        "Postal validation before saving",
-        "Before/after recorded in history",
-        "Contract and billing records untouched",
+      chatStartCodeUser: "Start implementing",
+      chatStartCodeAi: "On it. 4 agents are coding concurrently in the isolated sandbox.",
+      specTitle: "Spec",
+      specLead: "Members update their postal address directly in the portal, guarded by clear rules:",
+      specLines: [
+        "Postal validation against official reference before saving",
+        "Immutable change history (before / after + timestamp)",
+        "Inline validation hint right beneath the input field",
       ],
-      wsChatPrompt: "Run validation, history, UI hint, and tests in parallel.",
-      wsChatReply: "4 isolated sandboxes running. Jump into any workspace live at any time.",
-      wsAgents: [
-        { name: "Agent 01", task: "Postal validation", file: "validate.ts", pct: "100%" },
-        { name: "Agent 02", task: "Change history", file: "audit-log.ts", pct: "94%" },
-        { name: "Agent 03", task: "Inline form hint", file: "address-form.tsx", pct: "88%" },
-        { name: "Agent 04", task: "Regression suite", file: "address.test.ts", pct: "100%" },
-      ],
-      wsJoinBtn: "Collaborate",
-      wsToReview: "Open Video Review",
-      videoLabel: "QA Recording",
-      videoCommentBtn: "Comment",
-      qaPreviewHeading: "Update postal address",
-      qaStatusOk: "Postal code 80331 Munich verified · Entry #4821",
-      reviewPin1Author: "M. Weber",
-      reviewPin1Role: "Product",
-      reviewPin1Body: "Place the 4-digit postal-code hint directly under the field.",
-      reviewPin2Author: "L. Klein",
-      reviewPin2Role: "Engineering",
-      reviewPin2Body: "Covered leading-zero postal codes (01067) in tests.",
-      reviewResolved: "Resolved",
+      ideFile: "src/address/validate.ts",
+      ideHumanLabel: "L. Klein",
+      previewUrl: "https://preview.member-portal.internal/address",
+      previewHeading: "Update postal address",
+      previewHintBefore: "Checking input...",
+      previewHintFixed: "Inline hint: Enter a 5-digit postal code",
+      previewHintVerified: "✓ 80331 Munich verified · Entry #4821",
+      comment1Author: "M. Weber",
+      comment1Text: "Show the 4-digit postal-code hint directly under the field.",
+      comment1Ai: "Fixed · Inline hint added to form",
+      comment2Author: "L. Klein",
+      comment2Text: "Cover leading-zero postal codes (01067) in tests.",
+      comment2Ai: "Solved · Test case 01067 passing",
+      allResolved: "All comments resolved · Ready",
       publishBtn: "Publish",
       publishedMsg: "Published to Staging",
       manifesto: [
@@ -284,7 +273,7 @@ const c = de
         {
           phase: "On the result",
           title: "Verify the outcome",
-          detail: "Checks, independent auto-review, and collaborative video QA inspect the exact commit. Comments loop straight back to the agent.",
+          detail: "Checks, independent auto-review, and collaborative live-preview QA inspect the exact commit. Comments loop straight back to the agent.",
         },
         {
           phase: "Before handoff",
@@ -295,14 +284,23 @@ const c = de
       bentoLead: "Built for real collaboration",
       bentoMuted: "between teams and AI.",
       b1Title: "Isolated sandboxes. Parallel, not sequential.",
-      b1Sub: "Every task launches in its own gVisor sandbox. Multiple agents build concurrently while your team jumps in anytime.",
-      b1CenterBadge: "gVisor Sandbox · 4 agents parallel · 0 local secrets",
-      b2Title: "Video review right on the app.",
-      b2Sub: "Product and engineering pin comments to the exact frame. Open threads route straight back into the next iteration.",
-      b2LoopLabel: "Comment → Agent iterates → Approve",
+      b1Sub: "Built on Substrate, every task runs in its own gVisor or microVM sandbox, resumes in milliseconds, and suspends idle compute cleanly.",
+      b1GridTitle: "SANDBOXES",
+      b1Running: "running",
+      b1Resuming: "resuming",
+      b1Suspended: "suspended",
+      b1ZeroSecrets: "0 local secrets",
+      b2Title: "Clear roles and binding approvals.",
+      b2Sub: "Eligible routine work can advance after green checks. Infrastructure, migrations, and policies always stay with humans.",
+      b2Roles: ["Product", "Engineering", "Manager", "Admin"],
+      b2AutoLane: "Routine tickets · Auto-publish",
+      b2GateLane: "Infrastructure · Migrations · Policies",
+      b2HumanLock: "Human decides",
       b3Title: "Knowledge that compounds with every release.",
-      b3Sub: "Your Project Wiki grounds every AI interview and evolves cleanly after each release.",
-      b3Nodes: ["Project Wiki", "AI Interview", "Self-Learning"],
+      b3Sub: "Delivered tickets update your Project Wiki, preserve human edits, and sharpen every future AI interview.",
+      b3LegendWiki: "Wiki nodes",
+      b3LegendHuman: "Human protected",
+      b3LegendSkill: "New skills",
       ownEyebrow: "Sovereign Self-Hosting",
       ownTitle: "Built for regulated enterprises. 100% Apache-2.0.",
       ownBody:
@@ -329,7 +327,7 @@ const quadrantArcs = [
 ];
 ---
 
-<!-- ACT 1: HERO + SEAMLESS CONTINUOUS PAINTING-TO-DESKTOP SCROLL REVEAL (4 KANBAN STEPS) -->
+<!-- ACT 1: HERO + CONTINUOUS SEAMLESS PAINTING-TO-DESKTOP REVEAL (REAL 4-STEP CHOREOGRAPHY) -->
 <section id="overview" class="scroll-mt-20 pt-10 pb-8 sm:pt-16 lg:pt-20">
   <div class="mx-auto max-w-[1040px] px-4 text-center sm:px-6">
     <p class="m-0 font-mono text-[11px] uppercase tracking-[0.11em] text-river sm:text-xs">
@@ -368,7 +366,6 @@ const quadrantArcs = [
     data-play-label={c.tourPlay}
     class="kabiro-hero-stage scroll-mt-20 relative mt-12 sm:mt-16"
   >
-    <!-- Painting & Desktop share the EXACT same relative vertical box so the painting continues seamlessly without doubling! -->
     <div class="relative w-full">
       <div
         data-ambient-painting
@@ -385,7 +382,6 @@ const quadrantArcs = [
           ></div>
           <div class="kabiro-desktop-scrim"></div>
 
-          <!-- Center K1 Watermark shown cleanly before scroll reveal -->
           <div class="kabiro-desktop-watermark" aria-hidden="true">
             <div class="flex flex-col items-center text-white/88 drop-shadow-[0_6px_26px_rgba(0,0,0,0.34)]">
               <svg class="h-14 w-14 sm:h-20 sm:w-20" viewBox="0 0 64 64" fill="none">
@@ -398,9 +394,9 @@ const quadrantArcs = [
             </div>
           </div>
 
-          <!-- TRUE 1:1 1520x990 KABIRO DESKTOP OS SURFACE -->
+          <!-- TRUE 1:1 1520x990 KABIRO FACTORY DESKTOP -->
           <div data-desktop-design class="kabiro-desktop-design select-none">
-            <!-- Guided Vesence Cursor -->
+            <!-- Guided Primary Cursor -->
             <div
               data-guided-cursor
               class="guided-cursor pointer-events-none absolute top-0 left-0 z-50 flex items-start gap-2"
@@ -423,7 +419,7 @@ const quadrantArcs = [
               aria-hidden="true"
             ></span>
 
-            <!-- SUBTLE FLOATING TOP DOCK (visible softly even before scroll reveal!) -->
+            <!-- Floating Kabiro Top Dock (visible softly before reveal!) -->
             <div class="kabiro-desktop-dock absolute inset-x-7 top-6 z-30 flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <div class="factory-glass grid h-12 w-12 place-items-center rounded-full text-xl text-ink">✧</div>
@@ -445,9 +441,9 @@ const quadrantArcs = [
               </div>
             </div>
 
-            <!-- DESKTOP BODY (fades cleanly in on scroll reveal!) -->
+            <!-- DESKTOP BODY -->
             <div class="kabiro-desktop-body absolute inset-0">
-              <!-- STEP 0: CLEAN 4-COLUMN KANBAN BOARD + FLOATING COMPOSER -->
+              <!-- STEP 0: REAL 4-COLUMN KANBAN BOARD -->
               <div data-desktop-scene="0" class="absolute inset-x-8 top-24 bottom-8 flex flex-col justify-between">
                 <div class="grid grid-cols-4 gap-5 pt-4">
                   {
@@ -495,209 +491,202 @@ const quadrantArcs = [
                 </div>
               </div>
 
-              <!-- STEP 1: REAL KABIRO MULTI-SELECT INTERVIEW (LEFT) + SIMPLE CLEAN SPEC (RIGHT) -->
-              <div data-desktop-scene="1" hidden class="absolute inset-x-8 top-24 bottom-8 grid grid-cols-[540px_1fr] gap-5">
-                <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-7">
-                  <div>
-                    <div class="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/12">
-                      <span class="inline-flex items-center gap-2.5 text-[17px] font-semibold text-ink">
-                        <span class="text-river-deep">✧</span>
-                        <span>{c.chatTitle}</span>
-                      </span>
-                      <span class="font-mono text-[13px] text-ink-muted">{c.interviewHint}</span>
+              <!-- TILED SPLIT WORKSPACE FOR STEPS 1 (Interview + Spec), 2 (Chat + IDE), 3 (Live Preview + Review) -->
+              <div data-tiled-workspace hidden class="absolute inset-x-8 top-24 bottom-8 grid grid-cols-[490px_1fr] gap-5">
+                <!-- LEFT PANE: Slides in smoothly from left! Persistent Kabiro Assistant Chat (Steps 1 & 2) OR switches to Live Browser Preview (Step 3)! -->
+                <div data-left-chat class="chat-slide-in factory-glass-strong flex flex-col justify-between overflow-hidden rounded-[24px] p-6">
+                  <div class="flex flex-col gap-4 overflow-y-auto">
+                    <div class="flex items-center gap-2.5 border-b border-ink/10 pb-3.5 text-[17px] font-semibold text-ink dark:border-white/12">
+                      <span class="text-river-deep">✧</span>
+                      <span>{c.chatTitle}</span>
                     </div>
 
-                    <p class="mt-6 mb-0 text-[20px] font-semibold leading-snug text-ink">{c.interviewQ}</p>
+                    <!-- User Bubble 1 -->
+                    <div class="ml-auto max-w-[84%] rounded-[20px_20px_6px_20px] border border-river/30 bg-river/14 px-4 py-3 text-[15px] font-medium text-ink shadow-xs">
+                      {c.chatInitUser}
+                    </div>
 
-                    <div class="mt-5 grid gap-3">
-                      {
-                        c.interviewOptions.map((opt) => (
-                          <div
-                            class:list={[
-                              "flex items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-[16px]",
-                              opt.checked
-                                ? "border-river-deep/45 bg-river/12 font-medium text-ink"
-                                : "border-ink/10 bg-paper-elevated/70 text-ink-muted dark:border-white/12",
-                            ]}
-                          >
-                            <span
-                              class:list={[
-                                "grid h-6 w-6 shrink-0 place-items-center rounded-md text-xs font-bold",
-                                opt.checked
-                                  ? "bg-river-deep text-white dark:text-[#090b0b]"
-                                  : "border border-ink/25 dark:border-white/25",
-                              ]}
+                    <!-- Loading Spinner ("Anforderungen werden geschärft...") -->
+                    <div data-chat-spinner class="inline-flex w-fit items-center gap-2.5 rounded-full border border-ink/10 bg-paper-elevated/85 px-4 py-2 font-mono text-[13px] text-river-deep dark:border-white/12">
+                      <span class="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-river-deep border-t-transparent"></span>
+                      <span>{c.chatSpinner}</span>
+                    </div>
+
+                    <!-- Assistant Bubble with Multi-Select Card -->
+                    <div data-chat-interview hidden class="chat-bubble-in max-w-[94%] rounded-[20px_20px_20px_6px] border border-ink/10 bg-paper-elevated/95 p-4 shadow-sm dark:border-white/12">
+                      <p class="m-0 text-[15.5px] font-semibold text-ink">{c.interviewQ}</p>
+                      <div class="mt-3 grid gap-2">
+                        {
+                          c.interviewOptions.map((opt, idx) => (
+                            <div
+                              data-int-opt={idx}
+                              data-checked="false"
+                              class="int-opt flex items-center gap-3 rounded-xl border border-ink/10 bg-paper-soft/75 px-3.5 py-2.5 text-[14px] text-ink transition-all dark:border-white/12 dark:bg-white/[0.04]"
                             >
-                              {opt.checked ? "✓" : ""}
-                            </span>
-                            <span>{opt.label}</span>
-                          </div>
-                        ))
-                      }
-                    </div>
-                  </div>
-
-                  <div class="flex justify-end pt-4">
-                    <button
-                      type="button"
-                      data-tour-target="1"
-                      data-desktop-tab="2"
-                      class="glass-primary cursor-pointer inline-flex h-12 items-center rounded-full px-7 text-[15px] font-semibold"
-                    >
-                      {c.interviewSubmit}&nbsp;→
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Super Simple, Clean Spec Window -->
-                <div class="factory-glass-strong flex flex-col justify-center rounded-[24px] px-12 py-10">
-                  <div class="font-mono text-[14px] text-ink-muted">{c.taskRef} · {c.specHeading}</div>
-                  <h3 class="mt-3 mb-0 font-serif text-[36px] font-normal leading-tight text-ink">{c.taskTitle}</h3>
-                  <p class="mt-5 mb-0 text-[18px] leading-relaxed text-ink-soft">{c.specBody}</p>
-                  <ul class="mt-7 mb-0 grid list-none gap-3.5 p-0 text-[17px] text-ink">
-                    {
-                      c.specBullets.map((b) => (
-                        <li class="flex items-center gap-3.5">
-                          <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-success/16 text-xs font-bold text-success">✓</span>
-                          <span>{b}</span>
-                        </li>
-                      ))
-                    }
-                  </ul>
-                </div>
-              </div>
-
-              <!-- STEP 2: CHAT LEFT + PARALLEL AGENT WORKSPACES & LIVE TIMER RIGHT (4 AGENTS + HUMAN!) -->
-              <div data-desktop-scene="2" hidden class="absolute inset-x-8 top-24 bottom-8 grid grid-cols-[430px_1fr] gap-5">
-                <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-6">
-                  <div>
-                    <div class="border-b border-ink/10 pb-4 text-[17px] font-semibold text-ink dark:border-white/12">
-                      <span class="mr-2 text-river-deep">✧</span>{c.chatTitle}
-                    </div>
-                    <div class="mt-6 grid gap-4 text-[16px] leading-relaxed">
-                      <div class="ml-auto max-w-[90%] rounded-2xl rounded-br-sm border border-river/30 bg-river/14 p-4 font-medium text-ink">
-                        {c.wsChatPrompt}
-                      </div>
-                      <div class="rounded-2xl rounded-bl-sm border border-ink/10 bg-paper-elevated/90 p-4 text-ink-soft dark:border-white/12">
-                        {c.wsChatReply}
-                      </div>
-                    </div>
-                  </div>
-                  <div class="flex items-center justify-between rounded-2xl border border-ink/10 bg-paper-elevated/75 px-4 py-3 font-mono text-[14px] text-ink-muted dark:border-white/12">
-                    <span>4 Sandboxes · gVisor</span>
-                    <span data-live-timer class="font-semibold text-river-deep">01:42</span>
-                  </div>
-                </div>
-
-                <!-- Right: IDE + 4 Parallel Agents Running Simultaneously + Human Collaborate -->
-                <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-7">
-                  <div>
-                    <div class="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/12">
-                      <span class="font-mono text-[15px] font-semibold text-ink">‹/› Workspaces · {c.project}</span>
-                      <div class="flex items-center gap-3">
-                        <span data-live-timer-2 class="rounded-full bg-paper-elevated px-4 py-1.5 font-mono text-[14px] font-semibold text-ink dark:bg-white/10">01:42</span>
-                        <span class="rounded-full border border-river-deep/35 bg-river/12 px-4 py-1.5 text-[14px] font-semibold text-river-deep">{c.wsJoinBtn}</span>
+                              <span data-int-box class="grid h-5 w-5 shrink-0 place-items-center rounded border border-ink/30 text-[11px] font-bold text-white transition-colors dark:border-white/30"></span>
+                              <span>{opt}</span>
+                            </div>
+                          ))
+                        }
                       </div>
                     </div>
 
-                    <div class="mt-6 grid grid-cols-2 gap-4">
+                    <!-- Step 2 Continuous Chat Continuation: "Umsetzung starten" -->
+                    <div data-chat-code-user hidden class="chat-bubble-in ml-auto max-w-[82%] rounded-[20px_20px_6px_20px] border border-river/30 bg-river/14 px-4 py-3 text-[15px] font-medium text-ink shadow-xs">
+                      {c.chatStartCodeUser}
+                    </div>
+                    <div data-chat-code-ai hidden class="chat-bubble-in max-w-[90%] rounded-[20px_20px_20px_6px] border border-ink/10 bg-paper-elevated/95 px-4 py-3 text-[15px] leading-relaxed text-ink-soft shadow-sm dark:border-white/12">
+                      {c.chatStartCodeAi}
+                    </div>
+                  </div>
+
+                  <div class="mt-3 flex items-center justify-between rounded-2xl border border-ink/10 bg-paper-elevated/80 px-4 py-3 text-[14px] text-ink-muted dark:border-white/12">
+                    <span>{c.composerPlaceholder}</span>
+                    <span class="glass-primary grid h-8 w-8 place-items-center rounded-full text-xs">↑</span>
+                  </div>
+                </div>
+
+                <!-- RIGHT PANE CONTAINER (Switches smoothly: Spec -> Real Code IDE -> Split Live Preview & Review!) -->
+                <div class="relative min-w-0">
+                  <!-- STEP 1 RIGHT: SUPER CLEAN SPEC THAT GROWS LINE BY LINE AS INTERVIEW OPTIONS ARE CLICKED -->
+                  <div data-right-pane="1" class="ticket-pop-in factory-glass-strong flex h-full flex-col justify-center rounded-[24px] px-14 py-12">
+                    <div class="font-mono text-[14px] text-ink-muted">{c.taskRef} · {c.specTitle}</div>
+                    <h3 class="mt-3 mb-0 font-serif text-[38px] font-normal leading-tight text-ink">{c.taskTitle}</h3>
+                    <p class="mt-5 mb-0 text-[18px] leading-relaxed text-ink-soft">{c.specLead}</p>
+
+                    <ul class="mt-8 mb-0 grid list-none gap-4 p-0 text-[17.5px] text-ink">
                       {
-                        c.wsAgents.map((ag) => (
-                          <div class="rounded-2xl border border-ink/10 bg-paper-elevated/95 p-5 dark:border-white/12">
-                            <div class="flex items-center justify-between">
-                              <span class="inline-flex items-center gap-2 font-mono text-[13.5px] font-semibold text-ink">
-                                <span class="h-2.5 w-2.5 rounded-full bg-success"></span>
-                                {ag.name}
-                              </span>
-                              <span class="font-mono text-[13px] text-ink-muted">{ag.file}</span>
-                            </div>
-                            <div class="mt-3 text-[17px] font-semibold text-ink">{ag.task}</div>
-                            <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-ink/10 dark:bg-white/12">
-                              <div class="h-full rounded-full bg-river-deep" style={`width: ${ag.pct};`}></div>
-                            </div>
-                          </div>
+                        c.specLines.map((line, idx) => (
+                          <li
+                            data-spec-line={idx}
+                            class="spec-grow-line flex items-center gap-3.5 rounded-2xl border border-ink/[0.08] bg-paper-elevated/90 px-5 py-4 opacity-0 transition-all duration-400 dark:border-white/12"
+                          >
+                            <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-success/18 text-xs font-bold text-success">✓</span>
+                            <span>{line}</span>
+                          </li>
                         ))
                       }
-                    </div>
+                    </ul>
                   </div>
 
-                  <div class="flex items-center justify-end pt-4">
-                    <button
-                      type="button"
-                      data-tour-target="2"
-                      data-desktop-tab="3"
-                      class="glass-primary cursor-pointer inline-flex h-12 items-center rounded-full px-7 text-[15px] font-semibold"
-                    >
-                      {c.wsToReview}&nbsp;→
-                    </button>
+                  <!-- STEP 2 RIGHT: REAL CODE IDE WITH STREAMING CODE + 4 FAST AGENT CURSORS + HUMAN + TIMER -->
+                  <div data-right-pane="2" hidden class="factory-glass-strong flex h-full flex-col overflow-hidden rounded-[24px]">
+                    <div class="flex items-center justify-between border-b border-ink/10 px-6 py-4 dark:border-white/12">
+                      <span class="font-mono text-[15px] font-semibold text-ink">‹/› {c.ideFile}</span>
+                      <div class="flex items-center gap-3">
+                        <span data-live-timer class="rounded-full bg-paper-elevated px-4 py-1 font-mono text-[14px] font-semibold text-river-deep dark:bg-white/10">00:18</span>
+                      </div>
+                    </div>
+
+                    <div class="relative grid flex-1 grid-cols-[200px_1fr] overflow-hidden bg-[#101617] text-[#dde4df]">
+                      <!-- IDE File Tree -->
+                      <div class="border-r border-white/10 p-4 font-mono text-[13px] text-white/55">
+                        <div class="mb-2 text-[11px] uppercase tracking-wider text-white/35">src/address</div>
+                        <div class="rounded-lg bg-white/10 px-2.5 py-1.5 font-semibold text-[#96dce4]">validate.ts</div>
+                        <div class="mt-1 px-2.5 py-1.5">audit-log.ts</div>
+                        <div class="mt-1 px-2.5 py-1.5">address-form.tsx</div>
+                        <div class="mt-1 px-2.5 py-1.5">address.test.ts</div>
+                      </div>
+
+                      <!-- Live Code Editor with Streaming Lines & Zipping Parallel Agent Cursors! -->
+                      <div class="relative overflow-hidden p-6 font-mono text-[15px] leading-[2.25]">
+                        <!-- 4 Fast Parallel Agent Cursors + Human Developer Cursor -->
+                        <div class="agent-cursor-1 pointer-events-none absolute top-14 left-44 z-20 flex items-center gap-1">
+                          <span class="h-5 w-[2.5px] rounded bg-[#96dce4]"></span>
+                          <span class="rounded bg-[#96dce4] px-2 py-0.5 text-[11px] font-bold text-[#090b0b]">Agent 1</span>
+                        </div>
+                        <div class="agent-cursor-2 pointer-events-none absolute top-32 left-72 z-20 flex items-center gap-1">
+                          <span class="h-5 w-[2.5px] rounded bg-[#72cf9e]"></span>
+                          <span class="rounded bg-[#72cf9e] px-2 py-0.5 text-[11px] font-bold text-[#090b0b]">Agent 2</span>
+                        </div>
+                        <div class="agent-cursor-3 pointer-events-none absolute top-56 left-36 z-20 flex items-center gap-1">
+                          <span class="h-5 w-[2.5px] rounded bg-[#c4b5fd]"></span>
+                          <span class="rounded bg-[#c4b5fd] px-2 py-0.5 text-[11px] font-bold text-[#090b0b]">Agent 3</span>
+                        </div>
+                        <div class="agent-cursor-4 pointer-events-none absolute top-72 left-80 z-20 flex items-center gap-1">
+                          <span class="h-5 w-[2.5px] rounded bg-[#f5c27b]"></span>
+                          <span class="rounded bg-[#f5c27b] px-2 py-0.5 text-[11px] font-bold text-[#090b0b]">Agent 4</span>
+                        </div>
+                        <div class="human-ide-cursor pointer-events-none absolute top-44 left-[440px] z-20 flex items-center gap-1">
+                          <span class="h-5 w-[2.5px] rounded bg-white"></span>
+                          <span class="rounded bg-white px-2 py-0.5 text-[11px] font-bold text-[#090b0b]">{c.ideHumanLabel}</span>
+                        </div>
+
+                        <pre class="m-0"><code><span class="text-white/30">01 </span><span class="text-[#96dce4]">import</span> &#123; recordAuditEntry &#125; <span class="text-[#96dce4]">from</span> <span class="text-[#72cf9e]">"./audit-log"</span>;
+<span class="text-white/30">02 </span><span class="text-[#96dce4]">import</span> &#123; lookupPostalCode &#125; <span class="text-[#96dce4]">from</span> <span class="text-[#72cf9e]">"./reference"</span>;
+<span class="text-white/30">03 </span>
+<span class="text-white/30">04 </span><span class="text-[#96dce4]">export async function</span> updateMemberAddress(input: AddressInput) &#123;
+<span data-code-line="0" class="code-stream-line block rounded bg-[#72cf9e]/12 px-2"><span class="text-white/30">05 </span>  <span class="text-[#72cf9e]">+</span> <span class="text-[#96dce4]">if</span> (!/^\d&#123;5&#125;$/.test(input.postalCode)) &#123;</span>
+<span data-code-line="1" class="code-stream-line block rounded bg-[#72cf9e]/12 px-2"><span class="text-white/30">06 </span>  <span class="text-[#72cf9e]">+</span>   <span class="text-[#96dce4]">return</span> &#123; ok: false, field: <span class="text-[#72cf9e]">"postalCode"</span> &#125;;</span>
+<span data-code-line="2" class="code-stream-line block rounded bg-[#72cf9e]/12 px-2"><span class="text-white/30">07 </span>  <span class="text-[#72cf9e]">+</span> &#125;</span>
+<span data-code-line="3" class="code-stream-line block rounded bg-[#96dce4]/12 px-2"><span class="text-white/30">08 </span>  <span class="text-[#96dce4]">+</span> <span class="text-[#96dce4]">const</span> match = <span class="text-[#96dce4]">await</span> lookupPostalCode(input.postalCode);</span>
+<span data-code-line="4" class="code-stream-line block rounded bg-[#96dce4]/12 px-2"><span class="text-white/30">09 </span>  <span class="text-[#96dce4]">+</span> <span class="text-[#96dce4]">await</span> recordAuditEntry(&#123; before: input.prev, after: match &#125;);</span>
+<span data-code-line="5" class="code-stream-line block rounded bg-[#72cf9e]/12 px-2"><span class="text-white/30">10 </span>  <span class="text-[#72cf9e]">+</span> <span class="text-[#96dce4]">return</span> &#123; ok: true, city: match.city &#125;;</span>
+<span class="text-white/30">11 </span>&#125;</code></pre>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <!-- STEP 3: UNMISTAKABLE REAL KABIRO VIDEO REVIEW PLAYER (ReviewPlayerControls!) + REVIEW PANEL -->
+              <!-- STEP 3: FULL LIVE BROWSER PREVIEW (LEFT) + DYNAMIC MULTI-USER REVIEW THREAD (RIGHT) -->
               <div data-desktop-scene="3" hidden class="absolute inset-x-8 top-24 bottom-8 grid grid-cols-[1.22fr_0.78fr] gap-5">
-                <!-- Left: Cinematic QA Video Recording Player matching apps/kabiro/src/review/player-controls.tsx -->
-                <div class="factory-glass-strong flex flex-col justify-between overflow-hidden rounded-[24px] p-6">
-                  <!-- Dark Video Canvas with Running App Frame + Play Overlay -->
-                  <div class="relative flex flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#111617] p-8">
-                    <span class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/55 px-3.5 py-1 font-mono text-[12.5px] font-medium text-white/90">
-                      <span class="h-2 w-2 rounded-full bg-[#e05d4d]"></span>
-                      {c.videoLabel} · 1280×720
-                    </span>
-
-                    <!-- Running App Frame Inside Video -->
-                    <div class="w-full max-w-[600px] rounded-2xl border border-white/15 bg-[#f7f5ef] p-7 text-[#1a1e1a] shadow-2xl">
-                      <div class="text-[22px] font-semibold">{c.qaPreviewHeading}</div>
-                      <div class="mt-5 grid grid-cols-[150px_1fr] gap-4">
-                        <div class="relative rounded-xl border-2 border-[#243f44] bg-white px-4 py-3">
-                          <div class="font-mono text-[11px] uppercase text-[#7d867e]">{de ? "PLZ" : "ZIP"}</div>
-                          <div class="mt-1 font-mono text-[19px] font-semibold">80331</div>
-                          <span class="absolute -top-3.5 -right-3.5 grid h-8 w-8 place-items-center rounded-full bg-[#243f44] font-mono text-[13px] font-semibold text-white shadow">1</span>
-                        </div>
-                        <div class="rounded-xl border border-black/10 bg-white px-4 py-3">
-                          <div class="font-mono text-[11px] uppercase text-[#7d867e]">{de ? "Ort" : "City"}</div>
-                          <div class="mt-1 text-[19px] font-medium">{de ? "München" : "Munich"}</div>
-                        </div>
-                      </div>
-                      <div class="mt-4 rounded-xl bg-[#36654d]/14 px-4 py-2.5 font-mono text-[13.5px] font-semibold text-[#36654d]">
-                        ✓ {c.qaStatusOk}
-                      </div>
+                <!-- Left: Unmistakable Live Browser Preview with Multi-User Cursors Dropping Pins & Live UI Fix! -->
+                <div class="factory-glass-strong relative flex flex-col overflow-hidden rounded-[24px]">
+                  <!-- Browser Chrome Bar -->
+                  <div class="flex items-center gap-4 border-b border-ink/10 bg-paper-elevated/90 px-5 py-3.5 dark:border-white/12">
+                    <div class="flex items-center gap-2 text-ink-muted">
+                      <span>←</span><span>→</span><span>↻</span>
                     </div>
-
-                    <!-- Subtle Play/Pause Video Badge -->
-                    <div class="absolute right-4 bottom-4 grid h-11 w-11 place-items-center rounded-full bg-black/55 text-base text-white backdrop-blur-md">
-                      ▶
+                    <div class="flex-1 rounded-full border border-ink/10 bg-paper-soft/90 px-4 py-1.5 font-mono text-[13px] text-ink-muted dark:border-white/12 dark:bg-white/[0.05]">
+                      {c.previewUrl}
                     </div>
                   </div>
 
-                  <!-- Exact Real Kabiro ReviewPlayerControls Bar (Play, Chapter Skip, Timeline + Chapter Ticks + Comment Pin Markers, Time, Comment, Fullscreen) -->
-                  <div class="mt-4 flex items-center gap-4 rounded-2xl border border-ink/10 bg-paper-elevated/95 px-5 py-3.5 dark:border-white/12">
-                    <div class="flex items-center gap-2 text-[15px] font-semibold text-ink">
-                      <span class="grid h-9 w-9 place-items-center rounded-full bg-river-deep text-xs text-white dark:text-[#090b0b]">▶</span>
-                      <span class="px-1 opacity-55">‹</span>
-                      <span class="px-1 opacity-55">›</span>
+                  <!-- Running App Canvas -->
+                  <div class="relative flex flex-1 items-center justify-center bg-paper-soft/55 p-10 dark:bg-[#101617]/85">
+                    <!-- Team Member Cursors in Live Preview -->
+                    <div data-rev-cursor-1 class="rev-cursor pointer-events-none absolute top-28 left-40 z-30 flex items-start gap-1.5 opacity-0 transition-all duration-700">
+                      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none"><path d="M5 3.5L19 11.4L12.5 13.3L9.4 19.5L5 3.5Z" fill="#243f44" stroke="#fff" stroke-width="1.6"/></svg>
+                      <span class="mt-3 rounded-full bg-[#243f44] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">{c.comment1Author}</span>
+                    </div>
+                    <div data-rev-cursor-2 class="rev-cursor pointer-events-none absolute right-40 bottom-32 z-30 flex items-start gap-1.5 opacity-0 transition-all duration-700">
+                      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none"><path d="M5 3.5L19 11.4L12.5 13.3L9.4 19.5L5 3.5Z" fill="#36654d" stroke="#fff" stroke-width="1.6"/></svg>
+                      <span class="mt-3 rounded-full bg-[#36654d] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">{c.comment2Author}</span>
                     </div>
 
-                    <!-- Timeline Track + Chapter Notches + Comment Pin Markers underneath -->
-                    <div class="relative flex-1 pt-1 pb-5">
-                      <div class="relative h-1.5 w-full rounded-full bg-ink/15 dark:bg-white/16">
-                        <div class="h-full w-[76%] rounded-full bg-river-deep"></div>
-                        <span class="absolute top-[-3px] left-[28%] h-3 w-[2px] bg-paper-elevated"></span>
-                        <span class="absolute top-[-3px] left-[64%] h-3 w-[2px] bg-paper-elevated"></span>
-                        <span class="absolute top-1/2 left-[76%] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-river-deep shadow"></span>
+                    <div class="w-full max-w-[660px] rounded-[24px] border border-ink/10 bg-paper-elevated p-9 shadow-lg dark:border-white/14">
+                      <div class="text-[26px] font-semibold text-ink">{c.previewHeading}</div>
+                      <div class="mt-6 grid grid-cols-[190px_1fr] gap-4">
+                        <div class="relative rounded-xl border-2 border-river-deep/55 bg-paper-soft/75 px-4 py-3.5 dark:bg-white/[0.04]">
+                          <div class="font-mono text-[11px] uppercase text-ink-faint">{de ? "PLZ" : "ZIP"}</div>
+                          <div data-prev-zip class="mt-1 font-mono text-[22px] font-semibold text-ink">8033</div>
+                          <!-- Comment Pin #1 (appears -> then fades out when solved!) -->
+                          <span data-prev-pin-1 class="absolute -top-3.5 -right-3.5 grid h-8 w-8 scale-0 place-items-center rounded-full bg-river-deep font-mono text-[14px] font-bold text-white shadow-md transition-all duration-400 dark:text-[#090b0b]">1</span>
+                        </div>
+                        <div class="rounded-xl border border-ink/10 bg-paper-soft/55 px-4 py-3.5 dark:border-white/12 dark:bg-white/[0.03]">
+                          <div class="font-mono text-[11px] uppercase text-ink-faint">{de ? "Ort" : "City"}</div>
+                          <div data-prev-city class="mt-1 text-[22px] font-medium text-ink">{de ? "München" : "Munich"}</div>
+                        </div>
                       </div>
-                      <!-- Pinned Comment Markers at Timestamps -->
-                      <span class="absolute bottom-0 left-[28%] grid h-5 w-5 -translate-x-1/2 place-items-center rounded-full bg-river-deep font-mono text-[10px] font-semibold text-white dark:text-[#090b0b]">1</span>
-                      <span class="absolute bottom-0 left-[64%] grid h-5 w-5 -translate-x-1/2 place-items-center rounded-full bg-ink/80 font-mono text-[10px] font-semibold text-paper dark:bg-white/85 dark:text-[#090b0b]">2</span>
-                    </div>
 
-                    <span class="font-mono text-[13px] text-ink-muted">0:14 / 0:18</span>
-                    <span class="rounded-full border border-ink/15 px-3.5 py-1.5 text-[13px] font-medium text-ink dark:border-white/18">{c.videoCommentBtn}</span>
-                    <span class="text-base text-ink-muted">⛶</span>
+                      <!-- Live Preview Status Area (Visibly Updates when AI Fixes!) -->
+                      <div
+                        data-prev-feedback
+                        data-before={c.previewHintBefore}
+                        data-fixed={c.previewHintFixed}
+                        data-verified={c.previewHintVerified}
+                        class="relative mt-5 rounded-xl bg-ink/[0.05] px-4 py-3.5 font-mono text-[14.5px] font-medium text-ink-muted transition-all duration-400 dark:bg-white/[0.06]"
+                      >
+                        {c.previewHintBefore}
+                        <!-- Comment Pin #2 (appears -> then fades out when solved!) -->
+                        <span data-prev-pin-2 class="absolute -top-3.5 -right-3.5 grid h-8 w-8 scale-0 place-items-center rounded-full bg-success font-mono text-[14px] font-bold text-white shadow-md transition-all duration-400 dark:text-[#090b0b]">2</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <!-- Right: Real Kabiro Multi-User Review Thread & Publish -->
+                <!-- Right: Dynamic Review Thread (grows -> AI replies Fixed/Solved -> resolves cleanly!) -->
                 <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-7">
                   <div>
                     <div class="border-b border-ink/10 pb-4 text-[18px] font-semibold text-ink dark:border-white/12">
@@ -705,30 +694,39 @@ const quadrantArcs = [
                     </div>
 
                     <div class="mt-5 grid gap-4">
-                      <div class="rounded-2xl border border-ink/10 bg-paper-elevated/95 p-5 dark:border-white/12">
+                      <!-- Thread 1 -->
+                      <div data-thread-1 class="rounded-2xl border border-ink/10 bg-paper-elevated/95 p-5 opacity-0 transition-all duration-400 dark:border-white/12">
                         <div class="flex items-center justify-between">
                           <span class="inline-flex items-center gap-2 text-[15px] font-semibold text-ink">
                             <span class="grid h-6 w-6 place-items-center rounded-full bg-river-deep font-mono text-[12px] text-white dark:text-[#090b0b]">1</span>
-                            <span>{c.reviewPin1Author}</span>
-                            <span class="font-normal text-ink-muted">· {c.reviewPin1Role}</span>
+                            <span>{c.comment1Author}</span>
                           </span>
-                          <span class="font-mono text-[12px] text-success">✓ {c.reviewResolved}</span>
+                          <span data-thread-1-done hidden class="font-mono text-[12px] font-semibold text-success">✓ Fixed</span>
                         </div>
-                        <p class="mt-2.5 mb-0 text-[15px] leading-relaxed text-ink-soft">{c.reviewPin1Body}</p>
-                        <div class="mt-2.5 font-mono text-[12.5px] text-ink-muted">0:05 · Video</div>
+                        <p class="mt-2.5 mb-0 text-[15px] leading-relaxed text-ink-soft">{c.comment1Text}</p>
+                        <div data-thread-1-ai hidden class="mt-3 rounded-xl bg-success/12 px-3.5 py-2 font-mono text-[13px] font-medium text-success">
+                          ✧ {c.comment1Ai}
+                        </div>
                       </div>
 
-                      <div class="rounded-2xl border border-ink/10 bg-paper-elevated/90 p-5 dark:border-white/12">
+                      <!-- Thread 2 -->
+                      <div data-thread-2 class="rounded-2xl border border-ink/10 bg-paper-elevated/95 p-5 opacity-0 transition-all duration-400 dark:border-white/12">
                         <div class="flex items-center justify-between">
                           <span class="inline-flex items-center gap-2 text-[15px] font-semibold text-ink">
-                            <span class="grid h-6 w-6 place-items-center rounded-full bg-ink/80 font-mono text-[12px] text-paper dark:bg-white/85 dark:text-[#090b0b]">2</span>
-                            <span>{c.reviewPin2Author}</span>
-                            <span class="font-normal text-ink-muted">· {c.reviewPin2Role}</span>
+                            <span class="grid h-6 w-6 place-items-center rounded-full bg-success font-mono text-[12px] text-white dark:text-[#090b0b]">2</span>
+                            <span>{c.comment2Author}</span>
                           </span>
-                          <span class="font-mono text-[12px] text-success">✓</span>
+                          <span data-thread-2-done hidden class="font-mono text-[12px] font-semibold text-success">✓ Solved</span>
                         </div>
-                        <p class="mt-2.5 mb-0 text-[15px] leading-relaxed text-ink-muted">{c.reviewPin2Body}</p>
-                        <div class="mt-2.5 font-mono text-[12.5px] text-ink-muted">0:12 · Video</div>
+                        <p class="mt-2.5 mb-0 text-[15px] leading-relaxed text-ink-soft">{c.comment2Text}</p>
+                        <div data-thread-2-ai hidden class="mt-3 rounded-xl bg-success/12 px-3.5 py-2 font-mono text-[13px] font-medium text-success">
+                          ✧ {c.comment2Ai}
+                        </div>
+                      </div>
+
+                      <!-- All Resolved Summary -->
+                      <div data-threads-clear hidden class="rounded-2xl border border-success/30 bg-success/12 px-4 py-3 font-mono text-[14px] font-semibold text-success">
+                        ✓ {c.allResolved}
                       </div>
                     </div>
                   </div>
@@ -754,7 +752,7 @@ const quadrantArcs = [
       </div>
     </div>
 
-    <!-- ZERO-SHIFT PRODUCT-VIDEO CALLOUT BAR + HOVER-ONLY IMAGE-BUBBLE WALLPAPER SWITCHER -->
+    <!-- ZERO-SHIFT PRODUCT-VIDEO CALLOUT BAR + PURE IMAGE-BUBBLE WALLPAPER SWITCHER -->
     <div class="relative z-10 mx-auto max-w-[1220px] px-3 sm:px-6 lg:px-8">
       <div class="glass-card mx-auto mt-5 flex max-w-[1040px] flex-col items-center justify-between gap-3 rounded-[22px] px-5 py-3.5 sm:flex-row sm:px-6">
         <div class="flex flex-wrap items-center justify-center gap-1 sm:justify-start" role="tablist" aria-label="Tour scenes">
@@ -774,7 +772,6 @@ const quadrantArcs = [
           }
         </div>
 
-        <!-- Fixed min-height so switching steps NEVER causes a vertical line shift! -->
         <div class="flex min-h-[3rem] flex-1 items-center justify-center sm:min-h-[2.75rem] sm:justify-start">
           <p data-callout-text class="m-0 text-center text-[0.94rem] font-medium leading-snug text-ink sm:text-left sm:text-[0.98rem]" aria-live="polite">
             {c.callouts[0]}
@@ -791,7 +788,7 @@ const quadrantArcs = [
         </button>
       </div>
 
-      <!-- PURE IMAGE-BUBBLE WALLPAPER SWITCHER (Titles shown ONLY on hover/focus -> 0 px layout shift!) -->
+      <!-- PURE IMAGE-BUBBLE WALLPAPER SWITCHER (Hover-only title tooltip -> 0 px layout shift!) -->
       <div class="mt-5 flex justify-center">
         <div class="inline-flex items-center gap-2.5" role="group" aria-label={de ? "Hintergrund wählen" : "Choose wallpaper"}>
           {
@@ -883,7 +880,6 @@ const quadrantArcs = [
           }
         </svg>
 
-        <!-- 4 LARGE UNMISTAKABLE HUMAN ICONS directly on the 4 cardinal checkpoints! -->
         {
           [
             { pos: "top-[25.2%] left-1/2 -translate-x-1/2 -translate-y-1/2", idx: 0 },
@@ -937,7 +933,6 @@ const quadrantArcs = [
           })
         }
 
-        <!-- Calm, ZERO-BOUNCE Gate Labels positioned cleanly outside the human icons -->
         {
           c.gates.map((gate, i) => (
             <button
@@ -988,7 +983,7 @@ const quadrantArcs = [
   </div>
 </section>
 
-<!-- ACT 4: THREE MODAL.COM-INSPIRED ICONIC GRAPHICS (Clean geometry, dramatic negative space, minimal text!) -->
+<!-- ACT 4: THREE ABSTRACT ICONIC GRAPHICS (ate.dev Live Actor Matrix + Governance Gate + Animated Knowledge Constellation) -->
 <section id="governance" class="scroll-mt-20 border-t border-ink/[0.08] py-16 dark:border-white/[0.1] sm:py-24">
   <div class="mx-auto max-w-[1100px] px-4 sm:px-6">
     <h2 class="mb-10 max-w-[760px] font-serif text-[clamp(2rem,4.3vw,3.45rem)] font-normal leading-[1.06] tracking-[-0.03em] text-ink">
@@ -997,117 +992,150 @@ const quadrantArcs = [
     </h2>
 
     <div class="grid gap-6 md:grid-cols-2">
-      <!-- GRAPHIC 1 (Full-width, Modal.com Sandbox Grid Inspiration!): Parallel Isolated gVisor Sandboxes -->
+      <!-- GRAPHIC 1 (Full-width): ate.dev-Style Dynamic Animated Substrate Sandbox Matrix! -->
       <article class="flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft md:col-span-2">
         <div class="px-6 pt-7 pb-6 sm:px-9 sm:pt-9">
           <h3 class="m-0 text-xl font-semibold tracking-tight text-ink sm:text-[1.45rem]">{c.b1Title}</h3>
-          <p class="mt-1.5 mb-0 max-w-[640px] text-[0.98rem] text-ink-muted">{c.b1Sub}</p>
+          <p class="mt-1.5 mb-0 max-w-[680px] text-[0.98rem] text-ink-muted">{c.b1Sub}</p>
         </div>
 
-        <!-- Modal-Inspired Geometric Sandbox Matrix -->
-        <div class="relative mx-4 mb-4 flex min-h-[270px] items-center justify-center overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#101617] p-6 dark:border-white/[0.12] sm:mx-9 sm:mb-8 sm:min-h-[310px]">
-          <div class="grid w-full max-w-[820px] grid-cols-12 gap-2.5 sm:gap-3" aria-hidden="true">
+        <div
+          data-actor-grid
+          class="mx-4 mb-4 flex flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] p-5 text-white dark:border-white/[0.12] sm:mx-9 sm:mb-8 sm:p-7"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-white/60">
+            <span class="tracking-wider text-white/80">{c.b1GridTitle} · 120</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-[#72cf9e]"><span data-stat-running>6</span> {c.b1Running}</span>
+              <span class="text-[#96dce4]"><span data-stat-resuming>2</span> {c.b1Resuming}</span>
+              <span class="text-white/55">{c.b1ZeroSecrets}</span>
+            </div>
+          </div>
+
+          <!-- 20x6 Live Bouncing/Lighting Cell Matrix (modeled directly on ate.dev!) -->
+          <div class="my-6 grid grid-cols-12 gap-2 sm:grid-cols-20 sm:gap-2.5" aria-hidden="true">
             {
-              sandboxCells.map((cell) => (
+              actorCells.map((idx) => (
                 <div
-                  class:list={[
-                    "aspect-square rounded-[9px] border transition-all",
-                    cell.active?.color === "river" && "sandbox-pulse border-[#96dce4]/70 bg-[#96dce4]/20 shadow-[0_0_24px_rgba(150,220,228,0.28)]",
-                    cell.active?.color === "success" && "sandbox-pulse-delayed border-[#72cf9e]/70 bg-[#72cf9e]/20 shadow-[0_0_24px_rgba(114,207,158,0.26)]",
-                    !cell.active && "border-white/[0.07] bg-white/[0.025]",
-                  ]}
-                >
-                  {cell.active ? (
-                    <span class="grid h-full w-full place-items-center font-mono text-[10px] font-semibold text-white/95">
-                      {cell.active.id}
-                    </span>
-                  ) : null}
-                </div>
+                  data-actor-cell={idx}
+                  data-state="idle"
+                  class="actor-cell aspect-square rounded-[5px] border border-white/[0.08] bg-white/[0.03] transition-all duration-300"
+                />
               ))
             }
           </div>
 
-          <!-- Single Clean Central Focus Pill (Modal signature!) -->
-          <div class="pointer-events-none absolute inset-0 flex items-center justify-center p-4">
-            <div class="inline-flex items-center gap-3 rounded-2xl border border-white/18 bg-[#151d1e]/92 px-5 py-3.5 font-mono text-xs text-white shadow-[0_18px_48px_rgba(0,0,0,0.6)] backdrop-blur-md sm:px-6 sm:text-[13px]">
-              <span class="h-2.5 w-2.5 rounded-full bg-[#72cf9e]"></span>
-              <span>{c.b1CenterBadge}</span>
-              <span data-live-timer-3 class="rounded-md bg-white/10 px-2 py-0.5 text-[#96dce4]">01:42</span>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5 font-mono text-[10.5px] text-white/55">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] bg-[#72cf9e]"></span>{c.b1Running}</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] border border-[#96dce4]"></span>{c.b1Resuming}</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] bg-white/15"></span>{c.b1Suspended}</span>
             </div>
+            <span class="text-[#96dce4]">gVisor · Cloud Hypervisor</span>
           </div>
         </div>
       </article>
 
-      <!-- GRAPHIC 2 (Half-width): Minimalist Video-QA Timeline & Feedback-Loop Graphic -->
+      <!-- GRAPHIC 2 (Half-width): Governance, Roles & Binding Approval Gates (Option B) -->
       <article class="flex min-w-0 flex-col justify-between overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft">
         <div class="px-6 pt-7 pb-6 sm:px-8 sm:pt-8">
           <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{c.b2Title}</h3>
           <p class="mt-1.5 mb-0 text-[0.95rem] text-ink-muted">{c.b2Sub}</p>
         </div>
 
-        <div class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between rounded-[20px] border border-ink/[0.1] bg-[#101617] p-6 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7">
-          <!-- Clean Stylized Video Frame Silhouette -->
-          <div class="relative flex flex-1 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]">
-            <div class="grid h-14 w-14 place-items-center rounded-full border border-white/25 bg-white/10 text-xl text-white backdrop-blur-sm">
-              ▶
-            </div>
-            <!-- Two Glowing Comment Pins on Frame -->
-            <span class="absolute top-6 left-10 grid h-7 w-7 place-items-center rounded-full bg-[#96dce4] font-mono text-xs font-bold text-[#090b0b] shadow-[0_0_20px_rgba(150,220,228,0.5)]">1</span>
-            <span class="absolute right-12 bottom-6 grid h-7 w-7 place-items-center rounded-full bg-[#72cf9e] font-mono text-xs font-bold text-[#090b0b] shadow-[0_0_20px_rgba(114,207,158,0.45)]">2</span>
+        <div class="mx-4 mb-4 flex min-h-[260px] flex-col justify-between rounded-[20px] border border-ink/[0.1] bg-[#0e1415] p-6 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7">
+          <!-- 4 Role Pills -->
+          <div class="flex flex-wrap gap-2">
+            {
+              c.b2Roles.map((role) => (
+                <span class="rounded-full border border-white/14 bg-white/[0.04] px-3 py-1 font-mono text-[10.5px] text-white/80">
+                  {role}
+                </span>
+              ))
+            }
           </div>
 
-          <!-- Minimalist Timeline Graphic + Loop Label -->
-          <div class="mt-5">
-            <div class="relative h-1.5 w-full rounded-full bg-white/14">
-              <div class="h-full w-[68%] rounded-full bg-[#96dce4]"></div>
-              <span class="absolute -top-1 left-[26%] h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-[#101617] bg-[#96dce4]"></span>
-              <span class="absolute -top-1 left-[68%] h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-[#101617] bg-[#72cf9e]"></span>
+          <!-- Two Clear Policy Lanes -->
+          <div class="my-5 grid gap-3">
+            <!-- Lane 1: Routine -> Passes cleanly -->
+            <div class="flex items-center justify-between gap-3 rounded-xl border border-[#72cf9e]/30 bg-[#72cf9e]/[0.07] px-4 py-3">
+              <span class="font-mono text-[11px] text-[#72cf9e]">{c.b2AutoLane}</span>
+              <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#72cf9e]/20 font-mono text-xs text-[#72cf9e]">→</span>
             </div>
-            <div class="mt-3.5 flex items-center justify-between font-mono text-[11px] text-white/75">
-              <span>{c.b2LoopLabel}</span>
-              <span class="text-[#96dce4]">0:14 / 0:18</span>
+
+            <!-- Lane 2: Critical -> Stopped visibly at Human Gate -->
+            <div class="flex items-center justify-between gap-3 rounded-xl border border-[#96dce4]/40 bg-[#96dce4]/[0.09] px-4 py-3">
+              <div>
+                <div class="font-mono text-[11px] font-semibold text-white">{c.b2GateLane}</div>
+                <div class="mt-0.5 font-mono text-[10px] text-[#96dce4]">{c.b2HumanLock}</div>
+              </div>
+              <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#96dce4] text-[#090b0b]">
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="7.5" r="3.6" /><path d="M5 20a7 7 0 0 1 14 0" />
+                </svg>
+              </span>
             </div>
           </div>
+
+          <div class="font-mono text-[10px] text-white/45">OIDC / Entra ID · SCIM · OpenBao</div>
         </div>
       </article>
 
-      <!-- GRAPHIC 3 (Half-width, Modal Trainer -> Inference Node Inspiration!): Wiki -> AI Interview -> Self-Learning -->
+      <!-- GRAPHIC 3 (Half-width): Animated Knowledge Graph Constellation & Signal Waves (Option A) -->
       <article class="flex min-w-0 flex-col justify-between overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft">
         <div class="px-6 pt-7 pb-6 sm:px-8 sm:pt-8">
           <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{c.b3Title}</h3>
           <p class="mt-1.5 mb-0 text-[0.95rem] text-ink-muted">{c.b3Sub}</p>
         </div>
 
-        <div class="mx-4 mb-4 flex min-h-[250px] items-center justify-center rounded-[20px] border border-ink/[0.1] bg-[#101617] p-6 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7">
-          <svg viewBox="0 0 420 200" class="h-auto w-full max-w-[400px]" role="img" aria-label={c.b3Nodes.join(" -> ")}>
-            <!-- Connecting Flow Lines + Feedback Loop -->
-            <line x1="114" y1="88" x2="156" y2="88" stroke="#96dce4" stroke-opacity="0.45" stroke-width="1.5" />
-            <line x1="264" y1="88" x2="306" y2="88" stroke="#72cf9e" stroke-opacity="0.55" stroke-width="1.5" />
-            <path d="M 358 128 C 358 172, 62 172, 62 128" fill="none" stroke="#96dce4" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="4 4" />
-
-            <!-- Node 1: Wiki (Grid of 4 quiet diamonds) -->
-            <rect x="14" y="42" width="100" height="86" rx="14" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)" />
-            <g transform="translate(46, 60)" fill="#96dce4" fill-opacity="0.75">
-              <rect x="4" y="4" width="10" height="10" rx="2" transform="rotate(45 9 9)" />
-              <rect x="22" y="4" width="10" height="10" rx="2" transform="rotate(45 27 9)" fill-opacity="0.35" />
-              <rect x="4" y="22" width="10" height="10" rx="2" transform="rotate(45 9 27)" fill-opacity="0.45" />
-              <rect x="22" y="22" width="10" height="10" rx="2" transform="rotate(45 27 27)" />
+        <div class="mx-4 mb-4 flex min-h-[260px] flex-col justify-between rounded-[20px] border border-ink/[0.1] bg-[#0e1415] p-5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7">
+          <svg viewBox="0 0 420 190" class="h-auto w-full" aria-hidden="true">
+            <!-- Constellation Mesh Edges -->
+            <g stroke="rgba(150,220,228,0.18)" stroke-width="1.2">
+              <line x1="52" y1="54" x2="128" y2="38" />
+              <line x1="52" y1="54" x2="112" y2="118" />
+              <line x1="52" y1="54" x2="210" y2="92" />
+              <line x1="128" y1="38" x2="210" y2="92" />
+              <line x1="128" y1="38" x2="288" y2="42" />
+              <line x1="112" y1="118" x2="210" y2="92" />
+              <line x1="112" y1="118" x2="178" y2="156" />
+              <line x1="210" y1="92" x2="288" y2="42" />
+              <line x1="210" y1="92" x2="302" y2="132" />
+              <line x1="210" y1="92" x2="366" y2="86" />
+              <line x1="288" y1="42" x2="366" y2="86" />
+              <line x1="302" y1="132" x2="366" y2="86" />
+              <line x1="178" y1="156" x2="302" y2="132" />
+              <line x1="68" y1="148" x2="112" y2="118" />
+              <line x1="68" y1="148" x2="178" y2="156" />
             </g>
-            <text x="64" y="114" text-anchor="middle" fill="#dde4df" font-size="10.5" font-family="ui-monospace, monospace">{c.b3Nodes[0]}</text>
 
-            <!-- Node 2: AI Interview (Focused central spark ring) -->
-            <rect x="156" y="42" width="108" height="86" rx="14" fill="rgba(150,220,228,0.08)" stroke="rgba(150,220,228,0.45)" />
-            <circle cx="210" cy="78" r="16" fill="none" stroke="#96dce4" stroke-width="1.5" />
-            <text x="210" y="83" text-anchor="middle" fill="#96dce4" font-size="16">✧</text>
-            <text x="210" y="114" text-anchor="middle" fill="#f7f8f6" font-size="10.5" font-family="ui-monospace, monospace">{c.b3Nodes[1]}</text>
+            <!-- Animated Flowing Signal Paths -->
+            <path d="M 52 54 L 210 92 L 366 86" fill="none" stroke="#96dce4" stroke-width="1.8" class="kg-signal-1" />
+            <path d="M 112 118 L 210 92 L 302 132 L 178 156" fill="none" stroke="#72cf9e" stroke-width="1.8" class="kg-signal-2" />
 
-            <!-- Node 3: Self-Learning (Active hex/circle cluster) -->
-            <rect x="306" y="42" width="100" height="86" rx="14" fill="rgba(114,207,158,0.07)" stroke="rgba(114,207,158,0.45)" />
-            <circle cx="342" cy="78" r="6" fill="#72cf9e" />
-            <circle cx="358" cy="78" r="6" fill="#72cf9e" fill-opacity="0.45" />
-            <circle cx="374" cy="78" r="6" fill="none" stroke="#72cf9e" stroke-opacity="0.55" stroke-width="1.4" />
-            <text x="356" y="114" text-anchor="middle" fill="#72cf9e" font-size="10.5" font-family="ui-monospace, monospace">{c.b3Nodes[2]}</text>
+            <!-- Outer Wiki & Commit Nodes -->
+            <circle cx="52" cy="54" r="5" fill="#96dce4" fill-opacity="0.7" />
+            <circle cx="128" cy="38" r="6" fill="#96dce4" />
+            <circle cx="112" cy="118" r="5.5" fill="#96dce4" fill-opacity="0.85" />
+            <circle cx="68" cy="148" r="4" fill="#96dce4" fill-opacity="0.45" />
+            <circle cx="178" cy="156" r="5" fill="#72cf9e" fill-opacity="0.75" />
+            <circle cx="288" cy="42" r="5.5" fill="#96dce4" fill-opacity="0.8" />
+            <circle cx="302" cy="132" r="6.5" fill="#72cf9e" class="kg-node-pulse" />
+            <circle cx="366" cy="86" r="7" fill="#72cf9e" class="kg-node-pulse" />
+
+            <!-- Protected Human-Edit Ring around Key Wiki Node -->
+            <circle cx="128" cy="38" r="12" fill="none" stroke="#f7f8f6" stroke-opacity="0.65" stroke-width="1.4" stroke-dasharray="3 2.5" />
+
+            <!-- Central Kabiro Interview & Knowledge Hub -->
+            <circle cx="210" cy="92" r="22" fill="rgba(150,220,228,0.12)" stroke="#96dce4" stroke-width="1.6" />
+            <text x="210" y="98" text-anchor="middle" fill="#96dce4" font-size="18">✧</text>
           </svg>
+
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 font-mono text-[10px] text-white/60">
+            <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#96dce4]"></span>{c.b3LegendWiki}</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full border border-dashed border-white/75"></span>{c.b3LegendHuman}</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#72cf9e]"></span>{c.b3LegendSkill}</span>
+          </div>
         </div>
       </article>
     </div>
@@ -1184,7 +1212,35 @@ const quadrantArcs = [
   const copy = JSON.parse(document.getElementById("story-copy")?.textContent || "{}");
 
   if (root) {
-    const scenes = [...root.querySelectorAll<HTMLElement>("[data-desktop-scene]")];
+    const boardScene = root.querySelector<HTMLElement>("[data-desktop-scene='0']");
+    const tiledWorkspace = root.querySelector<HTMLElement>("[data-tiled-workspace]");
+    const reviewScene = root.querySelector<HTMLElement>("[data-desktop-scene='3']");
+    const rightPane1 = root.querySelector<HTMLElement>("[data-right-pane='1']");
+    const rightPane2 = root.querySelector<HTMLElement>("[data-right-pane='2']");
+
+    // Interview elements
+    const chatSpinner = root.querySelector<HTMLElement>("[data-chat-spinner]");
+    const chatInterview = root.querySelector<HTMLElement>("[data-chat-interview]");
+    const chatCodeUser = root.querySelector<HTMLElement>("[data-chat-code-user]");
+    const chatCodeAi = root.querySelector<HTMLElement>("[data-chat-code-ai]");
+    const intOpts = [...root.querySelectorAll<HTMLElement>("[data-int-opt]")];
+    const specLines = [...root.querySelectorAll<HTMLElement>("[data-spec-line]")];
+
+    // Live Preview Review elements
+    const revCur1 = root.querySelector<HTMLElement>("[data-rev-cursor-1]");
+    const revCur2 = root.querySelector<HTMLElement>("[data-rev-cursor-2]");
+    const prevZip = root.querySelector<HTMLElement>("[data-prev-zip]");
+    const prevPin1 = root.querySelector<HTMLElement>("[data-prev-pin-1]");
+    const prevPin2 = root.querySelector<HTMLElement>("[data-prev-pin-2]");
+    const prevFeedback = root.querySelector<HTMLElement>("[data-prev-feedback]");
+    const th1 = root.querySelector<HTMLElement>("[data-thread-1]");
+    const th1Ai = root.querySelector<HTMLElement>("[data-thread-1-ai]");
+    const th1Done = root.querySelector<HTMLElement>("[data-thread-1-done]");
+    const th2 = root.querySelector<HTMLElement>("[data-thread-2]");
+    const th2Ai = root.querySelector<HTMLElement>("[data-thread-2-ai]");
+    const th2Done = root.querySelector<HTMLElement>("[data-thread-2-done]");
+    const thClear = root.querySelector<HTMLElement>("[data-threads-clear]");
+
     const sceneBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-scene-btn]")];
     const desktopTabs = [...root.querySelectorAll<HTMLButtonElement>("[data-desktop-tab]")];
     const desktopDesign = root.querySelector<HTMLElement>("[data-desktop-design]");
@@ -1207,6 +1263,10 @@ const quadrantArcs = [
     const clearTimers = () => {
       timerIds.forEach((id) => window.clearTimeout(id));
       timerIds = [];
+    };
+
+    const schedule = (fn: () => void, ms: number) => {
+      timerIds.push(window.setTimeout(fn, ms));
     };
 
     const setTourUI = (active: boolean) => {
@@ -1240,9 +1300,54 @@ const quadrantArcs = [
       rippleEl.classList.add("is-rippling");
     };
 
-    const show = (n: number) => {
+    const setInterviewOption = (idx: number, checked: boolean) => {
+      const opt = intOpts[idx];
+      const box = opt?.querySelector<HTMLElement>("[data-int-box]");
+      const spec = specLines[idx];
+      if (opt) {
+        opt.dataset.checked = String(checked);
+        opt.classList.toggle("border-river-deep/50", checked);
+        opt.classList.toggle("bg-river/12", checked);
+      }
+      if (box) {
+        box.textContent = checked ? "✓" : "";
+        box.classList.toggle("bg-river-deep", checked);
+        box.classList.toggle("border-transparent", checked);
+      }
+      if (spec) {
+        spec.style.opacity = checked ? "1" : "0";
+        spec.style.transform = checked ? "translateY(0)" : "translateY(10px)";
+      }
+    };
+
+    const resetReviewUI = (completed: boolean) => {
+      if (revCur1) revCur1.style.opacity = "0";
+      if (revCur2) revCur2.style.opacity = "0";
+      if (prevPin1) prevPin1.style.transform = completed ? "scale(0)" : "scale(0)";
+      if (prevPin2) prevPin2.style.transform = completed ? "scale(0)" : "scale(0)";
+      if (prevZip) prevZip.textContent = completed ? "80331" : "8033";
+      if (prevFeedback) {
+        prevFeedback.textContent = completed ? (prevFeedback.dataset.verified ?? "") : (prevFeedback.dataset.before ?? "");
+        prevFeedback.className = completed
+          ? "relative mt-5 rounded-xl bg-success/14 px-4 py-3.5 font-mono text-[14.5px] font-semibold text-success transition-all duration-400"
+          : "relative mt-5 rounded-xl bg-ink/[0.05] px-4 py-3.5 font-mono text-[14.5px] font-medium text-ink-muted transition-all duration-400 dark:bg-white/[0.06]";
+      }
+      [th1, th2].forEach((el) => { if (el) el.style.opacity = completed ? "1" : "0"; });
+      if (th1Ai) th1Ai.hidden = !completed;
+      if (th1Done) th1Done.hidden = !completed;
+      if (th2Ai) th2Ai.hidden = !completed;
+      if (th2Done) th2Done.hidden = !completed;
+      if (thClear) thClear.hidden = !completed;
+    };
+
+    const show = (n: number, instant = false) => {
       stage = Math.max(0, Math.min(3, n));
-      scenes.forEach((s) => { s.hidden = Number(s.dataset.desktopScene) !== stage; });
+      if (boardScene) boardScene.hidden = stage !== 0;
+      if (tiledWorkspace) tiledWorkspace.hidden = stage !== 1 && stage !== 2;
+      if (reviewScene) reviewScene.hidden = stage !== 3;
+      if (rightPane1) rightPane1.hidden = stage !== 1;
+      if (rightPane2) rightPane2.hidden = stage !== 2;
+
       sceneBtns.forEach((b) => { b.setAttribute("aria-selected", String(Number(b.dataset.sceneBtn) === stage)); });
       desktopTabs.forEach((b) => {
         if (b.hasAttribute("aria-selected")) {
@@ -1251,6 +1356,23 @@ const quadrantArcs = [
       });
       if (calloutEl && copy.callouts?.[stage]) calloutEl.textContent = copy.callouts[stage];
       if (cursorLabel) cursorLabel.hidden = stage !== 3;
+
+      // Sync internal step states when jumping manually (instant=true)
+      if (stage === 1 && instant) {
+        if (chatSpinner) chatSpinner.hidden = true;
+        if (chatInterview) chatInterview.hidden = false;
+        if (chatCodeUser) chatCodeUser.hidden = true;
+        if (chatCodeAi) chatCodeAi.hidden = true;
+        intOpts.forEach((_, i) => setInterviewOption(i, true));
+      } else if (stage === 2 && instant) {
+        if (chatSpinner) chatSpinner.hidden = true;
+        if (chatInterview) chatInterview.hidden = false;
+        intOpts.forEach((_, i) => setInterviewOption(i, true));
+        if (chatCodeUser) chatCodeUser.hidden = false;
+        if (chatCodeAi) chatCodeAi.hidden = false;
+      } else if (stage === 3 && instant) {
+        resetReviewUI(true);
+      }
     };
 
     const stopTour = () => {
@@ -1261,19 +1383,101 @@ const quadrantArcs = [
 
     const runStepTour = (stepIndex: number) => {
       clearTimers();
-      show(stepIndex);
+      show(stepIndex, false);
       if (!tourActive || reduced.matches) return;
-      const target = root.querySelector<HTMLElement>(`[data-tour-target="${stepIndex}"]`);
-      if (stepIndex < 3) {
-        timerIds.push(window.setTimeout(() => moveCursorTo(target), 750));
-        timerIds.push(window.setTimeout(() => triggerRipple(target), 2350));
-        timerIds.push(window.setTimeout(() => runStepTour(stepIndex + 1), 2850));
+
+      if (stepIndex === 0) {
+        // Step 0: Board (~3.6s) -> Cursor clicks KBR-142 -> opens Ticket & slides Chat in!
+        const target = root.querySelector<HTMLElement>("[data-tour-target='0']");
+        schedule(() => moveCursorTo(target), 850);
+        schedule(() => triggerRipple(target), 2600);
+        schedule(() => runStepTour(1), 3200);
+      } else if (stepIndex === 1) {
+        // Step 1: Interview (~7.0s) -> Spinner -> Multi-Select Bubble -> Cursor clicks 3 options -> Spec grows live!
+        if (chatSpinner) chatSpinner.hidden = false;
+        if (chatInterview) chatInterview.hidden = true;
+        if (chatCodeUser) chatCodeUser.hidden = true;
+        if (chatCodeAi) chatCodeAi.hidden = true;
+        intOpts.forEach((_, i) => setInterviewOption(i, false));
+        if (cursorEl) cursorEl.style.opacity = "0";
+
+        schedule(() => {
+          if (chatSpinner) chatSpinner.hidden = true;
+          if (chatInterview) chatInterview.hidden = false;
+        }, 1200);
+
+        schedule(() => moveCursorTo(intOpts[0]), 1900);
+        schedule(() => { triggerRipple(intOpts[0]); setInterviewOption(0, true); }, 2800);
+
+        schedule(() => moveCursorTo(intOpts[1]), 3300);
+        schedule(() => { triggerRipple(intOpts[1]); setInterviewOption(1, true); }, 4200);
+
+        schedule(() => moveCursorTo(intOpts[2]), 4700);
+        schedule(() => { triggerRipple(intOpts[2]); setInterviewOption(2, true); }, 5600);
+
+        schedule(() => runStepTour(2), 7000);
+      } else if (stepIndex === 2) {
+        // Step 2: IDE (~6.5s) -> Same Chat gets "Umsetzung starten" -> 4 fast agent cursors + human code in IDE!
+        if (chatSpinner) chatSpinner.hidden = true;
+        if (chatInterview) chatInterview.hidden = false;
+        intOpts.forEach((_, i) => setInterviewOption(i, true));
+        if (chatCodeUser) chatCodeUser.hidden = true;
+        if (chatCodeAi) chatCodeAi.hidden = true;
+        if (cursorEl) cursorEl.style.opacity = "0";
+
+        schedule(() => { if (chatCodeUser) chatCodeUser.hidden = false; }, 450);
+        schedule(() => { if (chatCodeAi) chatCodeAi.hidden = false; }, 1300);
+        schedule(() => runStepTour(3), 6500);
       } else {
-        timerIds.push(window.setTimeout(() => {
+        // Step 3: Live Browser Preview Review (~8.0s) -> 2 Human cursors comment -> AI Fixed/Solved -> Preview updates & pins vanish!
+        resetReviewUI(false);
+        if (cursorEl) cursorEl.style.opacity = "0";
+
+        schedule(() => {
+          if (revCur1) revCur1.style.opacity = "1";
+          if (prevPin1) prevPin1.style.transform = "scale(1)";
+          if (th1) th1.style.opacity = "1";
+        }, 900);
+
+        schedule(() => {
+          if (revCur2) revCur2.style.opacity = "1";
+          if (prevPin2) prevPin2.style.transform = "scale(1)";
+          if (th2) th2.style.opacity = "1";
+        }, 2200);
+
+        // AI fixes Comment 1 -> Preview updates inline hint & Pin 1 resolves!
+        schedule(() => {
+          if (th1Ai) th1Ai.hidden = false;
+          if (th1Done) th1Done.hidden = false;
+          if (prevPin1) prevPin1.style.transform = "scale(0)";
+          if (revCur1) revCur1.style.opacity = "0";
+          if (prevFeedback) {
+            prevFeedback.textContent = prevFeedback.dataset.fixed ?? "";
+            prevFeedback.className = "relative mt-5 rounded-xl bg-river/14 px-4 py-3.5 font-mono text-[14.5px] font-semibold text-river-deep transition-all duration-400";
+          }
+        }, 3700);
+
+        // AI solves Comment 2 -> Preview turns verified green & Pin 2 disappears!
+        schedule(() => {
+          if (th2Ai) th2Ai.hidden = false;
+          if (th2Done) th2Done.hidden = false;
+          if (prevPin2) prevPin2.style.transform = "scale(0)";
+          if (revCur2) revCur2.style.opacity = "0";
+          if (prevZip) prevZip.textContent = "80331";
+          if (prevFeedback) {
+            prevFeedback.textContent = prevFeedback.dataset.verified ?? "";
+            prevFeedback.className = "relative mt-5 rounded-xl bg-success/14 px-4 py-3.5 font-mono text-[14.5px] font-semibold text-success transition-all duration-400";
+          }
+          if (thClear) thClear.hidden = false;
+        }, 5200);
+
+        // Respectful stop beside Publish button
+        schedule(() => {
+          const target = root.querySelector<HTMLElement>("[data-tour-target='3']");
           moveCursorTo(target, 74, 14);
           if (cursorLabel) cursorLabel.hidden = false;
           setTourUI(false);
-        }, 800));
+        }, 6600);
       }
     };
 
@@ -1282,7 +1486,7 @@ const quadrantArcs = [
       revealed = true;
       root.dataset.revealed = "true";
       if (!reduced.matches && tourActive) {
-        timerIds.push(window.setTimeout(() => runStepTour(0), 720));
+        schedule(() => runStepTour(0), 750);
       }
     };
 
@@ -1297,6 +1501,7 @@ const quadrantArcs = [
 
     if (reduced.matches) {
       revealDesktop();
+      show(3, true);
       setTourUI(false);
     } else {
       window.addEventListener("scroll", checkScrollReveal, { passive: true });
@@ -1307,14 +1512,14 @@ const quadrantArcs = [
       b.addEventListener("click", () => {
         revealDesktop();
         stopTour();
-        show(Number(b.dataset.sceneBtn || "0"));
+        show(Number(b.dataset.sceneBtn || "0"), true);
       }),
     );
     desktopTabs.forEach((b) =>
       b.addEventListener("click", () => {
         revealDesktop();
         stopTour();
-        show(Number(b.dataset.desktopTab || "0"));
+        show(Number(b.dataset.desktopTab || "0"), true);
       }),
     );
 
@@ -1336,7 +1541,7 @@ const quadrantArcs = [
       if (publishedEl) publishedEl.hidden = false;
     });
 
-    // Pure Image-Bubble Wallpaper Switcher (0 px layout shift!)
+    // Pure Image-Bubble Wallpaper Switcher
     const ambientEl = root.querySelector<HTMLElement>("[data-ambient-painting]");
     const wpEl = root.querySelector<HTMLElement>("[data-desktop-wallpaper]");
     const wpBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-wp-btn]")];
@@ -1350,23 +1555,79 @@ const quadrantArcs = [
       });
     });
 
-    // Subtle Live Ticking Timer for Parallel Sandboxes (Step 2 + Bento Sandbox Grid)
-    const timerEls = [
-      ...document.querySelectorAll<HTMLElement>("[data-live-timer], [data-live-timer-2], [data-live-timer-3]"),
-    ];
-    if (timerEls.length && !reduced.matches) {
-      let seconds = 102; // 01:42
+    // Live IDE timer
+    const timerEl = document.querySelector<HTMLElement>("[data-live-timer]");
+    if (timerEl && !reduced.matches) {
+      let secs = 18;
       window.setInterval(() => {
-        seconds = (seconds + 1) % 3600;
-        const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
-        const ss = String(seconds % 60).padStart(2, "0");
-        const formatted = `${mm}:${ss}`;
-        timerEls.forEach((el) => { el.textContent = formatted; });
+        secs = (secs + 1) % 3600;
+        timerEl.textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`;
       }, 1000);
     }
   }
 
-  // Interactive Lifecycle Ring <-> Active Arc + Gate Detail Accordion (zero bounce!)
+  // Bento Graphic 1: ate.dev-Style Dynamic Animated Substrate Sandbox Matrix!
+  const actorGrid = document.querySelector<HTMLElement>("[data-actor-grid]");
+  if (actorGrid) {
+    const cells = [...actorGrid.querySelectorAll<HTMLElement>("[data-actor-cell]")];
+    const runOut = actorGrid.querySelector<HTMLElement>("[data-stat-running]");
+    const resOut = actorGrid.querySelector<HTMLElement>("[data-stat-resuming]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const setCell = (idx: number, state: "idle" | "resuming" | "running-river" | "running-green") => {
+      const el = cells[idx];
+      if (!el) return;
+      el.dataset.state = state;
+      if (state === "running-green") {
+        el.className = "actor-cell aspect-square rounded-[5px] border border-[#72cf9e] bg-[#72cf9e] shadow-[0_0_16px_rgba(114,207,158,0.55)] scale-105 transition-all duration-300";
+      } else if (state === "running-river") {
+        el.className = "actor-cell aspect-square rounded-[5px] border border-[#96dce4] bg-[#96dce4] shadow-[0_0_16px_rgba(150,220,228,0.55)] scale-105 transition-all duration-300";
+      } else if (state === "resuming") {
+        el.className = "actor-cell aspect-square rounded-[5px] border-2 border-[#96dce4] bg-[#96dce4]/18 scale-105 transition-all duration-300";
+      } else {
+        el.className = "actor-cell aspect-square rounded-[5px] border border-white/[0.08] bg-white/[0.03] transition-all duration-300";
+      }
+    };
+
+    const seed = [14, 27, 45, 62, 79, 98];
+    seed.forEach((i, k) => setCell(i, k % 2 === 0 ? "running-green" : "running-river"));
+    setCell(33, "resuming");
+    setCell(86, "resuming");
+
+    if (!reducedMotion.matches) {
+      const updateCounts = () => {
+        const running = cells.filter((c) => c.dataset.state?.startsWith("running")).length;
+        const resuming = cells.filter((c) => c.dataset.state === "resuming").length;
+        if (runOut) runOut.textContent = String(running);
+        if (resOut) resOut.textContent = String(resuming);
+      };
+
+      window.setInterval(() => {
+        // Promote resuming cells -> running
+        cells.forEach((c, i) => {
+          if (c.dataset.state === "resuming") {
+            setCell(i, Math.random() > 0.45 ? "running-green" : "running-river");
+          }
+        });
+        // Keep a balanced 6-8 active cells just like ate.dev
+        const activeIdxs = cells.map((c, i) => (c.dataset.state?.startsWith("running") ? i : -1)).filter((i) => i >= 0);
+        const toDrop = Math.max(1, activeIdxs.length - 6);
+        for (let d = 0; d < toDrop && activeIdxs.length > 4; d++) {
+          const pickPos = Math.floor(Math.random() * activeIdxs.length);
+          const drop = activeIdxs.splice(pickPos, 1)[0];
+          setCell(drop, "idle");
+        }
+        // Wake 1-2 idle cells into resuming
+        for (let k = 0; k < 2; k++) {
+          const pick = Math.floor(Math.random() * cells.length);
+          if (cells[pick]?.dataset.state === "idle") setCell(pick, "resuming");
+        }
+        updateCounts();
+      }, 680);
+    }
+  }
+
+  // Interactive Lifecycle Ring
   const lifecycleRoot = document.querySelector<HTMLElement>("[data-lifecycle-root]");
   if (lifecycleRoot) {
     const gateBtns = [...lifecycleRoot.querySelectorAll<HTMLButtonElement>("[data-gate-btn]")];
@@ -1447,7 +1708,7 @@ const quadrantArcs = [
 
   .guided-cursor {
     opacity: 0;
-    transition: transform 980ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
   }
 
   .cursor-ripple.is-rippling {
@@ -1460,16 +1721,76 @@ const quadrantArcs = [
     100% { transform: translate(-50%, -50%) scale(1.45); opacity: 0; }
   }
 
-  .sandbox-pulse {
-    animation: sandboxGlow 3.2s ease-in-out infinite;
+  .chat-slide-in {
+    animation: chatSlideIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .sandbox-pulse-delayed {
-    animation: sandboxGlow 3.2s ease-in-out 1.4s infinite;
+  @keyframes chatSlideIn {
+    from { opacity: 0; transform: translateX(-24px); }
+    to { opacity: 1; transform: translateX(0); }
   }
 
-  @keyframes sandboxGlow {
-    0%, 100% { opacity: 0.86; }
+  .ticket-pop-in,
+  .chat-bubble-in {
+    animation: bubbleIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes bubbleIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Fast Zipping Parallel Agent Cursors in Step 2 IDE */
+  .agent-cursor-1 { animation: zip1 2.6s ease-in-out infinite; }
+  .agent-cursor-2 { animation: zip2 2.2s ease-in-out infinite; }
+  .agent-cursor-3 { animation: zip3 2.9s ease-in-out infinite; }
+  .agent-cursor-4 { animation: zip4 2.4s ease-in-out infinite; }
+  .human-ide-cursor { animation: zipHuman 3.8s ease-in-out infinite; }
+
+  @keyframes zip1 {
+    0%, 100% { transform: translate(0, 0); }
+    35% { transform: translate(170px, 28px); }
+    70% { transform: translate(60px, 95px); }
+  }
+  @keyframes zip2 {
+    0%, 100% { transform: translate(0, 0); }
+    40% { transform: translate(-110px, 64px); }
+    75% { transform: translate(90px, 12px); }
+  }
+  @keyframes zip3 {
+    0%, 100% { transform: translate(0, 0); }
+    45% { transform: translate(220px, -42px); }
+    80% { transform: translate(120px, 48px); }
+  }
+  @keyframes zip4 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-150px, -70px); }
+    85% { transform: translate(40px, -18px); }
+  }
+  @keyframes zipHuman {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-48px, 34px); }
+  }
+
+  /* Animated Knowledge Graph Signal Pulses */
+  .kg-signal-1 {
+    stroke-dasharray: 28 240;
+    animation: kgFlow 3.2s linear infinite;
+  }
+  .kg-signal-2 {
+    stroke-dasharray: 24 260;
+    animation: kgFlow 3.8s linear 1.1s infinite;
+  }
+  @keyframes kgFlow {
+    from { stroke-dashoffset: 260; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .kg-node-pulse {
+    animation: kgPulse 2.8s ease-in-out infinite;
+  }
+  @keyframes kgPulse {
+    0%, 100% { opacity: 0.72; }
     50% { opacity: 1; }
   }
 
@@ -1479,8 +1800,8 @@ const quadrantArcs = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .guided-cursor { display: none !important; }
-    .sandbox-pulse, .sandbox-pulse-delayed { animation: none; }
+    .guided-cursor, .agent-cursor-1, .agent-cursor-2, .agent-cursor-3, .agent-cursor-4, .human-ide-cursor { animation: none !important; }
+    .kg-signal-1, .kg-signal-2, .kg-node-pulse { animation: none !important; }
     .statement-word { opacity: 1 !important; }
   }
 </style>
