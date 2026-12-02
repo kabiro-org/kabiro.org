@@ -20,7 +20,7 @@ const c = de
       eyebrow: "Architektur & Sicherheit",
       headline: "Gebaut für Revision, Security und produktiven Betrieb.",
       intro:
-        "Alle Enterprise-Kontrollen liegen direkt im offenen Apache-2.0-Quellcode — ohne separate Enterprise-Paywall. Diese Übersicht fasst Architektur, Sicherheitsgrenzen und Integration in bestehende Unternehmens-IT zusammen.",
+        "Alle Enterprise-Kontrollen liegen direkt im offenen Apache-2.0-Quellcode - ohne separate Enterprise-Paywall. Diese Übersicht fasst Architektur, Sicherheitsgrenzen und Integration in bestehende Unternehmens-IT zusammen.",
       back: "Zurück zur Übersicht",
       pilotCta: "Architektur-Briefing anfragen",
       pilotHref: "mailto:hello@kabiro.org?subject=Kabiro%20Architektur-Briefing%20%2F%20Pilot",
@@ -32,7 +32,7 @@ const c = de
           body: "Kabiro integriert sich direkt in bestehende Verzeichnisse und trennt fachliche Arbeit, Code-Zugriff, Projektsteuerung und Cluster-Betrieb sauber voneinander.",
           items: [
             ["Microsoft Entra ID / OIDC & SCIM v2", "Mandantenspezifischer Issuer (kein common/organizations), tägliche Sitzungs-Revalidierung, SCIM-Provisionierung mit verifiziertem oid-Claim und geschütztem Notfall-Admin."],
-            ["Keine automatische Rollenvergabe durch AD-Sync", "Verzeichnisänderungen und Anmeldungen vergeben niemals automatisch Projektrollen — Mitgliedschaften werden explizit pro Projekt verwaltet."],
+            ["Keine automatische Rollenvergabe durch AD-Sync", "Verzeichnisänderungen und Anmeldungen vergeben niemals automatisch Projektrollen - Mitgliedschaften werden explizit pro Projekt verwaltet."],
             ["Vier klare Rollen", "Fachbereich (Konzepte, App-QA, Feedback ohne Shell/Code), Entwicklung (Code, Workspace, Release), Projektleitung (Mitglieder, Regeln, Skills, Budgets) und Kabiro-Admin."],
             ["Hintergrundarbeit ohne persönliche Zugangsdaten", "Geplante Läufe, Auto-Review und Delegation erben niemals persönliche Tokens oder Modell-Keys einzelner Nutzer."],
           ],
@@ -40,20 +40,20 @@ const c = de
         {
           eyebrow: "02 · Isolation, Secrets & Modelle",
           title: "Zero-Trust-Workspaces und volle Datenhoheit.",
-          body: "Jede Aufgabe läuft isoliert in Ihrem eigenen Kubernetes-Cluster — mit klaren Netzwerk-, Secret- und Modellgrenzen statt unkontrollierter lokaler Entwickler-Rechner.",
+          body: "Jede Aufgabe läuft isoliert in Ihrem eigenen Kubernetes-Cluster - mit klaren Netzwerk-, Secret- und Modellgrenzen statt unkontrollierter lokaler Entwickler-Rechner.",
           items: [
             ["gVisor & Cloud Hypervisor microVMs", "Native Substrate-Isolation pro Workspace ohne nested Docker; Fail-Closed-Image-Pulls gepinnt per @sha256-Digest und SPIFFE-mTLS zur Router-Identität."],
             ["Default-Deny Netzwerk & Egress-Allowlists", "Ausgehende Verbindungen aus Workspaces und zu Modell-Endpunkten werden explizit freigegeben; Cluster-lokales Offline-Diktat kommt ohne externe Audio-Cloud aus."],
-            ["OpenBao-Secrets getrennt nach Einsatz", "Verschlüsselte Projekt-Secrets, strikt getrennt nach Entwicklung vs. Live-App sowie Runtime vs. Verifikation — einmal gespeichert, nie wieder im Klartext auslesbar."],
+            ["OpenBao-Secrets getrennt nach Einsatz", "Verschlüsselte Projekt-Secrets, strikt getrennt nach Entwicklung vs. Live-App sowie Runtime vs. Verifikation - einmal gespeichert, nie wieder im Klartext auslesbar."],
             ["Eigene EU-Cloud- oder On-Prem-Modelle", "3-stufige Modell-Richtlinien (Installation → Projekt → Persönlich) mit getrennten Rollen für Planung und Coding, sperrbaren Vorgaben und eigenen Endpunkten (z. B. Azure EU, Bedrock, vLLM)."],
           ],
         },
         {
           eyebrow: "03 · Prüfkette, Kosten & Lieferkette",
-          title: "Nachweise am exakten Commit — und feste Budgets.",
+          title: "Nachweise am exakten Commit - und feste Budgets.",
           body: "Qualität und Kosten werden technisch begrenzt, nicht über gute Vorsätze im Prompt.",
           items: [
-            ["Read-Only Auto-Reviewer ohne Shell & Secrets", "Prüft gegen den unveränderlichen Git-Stand auf Akzeptanzkriterien — ohne Schreibzugriff, ohne Shell, ohne Projekt-Secrets und ohne MCP-Tools."],
+            ["Read-Only Auto-Reviewer ohne Shell & Secrets", "Prüft gegen den unveränderlichen Git-Stand auf Akzeptanzkriterien - ohne Schreibzugriff, ohne Shell, ohne Projekt-Secrets und ohne MCP-Tools."],
             ["Multi-User App-QA & blockierende Threads", "Kommentare direkt an Live-Vorschau-Elementen oder QA-Aufnahmen blockieren das Veröffentlichen, bis sie überarbeitet und erledigt sind."],
             ["FinOps-Budgets & Abschlussreserve", "Monatliche USD-Budgets, eigene Vertragspreis-Tabellen, gleichzeitige Sandbox-/CPU-/RAM-Quotas und eine Abschlussreserve, die aktive Arbeit sauber beendet."],
             ["Signierte Releases & geprüfte Backups", "Cosign-Signaturen, SBOM und SLSA-Provenance für Images und Helm-Chart sowie verifizierte 5-Komponenten-Backups (PostgreSQL, Forgejo, Garage S3, OpenBao Raft, State)."],
@@ -61,19 +61,19 @@ const c = de
         },
         {
           eyebrow: "04 · Bestands-IT, MCP & Release-Grenze",
-          title: "Integration in bestehende Repos und GitOps — kein Rip-and-Replace.",
+          title: "Integration in bestehende Repos und GitOps - kein Rip-and-Replace.",
           body: "Kabiro arbeitet mit Ihren vorhandenen Repositories, lokalen Entwickler-Agenten und bestehenden Produktions-Pipelines zusammen.",
           items: [
             ["Bestands-Repos importieren & spiegeln", "Bestehende Git-Repositories werden direkt importiert (inkl. automatischer Projekt-Inspektion ohne Eingriff in App-Code) und optional über Repository-Mirrors synchron gehalten."],
             ["Zweiseitige MCP-Governance (OAuth 2.1 PKCE)", "Lokale Agenten (OpenCode, Claude Code, Codex) nutzen Kabiro-Workspaces sicher per OAuth 2.1 ohne Key-Sharing; ausgehende MCP-Server erfordern manuelle Read-Only-Prüfung mit Schema-Inspektion."],
             ["Klare Grenze vor Produktion", "Veröffentlichen in Kabiro liefert geprüfte Staging-Stände und formale Release-Artefakte mit Checksums. Produktives Deployment bleibt bei Ihrem bestehenden GitOps/CD-System."],
-            ["100 % Apache-2.0 Open Source", "Vollständig auditierbarer Quellcode auf GitHub und europäischem Codeberg-Mirror — eigene Entwicklungsgeschwindigkeit unabhängig von Anbieter-Roadmaps."],
+            ["100 % Apache-2.0 Open Source", "Vollständig auditierbarer Quellcode auf GitHub und europäischem Codeberg-Mirror - eigene Entwicklungsgeschwindigkeit unabhängig von Anbieter-Roadmaps."],
           ],
         },
       ],
       whyTitle: "Warum „Kabiro“?",
       whyBody:
-        "Benannt nach Kabeirô und den Kabeiroi der griechischen Antike — Meisterschmiede und Beschützer der Seefahrer: sorgfältiges Software-Handwerk in isolierten Workspaces, sicher navigiert durch klare menschliche Entscheidungen.",
+        "Benannt nach Kabeirô und den Kabeiroi der griechischen Antike - Meisterschmiede und Beschützer der Seefahrer: sorgfältiges Software-Handwerk in isolierten Workspaces, sicher navigiert durch klare menschliche Entscheidungen.",
     }
   : {
       title: "Enterprise, Architecture & Security | Kabiro",
@@ -82,7 +82,7 @@ const c = de
       eyebrow: "Architecture & Security",
       headline: "Engineered for audit, security, and production operations.",
       intro:
-        "Every enterprise control ships directly in the open Apache-2.0 codebase — with no separate enterprise paywall. This briefing summarizes Kabiro's identity model, sandbox isolation, verification chain, and brownfield integration.",
+        "Every enterprise control ships directly in the open Apache-2.0 codebase - with no separate enterprise paywall. This briefing summarizes Kabiro's identity model, sandbox isolation, verification chain, and brownfield integration.",
       back: "Back to overview",
       pilotCta: "Request architecture briefing",
       pilotHref: "mailto:hello@kabiro.org?subject=Kabiro%20Architecture%20Briefing%20%2F%20Pilot",
@@ -94,8 +94,8 @@ const c = de
           body: "Kabiro integrates with your existing identity directory and keeps product planning, code execution, project governance, and cluster operations cleanly separated.",
           items: [
             ["Microsoft Entra ID / OIDC & SCIM v2", "Tenant-specific issuer enforcement (never common/organizations), daily session revalidation, SCIM provisioning bound to verified oid claims, and a protected emergency admin."],
-            ["Directory sync never grants project roles", "Signing in or updating directory groups never grants project membership — every project role is assigned explicitly."],
-            ["Four distinct roles", "Product Contributor (specs, App QA, feedback — no code or shell), Developer (code, Workspace, releases), Project Manager (members, rules, skills, budgets), and Kabiro Admin."],
+            ["Directory sync never grants project roles", "Signing in or updating directory groups never grants project membership - every project role is assigned explicitly."],
+            ["Four distinct roles", "Product Contributor (specs, App QA, feedback - no code or shell), Developer (code, Workspace, releases), Project Manager (members, rules, skills, budgets), and Kabiro Admin."],
             ["Background work never inherits personal credentials", "Scheduled jobs, auto-review, and delegated runs never inherit individual user tokens or personal model keys."],
           ],
         },
@@ -106,16 +106,16 @@ const c = de
           items: [
             ["gVisor & Cloud Hypervisor microVMs", "Native Substrate isolation per Workspace with no nested Docker; fail-closed @sha256-pinned image pulls and SPIFFE mTLS router identity."],
             ["Default-deny networking & egress allowlists", "Outbound connections from Workspaces and model endpoints are explicitly allowlisted; cluster-local voice dictation requires no external audio cloud."],
-            ["OpenBao secrets split by purpose", "Encrypted project secrets separated across Development vs. Live App and Runtime vs. Verification — write-only after saving."],
+            ["OpenBao secrets split by purpose", "Encrypted project secrets separated across Development vs. Live App and Runtime vs. Verification - write-only after saving."],
             ["Your EU cloud or on-prem models", "Three-tier model policies (Installation → Project → Personal) with separate planning and coding roles, lockable defaults, and custom endpoints (Azure EU, Bedrock, vLLM)."],
           ],
         },
         {
           eyebrow: "03 · Verification, FinOps & Supply Chain",
-          title: "Exact-commit evidence — and hard budget guardrails.",
+          title: "Exact-commit evidence - and hard budget guardrails.",
           body: "Quality and spend are enforced architecturally rather than hoped for via prompts.",
           items: [
-            ["Read-only Auto-Reviewer with zero shell or secrets", "Reviews the immutable Git commit against acceptance criteria — no shell access, no write access, no ambient secrets, and no project MCP tools."],
+            ["Read-only Auto-Reviewer with zero shell or secrets", "Reviews the immutable Git commit against acceptance criteria - no shell access, no write access, no ambient secrets, and no project MCP tools."],
             ["Multi-user App QA & blocking review threads", "Comments pinned directly onto live preview elements or recorded QA frames block publishing until revised and resolved."],
             ["FinOps budgets & completion reserve", "Monthly USD coding budgets, custom contract pricing tables, concurrent sandbox/CPU/RAM quotas, and a completion reserve so active runs finish cleanly."],
             ["Signed releases & verified backups", "Keyless Cosign signatures, SBOM, and SLSA provenance for images and Helm chart, plus verified 5-component backups (PostgreSQL, Forgejo, Garage S3, OpenBao Raft, State)."],
@@ -123,19 +123,19 @@ const c = de
         },
         {
           eyebrow: "04 · Brownfield IT, MCP & Release Boundary",
-          title: "Fits existing repositories and GitOps — no rip-and-replace.",
+          title: "Fits existing repositories and GitOps - no rip-and-replace.",
           body: "Kabiro works alongside your existing repositories, local coding agents, and production deployment pipelines.",
           items: [
             ["Import existing repositories & mirrors", "Import brownfield Git repositories directly (with project inspection that adds runtime config without touching app code) and keep repository mirrors synchronized."],
             ["Two-way MCP governance (OAuth 2.1 PKCE)", "Local agents (OpenCode, Claude Code, Codex) attach to Kabiro Workspaces via OAuth 2.1 without sharing keys; outbound MCP servers require manual read-only approval with schema inspection."],
             ["Clear boundary before production", "Publishing delivers verified staging builds and formal release artifacts with checksums. Production deployment stays owned by your external GitOps/CD pipeline."],
-            ["100% Apache-2.0 open source", "Fully auditable source code on GitHub and European Codeberg mirror — move at your own pace independent of vendor roadmaps."],
+            ["100% Apache-2.0 open source", "Fully auditable source code on GitHub and European Codeberg mirror - move at your own pace independent of vendor roadmaps."],
           ],
         },
       ],
       whyTitle: "Why “Kabiro”?",
       whyBody:
-        "Named after Kabeirô and the Kabeiroi of Greek antiquity — master smiths and protectors of seafarers: disciplined software craft inside isolated Workspaces, navigated safely through explicit human decisions.",
+        "Named after Kabeirô and the Kabeiroi of Greek antiquity - master smiths and protectors of seafarers: disciplined software craft inside isolated Workspaces, navigated safely through explicit human decisions.",
     };
 ---
 

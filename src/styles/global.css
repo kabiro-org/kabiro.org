@@ -204,7 +204,7 @@
   color: #090b0b;
 }
 
-/* Vesence-Inspired Seamless Painting-to-Desktop Hero Architecture */
+/* Vesence-Inspired Seamless Continuous Painting-to-Desktop Hero Architecture */
 .kabiro-hero-stage {
   --desktop-scale: 0.94;
 }
@@ -216,13 +216,13 @@
 .kabiro-hero-painting {
   pointer-events: none;
   position: absolute;
-  top: -12%;
+  top: -16%;
   left: 50%;
   width: 100vw;
-  height: 124%;
+  height: 132%;
   transform: translateX(-50%);
   background-size: cover;
-  background-position: center 44%;
+  background-position: center center;
   background-repeat: no-repeat;
   transition: background-image 420ms ease, opacity 500ms ease;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
@@ -241,13 +241,13 @@
   border-radius: 16px;
   container-type: inline-size;
   transform: scale(var(--desktop-scale, 0.94));
-  transform-origin: 50% center;
+  transform-origin: 50% 50%;
   transition:
     transform 760ms cubic-bezier(0.34, 1.18, 0.64, 1),
     box-shadow 760ms ease;
   box-shadow:
-    0 24px 72px rgb(16 24 24 / 22%),
-    0 6px 20px rgb(16 24 24 / 12%);
+    0 24px 72px rgb(16 24 24 / 20%),
+    0 6px 20px rgb(16 24 24 / 10%);
 }
 
 :root.dark .kabiro-desktop-canvas {
@@ -270,29 +270,38 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
 }
 
+/* Pixel-exact match to .kabiro-hero-painting so painting continues seamlessly through the display glass */
 .kabiro-desktop-wallpaper {
   position: absolute;
-  inset: 0;
+  top: -16%;
+  left: 50%;
+  width: 100vw;
+  height: 132%;
   background-size: cover;
-  background-position: center 46%;
-  transform: scale(calc(1 / var(--desktop-scale, 0.94)));
-  transform-origin: 50% center;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transform: translateX(-50%) scale(calc(1 / var(--desktop-scale, 0.94)));
+  transform-origin: 50% 50%;
   transition:
     transform 760ms cubic-bezier(0.34, 1.18, 0.64, 1),
     background-image 420ms ease;
 }
 
+:root.dark .kabiro-desktop-wallpaper {
+  filter: brightness(0.68) saturate(0.94);
+}
+
 .kabiro-desktop-scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 42%, rgb(15 22 22 / 6%) 0%, rgb(15 22 22 / 24%) 100%);
+  background: radial-gradient(circle at 50% 42%, rgb(15 22 22 / 4%) 0%, rgb(15 22 22 / 22%) 100%);
   opacity: 0;
   transition: opacity 650ms ease;
 }
 
 :root.dark .kabiro-desktop-scrim {
-  background: radial-gradient(circle at 50% 42%, rgb(7 10 10 / 34%) 0%, rgb(7 10 10 / 62%) 100%);
-  opacity: 0.55;
+  background: radial-gradient(circle at 50% 42%, rgb(7 10 10 / 28%) 0%, rgb(7 10 10 / 56%) 100%);
+  opacity: 0.45;
 }
 
 .kabiro-hero-stage[data-revealed="true"] .kabiro-desktop-scrim {
@@ -325,6 +334,20 @@
   height: 990px;
   transform-origin: 0 0;
   transform: scale(calc(100cqw / 1520px));
+}
+
+/* Top Dock is already softly visible on the unbroken painting before reveal (just like Vesence!) */
+.kabiro-desktop-dock {
+  opacity: 0.68;
+  transition: opacity 600ms ease;
+}
+
+.kabiro-hero-stage[data-revealed="true"] .kabiro-desktop-dock {
+  opacity: 1;
+}
+
+/* Desktop windows fade cleanly in on scroll reveal */
+.kabiro-desktop-body {
   opacity: 0;
   translate: 0 18px;
   transition:
@@ -332,9 +355,23 @@
     translate 760ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
 }
 
-.kabiro-hero-stage[data-revealed="true"] .kabiro-desktop-design {
+.kabiro-hero-stage[data-revealed="true"] .kabiro-desktop-body {
   opacity: 1;
   translate: 0 0;
+}
+
+/* Calm, zero-bounce Lifecycle gate pill (no magnetic shift or spring jump!) */
+.lifecycle-gate-pill {
+  background-color: var(--glass-bg-pill);
+  backdrop-filter: blur(16px) saturate(1.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.55);
+  border: 1px solid var(--glass-border-outer);
+  box-shadow: var(--glass-shadow-pill);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.lifecycle-gate-pill:hover:not([aria-pressed="true"]) {
+  border-color: var(--brand-river);
 }
 
 /* 1:1 Kabiro Liquid Glass Pointer-Tracking Specular Light & Magnetic Spring Physics */
@@ -378,7 +415,8 @@
   .kabiro-hero-stage {
     --desktop-scale: 1 !important;
   }
-  .kabiro-desktop-design {
+  .kabiro-desktop-body,
+  .kabiro-desktop-dock {
     opacity: 1 !important;
     translate: 0 0 !important;
   }

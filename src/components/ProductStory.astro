@@ -14,38 +14,29 @@ const pilotHref = de
   : "mailto:hello@kabiro.org?subject=Kabiro%20Pilot%20%2F%20Architecture%20Briefing";
 
 const wallpapers = [
-  {
-    key: "seaport-at-sunrise",
-    src: "/art/seaport-at-sunrise.jpg",
-    title: "Seaport at Sunrise",
-    credit: "Claude Lorrain, 1674",
-  },
-  {
-    key: "grand-canal-venice",
-    src: "/art/grand-canal-venice.jpg",
-    title: "Grand Canal, Venice",
-    credit: "Canaletto, c. 1730",
-  },
-  {
-    key: "the-harvesters",
-    src: "/art/the-harvesters.jpg",
-    title: "The Harvesters",
-    credit: "Pieter Bruegel, 1565",
-  },
-  {
-    key: "gulf-of-marseille",
-    src: "/art/gulf-of-marseille.jpg",
-    title: "Gulf of Marseille",
-    credit: "Paul Cézanne, c. 1885",
-  },
+  { key: "seaport-at-sunrise", src: "/art/seaport-at-sunrise.jpg", title: "Seaport at Sunrise", credit: "Claude Lorrain, 1674" },
+  { key: "grand-canal-venice", src: "/art/grand-canal-venice.jpg", title: "Grand Canal, Venice", credit: "Canaletto, c. 1730" },
+  { key: "the-harvesters", src: "/art/the-harvesters.jpg", title: "The Harvesters", credit: "Pieter Bruegel, 1565" },
+  { key: "gulf-of-marseille", src: "/art/gulf-of-marseille.jpg", title: "Gulf of Marseille", credit: "Paul Cézanne, c. 1885" },
 ];
+
+// Modal-inspired 12x5 sandbox grid (60 cells), 4 parallel active agent cells
+const sandboxCells = Array.from({ length: 60 }, (_, idx) => {
+  const activeMap: Record<number, { id: string; color: "river" | "success" }> = {
+    14: { id: "A1", color: "river" },
+    20: { id: "A2", color: "success" },
+    38: { id: "A3", color: "river" },
+    44: { id: "A4", color: "success" },
+  };
+  return { idx, active: activeMap[idx] };
+});
 
 const c = de
   ? {
       eyebrow: "Open-Source Software Factory für regulierte Unternehmen",
-      headline: ["KI baut Software.", "Ihr Team entscheidet."],
+      headline: ["Softwareentwicklung im KI-Tempo.", "Sicher gesteuert im Team."],
       intro:
-        "Ein gemeinsamer Desktop für Produktteams, Entwickler und KI-Agenten — vollständig in Ihrem eigenen Kubernetes-Cluster.",
+        "Die selbst gehostete Software Factory für delegierte Agenten, klare Freigaben und volle Transparenz.",
       watch: "Desktop entdecken",
       enterpriseCta: "Enterprise & Sicherheit",
       proofBar: "Self-hosted auf Kubernetes · 100 % Apache-2.0 · Null Telemetrie",
@@ -55,51 +46,72 @@ const c = de
       dockHome: "Home",
       dockWiki: "Wiki",
       dockIde: "IDE",
-      dockPreview: "Preview",
+      dockPreview: "Review",
       sceneTabs: [
         { id: 0, label: "Board" },
-        { id: 1, label: "Dialog & Code" },
-        { id: 2, label: "Team-Review" },
+        { id: 1, label: "Interview" },
+        { id: 2, label: "Workspaces" },
+        { id: 3, label: "Video-Review" },
       ],
       callouts: [
-        "Alle Aufgaben im Blick — von der ersten Idee bis zum fertigen Review.",
-        "Die KI stellt die richtigen Rückfragen — und schreibt dann den Code.",
-        "Das Team prüft gemeinsam an der App — und gibt erst frei, wenn alles stimmt.",
+        "Alle Aufgaben auf einem Blick, von der Idee bis zum Review.",
+        "Die KI klärt offene Fragen per Auswahl und schreibt das klare Konzept.",
+        "Mehrere Agenten arbeiten parallel in isolierten Sandboxes, das Team steigt jederzeit ein.",
+        "Das Team kommentiert direkt in der Video-Aufnahme und gibt erst frei, wenn alles stimmt.",
       ],
       tourPause: "Pause",
       tourPlay: "Tour",
       humanDecides: "Mensch entscheidet",
       boardCols: [
-        { name: "IDEEN", count: 2, cards: [{ ref: "KBR-148", title: "Kündigungsbestätigung als PDF", meta: "Idee" }] },
-        { name: "KONZEPTE", count: 1, cards: [{ ref: "KBR-142", title: "Adressänderung mit PLZ-Prüfung & Protokoll", meta: "Konzept bereit", active: true }] },
-        { name: "IN ARBEIT", count: 1, cards: [{ ref: "KBR-139", title: "SEPA-Mandat validieren", meta: "Agent arbeitet" }] },
-        { name: "REVIEW", count: 1, cards: [{ ref: "KBR-136", title: "Beitragsbescheinigung exportieren", meta: "Bereit · 14/14 Tests" }] },
+        { name: "IDEEN", count: 2, cards: [{ ref: "KBR-148", title: "Kündigungsbestätigung als PDF" }] },
+        { name: "KONZEPTE", count: 1, cards: [{ ref: "KBR-142", title: "Adressänderung mit PLZ-Prüfung & Protokoll", active: true }] },
+        { name: "IN ARBEIT", count: 2, cards: [{ ref: "KBR-139", title: "SEPA-Mandat validieren" }] },
+        { name: "REVIEW", count: 1, cards: [{ ref: "KBR-136", title: "Beitragsbescheinigung exportieren" }] },
       ],
-      composerPlaceholder: "Mitgliederportal fragen oder neue Aufgabe beschreiben…",
+      composerPlaceholder: "Mitgliederportal fragen oder neue Aufgabe anlegen...",
       chatTitle: "Kabiro Assistent",
-      chatAsk: "Soll die alte Anschrift im Änderungsprotokoll erhalten bleiben?",
-      chatWikiChip: "Wiki · Mitglieder-Audit",
-      chatAnswer: "Ja — Vorher und Nachher unveränderlich protokollieren.",
-      chatDone: "Verstanden. Kriterien sind ergänzt — ich starte im isolierten Workspace.",
-      specTitle: "Konzept · KBR-142",
-      specCriteria: [
-        "PLZ vor dem Speichern gegen Referenz prüfen",
-        "Vorher- und Nachher-Anschrift protokollieren",
-        "Vertrags- und Zahlungsdaten unverändert lassen",
+      interviewQ: "Welche Regeln gelten für Adressänderungen im Portal?",
+      interviewHint: "Mehrfachauswahl",
+      interviewOptions: [
+        { label: "PLZ vor dem Speichern gegen Referenz prüfen", checked: true },
+        { label: "Vorher- und Nachher-Anschrift protokollieren", checked: true },
+        { label: "Hinweis bei ungültiger PLZ direkt am Feld zeigen", checked: true },
+        { label: "Bestehende Vertragsdaten zusätzlich sperren", checked: false },
       ],
-      workspaceChip: "Agent arbeitet · 14/14 Tests bestanden",
-      toReviewBtn: "Prüfen →",
+      interviewSubmit: "Konzept freigeben",
+      specHeading: "Konzept",
+      specBody: "Mitglieder ändern ihre Anschrift direkt im Portal. Ungültige PLZ werden sofort am Feld abgefangen; jede gespeicherte Änderung landet mit Vorher/Nachher-Stand im Protokoll.",
+      specBullets: [
+        "PLZ-Prüfung vor dem Speichern",
+        "Vorher/Nachher im Änderungsprotokoll",
+        "Vertrags- und Zahlungsdaten unverändert",
+      ],
+      wsChatPrompt: "Starte Umsetzung parallel für Validierung, Protokoll und Tests.",
+      wsChatReply: "4 isolierte Sandboxes gestartet. Ihr könnt in jedem Workspace live mitarbeiten.",
+      wsAgents: [
+        { name: "Agent 01", task: "PLZ-Validierung", file: "validate.ts", pct: "100%" },
+        { name: "Agent 02", task: "Änderungsprotokoll", file: "audit-log.ts", pct: "94%" },
+        { name: "Agent 03", task: "Formular-Hinweis", file: "address-form.tsx", pct: "88%" },
+        { name: "Agent 04", task: "Regressionstests", file: "address.test.ts", pct: "100%" },
+      ],
+      wsJoinBtn: "Mitarbeiten",
+      wsToReview: "Zum Video-Review",
+      videoLabel: "QA-Aufnahme",
+      videoCommentBtn: "Kommentieren",
       qaPreviewHeading: "Anschrift aktualisieren",
-      qaStatusOk: "✓ PLZ 80331 München geprüft · Protokoll #4821 erzeugt",
-      qaPin1Title: "M. Weber · Fachbereich",
-      qaPin1Body: "Hinweis bei ungültiger PLZ direkt unter dem Feld zeigen.",
-      qaAgentReply: "Kabiro Agent · Überarbeitet in Commit a7f21c9",
-      qaResolved: "Erledigt",
+      qaStatusOk: "PLZ 80331 München geprüft · Protokoll #4821",
+      reviewPin1Author: "M. Weber",
+      reviewPin1Role: "Fachbereich",
+      reviewPin1Body: "Hinweis bei 4-stelliger PLZ direkt unter dem Feld anzeigen.",
+      reviewPin2Author: "L. Klein",
+      reviewPin2Role: "Entwicklung",
+      reviewPin2Body: "Führende Null (01067) im Test abgesichert.",
+      reviewResolved: "Erledigt",
       publishBtn: "Veröffentlichen",
       publishedMsg: "Nach Staging übergeben",
       manifesto: [
         "Zwischen Idee, Code und Abnahme verliert jedes Team die meiste Zeit.",
-        "Lokale KI-Tools beschleunigen nur den Editor — nicht die Zusammenarbeit.",
+        "Lokale KI-Tools beschleunigen nur den Editor, nicht die Zusammenarbeit.",
         "Teams und Agenten brauchen eine gemeinsame Software Factory.",
       ],
       loopEyebrow: "Vom Auftrag zum Release",
@@ -118,68 +130,42 @@ const c = de
         {
           phase: "Start",
           title: "Auftrag & Grenzen",
-          detail: "Neue Vorhaben werden klar abgegrenzt und direkt gegen das Projekt-Wiki geschärft — bevor eine Zeile Code entsteht.",
+          detail: "Neue Vorhaben werden klar abgegrenzt und im Dialog gegen das Projekt-Wiki geschärft, bevor eine Zeile Code entsteht.",
         },
         {
           phase: "Vor Umsetzung",
           title: "Fachliche Freigabe",
-          detail: "Fachbereich und Entwicklung einigen sich auf prüfbare Kriterien. Erst Ihre Bestätigung startet den Agenten.",
+          detail: "Fachbereich und Entwicklung einigen sich auf prüfbare Kriterien. Erst Ihre Bestätigung startet die Agenten.",
         },
         {
           phase: "Am Ergebnis",
           title: "Prüfung am Ergebnis",
-          detail: "Tests, unabhängiges Auto-Review und gemeinsames App-QA prüfen exakt denselben Stand. Kommentare gehen direkt zurück an den Agenten.",
+          detail: "Tests, unabhängiges Auto-Review und gemeinsames Video-QA prüfen exakt denselben Stand. Kommentare gehen direkt zurück an den Agenten.",
         },
         {
           phase: "Vor Übergabe",
           title: "Kontrollierte Übergabe",
-          detail: "Veröffentlichen liefert geprüfte Staging-Stände und Release-Artefakte — Produktiv-Deployments bleiben bei Ihrem bestehenden Betrieb.",
+          detail: "Veröffentlichen liefert geprüfte Staging-Stände und Release-Artefakte. Produktiv-Deployments bleiben bei Ihrem bestehenden Betrieb.",
         },
       ],
       bentoLead: "Gebaut für echte Zusammenarbeit",
       bentoMuted: "zwischen Team und KI.",
-      b1Title: "Prüfen an der echten App.",
-      b1Sub: "Fachbereich und Entwicklung kommentieren direkt in der Vorschau — der Agent bessert gezielt nach.",
-      b1Callout: "Kommentar blockiert Freigabe → Agent iteriert direkt",
-      b1Pin1Author: "M. Weber · Fachbereich",
-      b1Pin1Text: "Hinweis für 4-stellige PLZ direkt unter das Feld setzen.",
-      b1Pin2Author: "L. Klein · Entwicklung",
-      b1Pin2Text: "Edge-Case mit führender Null im Test ergänzt.",
-      b1Blocking: "1 offener Thread blockiert die Veröffentlichung",
-      b1Iterating: "Agent überarbeitet offenen Thread…",
-      b1Recheck: "Bereit zur Nachprüfung · Commit b9e41d2",
-      b1Resolved: "Alle Threads erledigt · Bereit",
-      b1ReviseBtn: "Änderungen anfordern (1)",
-      b1ResolveBtn: "✓ Erledigen",
-      b1PublishBtn: "Veröffentlichen",
-      b1Published: "Nach Staging übergeben",
-      b2Title: "Klare Anforderungen aus lebendem Wissen.",
-      b2Sub: "Kabiro stellt gezielte Rückfragen aus dem Projekt-Wiki — und hält Wissen aktuell.",
-      b2WikiTitle: "Wiki · Mitglieder-Audit",
-      b2WikiBadge: "Menschliche Edits geschützt",
-      b2Ask: "Wie soll eine ungültige PLZ im Formular behandelt werden?",
-      b2OptA: "Direkt blockieren",
-      b2OptB: "Mit Hinweis erlauben",
-      b2OutA: "Speichern gesperrt · Hinweis direkt am Feld",
-      b2OutB: "Speichern nach Bestätigung · Hinweis protokolliert",
-      b2Learning: "Self-Learning · 1-Klick-Undo",
-      b3Title: "Hand in Hand — oder kontrolliert delegiert.",
-      b3Sub: "Im Workspace jederzeit übernehmen. Routine-Änderungen gezielt freischalten.",
-      b3Agent: "Agent arbeitet · validate.ts",
-      b3Human: "Du bearbeitest · Agent gestoppt",
-      b3TakeOver: "Übernehmen",
-      b3HandBack: "An Agent",
-      b3AutoTitle: "Automatisch veröffentlichen",
-      b3AutoOff: "Manuelle Freigabe aktiv",
-      b3AutoOn: "Aktiv für berechtigte Tickets",
-      b3Locked: "Infrastruktur, Migrationen & Policies bleiben immer manuell.",
+      b1Title: "Isolierte Sandboxes. Parallel statt nacheinander.",
+      b1Sub: "Jede Aufgabe startet in ihrer eigenen gVisor-Sandbox. Mehrere Agenten liefern gleichzeitig, Ihr Team schaltet sich nahtlos dazu.",
+      b1CenterBadge: "gVisor Sandbox · 4 Agenten parallel · 0 lokale Secrets",
+      b2Title: "Video-Review direkt an der App.",
+      b2Sub: "Fachbereich und Entwicklung kommentieren exakt im Frame. Offene Punkte laufen direkt zurück in die nächste Iteration.",
+      b2LoopLabel: "Kommentar → Agent iteriert → Freigabe",
+      b3Title: "Wissen, das mit jedem Release wächst.",
+      b3Sub: "Das Projekt-Wiki speist jedes KI-Interview und lernt nach jedem Release sauber mit.",
+      b3Nodes: ["Projekt-Wiki", "KI-Interview", "Self-Learning"],
       ownEyebrow: "Souveränes Self-Hosting",
       ownTitle: "Gebaut für regulierte Unternehmen. 100 % Apache-2.0.",
       ownBody:
-        "Betreiben Sie Kabiro vollständig im eigenen Kubernetes-Cluster — mit voller Hoheit über Identität, Modelle, Budgets und Quellcode.",
+        "Betreiben Sie Kabiro vollständig im eigenen Kubernetes-Cluster, mit voller Hoheit über Identität, Modelle, Budgets und Quellcode.",
       pillars: [
         ["Eigener Cluster, null Telemetrie", "gVisor- & Cloud-Hypervisor-Isolation, OpenBao-Secrets und eigene EU-Cloud- oder On-Prem-Modelle."],
-        ["Enterprise Identity & Bestands-IT", "Entra ID / OIDC / SCIM, klare Rollen, Bestands-Repos & OAuth-2.1-MCP — ohne Prod-GitOps anzutasten."],
+        ["Enterprise Identity & Bestands-IT", "Entra ID / OIDC / SCIM, klare Rollen, Bestands-Repos & OAuth-2.1-MCP, ohne Prod-GitOps anzutasten."],
         ["100 % Apache-2.0 Open Source", "Vollständig auditierbarer Quellcode, Monatsbudgets mit Abschlussreserve, Cosign-Signaturen & SBOM."],
       ],
       enterpriseDeepLink: "Alle Enterprise- & Sicherheits-Details",
@@ -192,9 +178,9 @@ const c = de
     }
   : {
       eyebrow: "Open-source software factory for regulated enterprises",
-      headline: ["AI builds software.", "Your team decides."],
+      headline: ["Software delivery at AI speed.", "Governed by your team."],
       intro:
-        "One shared desktop for product teams, engineers, and AI agents — running entirely inside your own Kubernetes cluster.",
+        "The self-hosted software factory for delegated agents, clear approvals, and full visibility.",
       watch: "Explore the desktop",
       enterpriseCta: "Enterprise & Security",
       proofBar: "Self-hosted on Kubernetes · 100% Apache-2.0 · Zero telemetry",
@@ -204,51 +190,72 @@ const c = de
       dockHome: "Home",
       dockWiki: "Wiki",
       dockIde: "IDE",
-      dockPreview: "Preview",
+      dockPreview: "Review",
       sceneTabs: [
         { id: 0, label: "Board" },
-        { id: 1, label: "Interview & Code" },
-        { id: 2, label: "Team Review" },
+        { id: 1, label: "Interview" },
+        { id: 2, label: "Workspaces" },
+        { id: 3, label: "Video Review" },
       ],
       callouts: [
-        "Every task in one place — from first idea to review.",
-        "AI asks the right questions first — then builds the change.",
-        "Your team reviews the running app together — and ships only when ready.",
+        "Every task in one place, from first idea to review.",
+        "AI clarifies open questions via multi-select and drafts a crisp spec.",
+        "Multiple agents work in parallel inside isolated sandboxes while your team can jump in anytime.",
+        "Your team comments directly on the QA video recording and publishes only when ready.",
       ],
       tourPause: "Pause",
       tourPlay: "Tour",
       humanDecides: "Human decides",
       boardCols: [
-        { name: "IDEAS", count: 2, cards: [{ ref: "KBR-148", title: "Cancellation confirmation PDF", meta: "Idea" }] },
-        { name: "SPECS", count: 1, cards: [{ ref: "KBR-142", title: "Address update with postal validation & history", meta: "Spec ready", active: true }] },
-        { name: "BUILDING", count: 1, cards: [{ ref: "KBR-139", title: "Validate SEPA mandate", meta: "Agent working" }] },
-        { name: "REVIEW", count: 1, cards: [{ ref: "KBR-136", title: "Export annual contribution statement", meta: "Ready · 14/14 tests" }] },
+        { name: "IDEAS", count: 2, cards: [{ ref: "KBR-148", title: "Cancellation confirmation PDF" }] },
+        { name: "SPECS", count: 1, cards: [{ ref: "KBR-142", title: "Address update with postal validation & history", active: true }] },
+        { name: "BUILDING", count: 2, cards: [{ ref: "KBR-139", title: "Validate SEPA mandate" }] },
+        { name: "REVIEW", count: 1, cards: [{ ref: "KBR-136", title: "Export annual contribution statement" }] },
       ],
-      composerPlaceholder: "Ask Member Portal or describe a new task…",
+      composerPlaceholder: "Ask Member Portal or describe a new task...",
       chatTitle: "Kabiro Assistant",
-      chatAsk: "Should the previous address remain recorded in change history?",
-      chatWikiChip: "Wiki · Member Audit",
-      chatAnswer: "Yes — log before and after immutably.",
-      chatDone: "Locked in. Criteria updated — starting inside an isolated Workspace.",
-      specTitle: "Spec · KBR-142",
-      specCriteria: [
-        "Validate postal code against reference data before saving",
-        "Record before-and-after values in change history",
-        "Leave contract and billing records untouched",
+      interviewQ: "Which rules apply to member address changes?",
+      interviewHint: "Select all that apply",
+      interviewOptions: [
+        { label: "Validate postal code against reference data", checked: true },
+        { label: "Record before-and-after values in history", checked: true },
+        { label: "Show invalid postal-code hint right below field", checked: true },
+        { label: "Lock contract data during pending edits", checked: false },
       ],
-      workspaceChip: "Agent working · 14/14 tests passed",
-      toReviewBtn: "Review →",
+      interviewSubmit: "Approve spec",
+      specHeading: "Spec",
+      specBody: "Members update their postal address directly in the portal. Invalid codes are caught inline; every saved change records before-and-after values in the audit history.",
+      specBullets: [
+        "Postal validation before saving",
+        "Before/after recorded in history",
+        "Contract and billing records untouched",
+      ],
+      wsChatPrompt: "Run validation, history, UI hint, and tests in parallel.",
+      wsChatReply: "4 isolated sandboxes running. Jump into any workspace live at any time.",
+      wsAgents: [
+        { name: "Agent 01", task: "Postal validation", file: "validate.ts", pct: "100%" },
+        { name: "Agent 02", task: "Change history", file: "audit-log.ts", pct: "94%" },
+        { name: "Agent 03", task: "Inline form hint", file: "address-form.tsx", pct: "88%" },
+        { name: "Agent 04", task: "Regression suite", file: "address.test.ts", pct: "100%" },
+      ],
+      wsJoinBtn: "Collaborate",
+      wsToReview: "Open Video Review",
+      videoLabel: "QA Recording",
+      videoCommentBtn: "Comment",
       qaPreviewHeading: "Update postal address",
-      qaStatusOk: "✓ Postal code 80331 Munich verified · Entry #4821 logged",
-      qaPin1Title: "M. Weber · Product",
-      qaPin1Body: "Show the invalid postal-code hint directly under the input.",
-      qaAgentReply: "Kabiro Agent · Revised in commit a7f21c9",
-      qaResolved: "Resolved",
+      qaStatusOk: "Postal code 80331 Munich verified · Entry #4821",
+      reviewPin1Author: "M. Weber",
+      reviewPin1Role: "Product",
+      reviewPin1Body: "Place the 4-digit postal-code hint directly under the field.",
+      reviewPin2Author: "L. Klein",
+      reviewPin2Role: "Engineering",
+      reviewPin2Body: "Covered leading-zero postal codes (01067) in tests.",
+      reviewResolved: "Resolved",
       publishBtn: "Publish",
       publishedMsg: "Published to Staging",
       manifesto: [
         "Between idea, code, and sign-off is where every team loses the most time.",
-        "Local AI tools only speed up the editor — not how teams work together.",
+        "Local AI tools only speed up the editor, not how teams work together.",
         "Teams and agents need one shared Software Factory.",
       ],
       loopEyebrow: "From intent to release",
@@ -267,68 +274,42 @@ const c = de
         {
           phase: "Start",
           title: "Scope & boundaries",
-          detail: "New initiatives are framed clearly against your Project Wiki before a single line of code is generated.",
+          detail: "New initiatives are framed clearly against your Project Wiki before a single line of code is written.",
         },
         {
           phase: "Before build",
           title: "Business sign-off",
-          detail: "Product and engineering agree on verifiable criteria. Only explicit confirmation launches the agent.",
+          detail: "Product and engineering agree on verifiable criteria. Only explicit confirmation starts the agents.",
         },
         {
           phase: "On the result",
           title: "Verify the outcome",
-          detail: "Checks, independent auto-review, and collaborative App QA test the exact candidate commit. Comments loop straight back to the agent.",
+          detail: "Checks, independent auto-review, and collaborative video QA inspect the exact commit. Comments loop straight back to the agent.",
         },
         {
           phase: "Before handoff",
           title: "Controlled handoff",
-          detail: "Publishing delivers verified staging builds and release artifacts — production deployment stays with your existing operations.",
+          detail: "Publishing delivers verified staging builds and release artifacts. Production deployment stays with your existing operations.",
         },
       ],
       bentoLead: "Built for real collaboration",
       bentoMuted: "between teams and AI.",
-      b1Title: "Review the running app.",
-      b1Sub: "Product and engineering comment directly on the live preview — the agent iterates from feedback.",
-      b1Callout: "Open comment blocks publish → Agent iterates directly",
-      b1Pin1Author: "M. Weber · Product",
-      b1Pin1Text: "Place the 4-digit postal-code hint right below the input.",
-      b1Pin2Author: "L. Klein · Engineering",
-      b1Pin2Text: "Added leading-zero postal-code case to regression tests.",
-      b1Blocking: "1 open thread blocks publishing",
-      b1Iterating: "Agent revising open thread…",
-      b1Recheck: "Ready to recheck · Commit b9e41d2",
-      b1Resolved: "All threads resolved · Ready",
-      b1ReviseBtn: "Request changes (1)",
-      b1ResolveBtn: "✓ Resolve",
-      b1PublishBtn: "Publish",
-      b1Published: "Published to Staging",
-      b2Title: "Sharp specs from living knowledge.",
-      b2Sub: "Kabiro asks clarifying questions grounded in your Project Wiki — and keeps it current.",
-      b2WikiTitle: "Wiki · Member Audit",
-      b2WikiBadge: "Human edits preserved",
-      b2Ask: "How should an invalid postal code behave in the form?",
-      b2OptA: "Block inline",
-      b2OptB: "Allow with warning",
-      b2OutA: "Save blocked · inline hint shown beneath field",
-      b2OutB: "Save after confirmation · warning recorded",
-      b2Learning: "Self-Learning · 1-click Undo",
-      b3Title: "Hand in hand — or safely delegated.",
-      b3Sub: "Take over inside the Workspace anytime. Enable bounded auto-publish for routine work.",
-      b3Agent: "Agent working · validate.ts",
-      b3Human: "You are editing · Agent paused",
-      b3TakeOver: "Take over",
-      b3HandBack: "Hand back",
-      b3AutoTitle: "Auto-publish",
-      b3AutoOff: "Manual approval active",
-      b3AutoOn: "On for eligible tickets",
-      b3Locked: "Infrastructure, migrations & policies always require approval.",
+      b1Title: "Isolated sandboxes. Parallel, not sequential.",
+      b1Sub: "Every task launches in its own gVisor sandbox. Multiple agents build concurrently while your team jumps in anytime.",
+      b1CenterBadge: "gVisor Sandbox · 4 agents parallel · 0 local secrets",
+      b2Title: "Video review right on the app.",
+      b2Sub: "Product and engineering pin comments to the exact frame. Open threads route straight back into the next iteration.",
+      b2LoopLabel: "Comment → Agent iterates → Approve",
+      b3Title: "Knowledge that compounds with every release.",
+      b3Sub: "Your Project Wiki grounds every AI interview and evolves cleanly after each release.",
+      b3Nodes: ["Project Wiki", "AI Interview", "Self-Learning"],
       ownEyebrow: "Sovereign Self-Hosting",
       ownTitle: "Built for regulated enterprises. 100% Apache-2.0.",
       ownBody:
-        "Run Kabiro completely inside your own Kubernetes cluster — with full control over identity, models, budgets, and source code.",
+        "Run Kabiro completely inside your own Kubernetes cluster, with full control over identity, models, budgets, and source code.",
       pillars: [
         ["Your cluster, zero telemetry", "gVisor & Cloud Hypervisor isolation, OpenBao secrets, and your own EU cloud or on-prem models."],
-        ["Enterprise identity & brownfield IT", "Entra ID / OIDC / SCIM, clear roles, existing repos & OAuth 2.1 MCP — leaving prod GitOps intact."],
+        ["Enterprise identity & brownfield IT", "Entra ID / OIDC / SCIM, clear roles, existing repos & OAuth 2.1 MCP, leaving prod GitOps intact."],
         ["100% Apache-2.0 open source", "Fully auditable source code, monthly budgets with completion reserve, Cosign signatures & SBOM."],
       ],
       enterpriseDeepLink: "Explore all Enterprise & Security details",
@@ -348,17 +329,17 @@ const quadrantArcs = [
 ];
 ---
 
-<!-- ACT 1: VESENCE-INSPIRED HERO + SCROLL-COUPLED 1:1 1520x990 KABIRO DESKTOP REVEAL -->
+<!-- ACT 1: HERO + SEAMLESS CONTINUOUS PAINTING-TO-DESKTOP SCROLL REVEAL (4 KANBAN STEPS) -->
 <section id="overview" class="scroll-mt-20 pt-10 pb-8 sm:pt-16 lg:pt-20">
-  <div class="mx-auto max-w-[820px] px-4 text-center sm:px-6">
+  <div class="mx-auto max-w-[1040px] px-4 text-center sm:px-6">
     <p class="m-0 font-mono text-[11px] uppercase tracking-[0.11em] text-river sm:text-xs">
       {c.eyebrow}
     </p>
-    <h1 class="mt-4 font-serif text-[clamp(2.6rem,5.8vw,4.9rem)] font-normal leading-[1.02] tracking-[-0.034em] text-ink">
+    <h1 class="mt-4 font-serif text-[clamp(2rem,4.1vw,3.95rem)] font-normal leading-[1.05] tracking-[-0.03em] text-ink">
       {c.headline[0]}<br />
       <span class="text-river-deep">{c.headline[1]}</span>
     </h1>
-    <p class="mx-auto mt-4 max-w-[610px] text-[0.98rem] leading-relaxed text-ink-muted sm:mt-5 sm:text-[1.1rem]">
+    <p class="mx-auto mt-4 max-w-[610px] text-[0.98rem] leading-relaxed text-ink-muted sm:mt-5 sm:text-[1.08rem]">
       {c.intro}
     </p>
     <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -378,7 +359,7 @@ const quadrantArcs = [
     <p class="mt-4 font-mono text-[11.5px] text-ink-muted">{c.proofBar}</p>
   </div>
 
-  <!-- SEAMLESS VESENCE PAINTING-TO-DESKTOP STAGE -->
+  <!-- SEAMLESS CONTINUOUS PAINTING + 1:1 1520x990 KABIRO DESKTOP -->
   <div
     id="story"
     data-story
@@ -387,294 +368,396 @@ const quadrantArcs = [
     data-play-label={c.tourPlay}
     class="kabiro-hero-stage scroll-mt-20 relative mt-12 sm:mt-16"
   >
-    <!-- Soft-masked full-bleed ambient painting melting seamlessly into paper -->
-    <div
-      data-ambient-painting
-      class="kabiro-hero-painting"
-      style={`background-image: url('${wallpapers[0].src}');`}
-    ></div>
+    <!-- Painting & Desktop share the EXACT same relative vertical box so the painting continues seamlessly without doubling! -->
+    <div class="relative w-full">
+      <div
+        data-ambient-painting
+        class="kabiro-hero-painting"
+        style={`background-image: url('${wallpapers[0].src}');`}
+      ></div>
 
-    <div class="relative z-10 mx-auto max-w-[1220px] px-3 sm:px-6 lg:px-8">
-      <!-- 1520x990 Aspect-Locked Desktop Screen (scales 0.94 -> 1.0 on scroll reveal!) -->
-      <div class="kabiro-desktop-canvas">
-        <div
-          data-desktop-wallpaper
-          class="kabiro-desktop-wallpaper"
-          style={`background-image: url('${wallpapers[0].src}');`}
-        ></div>
-        <div class="kabiro-desktop-scrim"></div>
-
-        <!-- Subtle Center K1 Watermark shown before Desktop fades in (1:1 Vesence reveal!) -->
-        <div class="kabiro-desktop-watermark" aria-hidden="true">
-          <div class="flex flex-col items-center gap-2 text-white/85 drop-shadow-[0_4px_24px_rgba(0,0,0,0.3)]">
-            <svg class="h-14 w-14 sm:h-20 sm:w-20" viewBox="0 0 64 64" fill="none">
-              <path d="M15 11H24.2V29.4H15V11Z" fill="currentColor" />
-              <path d="M15 34.6H24.2V53H15V34.6Z" fill="currentColor" />
-              <path d="M27 29.4C33.8 23.6 39.2 17.5 43.2 11H52.5C47.4 18.8 41.2 25.4 33.4 30.8L27 29.4Z" fill="currentColor" />
-              <path d="M27 34.6L34.4 33C41.8 38.6 47.6 45.2 52.5 53H42.6C38.4 45.8 33.2 39.8 27 34.6Z" fill="currentColor" />
-              <path d="M47.5 27.6L51.8 32L47.5 36.4L43.2 32L47.5 27.6Z" fill="currentColor" opacity="0.72" />
-            </svg>
-          </div>
-        </div>
-
-        <!-- TRUE 1:1 1520x990 KABIRO DESKTOP OS SURFACE -->
-        <div data-desktop-design class="kabiro-desktop-design select-none">
-          <!-- Guided Vesence Cursor inside 1520x990 coordinate space -->
+      <div class="relative z-10 mx-auto max-w-[1220px] px-3 sm:px-6 lg:px-8">
+        <div class="kabiro-desktop-canvas">
           <div
-            data-guided-cursor
-            class="guided-cursor pointer-events-none absolute top-0 left-0 z-50 flex items-start gap-2"
-            aria-hidden="true"
-          >
-            <svg class="h-8 w-8 drop-shadow-[0_6px_16px_rgba(0,0,0,0.34)]" viewBox="0 0 24 24" fill="none">
-              <path d="M5 3.5L19 11.4L12.5 13.3L9.4 19.5L5 3.5Z" fill="var(--brand-river-deep)" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
-            </svg>
-            <span
-              data-cursor-label
-              hidden
-              class="mt-5 rounded-full bg-river-deep px-4 py-1.5 font-mono text-[14px] font-semibold text-white shadow-lg dark:text-[#090b0b]"
+            data-desktop-wallpaper
+            class="kabiro-desktop-wallpaper"
+            style={`background-image: url('${wallpapers[0].src}');`}
+          ></div>
+          <div class="kabiro-desktop-scrim"></div>
+
+          <!-- Center K1 Watermark shown cleanly before scroll reveal -->
+          <div class="kabiro-desktop-watermark" aria-hidden="true">
+            <div class="flex flex-col items-center text-white/88 drop-shadow-[0_6px_26px_rgba(0,0,0,0.34)]">
+              <svg class="h-14 w-14 sm:h-20 sm:w-20" viewBox="0 0 64 64" fill="none">
+                <path d="M15 11H24.2V29.4H15V11Z" fill="currentColor" />
+                <path d="M15 34.6H24.2V53H15V34.6Z" fill="currentColor" />
+                <path d="M27 29.4C33.8 23.6 39.2 17.5 43.2 11H52.5C47.4 18.8 41.2 25.4 33.4 30.8L27 29.4Z" fill="currentColor" />
+                <path d="M27 34.6L34.4 33C41.8 38.6 47.6 45.2 52.5 53H42.6C38.4 45.8 33.2 39.8 27 34.6Z" fill="currentColor" />
+                <path d="M47.5 27.6L51.8 32L47.5 36.4L43.2 32L47.5 27.6Z" fill="currentColor" opacity="0.72" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- TRUE 1:1 1520x990 KABIRO DESKTOP OS SURFACE -->
+          <div data-desktop-design class="kabiro-desktop-design select-none">
+            <!-- Guided Vesence Cursor -->
+            <div
+              data-guided-cursor
+              class="guided-cursor pointer-events-none absolute top-0 left-0 z-50 flex items-start gap-2"
+              aria-hidden="true"
             >
-              {c.humanDecides}
-            </span>
-          </div>
-          <span
-            data-cursor-ripple
-            class="cursor-ripple pointer-events-none absolute top-0 left-0 z-40 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-river-deep/70"
-            aria-hidden="true"
-          ></span>
-
-          <!-- REAL KABIRO FLOATING TOP DOCK (1520px width) -->
-          <div class="absolute inset-x-7 top-6 z-30 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <div class="factory-glass relative grid h-12 w-12 place-items-center rounded-full text-xl text-ink">
-                <span>✧</span>
-                <span class="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-[#f2f5f5] bg-river-deep px-1 font-mono text-[11px] font-semibold text-white dark:border-[#161c1c] dark:text-[#090b0b]">1</span>
-              </div>
-              <div class="factory-glass inline-flex h-12 items-center gap-2.5 rounded-full px-5 text-[16px] font-semibold text-ink">
-                <span>{c.project}</span>
-                <span class="opacity-50">⌄</span>
-              </div>
+              <svg class="h-8 w-8 drop-shadow-[0_6px_16px_rgba(0,0,0,0.34)]" viewBox="0 0 24 24" fill="none">
+                <path d="M5 3.5L19 11.4L12.5 13.3L9.4 19.5L5 3.5Z" fill="var(--brand-river-deep)" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
+              </svg>
+              <span
+                data-cursor-label
+                hidden
+                class="mt-5 rounded-full bg-river-deep px-4 py-1.5 font-mono text-[14px] font-semibold text-white shadow-lg dark:text-[#090b0b]"
+              >
+                {c.humanDecides}
+              </span>
             </div>
+            <span
+              data-cursor-ripple
+              class="cursor-ripple pointer-events-none absolute top-0 left-0 z-40 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-river-deep/70"
+              aria-hidden="true"
+            ></span>
 
-            <div class="factory-glass inline-flex h-12 items-center gap-1.5 rounded-full px-2 text-[15px] font-medium text-ink-soft">
-              <button type="button" data-desktop-tab="0" aria-selected="true" class="dock-btn cursor-pointer rounded-full px-5 py-2 transition-colors">{c.dockHome}</button>
-              <span class="rounded-full px-4 py-2 opacity-75">{c.dockWiki}</span>
-              <button type="button" data-desktop-tab="1" aria-selected="false" class="dock-btn cursor-pointer rounded-full px-5 py-2 transition-colors">{c.dockIde}</button>
-              <button type="button" data-desktop-tab="2" aria-selected="false" class="dock-btn cursor-pointer rounded-full px-5 py-2 transition-colors">{c.dockPreview}</button>
-              <span class="mx-1.5 h-5 w-px bg-ink/15 dark:bg-white/15"></span>
-              <span class="rounded-full bg-river/12 px-4 py-1.5 font-mono text-[13.5px] font-semibold text-river-deep">{c.taskRef}</span>
-            </div>
-
-            <div class="factory-glass grid h-12 w-12 place-items-center rounded-full font-mono text-[14px] font-semibold text-ink">
-              MW
-            </div>
-          </div>
-
-          <!-- SCENE 0: REAL 1:1 KABIRO 4-COLUMN BOARD + FLOATING HOME COMPOSER -->
-          <div data-desktop-scene="0" class="absolute inset-x-8 top-24 bottom-8 flex flex-col justify-between">
-            <div class="grid grid-cols-4 gap-5 pt-4">
-              {
-                c.boardCols.map((col) => (
-                  <div class="flex flex-col gap-3.5">
-                    <div class="factory-glass flex items-center justify-between rounded-2xl px-4 py-3 text-[13px] font-semibold tracking-wider text-ink-soft">
-                      <span class="inline-flex items-center gap-2.5">
-                        <span>{col.name}</span>
-                        <span class="rounded-full bg-ink/10 px-2 py-0.5 font-mono text-[12px] dark:bg-white/12">{col.count}</span>
-                      </span>
-                      <span class="text-lg leading-none opacity-55">+</span>
-                    </div>
-                    {
-                      col.cards.map((card) => {
-                        const isActive = "active" in card && Boolean(card.active);
-                        return (
-                          <button
-                            type="button"
-                            data-tour-target={isActive ? "0" : undefined}
-                            data-desktop-tab={isActive ? "1" : undefined}
-                            class:list={[
-                              "cursor-pointer rounded-[22px] p-5 text-left transition-all",
-                              isActive
-                                ? "factory-glass-strong ring-2 ring-river-deep/55"
-                                : "factory-glass opacity-92",
-                            ]}
-                          >
-                            <div class="flex items-center justify-between gap-2">
-                              <span class="font-mono text-[13px] text-ink-muted">{card.ref}</span>
-                              <span class="rounded-full bg-river/14 px-3 py-1 font-mono text-[12px] font-semibold text-river-deep">
-                                {card.meta}
-                              </span>
-                            </div>
-                            <div class="mt-3.5 text-[19px] font-semibold leading-snug text-ink">{card.title}</div>
-                          </button>
-                        );
-                      })
-                    }
-                  </div>
-                ))
-              }
-            </div>
-
-            <!-- Real Floating Kabiro Bottom Orchestrator Composer -->
-            <div class="factory-glass-strong mx-auto flex w-[760px] items-center justify-between rounded-[24px] px-6 py-4">
-              <span class="text-[17px] text-ink-muted">{c.composerPlaceholder}</span>
-              <div class="flex items-center gap-2.5">
-                <span class="glass-pill grid h-10 w-10 place-items-center rounded-full text-base text-ink-soft">✧</span>
-                <span class="glass-primary grid h-10 w-10 place-items-center rounded-full text-base font-semibold">↑</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- SCENE 1: REAL 1:1 KABIRO TILED SPLIT (AI INTERVIEWER LEFT + SPEC & WORKSPACE RIGHT) -->
-          <div data-desktop-scene="1" hidden class="absolute inset-x-8 top-24 bottom-8 grid grid-cols-[470px_1fr] gap-5">
-            <!-- Left Tiled Pane: Kabiro ✧ AI Interviewer grounded in Wiki -->
-            <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-6">
-              <div>
-                <div class="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/12">
-                  <span class="inline-flex items-center gap-2.5 text-[17px] font-semibold text-ink">
-                    <span class="text-river-deep">✧</span>
-                    <span>{c.chatTitle}</span>
-                  </span>
-                  <span class="rounded-full bg-river/12 px-3 py-1 font-mono text-[12px] font-medium text-river-deep">✓ {c.chatWikiChip}</span>
-                </div>
-
-                <div class="mt-6 grid gap-4 text-[16px] leading-relaxed">
-                  <div class="rounded-2xl rounded-bl-sm border border-ink/10 bg-paper-elevated/90 p-4 text-ink dark:border-white/12">
-                    {c.chatAsk}
-                  </div>
-                  <div class="ml-auto max-w-[88%] rounded-2xl rounded-br-sm border border-river/30 bg-river/14 p-4 font-medium text-ink">
-                    {c.chatAnswer}
-                  </div>
-                  <div class="rounded-2xl rounded-bl-sm border border-ink/10 bg-paper-elevated/90 p-4 text-ink-soft dark:border-white/12">
-                    {c.chatDone}
-                  </div>
+            <!-- SUBTLE FLOATING TOP DOCK (visible softly even before scroll reveal!) -->
+            <div class="kabiro-desktop-dock absolute inset-x-7 top-6 z-30 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="factory-glass grid h-12 w-12 place-items-center rounded-full text-xl text-ink">✧</div>
+                <div class="factory-glass inline-flex h-12 items-center gap-2.5 rounded-full px-5 text-[16px] font-semibold text-ink">
+                  <span>{c.project}</span>
+                  <span class="opacity-50">⌄</span>
                 </div>
               </div>
 
-              <div class="flex items-center justify-between rounded-2xl border border-ink/10 bg-paper-elevated/75 px-4 py-3 text-[14px] text-ink-muted dark:border-white/12">
-                <span>{c.composerPlaceholder}</span>
-                <span class="glass-primary grid h-8 w-8 place-items-center rounded-full text-xs">↑</span>
+              <div class="factory-glass inline-flex h-12 items-center gap-1.5 rounded-full px-2 text-[15px] font-medium text-ink-soft">
+                <button type="button" data-desktop-tab="0" aria-selected="true" class="dock-btn cursor-pointer rounded-full px-5 py-2 transition-colors">{c.dockHome}</button>
+                <button type="button" data-desktop-tab="1" aria-selected="false" class="dock-btn cursor-pointer rounded-full px-5 py-2 transition-colors">{c.dockWiki}</button>
+                <button type="button" data-desktop-tab="2" aria-selected="false" class="dock-btn cursor-pointer rounded-full px-5 py-2 transition-colors">{c.dockIde}</button>
+                <button type="button" data-desktop-tab="3" aria-selected="false" class="dock-btn cursor-pointer rounded-full px-5 py-2 transition-colors">{c.dockPreview}</button>
+              </div>
+
+              <div class="factory-glass grid h-12 w-12 place-items-center rounded-full font-mono text-[14px] font-semibold text-ink">
+                MW
               </div>
             </div>
 
-            <!-- Right Tiled Pane: Spec + Isolated Workspace Diff -->
-            <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-7">
-              <div>
-                <div class="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/12">
-                  <span class="font-mono text-[15px] font-semibold text-ink">{c.specTitle} · {c.taskTitle}</span>
-                  <span class="rounded-full bg-success/15 px-3.5 py-1 font-mono text-[13px] font-semibold text-success">● {c.workspaceChip}</span>
-                </div>
-
-                <ul class="mt-6 grid list-none gap-3 p-0 text-[16px] text-ink">
+            <!-- DESKTOP BODY (fades cleanly in on scroll reveal!) -->
+            <div class="kabiro-desktop-body absolute inset-0">
+              <!-- STEP 0: CLEAN 4-COLUMN KANBAN BOARD + FLOATING COMPOSER -->
+              <div data-desktop-scene="0" class="absolute inset-x-8 top-24 bottom-8 flex flex-col justify-between">
+                <div class="grid grid-cols-4 gap-5 pt-4">
                   {
-                    c.specCriteria.map((item) => (
-                      <li class="flex items-center gap-3">
-                        <span class="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-success/16 text-xs font-bold text-success">✓</span>
-                        <span>{item}</span>
-                      </li>
+                    c.boardCols.map((col) => (
+                      <div class="flex flex-col gap-3.5">
+                        <div class="factory-glass flex items-center justify-between rounded-2xl px-4 py-3 text-[13px] font-semibold tracking-wider text-ink-soft">
+                          <span class="inline-flex items-center gap-2.5">
+                            <span>{col.name}</span>
+                            <span class="rounded-full bg-ink/10 px-2 py-0.5 font-mono text-[12px] dark:bg-white/12">{col.count}</span>
+                          </span>
+                          <span class="text-lg leading-none opacity-55">+</span>
+                        </div>
+                        {
+                          col.cards.map((card) => {
+                            const isActive = "active" in card && Boolean(card.active);
+                            return (
+                              <button
+                                type="button"
+                                data-tour-target={isActive ? "0" : undefined}
+                                data-desktop-tab={isActive ? "1" : undefined}
+                                class:list={[
+                                  "cursor-pointer rounded-[22px] p-5 text-left transition-all",
+                                  isActive
+                                    ? "factory-glass-strong ring-2 ring-river-deep/55"
+                                    : "factory-glass opacity-92",
+                                ]}
+                              >
+                                <span class="font-mono text-[13px] text-ink-muted">{card.ref}</span>
+                                <div class="mt-2.5 text-[19px] font-semibold leading-snug text-ink">{card.title}</div>
+                              </button>
+                            );
+                          })
+                        }
+                      </div>
                     ))
                   }
-                </ul>
-
-                <div class="mt-7 overflow-hidden rounded-2xl border border-ink/10 bg-paper-elevated/95 dark:border-white/12">
-                  <div class="flex items-center justify-between border-b border-ink/10 px-5 py-3 font-mono text-[13.5px] text-ink-muted dark:border-white/12">
-                    <span class="font-semibold text-ink">‹/› src/address/validate.ts</span>
-                    <span>gVisor Workspace</span>
-                  </div>
-                  <pre class="m-0 px-5 py-4 font-mono text-[14.5px] leading-8 text-ink-soft"><code><span class="text-ink-faint">14 </span>export function validateAddress(input: AddressInput) &#123;
-<span class="text-ink-faint">15 </span><span class="rounded bg-success/15 px-1.5 text-success">+ if (!/^\d&#123;5&#125;$/.test(input.postalCode)) return invalid("postalCode");</span>
-<span class="text-ink-faint">16 </span><span class="rounded bg-success/15 px-1.5 text-success">+ return recordChangeHistory(input);</span>
-<span class="text-ink-faint">17 </span>&#125;</code></pre>
                 </div>
-              </div>
 
-              <div class="flex items-center justify-end">
-                <button
-                  type="button"
-                  data-tour-target="1"
-                  data-desktop-tab="2"
-                  class="glass-primary cursor-pointer inline-flex h-12 items-center rounded-full px-7 text-[15px] font-semibold"
-                >
-                  {c.toReviewBtn}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- SCENE 2: REAL 1:1 KABIRO TILED SPLIT (MULTI-USER APP QA PREVIEW LEFT + REVIEW & PUBLISH RIGHT) -->
-          <div data-desktop-scene="2" hidden class="absolute inset-x-8 top-24 bottom-8 grid grid-cols-[1.2fr_0.8fr] gap-5">
-            <!-- Left Tiled Pane: Running App Preview with Pinned Multi-User Review Comment -->
-            <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-7">
-              <div class="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/12">
-                <span class="font-mono text-[14px] font-semibold text-ink">Preview · {c.project}</span>
-                <span class="font-mono text-[13px] text-success">● Live · Commit a7f21c9</span>
-              </div>
-
-              <div class="mx-auto w-full max-w-[680px] rounded-[22px] border border-ink/10 bg-paper-elevated p-8 shadow-sm dark:border-white/12">
-                <div class="text-[24px] font-semibold text-ink">{c.qaPreviewHeading}</div>
-                <div class="mt-6 grid grid-cols-[180px_1fr] gap-4">
-                  <div class="relative rounded-xl border-2 border-river-deep/55 bg-paper-soft/80 px-4 py-3.5 dark:bg-white/[0.04]">
-                    <div class="font-mono text-[11px] uppercase text-ink-faint">{de ? "PLZ" : "ZIP"}</div>
-                    <div class="mt-1 font-mono text-[20px] font-semibold text-ink">80331</div>
-                    <span class="absolute -top-3.5 -right-3.5 grid h-8 w-8 place-items-center rounded-full bg-river-deep font-mono text-[14px] font-semibold text-white shadow-md dark:text-[#090b0b]">1</span>
-                  </div>
-                  <div class="rounded-xl border border-ink/10 bg-paper-soft/55 px-4 py-3.5 dark:border-white/12 dark:bg-white/[0.03]">
-                    <div class="font-mono text-[11px] uppercase text-ink-faint">{de ? "Ort" : "City"}</div>
-                    <div class="mt-1 text-[20px] font-medium text-ink">{de ? "München" : "Munich"}</div>
+                <div class="factory-glass-strong mx-auto flex w-[760px] items-center justify-between rounded-[24px] px-6 py-4">
+                  <span class="text-[17px] text-ink-muted">{c.composerPlaceholder}</span>
+                  <div class="flex items-center gap-2.5">
+                    <span class="glass-pill grid h-10 w-10 place-items-center rounded-full text-base text-ink-soft">✧</span>
+                    <span class="glass-primary grid h-10 w-10 place-items-center rounded-full text-base font-semibold">↑</span>
                   </div>
                 </div>
-                <div class="mt-5 rounded-xl bg-success/14 px-4 py-3 font-mono text-[14px] font-semibold text-success">
-                  {c.qaStatusOk}
+              </div>
+
+              <!-- STEP 1: REAL KABIRO MULTI-SELECT INTERVIEW (LEFT) + SIMPLE CLEAN SPEC (RIGHT) -->
+              <div data-desktop-scene="1" hidden class="absolute inset-x-8 top-24 bottom-8 grid grid-cols-[540px_1fr] gap-5">
+                <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-7">
+                  <div>
+                    <div class="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/12">
+                      <span class="inline-flex items-center gap-2.5 text-[17px] font-semibold text-ink">
+                        <span class="text-river-deep">✧</span>
+                        <span>{c.chatTitle}</span>
+                      </span>
+                      <span class="font-mono text-[13px] text-ink-muted">{c.interviewHint}</span>
+                    </div>
+
+                    <p class="mt-6 mb-0 text-[20px] font-semibold leading-snug text-ink">{c.interviewQ}</p>
+
+                    <div class="mt-5 grid gap-3">
+                      {
+                        c.interviewOptions.map((opt) => (
+                          <div
+                            class:list={[
+                              "flex items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-[16px]",
+                              opt.checked
+                                ? "border-river-deep/45 bg-river/12 font-medium text-ink"
+                                : "border-ink/10 bg-paper-elevated/70 text-ink-muted dark:border-white/12",
+                            ]}
+                          >
+                            <span
+                              class:list={[
+                                "grid h-6 w-6 shrink-0 place-items-center rounded-md text-xs font-bold",
+                                opt.checked
+                                  ? "bg-river-deep text-white dark:text-[#090b0b]"
+                                  : "border border-ink/25 dark:border-white/25",
+                              ]}
+                            >
+                              {opt.checked ? "✓" : ""}
+                            </span>
+                            <span>{opt.label}</span>
+                          </div>
+                        ))
+                      }
+                    </div>
+                  </div>
+
+                  <div class="flex justify-end pt-4">
+                    <button
+                      type="button"
+                      data-tour-target="1"
+                      data-desktop-tab="2"
+                      class="glass-primary cursor-pointer inline-flex h-12 items-center rounded-full px-7 text-[15px] font-semibold"
+                    >
+                      {c.interviewSubmit}&nbsp;→
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Super Simple, Clean Spec Window -->
+                <div class="factory-glass-strong flex flex-col justify-center rounded-[24px] px-12 py-10">
+                  <div class="font-mono text-[14px] text-ink-muted">{c.taskRef} · {c.specHeading}</div>
+                  <h3 class="mt-3 mb-0 font-serif text-[36px] font-normal leading-tight text-ink">{c.taskTitle}</h3>
+                  <p class="mt-5 mb-0 text-[18px] leading-relaxed text-ink-soft">{c.specBody}</p>
+                  <ul class="mt-7 mb-0 grid list-none gap-3.5 p-0 text-[17px] text-ink">
+                    {
+                      c.specBullets.map((b) => (
+                        <li class="flex items-center gap-3.5">
+                          <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-success/16 text-xs font-bold text-success">✓</span>
+                          <span>{b}</span>
+                        </li>
+                      ))
+                    }
+                  </ul>
                 </div>
               </div>
 
-              <div class="h-2 w-full overflow-hidden rounded-full bg-ink/10 dark:bg-white/12">
-                <div class="h-full w-3/4 rounded-full bg-river-deep"></div>
-              </div>
-            </div>
-
-            <!-- Right Tiled Pane: Multi-User Review Thread & Respectful Human Publish Gate -->
-            <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-7">
-              <div>
-                <div class="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/12">
-                  <span class="text-[18px] font-semibold text-ink">Review</span>
-                  <span class="rounded-full bg-success/15 px-3.5 py-1 font-mono text-[13px] font-semibold text-success">✓ 14/14 Tests</span>
+              <!-- STEP 2: CHAT LEFT + PARALLEL AGENT WORKSPACES & LIVE TIMER RIGHT (4 AGENTS + HUMAN!) -->
+              <div data-desktop-scene="2" hidden class="absolute inset-x-8 top-24 bottom-8 grid grid-cols-[430px_1fr] gap-5">
+                <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-6">
+                  <div>
+                    <div class="border-b border-ink/10 pb-4 text-[17px] font-semibold text-ink dark:border-white/12">
+                      <span class="mr-2 text-river-deep">✧</span>{c.chatTitle}
+                    </div>
+                    <div class="mt-6 grid gap-4 text-[16px] leading-relaxed">
+                      <div class="ml-auto max-w-[90%] rounded-2xl rounded-br-sm border border-river/30 bg-river/14 p-4 font-medium text-ink">
+                        {c.wsChatPrompt}
+                      </div>
+                      <div class="rounded-2xl rounded-bl-sm border border-ink/10 bg-paper-elevated/90 p-4 text-ink-soft dark:border-white/12">
+                        {c.wsChatReply}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between rounded-2xl border border-ink/10 bg-paper-elevated/75 px-4 py-3 font-mono text-[14px] text-ink-muted dark:border-white/12">
+                    <span>4 Sandboxes · gVisor</span>
+                    <span data-live-timer class="font-semibold text-river-deep">01:42</span>
+                  </div>
                 </div>
 
-                <div class="mt-6 rounded-2xl border border-ink/10 bg-paper-elevated/95 p-5 dark:border-white/12">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex items-center gap-2.5 text-[15px] font-semibold text-ink">
-                      <span class="grid h-6 w-6 place-items-center rounded-full bg-river-deep font-mono text-[12px] text-white dark:text-[#090b0b]">1</span>
-                      <span>{c.qaPin1Title}</span>
+                <!-- Right: IDE + 4 Parallel Agents Running Simultaneously + Human Collaborate -->
+                <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-7">
+                  <div>
+                    <div class="flex items-center justify-between border-b border-ink/10 pb-4 dark:border-white/12">
+                      <span class="font-mono text-[15px] font-semibold text-ink">‹/› Workspaces · {c.project}</span>
+                      <div class="flex items-center gap-3">
+                        <span data-live-timer-2 class="rounded-full bg-paper-elevated px-4 py-1.5 font-mono text-[14px] font-semibold text-ink dark:bg-white/10">01:42</span>
+                        <span class="rounded-full border border-river-deep/35 bg-river/12 px-4 py-1.5 text-[14px] font-semibold text-river-deep">{c.wsJoinBtn}</span>
+                      </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-2 gap-4">
+                      {
+                        c.wsAgents.map((ag) => (
+                          <div class="rounded-2xl border border-ink/10 bg-paper-elevated/95 p-5 dark:border-white/12">
+                            <div class="flex items-center justify-between">
+                              <span class="inline-flex items-center gap-2 font-mono text-[13.5px] font-semibold text-ink">
+                                <span class="h-2.5 w-2.5 rounded-full bg-success"></span>
+                                {ag.name}
+                              </span>
+                              <span class="font-mono text-[13px] text-ink-muted">{ag.file}</span>
+                            </div>
+                            <div class="mt-3 text-[17px] font-semibold text-ink">{ag.task}</div>
+                            <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-ink/10 dark:bg-white/12">
+                              <div class="h-full rounded-full bg-river-deep" style={`width: ${ag.pct};`}></div>
+                            </div>
+                          </div>
+                        ))
+                      }
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-end pt-4">
+                    <button
+                      type="button"
+                      data-tour-target="2"
+                      data-desktop-tab="3"
+                      class="glass-primary cursor-pointer inline-flex h-12 items-center rounded-full px-7 text-[15px] font-semibold"
+                    >
+                      {c.wsToReview}&nbsp;→
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 3: UNMISTAKABLE REAL KABIRO VIDEO REVIEW PLAYER (ReviewPlayerControls!) + REVIEW PANEL -->
+              <div data-desktop-scene="3" hidden class="absolute inset-x-8 top-24 bottom-8 grid grid-cols-[1.22fr_0.78fr] gap-5">
+                <!-- Left: Cinematic QA Video Recording Player matching apps/kabiro/src/review/player-controls.tsx -->
+                <div class="factory-glass-strong flex flex-col justify-between overflow-hidden rounded-[24px] p-6">
+                  <!-- Dark Video Canvas with Running App Frame + Play Overlay -->
+                  <div class="relative flex flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#111617] p-8">
+                    <span class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/55 px-3.5 py-1 font-mono text-[12.5px] font-medium text-white/90">
+                      <span class="h-2 w-2 rounded-full bg-[#e05d4d]"></span>
+                      {c.videoLabel} · 1280×720
                     </span>
-                    <span class="rounded-full bg-success/15 px-3 py-0.5 font-mono text-[12px] font-semibold text-success">✓ {c.qaResolved}</span>
-                  </div>
-                  <p class="mt-3 mb-0 text-[15.5px] leading-relaxed text-ink-soft">{c.qaPin1Body}</p>
-                  <p class="mt-3 mb-0 font-mono text-[13px] text-river-deep">↳ {c.qaAgentReply}</p>
-                </div>
-              </div>
 
-              <div class="rounded-2xl border border-river/30 bg-river/[0.09] p-5">
-                <div class="flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    data-tour-target="2"
-                    data-desktop-publish
-                    class="glass-primary cursor-pointer inline-flex h-12 items-center rounded-full px-7 text-[15px] font-semibold"
-                  >
-                    {c.publishBtn}
-                  </button>
-                  <span data-desktop-published hidden class="rounded-full bg-success/16 px-4 py-1.5 font-mono text-[14px] font-semibold text-success">
-                    ✓ {c.publishedMsg}
-                  </span>
+                    <!-- Running App Frame Inside Video -->
+                    <div class="w-full max-w-[600px] rounded-2xl border border-white/15 bg-[#f7f5ef] p-7 text-[#1a1e1a] shadow-2xl">
+                      <div class="text-[22px] font-semibold">{c.qaPreviewHeading}</div>
+                      <div class="mt-5 grid grid-cols-[150px_1fr] gap-4">
+                        <div class="relative rounded-xl border-2 border-[#243f44] bg-white px-4 py-3">
+                          <div class="font-mono text-[11px] uppercase text-[#7d867e]">{de ? "PLZ" : "ZIP"}</div>
+                          <div class="mt-1 font-mono text-[19px] font-semibold">80331</div>
+                          <span class="absolute -top-3.5 -right-3.5 grid h-8 w-8 place-items-center rounded-full bg-[#243f44] font-mono text-[13px] font-semibold text-white shadow">1</span>
+                        </div>
+                        <div class="rounded-xl border border-black/10 bg-white px-4 py-3">
+                          <div class="font-mono text-[11px] uppercase text-[#7d867e]">{de ? "Ort" : "City"}</div>
+                          <div class="mt-1 text-[19px] font-medium">{de ? "München" : "Munich"}</div>
+                        </div>
+                      </div>
+                      <div class="mt-4 rounded-xl bg-[#36654d]/14 px-4 py-2.5 font-mono text-[13.5px] font-semibold text-[#36654d]">
+                        ✓ {c.qaStatusOk}
+                      </div>
+                    </div>
+
+                    <!-- Subtle Play/Pause Video Badge -->
+                    <div class="absolute right-4 bottom-4 grid h-11 w-11 place-items-center rounded-full bg-black/55 text-base text-white backdrop-blur-md">
+                      ▶
+                    </div>
+                  </div>
+
+                  <!-- Exact Real Kabiro ReviewPlayerControls Bar (Play, Chapter Skip, Timeline + Chapter Ticks + Comment Pin Markers, Time, Comment, Fullscreen) -->
+                  <div class="mt-4 flex items-center gap-4 rounded-2xl border border-ink/10 bg-paper-elevated/95 px-5 py-3.5 dark:border-white/12">
+                    <div class="flex items-center gap-2 text-[15px] font-semibold text-ink">
+                      <span class="grid h-9 w-9 place-items-center rounded-full bg-river-deep text-xs text-white dark:text-[#090b0b]">▶</span>
+                      <span class="px-1 opacity-55">‹</span>
+                      <span class="px-1 opacity-55">›</span>
+                    </div>
+
+                    <!-- Timeline Track + Chapter Notches + Comment Pin Markers underneath -->
+                    <div class="relative flex-1 pt-1 pb-5">
+                      <div class="relative h-1.5 w-full rounded-full bg-ink/15 dark:bg-white/16">
+                        <div class="h-full w-[76%] rounded-full bg-river-deep"></div>
+                        <span class="absolute top-[-3px] left-[28%] h-3 w-[2px] bg-paper-elevated"></span>
+                        <span class="absolute top-[-3px] left-[64%] h-3 w-[2px] bg-paper-elevated"></span>
+                        <span class="absolute top-1/2 left-[76%] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-river-deep shadow"></span>
+                      </div>
+                      <!-- Pinned Comment Markers at Timestamps -->
+                      <span class="absolute bottom-0 left-[28%] grid h-5 w-5 -translate-x-1/2 place-items-center rounded-full bg-river-deep font-mono text-[10px] font-semibold text-white dark:text-[#090b0b]">1</span>
+                      <span class="absolute bottom-0 left-[64%] grid h-5 w-5 -translate-x-1/2 place-items-center rounded-full bg-ink/80 font-mono text-[10px] font-semibold text-paper dark:bg-white/85 dark:text-[#090b0b]">2</span>
+                    </div>
+
+                    <span class="font-mono text-[13px] text-ink-muted">0:14 / 0:18</span>
+                    <span class="rounded-full border border-ink/15 px-3.5 py-1.5 text-[13px] font-medium text-ink dark:border-white/18">{c.videoCommentBtn}</span>
+                    <span class="text-base text-ink-muted">⛶</span>
+                  </div>
+                </div>
+
+                <!-- Right: Real Kabiro Multi-User Review Thread & Publish -->
+                <div class="factory-glass-strong flex flex-col justify-between rounded-[24px] p-7">
+                  <div>
+                    <div class="border-b border-ink/10 pb-4 text-[18px] font-semibold text-ink dark:border-white/12">
+                      Review
+                    </div>
+
+                    <div class="mt-5 grid gap-4">
+                      <div class="rounded-2xl border border-ink/10 bg-paper-elevated/95 p-5 dark:border-white/12">
+                        <div class="flex items-center justify-between">
+                          <span class="inline-flex items-center gap-2 text-[15px] font-semibold text-ink">
+                            <span class="grid h-6 w-6 place-items-center rounded-full bg-river-deep font-mono text-[12px] text-white dark:text-[#090b0b]">1</span>
+                            <span>{c.reviewPin1Author}</span>
+                            <span class="font-normal text-ink-muted">· {c.reviewPin1Role}</span>
+                          </span>
+                          <span class="font-mono text-[12px] text-success">✓ {c.reviewResolved}</span>
+                        </div>
+                        <p class="mt-2.5 mb-0 text-[15px] leading-relaxed text-ink-soft">{c.reviewPin1Body}</p>
+                        <div class="mt-2.5 font-mono text-[12.5px] text-ink-muted">0:05 · Video</div>
+                      </div>
+
+                      <div class="rounded-2xl border border-ink/10 bg-paper-elevated/90 p-5 dark:border-white/12">
+                        <div class="flex items-center justify-between">
+                          <span class="inline-flex items-center gap-2 text-[15px] font-semibold text-ink">
+                            <span class="grid h-6 w-6 place-items-center rounded-full bg-ink/80 font-mono text-[12px] text-paper dark:bg-white/85 dark:text-[#090b0b]">2</span>
+                            <span>{c.reviewPin2Author}</span>
+                            <span class="font-normal text-ink-muted">· {c.reviewPin2Role}</span>
+                          </span>
+                          <span class="font-mono text-[12px] text-success">✓</span>
+                        </div>
+                        <p class="mt-2.5 mb-0 text-[15px] leading-relaxed text-ink-muted">{c.reviewPin2Body}</p>
+                        <div class="mt-2.5 font-mono text-[12.5px] text-ink-muted">0:12 · Video</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-3 pt-4">
+                    <button
+                      type="button"
+                      data-tour-target="3"
+                      data-desktop-publish
+                      class="glass-primary cursor-pointer inline-flex h-12 items-center rounded-full px-7 text-[15px] font-semibold"
+                    >
+                      {c.publishBtn}
+                    </button>
+                    <span data-desktop-published hidden class="rounded-full bg-success/16 px-4 py-1.5 font-mono text-[14px] font-semibold text-success">
+                      ✓ {c.publishedMsg}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- BIG, PLAIN-LANGUAGE PRODUCT-VIDEO CALLOUT BAR (Always 100% crisp on Desktop & Mobile!) -->
-      <div class="glass-card mx-auto mt-5 flex max-w-[980px] flex-col items-center justify-between gap-4 rounded-[22px] px-5 py-4 sm:flex-row sm:px-6">
-        <div class="flex flex-wrap items-center justify-center gap-1.5 sm:justify-start" role="tablist" aria-label="Tour scenes">
+    <!-- ZERO-SHIFT PRODUCT-VIDEO CALLOUT BAR + HOVER-ONLY IMAGE-BUBBLE WALLPAPER SWITCHER -->
+    <div class="relative z-10 mx-auto max-w-[1220px] px-3 sm:px-6 lg:px-8">
+      <div class="glass-card mx-auto mt-5 flex max-w-[1040px] flex-col items-center justify-between gap-3 rounded-[22px] px-5 py-3.5 sm:flex-row sm:px-6">
+        <div class="flex flex-wrap items-center justify-center gap-1 sm:justify-start" role="tablist" aria-label="Tour scenes">
           {
             c.sceneTabs.map((tab) => (
               <button
@@ -682,18 +765,21 @@ const quadrantArcs = [
                 role="tab"
                 data-scene-btn={tab.id}
                 aria-selected={tab.id === 0 ? "true" : "false"}
-                class="dock-btn touch-manipulation cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors"
+                class="dock-btn touch-manipulation cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold text-ink-soft transition-colors"
               >
-                <span class="mr-1 font-mono text-[10.5px] opacity-65">0{tab.id + 1}</span>
+                <span class="mr-1 font-mono text-[10px] opacity-65">0{tab.id + 1}</span>
                 <span>{tab.label}</span>
               </button>
             ))
           }
         </div>
 
-        <p data-callout-text class="m-0 flex-1 text-center text-[0.96rem] font-medium leading-snug text-ink sm:text-left sm:text-[1.02rem]" aria-live="polite">
-          {c.callouts[0]}
-        </p>
+        <!-- Fixed min-height so switching steps NEVER causes a vertical line shift! -->
+        <div class="flex min-h-[3rem] flex-1 items-center justify-center sm:min-h-[2.75rem] sm:justify-start">
+          <p data-callout-text class="m-0 text-center text-[0.94rem] font-medium leading-snug text-ink sm:text-left sm:text-[0.98rem]" aria-live="polite">
+            {c.callouts[0]}
+          </p>
+        </div>
 
         <button
           type="button"
@@ -705,37 +791,39 @@ const quadrantArcs = [
         </button>
       </div>
 
-      <!-- CURATED 4-WALLPAPER SWITCHER RIGHT BELOW THE DESKTOP (Live cross-fade!) -->
-      <div class="mx-auto mt-5 flex max-w-[980px] flex-wrap items-center justify-between gap-3 px-1">
-        <div class="flex flex-wrap items-center gap-2" role="group" aria-label={de ? "Hintergrund wählen" : "Choose wallpaper"}>
+      <!-- PURE IMAGE-BUBBLE WALLPAPER SWITCHER (Titles shown ONLY on hover/focus -> 0 px layout shift!) -->
+      <div class="mt-5 flex justify-center">
+        <div class="inline-flex items-center gap-2.5" role="group" aria-label={de ? "Hintergrund wählen" : "Choose wallpaper"}>
           {
             wallpapers.map((wp, idx) => (
               <button
                 type="button"
                 data-wp-btn={wp.src}
-                data-wp-credit={`${wp.title} · ${wp.credit}`}
+                aria-label={`${wp.title} (${wp.credit})`}
                 aria-pressed={idx === 0 ? "true" : "false"}
-                class="wp-btn touch-manipulation cursor-pointer inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper-elevated/92 p-1 text-xs font-medium text-ink transition-all hover:border-river/50 dark:border-white/16 dark:bg-paper-elevated sm:pr-3"
+                class="wp-btn group relative touch-manipulation cursor-pointer rounded-full border-2 border-transparent p-0.5 transition-all"
               >
                 <span
-                  class="h-6 w-9 rounded-full bg-cover bg-center"
+                  class="block h-7 w-11 rounded-full bg-cover bg-center shadow-sm"
                   style={`background-image: url('${wp.src}');`}
                   aria-hidden="true"
                 />
-                <span class="hidden sm:inline">{wp.title}</span>
+                <span
+                  class="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 font-mono text-[10.5px] font-medium text-paper opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
+                  role="tooltip"
+                >
+                  {wp.title} · {wp.credit}
+                </span>
               </button>
             ))
           }
         </div>
-        <span data-wp-credit-out class="glass-pill rounded-full px-3 py-1 font-mono text-[11px] text-ink-muted">
-          {wallpapers[0].title} · {wallpapers[0].credit}
-        </span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ACT 2: CALM EDITORIAL STATEMENT (1100px aligned, high contrast) -->
+<!-- ACT 2: CALM EDITORIAL STATEMENT -->
 <section class="py-18 sm:py-24">
   <div data-statement-wrap class="mx-auto max-w-[1100px] px-4 sm:px-6">
     <div class="grid max-w-[860px] gap-2">
@@ -760,7 +848,7 @@ const quadrantArcs = [
   </div>
 </section>
 
-<!-- ACT 3: ENTERPRISE-LANGUAGE LIFECYCLE CIRCLE (Spotless geometry, zero process jargon!) -->
+<!-- ACT 3: LIFECYCLE CIRCLE WITH LARGE UNMISTAKABLE HUMAN ICONS & ZERO PILL BOUNCE -->
 <section id="lifecycle" class="scroll-mt-20 border-t border-ink/[0.08] py-16 dark:border-white/[0.1] sm:py-24">
   <div class="mx-auto max-w-[1100px] px-4 sm:px-6">
     <div class="max-w-[680px]">
@@ -771,8 +859,8 @@ const quadrantArcs = [
       <p class="mt-3 text-base leading-relaxed text-ink-muted">{c.loopIntro}</p>
     </div>
 
-    <div data-lifecycle-root class="mt-12 grid items-center gap-10 lg:grid-cols-[460px_1fr] lg:gap-16">
-      <div class="relative mx-auto aspect-square w-full max-w-[360px] sm:max-w-[460px]">
+    <div data-lifecycle-root class="mt-12 grid items-center gap-10 lg:grid-cols-[480px_1fr] lg:gap-16">
+      <div class="relative mx-auto aspect-square w-full max-w-[370px] sm:max-w-[480px]">
         <svg viewBox="0 0 460 460" class="h-full w-full" aria-hidden="true">
           <defs>
             <marker id="dir-arrow" markerWidth="6" markerHeight="6" refX="4.2" refY="3" orient="auto">
@@ -793,11 +881,32 @@ const quadrantArcs = [
               />
             ))
           }
-          <circle cx="230" cy="116" r="4.5" fill="var(--brand-river-deep)" />
-          <circle cx="344" cy="230" r="4.5" fill="var(--brand-river-deep)" />
-          <circle cx="230" cy="344" r="4.5" fill="var(--brand-river-deep)" />
-          <circle cx="116" cy="230" r="4.5" fill="var(--brand-river-deep)" />
         </svg>
+
+        <!-- 4 LARGE UNMISTAKABLE HUMAN ICONS directly on the 4 cardinal checkpoints! -->
+        {
+          [
+            { pos: "top-[25.2%] left-1/2 -translate-x-1/2 -translate-y-1/2", idx: 0 },
+            { pos: "top-1/2 left-[74.8%] -translate-x-1/2 -translate-y-1/2", idx: 1 },
+            { pos: "top-[74.8%] left-1/2 -translate-x-1/2 -translate-y-1/2", idx: 2 },
+            { pos: "top-1/2 left-[25.2%] -translate-x-1/2 -translate-y-1/2", idx: 3 },
+          ].map((node) => (
+            <button
+              type="button"
+              data-gate-node={node.idx}
+              aria-label={c.gates[node.idx].title}
+              class:list={[
+                "gate-node touch-manipulation cursor-pointer absolute z-20 grid h-11 w-11 place-items-center rounded-full border-2 border-paper bg-river-deep text-paper shadow-md transition-colors sm:h-12 sm:w-12",
+                node.pos,
+              ]}
+            >
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="7.5" r="3.8" />
+                <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+              </svg>
+            </button>
+          ))
+        }
 
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
           <div class="glass-card flex h-20 w-20 flex-col items-center justify-center rounded-full text-ink sm:h-24 sm:w-24">
@@ -815,8 +924,8 @@ const quadrantArcs = [
         {
           c.phases.map((phase) => {
             const rad = (phase.angle * Math.PI) / 180;
-            const left = (50 + 18.8 * Math.cos(rad)).toFixed(1);
-            const top = (50 + 18.8 * Math.sin(rad)).toFixed(1);
+            const left = (50 + 17.6 * Math.cos(rad)).toFixed(1);
+            const top = (50 + 17.6 * Math.sin(rad)).toFixed(1);
             return (
               <span
                 style={`left:${left}%;top:${top}%;`}
@@ -828,6 +937,7 @@ const quadrantArcs = [
           })
         }
 
+        <!-- Calm, ZERO-BOUNCE Gate Labels positioned cleanly outside the human icons -->
         {
           c.gates.map((gate, i) => (
             <button
@@ -835,11 +945,11 @@ const quadrantArcs = [
               data-gate-btn={i}
               aria-pressed={i === 0 ? "true" : "false"}
               class:list={[
-                "gate-pill glass-pill touch-manipulation cursor-pointer absolute inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-left text-[10px] font-semibold text-ink transition-colors sm:px-3 sm:py-1.5 sm:text-[11.5px]",
-                i === 0 && "bottom-[78%] left-1/2 -translate-x-1/2 whitespace-nowrap",
-                i === 1 && "top-1/2 left-[78%] -translate-y-1/2 max-w-[104px] leading-tight sm:max-w-[118px]",
-                i === 2 && "top-[78%] left-1/2 -translate-x-1/2 whitespace-nowrap",
-                i === 3 && "top-1/2 right-[78%] -translate-y-1/2 max-w-[104px] leading-tight sm:max-w-[118px]",
+                "gate-pill lifecycle-gate-pill touch-manipulation cursor-pointer absolute inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-left text-[10px] font-semibold text-ink sm:text-[11.5px]",
+                i === 0 && "bottom-[82%] left-1/2 -translate-x-1/2 whitespace-nowrap",
+                i === 1 && "top-1/2 right-0 -translate-y-1/2 max-w-[88px] leading-tight sm:right-auto sm:left-[82%] sm:max-w-[108px]",
+                i === 2 && "top-[82%] left-1/2 -translate-x-1/2 whitespace-nowrap",
+                i === 3 && "top-1/2 left-0 -translate-y-1/2 max-w-[88px] leading-tight sm:left-auto sm:right-[82%] sm:max-w-[108px]",
               ]}
             >
               <span class="font-mono text-[10px] opacity-75">0{i + 1}</span>
@@ -857,7 +967,7 @@ const quadrantArcs = [
                 type="button"
                 data-gate-card={i}
                 aria-pressed={i === 0 ? "true" : "false"}
-                class="gate-card touch-manipulation cursor-pointer w-full rounded-2xl border border-transparent px-4 py-3.5 text-left transition-all hover:bg-ink/[0.03] dark:hover:bg-white/[0.05]"
+                class="gate-card touch-manipulation cursor-pointer w-full rounded-2xl border border-transparent px-4 py-3.5 text-left transition-colors hover:bg-ink/[0.03] dark:hover:bg-white/[0.05]"
               >
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5">
@@ -878,7 +988,7 @@ const quadrantArcs = [
   </div>
 </section>
 
-<!-- ACT 4: THREE VESENCE-GRADE MACRO UI CUTOUTS (2 crisp lines top-left + bold 1:1 cutout bleeding to edge!) -->
+<!-- ACT 4: THREE MODAL.COM-INSPIRED ICONIC GRAPHICS (Clean geometry, dramatic negative space, minimal text!) -->
 <section id="governance" class="scroll-mt-20 border-t border-ink/[0.08] py-16 dark:border-white/[0.1] sm:py-24">
   <div class="mx-auto max-w-[1100px] px-4 sm:px-6">
     <h2 class="mb-10 max-w-[760px] font-serif text-[clamp(2rem,4.3vw,3.45rem)] font-normal leading-[1.06] tracking-[-0.03em] text-ink">
@@ -887,180 +997,117 @@ const quadrantArcs = [
     </h2>
 
     <div class="grid gap-6 md:grid-cols-2">
-      <!-- CUTOUT 1 (Full-width, Vesence "Everything in one place" proportions): Multi-User App Review -->
+      <!-- GRAPHIC 1 (Full-width, Modal.com Sandbox Grid Inspiration!): Parallel Isolated gVisor Sandboxes -->
       <article class="flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft md:col-span-2">
-        <div class="flex flex-wrap items-end justify-between gap-4 px-6 pt-7 pb-6 sm:px-9 sm:pt-9">
-          <div>
-            <h3 class="m-0 text-xl font-semibold tracking-tight text-ink sm:text-[1.45rem]">{c.b1Title}</h3>
-            <p class="mt-1.5 mb-0 text-[0.98rem] text-ink-muted">{c.b1Sub}</p>
-          </div>
-          <span class="glass-pill rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium text-river-deep">
-            {c.b1Callout}
-          </span>
+        <div class="px-6 pt-7 pb-6 sm:px-9 sm:pt-9">
+          <h3 class="m-0 text-xl font-semibold tracking-tight text-ink sm:text-[1.45rem]">{c.b1Title}</h3>
+          <p class="mt-1.5 mb-0 max-w-[640px] text-[0.98rem] text-ink-muted">{c.b1Sub}</p>
         </div>
 
-        <!-- Zoomed 1:1 Kabiro Review Window bleeding cleanly off the bottom edge! -->
-        <div class="mx-4 overflow-hidden rounded-t-[20px] border border-b-0 border-ink/[0.1] bg-paper-elevated shadow-[0_-8px_32px_rgba(0,0,0,0.06)] dark:border-white/[0.14] dark:shadow-[0_-12px_40px_rgba(0,0,0,0.45)] sm:mx-9">
-          <div class="flex items-center justify-between border-b border-ink/[0.08] px-5 py-3 font-mono text-[11.5px] text-ink-muted dark:border-white/[0.1]">
-            <span class="font-semibold text-ink">Review · {c.project}</span>
-            <span class="text-success">● CI &amp; Auto-Review</span>
+        <!-- Modal-Inspired Geometric Sandbox Matrix -->
+        <div class="relative mx-4 mb-4 flex min-h-[270px] items-center justify-center overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#101617] p-6 dark:border-white/[0.12] sm:mx-9 sm:mb-8 sm:min-h-[310px]">
+          <div class="grid w-full max-w-[820px] grid-cols-12 gap-2.5 sm:gap-3" aria-hidden="true">
+            {
+              sandboxCells.map((cell) => (
+                <div
+                  class:list={[
+                    "aspect-square rounded-[9px] border transition-all",
+                    cell.active?.color === "river" && "sandbox-pulse border-[#96dce4]/70 bg-[#96dce4]/20 shadow-[0_0_24px_rgba(150,220,228,0.28)]",
+                    cell.active?.color === "success" && "sandbox-pulse-delayed border-[#72cf9e]/70 bg-[#72cf9e]/20 shadow-[0_0_24px_rgba(114,207,158,0.26)]",
+                    !cell.active && "border-white/[0.07] bg-white/[0.025]",
+                  ]}
+                >
+                  {cell.active ? (
+                    <span class="grid h-full w-full place-items-center font-mono text-[10px] font-semibold text-white/95">
+                      {cell.active.id}
+                    </span>
+                  ) : null}
+                </div>
+              ))
+            }
           </div>
 
-          <div class="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.08fr_0.92fr]">
-            <!-- Live App Preview Cutout with Pinned Markers -->
-            <div class="rounded-2xl border border-ink/[0.08] bg-paper-soft/65 p-5 dark:border-white/[0.1] dark:bg-white/[0.03]">
-              <div class="text-sm font-semibold text-ink">{c.qaPreviewHeading}</div>
-              <div class="mt-4 grid grid-cols-[120px_1fr] gap-3">
-                <div class="relative rounded-xl border-2 border-river-deep/55 bg-paper-elevated px-3.5 py-2.5">
-                  <div class="font-mono text-[10px] text-ink-faint">{de ? "PLZ" : "ZIP"}</div>
-                  <div class="font-mono text-base font-semibold text-ink">8033</div>
-                  <span class="absolute -top-2.5 -right-2.5 grid h-6 w-6 place-items-center rounded-full bg-river-deep font-mono text-[11px] font-semibold text-white dark:text-[#090b0b]">1</span>
-                </div>
-                <div class="relative rounded-xl border border-ink/[0.09] bg-paper-elevated px-3.5 py-2.5 dark:border-white/[0.1]">
-                  <div class="font-mono text-[10px] text-ink-faint">Test · Edge-Case</div>
-                  <div class="font-mono text-sm font-medium text-success">✓ 01067 Dresden</div>
-                  <span class="absolute -top-2.5 -right-2.5 grid h-6 w-6 place-items-center rounded-full bg-ink/85 font-mono text-[11px] font-semibold text-paper dark:bg-white/85 dark:text-[#090b0b]">2</span>
-                </div>
-              </div>
-              <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-ink/10 dark:bg-white/12">
-                <div class="h-full w-2/5 rounded-full bg-river-deep"></div>
-              </div>
-            </div>
-
-            <!-- Interactive Blocking Thread -> Agent Iterates -> Publish Unlocks -->
-            <div
-              data-qa-flow
-              data-blocking={c.b1Blocking}
-              data-iterating={c.b1Iterating}
-              data-recheck={c.b1Recheck}
-              data-resolved={c.b1Resolved}
-              data-resolve-btn={c.b1ResolveBtn}
-              data-recheck-pill={de ? "Nachprüfen" : "Recheck"}
-              class="flex flex-col justify-between gap-4"
-            >
-              <div class="grid gap-2.5">
-                <div class="rounded-xl border border-ink/[0.08] bg-paper-soft/75 p-3.5 dark:border-white/[0.1] dark:bg-white/[0.03]">
-                  <div class="flex items-center justify-between text-xs font-semibold text-ink">
-                    <span>#1 {c.b1Pin1Author}</span>
-                    <span data-qa-thread-pill class="rounded-full bg-river/16 px-2.5 py-0.5 font-mono text-[10px] text-river-deep">{de ? "Offen" : "Open"}</span>
-                  </div>
-                  <p class="mt-1.5 mb-0 text-[13px] text-ink-soft">{c.b1Pin1Text}</p>
-                </div>
-                <div class="rounded-xl border border-ink/[0.07] p-3.5 dark:border-white/[0.09]">
-                  <div class="flex items-center justify-between text-xs font-semibold text-ink">
-                    <span>#2 {c.b1Pin2Author}</span>
-                    <span class="font-mono text-[11px] text-success">✓</span>
-                  </div>
-                  <p class="mt-1 mb-0 text-[13px] text-ink-muted">{c.b1Pin2Text}</p>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink/[0.08] pt-3.5 dark:border-white/[0.1]">
-                <span data-qa-gate-msg class="font-mono text-[11px] font-medium text-river-deep">{c.b1Blocking}</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" data-qa-flow-btn class="glass-primary touch-manipulation cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold">
-                    {c.b1ReviseBtn}
-                  </button>
-                  <button type="button" data-qa-publish-btn disabled class="glass-pill touch-manipulation rounded-full px-4 py-1.5 text-xs font-medium text-ink disabled:cursor-not-allowed disabled:opacity-40">
-                    {c.b1PublishBtn}
-                  </button>
-                  <span data-qa-published hidden class="font-mono text-xs font-semibold text-success">✓ {c.b1Published}</span>
-                </div>
-              </div>
+          <!-- Single Clean Central Focus Pill (Modal signature!) -->
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-center p-4">
+            <div class="inline-flex items-center gap-3 rounded-2xl border border-white/18 bg-[#151d1e]/92 px-5 py-3.5 font-mono text-xs text-white shadow-[0_18px_48px_rgba(0,0,0,0.6)] backdrop-blur-md sm:px-6 sm:text-[13px]">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#72cf9e]"></span>
+              <span>{c.b1CenterBadge}</span>
+              <span data-live-timer-3 class="rounded-md bg-white/10 px-2 py-0.5 text-[#96dce4]">01:42</span>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- CUTOUT 2 (Half-width Macro Zoom, Vesence "It sees what you see"): AI Interviewer + Living Wiki -->
+      <!-- GRAPHIC 2 (Half-width): Minimalist Video-QA Timeline & Feedback-Loop Graphic -->
       <article class="flex min-w-0 flex-col justify-between overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft">
         <div class="px-6 pt-7 pb-6 sm:px-8 sm:pt-8">
           <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{c.b2Title}</h3>
           <p class="mt-1.5 mb-0 text-[0.95rem] text-ink-muted">{c.b2Sub}</p>
         </div>
 
-        <div class="px-5 sm:px-7">
-          <div
-            data-interview-box
-            data-out-a={c.b2OutA}
-            data-out-b={c.b2OutB}
-            class="rounded-t-[20px] border border-b-0 border-ink/[0.1] bg-paper-elevated p-5 shadow-[0_-6px_26px_rgba(0,0,0,0.05)] dark:border-white/[0.14] dark:shadow-[0_-10px_34px_rgba(0,0,0,0.45)] sm:p-6"
-          >
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono text-[11px] font-semibold text-river-deep">{c.b2WikiTitle}</span>
-              <span class="rounded-full bg-river/12 px-2.5 py-0.5 font-mono text-[10px] font-medium text-river-deep">✓ {c.b2WikiBadge}</span>
+        <div class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between rounded-[20px] border border-ink/[0.1] bg-[#101617] p-6 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7">
+          <!-- Clean Stylized Video Frame Silhouette -->
+          <div class="relative flex flex-1 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]">
+            <div class="grid h-14 w-14 place-items-center rounded-full border border-white/25 bg-white/10 text-xl text-white backdrop-blur-sm">
+              ▶
             </div>
+            <!-- Two Glowing Comment Pins on Frame -->
+            <span class="absolute top-6 left-10 grid h-7 w-7 place-items-center rounded-full bg-[#96dce4] font-mono text-xs font-bold text-[#090b0b] shadow-[0_0_20px_rgba(150,220,228,0.5)]">1</span>
+            <span class="absolute right-12 bottom-6 grid h-7 w-7 place-items-center rounded-full bg-[#72cf9e] font-mono text-xs font-bold text-[#090b0b] shadow-[0_0_20px_rgba(114,207,158,0.45)]">2</span>
+          </div>
 
-            <p class="mt-4 mb-0 text-[15px] font-semibold leading-snug text-ink">✧ {c.b2Ask}</p>
-
-            <div class="mt-4 flex flex-wrap gap-2">
-              <button type="button" data-interview-opt="a" aria-pressed="true" class="qa-chapter glass-pill touch-manipulation cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium text-ink">
-                {c.b2OptA}
-              </button>
-              <button type="button" data-interview-opt="b" aria-pressed="false" class="qa-chapter glass-pill touch-manipulation cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium text-ink">
-                {c.b2OptB}
-              </button>
+          <!-- Minimalist Timeline Graphic + Loop Label -->
+          <div class="mt-5">
+            <div class="relative h-1.5 w-full rounded-full bg-white/14">
+              <div class="h-full w-[68%] rounded-full bg-[#96dce4]"></div>
+              <span class="absolute -top-1 left-[26%] h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-[#101617] bg-[#96dce4]"></span>
+              <span class="absolute -top-1 left-[68%] h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-[#101617] bg-[#72cf9e]"></span>
             </div>
-
-            <div data-interview-out class="mt-4 rounded-xl bg-success/12 px-3.5 py-2.5 font-mono text-[12px] font-medium text-success">
-              ✓ {c.b2OutA}
-            </div>
-
-            <div class="mt-4 border-t border-ink/[0.08] pt-3 font-mono text-[11px] text-ink-muted dark:border-white/[0.1]">
-              ✓ {c.b2Learning}
+            <div class="mt-3.5 flex items-center justify-between font-mono text-[11px] text-white/75">
+              <span>{c.b2LoopLabel}</span>
+              <span class="text-[#96dce4]">0:14 / 0:18</span>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- CUTOUT 3 (Half-width Macro Zoom, Vesence "Dozens at once"): Hand-in-Hand Workspace & Delegation -->
+      <!-- GRAPHIC 3 (Half-width, Modal Trainer -> Inference Node Inspiration!): Wiki -> AI Interview -> Self-Learning -->
       <article class="flex min-w-0 flex-col justify-between overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft">
         <div class="px-6 pt-7 pb-6 sm:px-8 sm:pt-8">
           <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{c.b3Title}</h3>
           <p class="mt-1.5 mb-0 text-[0.95rem] text-ink-muted">{c.b3Sub}</p>
         </div>
 
-        <div class="pl-5 sm:pl-7">
-          <div class="rounded-tl-[20px] border border-r-0 border-b-0 border-ink/[0.1] bg-paper-elevated p-5 shadow-[0_-6px_26px_rgba(0,0,0,0.05)] dark:border-white/[0.14] dark:shadow-[0_-10px_34px_rgba(0,0,0,0.45)] sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink/[0.08] pb-4 dark:border-white/[0.1]">
-              <div class="flex items-center gap-2 font-mono text-xs font-semibold text-ink">
-                <span data-writer-dot class="h-2.5 w-2.5 rounded-full bg-success"></span>
-                <span data-writer-status>{c.b3Agent}</span>
-              </div>
-              <button
-                type="button"
-                data-writer-toggle
-                data-agent-label={c.b3Agent}
-                data-human-label={c.b3Human}
-                data-takeover={c.b3TakeOver}
-                data-release={c.b3HandBack}
-                class="glass-primary touch-manipulation cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold"
-              >
-                {c.b3TakeOver}
-              </button>
-            </div>
+        <div class="mx-4 mb-4 flex min-h-[250px] items-center justify-center rounded-[20px] border border-ink/[0.1] bg-[#101617] p-6 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7">
+          <svg viewBox="0 0 420 200" class="h-auto w-full max-w-[400px]" role="img" aria-label={c.b3Nodes.join(" -> ")}>
+            <!-- Connecting Flow Lines + Feedback Loop -->
+            <line x1="114" y1="88" x2="156" y2="88" stroke="#96dce4" stroke-opacity="0.45" stroke-width="1.5" />
+            <line x1="264" y1="88" x2="306" y2="88" stroke="#72cf9e" stroke-opacity="0.55" stroke-width="1.5" />
+            <path d="M 358 128 C 358 172, 62 172, 62 128" fill="none" stroke="#96dce4" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="4 4" />
 
-            <div class="mt-4 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-sm font-semibold text-ink">{c.b3AutoTitle}</div>
-                <div data-policy-status class="mt-0.5 font-mono text-[11px] text-river-deep">● {c.b3AutoOff}</div>
-              </div>
-              <button
-                type="button"
-                role="switch"
-                data-policy-toggle
-                data-on={c.b3AutoOn}
-                data-off={c.b3AutoOff}
-                aria-checked="false"
-                aria-label={c.b3AutoTitle}
-                class="policy-switch touch-manipulation cursor-pointer relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border border-ink/15 bg-ink/10 p-0.5 transition-colors dark:border-white/20 dark:bg-white/12"
-              >
-                <span class="policy-thumb block h-5.5 w-5.5 rounded-full bg-paper-elevated shadow-sm transition-transform"></span>
-              </button>
-            </div>
+            <!-- Node 1: Wiki (Grid of 4 quiet diamonds) -->
+            <rect x="14" y="42" width="100" height="86" rx="14" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)" />
+            <g transform="translate(46, 60)" fill="#96dce4" fill-opacity="0.75">
+              <rect x="4" y="4" width="10" height="10" rx="2" transform="rotate(45 9 9)" />
+              <rect x="22" y="4" width="10" height="10" rx="2" transform="rotate(45 27 9)" fill-opacity="0.35" />
+              <rect x="4" y="22" width="10" height="10" rx="2" transform="rotate(45 9 27)" fill-opacity="0.45" />
+              <rect x="22" y="22" width="10" height="10" rx="2" transform="rotate(45 27 27)" />
+            </g>
+            <text x="64" y="114" text-anchor="middle" fill="#dde4df" font-size="10.5" font-family="ui-monospace, monospace">{c.b3Nodes[0]}</text>
 
-            <p class="mt-3.5 mb-0 text-xs leading-relaxed text-ink-muted">{c.b3Locked}</p>
-          </div>
+            <!-- Node 2: AI Interview (Focused central spark ring) -->
+            <rect x="156" y="42" width="108" height="86" rx="14" fill="rgba(150,220,228,0.08)" stroke="rgba(150,220,228,0.45)" />
+            <circle cx="210" cy="78" r="16" fill="none" stroke="#96dce4" stroke-width="1.5" />
+            <text x="210" y="83" text-anchor="middle" fill="#96dce4" font-size="16">✧</text>
+            <text x="210" y="114" text-anchor="middle" fill="#f7f8f6" font-size="10.5" font-family="ui-monospace, monospace">{c.b3Nodes[1]}</text>
+
+            <!-- Node 3: Self-Learning (Active hex/circle cluster) -->
+            <rect x="306" y="42" width="100" height="86" rx="14" fill="rgba(114,207,158,0.07)" stroke="rgba(114,207,158,0.45)" />
+            <circle cx="342" cy="78" r="6" fill="#72cf9e" />
+            <circle cx="358" cy="78" r="6" fill="#72cf9e" fill-opacity="0.45" />
+            <circle cx="374" cy="78" r="6" fill="none" stroke="#72cf9e" stroke-opacity="0.55" stroke-width="1.4" />
+            <text x="356" y="114" text-anchor="middle" fill="#72cf9e" font-size="10.5" font-family="ui-monospace, monospace">{c.b3Nodes[2]}</text>
+          </svg>
         </div>
       </article>
     </div>
@@ -1168,7 +1215,6 @@ const quadrantArcs = [
       if (tourText) tourText.textContent = active ? (root.dataset.pauseLabel ?? "Pause") : (root.dataset.playLabel ?? "Tour");
     };
 
-    // Coordinate mapping inside the unscaled 1520x990 design plane
     const moveCursorTo = (target: HTMLElement | null, offsetX = 0, offsetY = 0) => {
       if (!cursorEl || !desktopDesign || !target) return;
       const dr = desktopDesign.getBoundingClientRect();
@@ -1195,7 +1241,7 @@ const quadrantArcs = [
     };
 
     const show = (n: number) => {
-      stage = Math.max(0, Math.min(2, n));
+      stage = Math.max(0, Math.min(3, n));
       scenes.forEach((s) => { s.hidden = Number(s.dataset.desktopScene) !== stage; });
       sceneBtns.forEach((b) => { b.setAttribute("aria-selected", String(Number(b.dataset.sceneBtn) === stage)); });
       desktopTabs.forEach((b) => {
@@ -1204,7 +1250,7 @@ const quadrantArcs = [
         }
       });
       if (calloutEl && copy.callouts?.[stage]) calloutEl.textContent = copy.callouts[stage];
-      if (cursorLabel) cursorLabel.hidden = stage !== 2;
+      if (cursorLabel) cursorLabel.hidden = stage !== 3;
     };
 
     const stopTour = () => {
@@ -1218,7 +1264,7 @@ const quadrantArcs = [
       show(stepIndex);
       if (!tourActive || reduced.matches) return;
       const target = root.querySelector<HTMLElement>(`[data-tour-target="${stepIndex}"]`);
-      if (stepIndex < 2) {
+      if (stepIndex < 3) {
         timerIds.push(window.setTimeout(() => moveCursorTo(target), 750));
         timerIds.push(window.setTimeout(() => triggerRipple(target), 2350));
         timerIds.push(window.setTimeout(() => runStepTour(stepIndex + 1), 2850));
@@ -1231,7 +1277,6 @@ const quadrantArcs = [
       }
     };
 
-    // Scroll-coupled Vesence Reveal: painting + K1 frame first -> smoothly scales & fades into 1:1 Desktop!
     const revealDesktop = () => {
       if (revealed) return;
       revealed = true;
@@ -1255,7 +1300,6 @@ const quadrantArcs = [
       setTourUI(false);
     } else {
       window.addEventListener("scroll", checkScrollReveal, { passive: true });
-      // Also gently reveal if user clicks directly on any control or after initial scroll
       checkScrollReveal();
     }
 
@@ -1292,10 +1336,9 @@ const quadrantArcs = [
       if (publishedEl) publishedEl.hidden = false;
     });
 
-    // Curated 4-Wallpaper Switcher (switches BOTH ambient painting + aligned desktop wallpaper!)
+    // Pure Image-Bubble Wallpaper Switcher (0 px layout shift!)
     const ambientEl = root.querySelector<HTMLElement>("[data-ambient-painting]");
     const wpEl = root.querySelector<HTMLElement>("[data-desktop-wallpaper]");
-    const creditOut = root.querySelector<HTMLElement>("[data-wp-credit-out]");
     const wpBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-wp-btn]")];
     wpBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1304,15 +1347,30 @@ const quadrantArcs = [
         wpBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
         if (ambientEl) ambientEl.style.backgroundImage = `url('${src}')`;
         if (wpEl) wpEl.style.backgroundImage = `url('${src}')`;
-        if (creditOut && btn.dataset.wpCredit) creditOut.textContent = btn.dataset.wpCredit;
       });
     });
+
+    // Subtle Live Ticking Timer for Parallel Sandboxes (Step 2 + Bento Sandbox Grid)
+    const timerEls = [
+      ...document.querySelectorAll<HTMLElement>("[data-live-timer], [data-live-timer-2], [data-live-timer-3]"),
+    ];
+    if (timerEls.length && !reduced.matches) {
+      let seconds = 102; // 01:42
+      window.setInterval(() => {
+        seconds = (seconds + 1) % 3600;
+        const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const ss = String(seconds % 60).padStart(2, "0");
+        const formatted = `${mm}:${ss}`;
+        timerEls.forEach((el) => { el.textContent = formatted; });
+      }, 1000);
+    }
   }
 
-  // Interactive Lifecycle Ring <-> Active Arc + Gate Detail Accordion
+  // Interactive Lifecycle Ring <-> Active Arc + Gate Detail Accordion (zero bounce!)
   const lifecycleRoot = document.querySelector<HTMLElement>("[data-lifecycle-root]");
   if (lifecycleRoot) {
     const gateBtns = [...lifecycleRoot.querySelectorAll<HTMLButtonElement>("[data-gate-btn]")];
+    const gateNodes = [...lifecycleRoot.querySelectorAll<HTMLButtonElement>("[data-gate-node]")];
     const gateCards = [...lifecycleRoot.querySelectorAll<HTMLButtonElement>("[data-gate-card]")];
     const gateArcs = [...lifecycleRoot.querySelectorAll<SVGPathElement>("[data-gate-arc]")];
     const gateDetails = [...lifecycleRoot.querySelectorAll<HTMLElement>("[data-gate-detail]")];
@@ -1327,95 +1385,9 @@ const quadrantArcs = [
       });
     };
     gateBtns.forEach((b, i) => b.addEventListener("click", () => selectGate(i)));
+    gateNodes.forEach((n, i) => n.addEventListener("click", () => selectGate(i)));
     gateCards.forEach((c, i) => c.addEventListener("click", () => selectGate(i)));
   }
-
-  // Cutout 1: Multi-User Review Thread -> Agent Iterates -> Unlock Publish
-  const qaFlow = document.querySelector<HTMLElement>("[data-qa-flow]");
-  if (qaFlow) {
-    const flowBtn = qaFlow.querySelector<HTMLButtonElement>("[data-qa-flow-btn]");
-    const pubBtn = qaFlow.querySelector<HTMLButtonElement>("[data-qa-publish-btn]");
-    const pubMsg = qaFlow.querySelector<HTMLElement>("[data-qa-published]");
-    const gateMsg = qaFlow.querySelector<HTMLElement>("[data-qa-gate-msg]");
-    const threadPill = qaFlow.querySelector<HTMLElement>("[data-qa-thread-pill]");
-    let qaState = 0;
-    flowBtn?.addEventListener("click", () => {
-      if (qaState === 0) {
-        qaState = 1;
-        flowBtn.disabled = true;
-        if (gateMsg) gateMsg.textContent = qaFlow.dataset.iterating ?? "";
-        window.setTimeout(() => {
-          flowBtn.disabled = false;
-          flowBtn.textContent = qaFlow.dataset.resolveBtn ?? "✓ Resolve";
-          if (gateMsg) gateMsg.textContent = qaFlow.dataset.recheck ?? "";
-          if (threadPill) threadPill.textContent = qaFlow.dataset.recheckPill ?? "Recheck";
-        }, 520);
-      } else if (qaState === 1) {
-        qaState = 2;
-        flowBtn.hidden = true;
-        if (gateMsg) {
-          gateMsg.textContent = qaFlow.dataset.resolved ?? "";
-          gateMsg.className = "font-mono text-[11px] font-semibold text-success";
-        }
-        if (threadPill) {
-          threadPill.textContent = "✓";
-          threadPill.className = "rounded-full bg-success/16 px-2.5 py-0.5 font-mono text-[10px] text-success";
-        }
-        if (pubBtn) {
-          pubBtn.disabled = false;
-          pubBtn.classList.remove("glass-pill");
-          pubBtn.classList.add("glass-primary");
-        }
-      }
-    });
-    pubBtn?.addEventListener("click", () => {
-      pubBtn.hidden = true;
-      if (pubMsg) pubMsg.hidden = false;
-    });
-  }
-
-  // Cutout 2: AI Interviewer Picker
-  const interviewBox = document.querySelector<HTMLElement>("[data-interview-box]");
-  if (interviewBox) {
-    const opts = [...interviewBox.querySelectorAll<HTMLButtonElement>("[data-interview-opt]")];
-    const out = interviewBox.querySelector<HTMLElement>("[data-interview-out]");
-    opts.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.interviewOpt;
-        opts.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        if (out) out.textContent = `✓ ${key === "b" ? (interviewBox.dataset.outB ?? "") : (interviewBox.dataset.outA ?? "")}`;
-      });
-    });
-  }
-
-  // Cutout 3: Workspace Writer Takeover + Auto-Publish Switch
-  const writerBtn = document.querySelector<HTMLButtonElement>("[data-writer-toggle]");
-  const writerStatus = document.querySelector<HTMLElement>("[data-writer-status]");
-  const writerDot = document.querySelector<HTMLElement>("[data-writer-dot]");
-  let humanEditing = false;
-  writerBtn?.addEventListener("click", () => {
-    humanEditing = !humanEditing;
-    writerBtn.textContent = humanEditing ? (writerBtn.dataset.release ?? "") : (writerBtn.dataset.takeover ?? "");
-    if (writerStatus) writerStatus.textContent = humanEditing ? (writerBtn.dataset.humanLabel ?? "") : (writerBtn.dataset.agentLabel ?? "");
-    if (writerDot) {
-      writerDot.classList.toggle("bg-success", !humanEditing);
-      writerDot.classList.toggle("bg-river-deep", humanEditing);
-    }
-  });
-
-  const policyToggle = document.querySelector<HTMLButtonElement>("[data-policy-toggle]");
-  const policyStatus = document.querySelector<HTMLElement>("[data-policy-status]");
-  let autoPublishOn = false;
-  policyToggle?.addEventListener("click", () => {
-    autoPublishOn = !autoPublishOn;
-    policyToggle.setAttribute("aria-checked", String(autoPublishOn));
-    if (policyStatus) {
-      policyStatus.textContent = autoPublishOn ? `✓ ${policyToggle.dataset.on ?? ""}` : `● ${policyToggle.dataset.off ?? ""}`;
-      policyStatus.className = autoPublishOn
-        ? "mt-0.5 font-mono text-[11px] font-medium text-success"
-        : "mt-0.5 font-mono text-[11px] text-river-deep";
-    }
-  });
 
   // High-Contrast Scroll-Lit Statement
   const statementWrap = document.querySelector<HTMLElement>("[data-statement-wrap]");
@@ -1456,7 +1428,6 @@ const quadrantArcs = [
 </script>
 
 <style>
-  .qa-chapter[aria-pressed="true"],
   .dock-btn[aria-selected="true"],
   .gate-pill[aria-pressed="true"] {
     background: var(--brand-river-deep);
@@ -1466,22 +1437,12 @@ const quadrantArcs = [
 
   .wp-btn[aria-pressed="true"] {
     border-color: var(--brand-river-deep);
-    box-shadow: 0 0 0 1px var(--brand-river-deep);
   }
 
   .gate-card[aria-pressed="true"] {
     background: var(--glass-bg-card);
     border-color: var(--glass-border-outer);
     box-shadow: var(--glass-shadow-card);
-  }
-
-  .policy-switch[aria-checked="true"] {
-    background: var(--brand-river-deep);
-    border-color: transparent;
-  }
-
-  .policy-switch[aria-checked="true"] .policy-thumb {
-    transform: translateX(20px);
   }
 
   .guided-cursor {
@@ -1499,6 +1460,19 @@ const quadrantArcs = [
     100% { transform: translate(-50%, -50%) scale(1.45); opacity: 0; }
   }
 
+  .sandbox-pulse {
+    animation: sandboxGlow 3.2s ease-in-out infinite;
+  }
+
+  .sandbox-pulse-delayed {
+    animation: sandboxGlow 3.2s ease-in-out 1.4s infinite;
+  }
+
+  @keyframes sandboxGlow {
+    0%, 100% { opacity: 0.86; }
+    50% { opacity: 1; }
+  }
+
   .statement-word {
     opacity: 0.48;
     transition: opacity 160ms ease-out;
@@ -1506,6 +1480,7 @@ const quadrantArcs = [
 
   @media (prefers-reduced-motion: reduce) {
     .guided-cursor { display: none !important; }
+    .sandbox-pulse, .sandbox-pulse-delayed { animation: none; }
     .statement-word { opacity: 1 !important; }
   }
 </style>

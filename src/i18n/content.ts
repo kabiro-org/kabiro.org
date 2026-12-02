@@ -207,7 +207,7 @@ export interface LandingContent {
 export const LANDING_CONTENT: Record<Locale, LandingContent> = {
   en: {
     meta: {
-      title: "Kabiro — Sovereign Open-Source Software Factory on Kubernetes",
+      title: "Kabiro - Sovereign Open-Source Software Factory on Kubernetes",
       description:
         "Self-hosted, requirements-first Software Factory for regulated enterprises. Govern AI coding agents in isolated Kubernetes Workspaces. Apache-2.0, zero telemetry.",
     },
@@ -224,7 +224,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     hero: {
       headline: "The Sovereign Software Factory for Regulated Enterprises.",
       subtitle:
-        "One self-hosted platform where business, compliance, engineering, and AI coding agents take software from signed-off specification to verified release — on your own Kubernetes cluster.",
+        "One self-hosted platform where business, compliance, engineering, and AI coding agents take software from signed-off specification to verified release - on your own Kubernetes cluster.",
       primaryCta: "Explore on GitHub",
       secondaryCta: "Deploy with Helm",
       foundationLabel: "Compliance, supply chain & sovereignty",
@@ -246,7 +246,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           badge: "Human-in-the-Loop",
           title: "Business, compliance & engineering ratify requirements before code is written",
           caption:
-            "Manual editing by default — reading or saving never triggers inference. Confirming a product spec pins the exact approved revision.",
+            "Manual editing by default - reading or saving never triggers inference. Confirming a product spec pins the exact approved revision.",
         },
         {
           id: "workspace",
@@ -278,7 +278,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     },
     lifecycleStrip: {
       eyebrow: "Software Factory Development Lifecycle",
-      title: "One continuous cycle — with Human-in-the-Loop at every critical gate.",
+      title: "One continuous cycle - with Human-in-the-Loop at every critical gate.",
       subtitle:
         "Agents execute autonomously inside hardened sandboxes, while humans define business boundaries, ratify requirements, verify changes, and approve every release.",
       loopLabel: "Continuous loop · Monitor feeds insights back into Triage",
@@ -295,7 +295,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           humanAction: "Define business goal & boundaries",
           owner: "Business & Product",
           summary:
-            "Humans set priorities, compliance scope, and explicit out-of-scope boundaries in shared Epics and Tickets — without triggering unintended AI calls.",
+            "Humans set priorities, compliance scope, and explicit out-of-scope boundaries in shared Epics and Tickets - without triggering unintended AI calls.",
           gate: "Human · Goal & Scope",
         },
         {
@@ -349,15 +349,15 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       cards: {
         multiHuman: {
           title: "Business, engineering, and AI in one auditable flow.",
-          body: "Requirements stay manual by default — reading or saving never triggers inference. Confirming a spec locks the exact revision before agents write a single line of code.",
+          body: "Requirements stay manual by default - reading or saving never triggers inference. Confirming a spec locks the exact revision before agents write a single line of code.",
           callouts: [
             "Manual-first specs with full revision lock",
             "Shared Epics, Tickets, Wiki & Inbox",
           ],
         },
         context: {
-          title: "Grounded in your Wiki — with offline cluster voice.",
-          body: "Ground every turn in verified Wiki pages and manager-pinned Skills. Dictate directly via in-cluster Speech-to-Text — zero external audio APIs.",
+          title: "Grounded in your Wiki - with offline cluster voice.",
+          body: "Ground every turn in verified Wiki pages and manager-pinned Skills. Dictate directly via in-cluster Speech-to-Text - zero external audio APIs.",
           chips: ["TCK-64A8ED", "Wiki: Egress Policy", "Skill: dora-controls"],
           typedPrompt: "Add audit log assertions for OAuth PKCE rejections and update the Wiki",
           voiceLabel: "kabiro-voice · In-cluster offline STT",
@@ -378,7 +378,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         },
         durable: {
           title: "Multiplayer browser IDE & durable MEMORY Suspend.",
-          body: "Pair live with agents and teammates in the browser IDE, or pause idle Workspaces with native MEMORY snapshots — zero source copy, zero inference on file read.",
+          body: "Pair live with agents and teammates in the browser IDE, or pause idle Workspaces with native MEMORY snapshots - zero source copy, zero inference on file read.",
           tabName: "packages/auth/src/oidc-mcp.ts",
           diffHeader: "Following agent · L. Klein editing live",
           snapshotBadge: "MEMORY snapshot · 0s copy",
@@ -386,7 +386,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         },
         gates: {
           title: "Explicit Delivery Gates & controlled Delegation.",
-          body: "Agents verify exact commits and record QA walkthroughs — then pause for human sign-off, or policy-bound delegation for low-risk scopes.",
+          body: "Agents verify exact commits and record QA walkthroughs - then pause for human sign-off, or policy-bound delegation for low-risk scopes.",
           primaryTitle: "Confirm delivery to Staging",
           primarySub: "TCK-64A8ED · feat/remote-mcp-pkce",
           primaryEvidence: "Commit 9f4c2a1 · 4/4 checks passed · QA video 00:42",
@@ -401,10 +401,10 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         },
         verifyMcp: {
           title: "Exact-commit App QA video & OAuth PKCE MCP.",
-          body: "Inspect chaptered browser QA recordings bound to one exact commit before promoting — or attach local agents (OpenCode, Claude Code, Codex) without sharing credentials.",
+          body: "Inspect chaptered browser QA recordings bound to one exact commit before promoting - or attach local agents (OpenCode, Claude Code, Codex) without sharing credentials.",
           mcpEyebrow: "ENTERPRISE REMOTE MCP",
           mcpPoints: [
-            "User OAuth 2.1 PKCE — zero static token sharing",
+            "User OAuth 2.1 PKCE - zero static token sharing",
             "Inherits exact Project permissions & TLS egress rules",
           ],
         },
@@ -449,7 +449,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         {
           tag: "07 · Voice",
           title: "In-Cluster Offline Voice Dictation",
-          body: "Built-in streaming Speech-to-Text (kabiro-voice) executes strictly inside your own cluster — zero audio leaves your network perimeter.",
+          body: "Built-in streaming Speech-to-Text (kabiro-voice) executes strictly inside your own cluster - zero audio leaves your network perimeter.",
         },
         {
           tag: "08 · Operations",
@@ -462,7 +462,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       eyebrow: "Enterprise Architecture & Governance",
       title: "Segregation of duties and fail-closed isolation by design.",
       subtitle:
-        "Built to meet the operational discipline of banking, insurance, mobility, and critical infrastructure — while staying effortless for small teams to adopt.",
+        "Built to meet the operational discipline of banking, insurance, mobility, and critical infrastructure - while staying effortless for small teams to adopt.",
       rolesTitle: "Four-role Enterprise Authority Model",
       roles: [
         {
@@ -534,7 +534,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       eyebrow: "Sovereign Self-Hosting",
       title: "One signed Helm chart. Zero vendor lock-in.",
       subtitle:
-        "Deploy Kabiro on your own on-premises or EU cloud Kubernetes cluster in minutes — or connect your existing PostgreSQL, S3, and enterprise IdP.",
+        "Deploy Kabiro on your own on-premises or EU cloud Kubernetes cluster in minutes - or connect your existing PostgreSQL, S3, and enterprise IdP.",
       quickstartLabel: "Install signed OCI Helm chart (Linux arm64 & amd64)",
       copyLabel: "Copy",
       copiedLabel: "Copied",
@@ -558,14 +558,14 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       aeaBridge: {
         eyebrow: "Enterprise Architecture & Advisory",
         title: "Pairing the Factory with board-level Enterprise Architecture",
-        body: "Kabiro is built alongside Agentic Enterprise Architecture — uniting open-source Software Factory engineering with regulatory AI governance, operating models, and independent research.",
+        body: "Kabiro is built alongside Agentic Enterprise Architecture - uniting open-source Software Factory engineering with regulatory AI governance, operating models, and independent research.",
         cta: "Visit Agentic Enterprise Architecture",
         href: "https://agentic-enterprise-architecture.com/en/",
       },
       origin: {
         eyebrow: "Etymology · Kabeirô & the Kabeiroi",
         title: "Why “Kabiro”?",
-        body: "Named after Kabeirô — sea nymph and consort of Hephaestus, god of the forge — and their children, the Kabeiroi of Greek antiquity: divine master smiths and protectors of seafarers. Kabiro unites both archetypes for modern engineering: disciplined craft inside isolated build environments, and safe navigation through clear governance and human approval gates.",
+        body: "Named after Kabeirô - sea nymph and consort of Hephaestus, god of the forge - and their children, the Kabeiroi of Greek antiquity: divine master smiths and protectors of seafarers. Kabiro unites both archetypes for modern engineering: disciplined craft inside isolated build environments, and safe navigation through clear governance and human approval gates.",
       },
     },
     finale: {
@@ -623,7 +623,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
   },
   de: {
     meta: {
-      title: "Kabiro — Souveräne Open-Source Software Factory auf Kubernetes",
+      title: "Kabiro - Souveräne Open-Source Software Factory auf Kubernetes",
       description:
         "Self-hosted, anforderungsgetriebene Software Factory für regulierte Unternehmen. KI-Coding-Agenten sicher in isolierten Kubernetes-Workspaces steuern. Apache-2.0.",
     },
@@ -640,7 +640,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     hero: {
       headline: "Die souveräne Software Factory für regulierte Unternehmen.",
       subtitle:
-        "Eine selbstgehostete Plattform, auf der Fachbereich, Compliance, Engineering und KI-Coding-Agenten Software von der freigegebenen Spezifikation bis zum geprüften Release liefern — auf Ihrem Kubernetes-Cluster.",
+        "Eine selbstgehostete Plattform, auf der Fachbereich, Compliance, Engineering und KI-Coding-Agenten Software von der freigegebenen Spezifikation bis zum geprüften Release liefern - auf Ihrem Kubernetes-Cluster.",
       primaryCta: "Auf GitHub ansehen",
       secondaryCta: "Mit Helm deployen",
       foundationLabel: "Compliance, Supply Chain & Souveränität",
@@ -662,7 +662,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           badge: "Human-in-the-Loop",
           title: "Fachbereich, Compliance & Engineering bestätigen Anforderungen vor der ersten Zeile Code",
           caption:
-            "Manuell als Standard — Lesen und Speichern starten niemals Inferenz. Die Bestätigung fixiert exakt die geprüfte Revision.",
+            "Manuell als Standard - Lesen und Speichern starten niemals Inferenz. Die Bestätigung fixiert exakt die geprüfte Revision.",
         },
         {
           id: "workspace",
@@ -694,7 +694,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
     },
     lifecycleStrip: {
       eyebrow: "Der KI-gestützte SDLC",
-      title: "Ein geschlossener Zyklus — mit Human-in-the-Loop an jedem Gate.",
+      title: "Ein geschlossener Zyklus - mit Human-in-the-Loop an jedem Gate.",
       subtitle:
         "Agenten arbeiten autonom in isolierten Sandboxes, während Menschen Geschäftsziele und Grenzen festlegen, Anforderungen prüfen, Änderungen abnehmen und Releases freigeben.",
       loopLabel: "Geschlossener Zyklus · Monitor speist Erkenntnisse zurück in Triage",
@@ -711,7 +711,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           humanAction: "Geschäftsziel & Grenzen festlegen",
           owner: "Fachbereich & Produkt",
           summary:
-            "Menschen legen Prioritäten, Compliance-Rahmen und klare Out-of-Scope-Grenzen in gemeinsamen Epics und Tickets fest — ohne ungewollte KI-Aufrufe.",
+            "Menschen legen Prioritäten, Compliance-Rahmen und klare Out-of-Scope-Grenzen in gemeinsamen Epics und Tickets fest - ohne ungewollte KI-Aufrufe.",
           gate: "Mensch · Ziel & Grenzen",
         },
         {
@@ -737,7 +737,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           humanAction: "Änderung prüfen",
           owner: "Mensch × Unabhängige QA",
           summary:
-            "Automatisierte Checks und kapitelbasierte App-QA-Aufnahmen binden kryptografisch an exakt den Commit-SHA — Menschen prüfen echte Nachweise statt veralteter Logs.",
+            "Automatisierte Checks und kapitelbasierte App-QA-Aufnahmen binden kryptografisch an exakt den Commit-SHA - Menschen prüfen echte Nachweise statt veralteter Logs.",
           gate: "Mensch · Änderungsprüfung",
         },
         {
@@ -765,15 +765,15 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       cards: {
         multiHuman: {
           title: "Fachbereich, Engineering und KI in einem auditierbaren Ablauf.",
-          body: "Anforderungen bleiben manuell als Standard — Lesen und Speichern starten niemals Inferenz. Erst die Freigabe fixiert die Revision für den Bau.",
+          body: "Anforderungen bleiben manuell als Standard - Lesen und Speichern starten niemals Inferenz. Erst die Freigabe fixiert die Revision für den Bau.",
           callouts: [
             "Manuelle Specs mit festem Revisions-Lock",
             "Gemeinsame Epics, Tickets, Wiki & Inbox",
           ],
         },
         context: {
-          title: "Verankert im eigenen Wiki — mit Offline-Cluster-Diktat.",
-          body: "Verankern Sie jeden Schritt in zitatgeprüften Wiki-Seiten und gepinnten Skills. Diktieren Sie lokal im eigenen Cluster — null externe Audio-Clouds.",
+          title: "Verankert im eigenen Wiki - mit Offline-Cluster-Diktat.",
+          body: "Verankern Sie jeden Schritt in zitatgeprüften Wiki-Seiten und gepinnten Skills. Diktieren Sie lokal im eigenen Cluster - null externe Audio-Clouds.",
           chips: ["TCK-64A8ED", "Wiki: Egress-Policy", "Skill: dora-controls"],
           typedPrompt: "Audit-Log-Assertions für OAuth-PKCE-Ablehnungen ergänzen und Wiki aktualisieren",
           voiceLabel: "kabiro-voice · Cluster-lokales Offline-STT",
@@ -794,7 +794,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         },
         durable: {
           title: "Multiplayer-Browser-IDE & dauerhaftes MEMORY Suspend.",
-          body: "Arbeiten Sie live mit Agenten und Kollegen in der Browser-IDE — oder pausieren Sie Workspaces per nativem MEMORY-Snapshot ohne Quellcode-Kopie.",
+          body: "Arbeiten Sie live mit Agenten und Kollegen in der Browser-IDE - oder pausieren Sie Workspaces per nativem MEMORY-Snapshot ohne Quellcode-Kopie.",
           tabName: "packages/auth/src/oidc-mcp.ts",
           diffHeader: "Following agent · L. Klein bearbeitet live",
           snapshotBadge: "MEMORY-Snapshot · 0s Kopie",
@@ -802,7 +802,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         },
         gates: {
           title: "Explizite Delivery-Gates & kontrollierte Delegation.",
-          body: "Agenten verifizieren exakte Commits und zeichnen QA-Walkthroughs auf — dann stoppen sie für Ihre Freigabe oder regelbasierte Delegation.",
+          body: "Agenten verifizieren exakte Commits und zeichnen QA-Walkthroughs auf - dann stoppen sie für Ihre Freigabe oder regelbasierte Delegation.",
           primaryTitle: "Übergabe an Staging bestätigen",
           primarySub: "TCK-64A8ED · feat/remote-mcp-pkce",
           primaryEvidence: "Commit 9f4c2a1 · 4/4 Checks bestanden · QA-Video 00:42",
@@ -817,10 +817,10 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         },
         verifyMcp: {
           title: "Commit-genaue App-QA-Videos & OAuth PKCE MCP.",
-          body: "Prüfen Sie kapitelbasierte Browser-QA-Aufnahmen exakt für denselben Commit — oder verbinden Sie lokale Agenten (OpenCode, Claude Code, Codex) ohne geteilte Credentials.",
+          body: "Prüfen Sie kapitelbasierte Browser-QA-Aufnahmen exakt für denselben Commit - oder verbinden Sie lokale Agenten (OpenCode, Claude Code, Codex) ohne geteilte Credentials.",
           mcpEyebrow: "ENTERPRISE REMOTE MCP",
           mcpPoints: [
-            "Nutzer-OAuth-2.1 PKCE — keine statischen Shared-Tokens",
+            "Nutzer-OAuth-2.1 PKCE - keine statischen Shared-Tokens",
             "Erbt exakt Projekt-Rollenrechte & TLS-Egress-Regeln",
           ],
         },
@@ -865,7 +865,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         {
           tag: "07 · Sprache",
           title: "Cluster-lokale Offline-Spracheingabe",
-          body: "Integriertes Streaming-Speech-to-Text (kabiro-voice) läuft strikt im eigenen Cluster — kein Audio verlässt Ihren Netzwerkperimeter.",
+          body: "Integriertes Streaming-Speech-to-Text (kabiro-voice) läuft strikt im eigenen Cluster - kein Audio verlässt Ihren Netzwerkperimeter.",
         },
         {
           tag: "08 · Betrieb",
@@ -878,7 +878,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       eyebrow: "Enterprise Architecture & Governance",
       title: "Funktionstrennung und Fail-Closed-Isolation ab Werk.",
       subtitle:
-        "Entwickelt für die betriebliche Strenge von Banken, Versicherungen, Mobilität und kritischer Infrastruktur — und gleichzeitig in Minuten startklar für kleine Teams.",
+        "Entwickelt für die betriebliche Strenge von Banken, Versicherungen, Mobilität und kritischer Infrastruktur - und gleichzeitig in Minuten startklar für kleine Teams.",
       rolesTitle: "Vier-Rollen-Autoritätsmodell für Unternehmen",
       roles: [
         {
@@ -950,7 +950,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       eyebrow: "Souveränes Self-Hosting",
       title: "Ein signiertes Helm-Chart. Null Vendor-Lock-in.",
       subtitle:
-        "Deployen Sie Kabiro in Minuten auf Ihrem eigenen On-Premises- oder EU-Cloud-Kubernetes-Cluster — oder binden Sie bestehendes PostgreSQL, S3 und Ihren IdP an.",
+        "Deployen Sie Kabiro in Minuten auf Ihrem eigenen On-Premises- oder EU-Cloud-Kubernetes-Cluster - oder binden Sie bestehendes PostgreSQL, S3 und Ihren IdP an.",
       quickstartLabel: "Signiertes OCI-Helm-Chart installieren (Linux arm64 & amd64)",
       copyLabel: "Kopieren",
       copiedLabel: "Kopiert",
@@ -974,14 +974,14 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
       aeaBridge: {
         eyebrow: "Enterprise Architecture & Begleitung",
         title: "Factory und Enterprise Architecture auf Management-Ebene verbinden",
-        body: "Kabiro entsteht parallel zu Agentic Enterprise Architecture — und verbindet konkrete Open-Source-Plattformtechnik mit regulatorischer KI-Governance, Betriebsmodellen und unabhängiger Forschung.",
+        body: "Kabiro entsteht parallel zu Agentic Enterprise Architecture - und verbindet konkrete Open-Source-Plattformtechnik mit regulatorischer KI-Governance, Betriebsmodellen und unabhängiger Forschung.",
         cta: "Zu Agentic Enterprise Architecture",
         href: "https://agentic-enterprise-architecture.com/de/",
       },
       origin: {
         eyebrow: "Namensherkunft · Kabeirô & die Kabeiroi",
         title: "Warum „Kabiro“?",
-        body: "Benannt nach Kabeirô — Meeresnymphe und Gefährtin des Hephaistos, des Gottes der Schmiedekunst — sowie den Kabeiroi der griechischen Antike: göttlichen Meisterschmieden und Beschützern der Seefahrer. Kabiro vereint beide Prinzipien für regulierte Softwareentwicklung: präzises Handwerk in isolierten Workspaces und sichere Navigation durch klare Governance und menschliche Freigabe-Gates.",
+        body: "Benannt nach Kabeirô - Meeresnymphe und Gefährtin des Hephaistos, des Gottes der Schmiedekunst - sowie den Kabeiroi der griechischen Antike: göttlichen Meisterschmieden und Beschützern der Seefahrer. Kabiro vereint beide Prinzipien für regulierte Softwareentwicklung: präzises Handwerk in isolierten Workspaces und sichere Navigation durch klare Governance und menschliche Freigabe-Gates.",
       },
     },
     finale: {
@@ -1082,7 +1082,7 @@ export const LEGAL_CONTENT: Record<Locale, { imprint: LegalPageContent; privacy:
     },
     privacy: {
       title: "Privacy Policy",
-      description: "Privacy information for kabiro.org — zero cookies, zero tracking.",
+      description: "Privacy information for kabiro.org - zero cookies, zero tracking.",
       eyebrow: "Privacy",
       updated: "Last updated: 1 December 2026",
       sections: [
@@ -1170,7 +1170,7 @@ export const LEGAL_CONTENT: Record<Locale, { imprint: LegalPageContent; privacy:
     },
     privacy: {
       title: "Datenschutzerklärung",
-      description: "Datenschutzhinweise für kabiro.org — keine Cookies, kein Tracking.",
+      description: "Datenschutzhinweise für kabiro.org - keine Cookies, kein Tracking.",
       eyebrow: "Datenschutz",
       updated: "Stand: 1. Dezember 2026",
       sections: [
