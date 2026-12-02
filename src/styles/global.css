@@ -16,38 +16,33 @@
   --color-ink-faint: var(--text-faint);
   --color-river: var(--brand-river);
   --color-river-deep: var(--brand-river-deep);
-  --color-wheat: #667f82;
-  --color-wheat-light: #85cbd3;
   --color-success: var(--brand-success);
-  --color-amber: var(--brand-river-deep);
 }
 
 :root {
   color-scheme: light;
   --surface-page: #f7f5ef;
-  --surface-soft: #efede6;
+  --surface-soft: #eeece4;
   --surface-elevated: #ffffff;
-  --text-primary: #1d211d;
+  --text-primary: #1a1e1a;
   --text-soft: #2a302a;
-  --text-muted: #515a52;
+  --text-muted: #525b53;
   --text-faint: #7d867e;
-  --brand-river: #517075;
-  --brand-river-deep: #264146;
-  --brand-success: #3e6b54;
-  --brand-amber: #264146;
+  --brand-river: #4f6f74;
+  --brand-river-deep: #243f44;
+  --brand-success: #36654d;
 
-  /* Crisp Kabiro Liquid Glass tokens (Light — clean contrast, no muddy fog) */
-  --glass-bg-card: rgb(255 255 253 / 84%);
-  --glass-bg-card-hover: rgb(255 255 254 / 94%);
-  --glass-bg-bar: rgb(252 251 248 / 82%);
-  --glass-bg-pill: rgb(255 255 253 / 84%);
-  --factory-glass-bg: rgb(250 250 247 / 74%);
-  --factory-glass-strong: rgb(252 252 250 / 86%);
-  --glass-border: rgb(255 255 255 / 78%);
-  --glass-border-outer: rgb(23 27 23 / 9%);
+  --glass-bg-card: rgb(255 255 253 / 88%);
+  --glass-bg-card-hover: rgb(255 255 254 / 96%);
+  --glass-bg-bar: rgb(252 251 248 / 84%);
+  --glass-bg-pill: rgb(255 255 253 / 88%);
+  --factory-glass-bg: rgb(250 250 247 / 78%);
+  --factory-glass-strong: rgb(253 253 251 / 91%);
+  --glass-border: rgb(255 255 255 / 82%);
+  --glass-border-outer: rgb(23 27 23 / 10%);
   --glass-specular-top: rgb(255 255 255 / 92%);
   --glass-specular-glow: rgb(255 255 255 / 32%);
-  --glass-specular-glow-strong: rgb(255 255 255 / 48%);
+  --glass-specular-glow-strong: rgb(255 255 255 / 50%);
   --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 36%) 0%, rgb(255 255 255 / 8%) 44%, rgb(255 255 255 / 0%) 100%);
   --glass-sheen-hover: linear-gradient(180deg, rgb(255 255 255 / 48%) 0%, rgb(255 255 255 / 14%) 46%, rgb(255 255 255 / 2%) 100%);
   --ease-glass-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
@@ -63,61 +58,61 @@
     0 4px 16px rgb(20 28 26 / 7%),
     inset 0 1px 0 var(--glass-specular-top);
   --factory-glass-shadow:
-    0 20px 54px rgb(16 24 24 / 22%),
+    0 20px 54px rgb(16 24 24 / 20%),
     0 2px 8px rgb(16 24 24 / 8%),
-    inset 0 1px 0 rgb(255 255 255 / 90%),
-    inset 0 0 0 0.5px rgb(255 255 255 / 60%);
-  --glass-primary-bg: linear-gradient(180deg, #3c5c61 0%, #264146 100%);
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 62%);
+  --glass-primary-bg: linear-gradient(180deg, #3a5a5f 0%, #243f44 100%);
   --glass-primary-shadow:
-    0 6px 20px rgb(38 65 70 / 26%),
+    0 6px 20px rgb(36 63 68 / 26%),
     inset 0 1px 0 rgb(255 255 255 / 32%);
 }
 
+/* Crisp, high-contrast Dark Mode (deep obsidian page, clear elevation steps, sharp specular edges) */
 :root.dark {
   color-scheme: dark;
-  --surface-page: #0e1212;
-  --surface-soft: #161c1c;
-  --surface-elevated: #141a1a;
-  --text-primary: #f3f5f1;
-  --text-soft: #d7ded8;
-  --text-muted: #98a6a1;
-  --text-faint: #6c7974;
-  --brand-river: #6ca8af;
-  --brand-river-deep: #85cbd3;
-  --brand-success: #6bc496;
-  --brand-amber: #85cbd3;
+  --surface-page: #090b0b;
+  --surface-soft: #111515;
+  --surface-elevated: #171d1d;
+  --text-primary: #f7f8f6;
+  --text-soft: #dde4df;
+  --text-muted: #a9b6b1;
+  --text-faint: #7d8b86;
+  --brand-river: #74b4bc;
+  --brand-river-deep: #96dce4;
+  --brand-success: #72cf9e;
 
-  --glass-bg-card: rgb(22 28 28 / 82%);
-  --glass-bg-card-hover: rgb(28 36 36 / 92%);
-  --glass-bg-bar: rgb(18 24 24 / 82%);
-  --glass-bg-pill: rgb(26 33 33 / 84%);
-  --factory-glass-bg: rgb(18 24 24 / 74%);
-  --factory-glass-strong: rgb(20 26 26 / 86%);
-  --glass-border: rgb(255 255 255 / 16%);
-  --glass-border-outer: rgb(255 255 255 / 9%);
-  --glass-specular-top: rgb(255 255 255 / 22%);
-  --glass-specular-glow: rgb(255 255 255 / 12%);
-  --glass-specular-glow-strong: rgb(255 255 255 / 20%);
-  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 12%) 0%, rgb(255 255 255 / 3%) 42%, rgb(255 255 255 / 0%) 100%);
+  --glass-bg-card: rgb(20 26 26 / 88%);
+  --glass-bg-card-hover: rgb(26 33 33 / 95%);
+  --glass-bg-bar: rgb(16 21 21 / 88%);
+  --glass-bg-pill: rgb(24 31 31 / 92%);
+  --factory-glass-bg: rgb(16 21 21 / 84%);
+  --factory-glass-strong: rgb(19 25 25 / 94%);
+  --glass-border: rgb(255 255 255 / 20%);
+  --glass-border-outer: rgb(255 255 255 / 14%);
+  --glass-specular-top: rgb(255 255 255 / 26%);
+  --glass-specular-glow: rgb(255 255 255 / 14%);
+  --glass-specular-glow-strong: rgb(255 255 255 / 22%);
+  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 11%) 0%, rgb(255 255 255 / 3%) 42%, rgb(255 255 255 / 0%) 100%);
   --glass-sheen-hover: linear-gradient(180deg, rgb(255 255 255 / 18%) 0%, rgb(255 255 255 / 6%) 46%, rgb(255 255 255 / 1%) 100%);
   --glass-shadow-card:
-    0 12px 34px rgb(0 0 0 / 32%),
+    0 14px 38px rgb(0 0 0 / 50%),
     inset 0 1px 0 var(--glass-specular-top);
   --glass-shadow-card-hover:
-    0 18px 44px rgb(0 0 0 / 42%),
-    inset 0 1px 0 rgb(255 255 255 / 28%);
+    0 20px 48px rgb(0 0 0 / 60%),
+    inset 0 1px 0 rgb(255 255 255 / 32%);
   --glass-shadow-pill:
-    0 6px 20px rgb(0 0 0 / 28%),
+    0 6px 20px rgb(0 0 0 / 42%),
     inset 0 1px 0 var(--glass-specular-top);
   --factory-glass-shadow:
-    0 24px 60px rgb(0 0 0 / 50%),
-    0 2px 8px rgb(0 0 0 / 32%),
-    inset 0 1px 0 rgb(255 255 255 / 24%),
-    inset 0 0 0 0.5px rgb(255 255 255 / 12%);
-  --glass-primary-bg: linear-gradient(180deg, #91d3da 0%, #68a4ab 100%);
+    0 26px 68px rgb(0 0 0 / 68%),
+    0 2px 10px rgb(0 0 0 / 42%),
+    inset 0 1px 0 rgb(255 255 255 / 26%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 14%);
+  --glass-primary-bg: linear-gradient(180deg, #9be0e8 0%, #70b0b8 100%);
   --glass-primary-shadow:
-    0 8px 24px rgb(104 164 171 / 24%),
-    inset 0 1px 0 rgb(255 255 255 / 50%);
+    0 8px 26px rgb(112 176 184 / 30%),
+    inset 0 1px 0 rgb(255 255 255 / 55%);
 }
 
 @layer base {
@@ -127,6 +122,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
 
   body {
@@ -205,17 +201,150 @@
 }
 
 :root.dark .glass-primary {
-  color: #0e1212;
+  color: #090b0b;
+}
+
+/* Vesence-Inspired Seamless Painting-to-Desktop Hero Architecture */
+.kabiro-hero-stage {
+  --desktop-scale: 0.94;
+}
+
+.kabiro-hero-stage[data-revealed="true"] {
+  --desktop-scale: 1;
+}
+
+.kabiro-hero-painting {
+  pointer-events: none;
+  position: absolute;
+  top: -12%;
+  left: 50%;
+  width: 100vw;
+  height: 124%;
+  transform: translateX(-50%);
+  background-size: cover;
+  background-position: center 44%;
+  background-repeat: no-repeat;
+  transition: background-image 420ms ease, opacity 500ms ease;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+:root.dark .kabiro-hero-painting {
+  filter: brightness(0.62) saturate(0.92);
+}
+
+.kabiro-desktop-canvas {
+  aspect-ratio: 1520 / 990;
+  width: 100%;
+  position: relative;
+  overflow: clip;
+  border-radius: 16px;
+  container-type: inline-size;
+  transform: scale(var(--desktop-scale, 0.94));
+  transform-origin: 50% center;
+  transition:
+    transform 760ms cubic-bezier(0.34, 1.18, 0.64, 1),
+    box-shadow 760ms ease;
+  box-shadow:
+    0 24px 72px rgb(16 24 24 / 22%),
+    0 6px 20px rgb(16 24 24 / 12%);
+}
+
+:root.dark .kabiro-desktop-canvas {
+  box-shadow:
+    0 32px 90px rgb(0 0 0 / 72%),
+    0 8px 24px rgb(0 0 0 / 48%);
+}
+
+.kabiro-desktop-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 72%);
+}
+
+:root.dark .kabiro-desktop-canvas::after {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
+}
+
+.kabiro-desktop-wallpaper {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 46%;
+  transform: scale(calc(1 / var(--desktop-scale, 0.94)));
+  transform-origin: 50% center;
+  transition:
+    transform 760ms cubic-bezier(0.34, 1.18, 0.64, 1),
+    background-image 420ms ease;
+}
+
+.kabiro-desktop-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgb(15 22 22 / 6%) 0%, rgb(15 22 22 / 24%) 100%);
+  opacity: 0;
+  transition: opacity 650ms ease;
+}
+
+:root.dark .kabiro-desktop-scrim {
+  background: radial-gradient(circle at 50% 42%, rgb(7 10 10 / 34%) 0%, rgb(7 10 10 / 62%) 100%);
+  opacity: 0.55;
+}
+
+.kabiro-hero-stage[data-revealed="true"] .kabiro-desktop-scrim {
+  opacity: 1;
+}
+
+.kabiro-desktop-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0.92;
+  transform: scale(1);
+  transition: opacity 520ms ease, transform 650ms ease;
+}
+
+.kabiro-hero-stage[data-revealed="true"] .kabiro-desktop-watermark {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+/* True 1520x990 1:1 Desktop surface scaled cleanly via CSS Container Queries */
+.kabiro-desktop-design {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1520px;
+  height: 990px;
+  transform-origin: 0 0;
+  transform: scale(calc(100cqw / 1520px));
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    translate 760ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.kabiro-hero-stage[data-revealed="true"] .kabiro-desktop-design {
+  opacity: 1;
+  translate: 0 0;
 }
 
 /* 1:1 Kabiro Liquid Glass Pointer-Tracking Specular Light & Magnetic Spring Physics */
 @media (hover: hover) and (pointer: fine) {
-  :is(.glass-pill, .glass-primary, .dock-btn, .story-step, [data-glass-lift])[data-glass-hover="true"]:not(:disabled) {
+  :is(.glass-pill, .glass-primary, .dock-btn, [data-glass-lift])[data-glass-hover="true"]:not(:disabled) {
     translate: var(--glass-mx, 0px) var(--glass-my, 0px);
     scale: 1.02;
   }
 
-  :is(.glass-pill, .dock-btn, .story-step, [data-glass-lift])[data-glass-hover="true"]:not(:disabled):not([aria-pressed="true"]):not([aria-selected="true"]) {
+  :is(.glass-pill, .dock-btn, [data-glass-lift])[data-glass-hover="true"]:not(:disabled):not([aria-pressed="true"]):not([aria-selected="true"]) {
     border-color: var(--glass-border);
     background-image:
       radial-gradient(120px circle at var(--glass-px, 50%) var(--glass-py, 20%), var(--glass-specular-glow-strong) 0%, transparent 68%),
@@ -236,13 +365,26 @@
   }
 }
 
-:is(.glass-pill, .glass-primary, .dock-btn, .story-step, [data-glass-lift]):active:not(:disabled) {
+:is(.glass-pill, .glass-primary, .dock-btn, [data-glass-lift]):active:not(:disabled) {
   translate: calc(var(--glass-mx, 0px) * 0.35) calc(var(--glass-my, 0px) * 0.35);
   scale: 0.965;
   transition-duration: 70ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .kabiro-hero-stage {
+    --desktop-scale: 1 !important;
+  }
+  .kabiro-desktop-design {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+  }
+  .kabiro-desktop-watermark {
+    opacity: 0 !important;
+  }
   *,
   *::before,
   *::after {
