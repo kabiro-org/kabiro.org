@@ -90,9 +90,9 @@
   --factory-glass-strong: rgb(19 25 25 / 94%);
   --glass-border: rgb(255 255 255 / 20%);
   --glass-border-outer: rgb(255 255 255 / 14%);
-  --glass-specular-top: rgb(255 255 255 / 26%);
-  --glass-specular-glow: rgb(255 255 255 / 14%);
-  --glass-specular-glow-strong: rgb(255 255 255 / 22%);
+  --glass-specular-top: rgb(255 255 255 / 22%);
+  --glass-specular-glow: rgb(255 255 255 / 5.5%);
+  --glass-specular-glow-strong: rgb(255 255 255 / 10%);
   --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 11%) 0%, rgb(255 255 255 / 3%) 42%, rgb(255 255 255 / 0%) 100%);
   --glass-sheen-hover: linear-gradient(180deg, rgb(255 255 255 / 18%) 0%, rgb(255 255 255 / 6%) 46%, rgb(255 255 255 / 1%) 100%);
   --glass-shadow-card:
@@ -390,15 +390,27 @@
 
   .glass-primary[data-glass-hover="true"]:not(:disabled) {
     background-image:
-      radial-gradient(120px circle at var(--glass-px, 50%) var(--glass-py, 20%), rgb(255 255 255 / 26%) 0%, transparent 68%),
+      radial-gradient(120px circle at var(--glass-px, 50%) var(--glass-py, 20%), rgb(255 255 255 / 18%) 0%, transparent 68%),
       var(--glass-primary-bg);
-    filter: brightness(1.05);
+    filter: brightness(1.04);
+  }
+
+  :root.dark .glass-primary[data-glass-hover="true"]:not(:disabled) {
+    background-image:
+      radial-gradient(120px circle at var(--glass-px, 50%) var(--glass-py, 20%), rgb(255 255 255 / 12%) 0%, transparent 68%),
+      var(--glass-primary-bg);
   }
 
   :is(.glass-card, .factory-glass, .factory-glass-strong)[data-glass-hover="true"] {
     background-image:
       radial-gradient(220px circle at var(--glass-px, 50%) var(--glass-py, 0%), var(--glass-specular-glow) 0%, transparent 70%),
       var(--glass-sheen);
+  }
+
+  /* Subtle specular light cone on large Bento surfaces (ZERO movement/wobble!) */
+  .bento-surface[data-glass-hover="true"] {
+    background-image:
+      radial-gradient(320px circle at var(--glass-px, 50%) var(--glass-py, 20%), var(--glass-specular-glow-strong) 0%, transparent 72%);
   }
 }
 
