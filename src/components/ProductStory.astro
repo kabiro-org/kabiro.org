@@ -176,9 +176,17 @@ const c = de
       b1Suspended: "pausiert",
       b1ZeroSecrets: "0 lokale Secrets",
       b2Title: "Klare Gates im laufenden Factory-Fluss.",
-      b2Sub: "Code-Pakete laufen kontinuierlich durch KI- und Menschen-Stationen. Jede Rolle prüft und hakt gezielt ab.",
+      b2Sub: "Code-Pakete takten präzise durch KI-Stationen und verbindliche Menschen-Gates. Jede Freigabe wird protokolliert.",
       b2RolesCycle: ["Fachbereich", "Entwicklung", "Projektleitung"],
-      b2AiLabel: "KI-Agent",
+      b2GateChecks: [
+        ["Spec", "Kriterien"],
+        ["Diff", "Tests"],
+        ["Audit", "Release"],
+      ],
+      b2AiStages: ["BUILD", "TESTS", "REVIEW"],
+      b2AiLabel: "KI-AGENT",
+      b2Reviewing: "PRÜFUNG",
+      b2Verified: "VERIFIZIERT",
       b3Title: "Wissen, das mit jedem Release wächst.",
       b3Sub: "Signale aus Code, Reviews und Betrieb fließen gebündelt ein und erweitern automatisch euren Wiki- und Skill-Baum.",
       b3TreeFiles: [
@@ -338,9 +346,17 @@ const c = de
       b1Suspended: "suspended",
       b1ZeroSecrets: "0 local secrets",
       b2Title: "Clear gates along the running factory line.",
-      b2Sub: "Code packages move continuously across AI and human checkpoints. Each role inspects and checks off its gate.",
+      b2Sub: "Code packages step cleanly through AI workstations and mandatory human verification gates. Every sign-off is logged.",
       b2RolesCycle: ["Contributor", "Developer", "Manager"],
-      b2AiLabel: "AI Agent",
+      b2GateChecks: [
+        ["Spec", "Criteria"],
+        ["Diff", "Tests"],
+        ["Audit", "Release"],
+      ],
+      b2AiStages: ["BUILD", "TESTS", "REVIEW"],
+      b2AiLabel: "AI AGENT",
+      b2Reviewing: "VERIFYING",
+      b2Verified: "VERIFIED",
       b3Title: "Knowledge that compounds with every release.",
       b3Sub: "Signals from code, reviews, and operations stream in continuously and expand your living Wiki and Skills file tree.",
       b3TreeFiles: [
@@ -487,24 +503,19 @@ const quadrantArcs = [
                 </button>
               </div>
 
-              <div class="factory-glass grid h-12 w-12 place-items-center overflow-hidden rounded-full p-0.5" aria-hidden="true">
-                <svg viewBox="0 0 48 48" class="h-full w-full rounded-full">
-                  <defs>
-                    <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#dfe9e8" />
-                      <stop offset="100%" stop-color="#c4d6d6" />
-                    </linearGradient>
-                  </defs>
-                  <circle cx="24" cy="24" r="24" fill="url(#avatarBg)" />
-                  <path d="M12 24c0-8 5.4-13 12-13s12 5 12 13v8c0 3-2 5-4 5H16c-2 0-4-2-4-5v-8z" fill="#3a3330" />
-                  <path d="M9 47c1.6-8.4 7.6-12.5 15-12.5S37.4 38.6 39 47H9z" fill="#2b4c52" />
-                  <rect x="20.6" y="29" width="6.8" height="7" rx="3" fill="#e8c2a8" />
-                  <ellipse cx="24" cy="23.5" rx="7.6" ry="8.4" fill="#f1cfb8" />
-                  <path d="M16 21c1.2-5 5.4-7.5 10.2-7.2 3.8.2 6.2 2.8 6.4 7.2-1.8-2.6-4.8-3.8-8.6-3.8-3.5 0-6.2 1.4-8 3.8z" fill="#3a3330" />
-                  <circle cx="21.2" cy="23.4" r="1" fill="#2c2927" />
-                  <circle cx="26.8" cy="23.4" r="1" fill="#2c2927" />
-                  <path d="M21.8 27.2c1.2 1.1 3.2 1.1 4.4 0" fill="none" stroke="#9e6d56" stroke-width="1.3" stroke-linecap="round" />
-                </svg>
+              <div
+                class="factory-glass grid h-12 w-12 place-items-center overflow-hidden rounded-full p-0.5"
+                title="Ione (Greek sea nymph) · John William Godward, c. 1895 · Public Domain"
+              >
+                <img
+                  src="/art/avatar-ione.jpg"
+                  alt=""
+                  width="48"
+                  height="48"
+                  class="h-full w-full rounded-full object-cover object-top"
+                  loading="eager"
+                  decoding="async"
+                />
               </div>
             </div>
 
@@ -1116,78 +1127,222 @@ const quadrantArcs = [
         </div>
       </article>
 
-      <!-- GRAPHIC 2 (Half-width): CAMERA-TRACKING </> CODE PACKET WITH SCROLLING KUKA ROBOTIC ARMS & SCROLLING HUMAN GATES! -->
+      <!-- GRAPHIC 2 (Half-width): ARCHITECTURAL TACTICAL FACTORY LINE (3-JOINT CAD KUKA ARMS + HUMAN VERIFICATION INTERLOCKS) -->
       <article class="bento-surface flex min-w-0 flex-col justify-between overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft">
         <div class="px-6 pt-7 pb-5 sm:px-8 sm:pt-8">
           <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{c.b2Title}</h3>
           <p class="mt-1.5 mb-0 text-[0.95rem] text-ink-muted">{c.b2Sub}</p>
         </div>
 
-        <div class="relative mx-4 mb-4 flex min-h-[250px] flex-col justify-center overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] p-4 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7">
-          <svg viewBox="0 0 440 200" class="h-auto w-full" aria-hidden="true">
+        <div
+          data-factory-line-root
+          data-ai-label={c.b2AiLabel}
+          data-ai-stages={JSON.stringify(c.b2AiStages)}
+          data-roles={JSON.stringify(c.b2RolesCycle)}
+          data-reviewing={c.b2Reviewing}
+          data-verified={c.b2Verified}
+          class="relative mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
+        >
+          <!-- Monospace Telemetry Header (Matches Bento 1 & Bento 3 DNA) -->
+          <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
+            <span class="tracking-wider text-white/75">PIPELINE · KBR-142</span>
+            <span
+              data-line-telemetry
+              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#96dce4] transition-colors duration-200"
+            >
+              <span data-line-dot class="h-1.5 w-1.5 rounded-full bg-[#96dce4]"></span>
+              <span data-line-telemetry-text>{c.b2AiLabel} · {c.b2AiStages[0]}</span>
+            </span>
+          </div>
+
+          <svg viewBox="0 0 440 190" class="mt-1 h-auto w-full" aria-hidden="true">
             <defs>
+              <pattern id="cadGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="0.8" />
+              </pattern>
               <linearGradient id="beltFade" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stop-color="#0e1415" stop-opacity="1" />
-                <stop offset="12%" stop-color="#0e1415" stop-opacity="0" />
-                <stop offset="88%" stop-color="#0e1415" stop-opacity="0" />
+                <stop offset="10%" stop-color="#0e1415" stop-opacity="0" />
+                <stop offset="90%" stop-color="#0e1415" stop-opacity="0" />
                 <stop offset="100%" stop-color="#0e1415" stop-opacity="1" />
+              </linearGradient>
+              <linearGradient id="kukaBeamGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#96dce4" stop-opacity="0.52" />
+                <stop offset="100%" stop-color="#72cf9e" stop-opacity="0.06" />
+              </linearGradient>
+              <linearGradient id="gateScanGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#96dce4" stop-opacity="0" />
+                <stop offset="50%" stop-color="#96dce4" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#96dce4" stop-opacity="0" />
               </linearGradient>
             </defs>
 
-            <!-- Top Factory Rail -->
-            <line x1="0" y1="16" x2="440" y2="16" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+            <!-- Technical CAD Grid Backdrop -->
+            <rect x="0" y="0" width="440" height="190" fill="url(#cadGrid)" />
 
-            <!-- Bottom Conveyor Belt Track (scrolls seamlessly left as camera rides with </> Code Packet!) -->
-            <rect x="0" y="138" width="440" height="10" rx="5" fill="rgba(255,255,255,0.06)" />
-            <line x1="0" y1="143" x2="440" y2="143" stroke="rgba(150,220,228,0.38)" stroke-width="2" stroke-dasharray="8 10" class="belt-dashes" />
+            <!-- Top Industrial Gantry Rail -->
+            <rect x="0" y="10" width="440" height="6" fill="#141e20" />
+            <line x1="0" y1="10" x2="440" y2="10" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+            <line x1="0" y1="16" x2="440" y2="16" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
 
-            <!-- ENDLESS SCROLLING STATIONS (KUKA Robotic Arms + Human Inspector Gates with Roles BOTH scroll together!) -->
-            <!-- Cycle length = 840px (3 pairs of KUKA + Human = 280px per pair); duplicated at +840px for seamless loop! -->
-            <g class="factory-stations-track">
+            <!-- Bottom Machined Conveyor Rail (Ticks move in exact 1:1 sync with trackX; freeze during stops!) -->
+            <rect x="0" y="148" width="440" height="10" rx="2" fill="#131c1e" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
+            <line
+              data-belt-ticks
+              x1="0"
+              y1="153"
+              x2="440"
+              y2="153"
+              stroke="rgba(150,220,228,0.38)"
+              stroke-width="1.6"
+              stroke-dasharray="4 14"
+            />
+
+            <!-- SEAMLESS STEPPING STATIONS TRACK (6 Stations x 220px = 1320px cycle; 3 tiles for zero edge pop) -->
+            <g data-belt-track>
               {
-                [0, 840].map((offset) => (
-                  <g transform={`translate(${offset}, 0)`}>
+                [-1320, 0, 1320].map((tileOffset) => (
+                  <g transform={`translate(${tileOffset}, 0)`}>
                     {
                       [0, 1, 2].map((pairIdx) => {
-                        const kukaX = 80 + pairIdx * 280;
-                        const humanX = 220 + pairIdx * 280;
+                        const kukaIdx = pairIdx * 2;
+                        const gateIdx = pairIdx * 2 + 1;
+                        const kukaX = 220 + pairIdx * 440;
+                        const humanX = 440 + pairIdx * 440;
+                        const aiStage = c.b2AiStages[pairIdx];
                         const roleName = c.b2RolesCycle[pairIdx];
+                        const checks = c.b2GateChecks[pairIdx];
                         return (
                           <g>
-                            {/* KUKA ARTICULATED ROBOTIC ARM (AI Agent) */}
-                            <g transform={`translate(${kukaX}, 16)`}>
-                              {/* Ceiling carriage & shoulder base */}
-                              <rect x="-16" y="-2" width="32" height="9" rx="3" fill="#1b2b2e" stroke="#96dce4" stroke-opacity="0.55" stroke-width="1.2" />
-                              <circle cx="0" cy="11" r="6" fill="#182729" stroke="#96dce4" stroke-width="1.6" />
-                              {/* Articulated KUKA Upper & Forearm with subtle nod */}
-                              <g class="kuka-arm">
-                                <path d="M 0 11 L 24 38 L 4 70" fill="none" stroke="#96dce4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-                                <path d="M 0 11 L 24 38 L 4 70" fill="none" stroke="#0e1415" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                                {/* Elbow joint */}
-                                <circle cx="24" cy="38" r="5" fill="#142123" stroke="#96dce4" stroke-width="1.6" />
-                                {/* Wrist & Dual Gripper Pincers */}
-                                <circle cx="4" cy="70" r="3.5" fill="#96dce4" />
-                                <path d="M -2 73 L -6 83 M 10 73 L 14 83" stroke="#96dce4" stroke-width="1.8" stroke-linecap="round" />
-                                {/* AI Weld Spark right above code packet */}
-                                <text x="4" y="96" text-anchor="middle" fill="#72cf9e" font-size="13" class="kuka-spark">✧</text>
+                            {/* CAD KUKA 3-JOINT ARTICULATED ROBOTIC WORKSTATION */}
+                            <g data-kuka-station={kukaIdx} transform={`translate(${kukaX}, 16)`}>
+                              {/* Subtle workstation boundary ticks */}
+                              <line x1="-52" y1="0" x2="-52" y2="132" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="2 4" />
+                              <line x1="52" y1="0" x2="52" y2="132" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="2 4" />
+
+                              {/* Sliding Linear Gantry Carriage */}
+                              <g data-kuka-carriage transform="translate(0, 0)">
+                                <rect x="-22" y="-5" width="44" height="10" rx="2.5" fill="#172427" stroke="#96dce4" stroke-opacity="0.58" stroke-width="1.1" />
+                                <rect x="-15" y="-2" width="6" height="4" rx="1" fill="rgba(150,220,228,0.35)" />
+                                <rect x="9" y="-2" width="6" height="4" rx="1" fill="rgba(150,220,228,0.35)" />
+                                <rect x="-9" y="5" width="18" height="6" rx="1.5" fill="#121d1f" stroke="rgba(150,220,228,0.45)" stroke-width="1" />
+
+                                {/* Joint 1: Shoulder Pivot + Tapered Industrial Upper Arm */}
+                                <g data-kuka-upper transform="translate(0, 11) rotate(-42)">
+                                  <polygon points="-6.5,0 6.5,0 4.8,44 -4.8,44" fill="#152326" stroke="#96dce4" stroke-width="1.25" stroke-linejoin="round" />
+                                  <line x1="0" y1="9" x2="0" y2="35" stroke="rgba(150,220,228,0.3)" stroke-width="1.2" />
+                                  <circle cx="0" cy="0" r="7" fill="#121d1f" stroke="#96dce4" stroke-width="1.35" />
+                                  <circle cx="0" cy="0" r="2.4" fill="#96dce4" />
+
+                                  {/* Joint 2: Elbow Servo + Tapered Forearm */}
+                                  <g data-kuka-forearm transform="translate(0, 44) rotate(94)">
+                                    <path d="M -5.8 6 Q -9.5 19 -4.5 32" fill="none" stroke="rgba(150,220,228,0.32)" stroke-width="1" />
+                                    <polygon points="-4.6,0 4.6,0 3.2,38 -3.2,38" fill="#152326" stroke="#96dce4" stroke-width="1.2" stroke-linejoin="round" />
+                                    <line x1="0" y1="8" x2="0" y2="30" stroke="rgba(150,220,228,0.28)" stroke-width="1" />
+                                    <circle cx="0" cy="0" r="5.6" fill="#121d1f" stroke="#96dce4" stroke-width="1.35" />
+                                    <circle cx="0" cy="0" r="1.9" fill="#96dce4" />
+
+                                    {/* Joint 3: Wrist & Vertical Precision Head */}
+                                    <g data-kuka-wrist transform="translate(0, 38) rotate(-52)">
+                                      <circle cx="0" cy="0" r="3.6" fill="#121d1f" stroke="#96dce4" stroke-width="1.15" />
+                                      <rect x="-6.5" y="2" width="13" height="7.5" rx="1.6" fill="#1a2c30" stroke="#96dce4" stroke-width="1.15" />
+                                      <path d="M -3.5 9.5 L -2.6 13.5 M 3.5 9.5 L 2.6 13.5" stroke="#96dce4" stroke-width="1.25" stroke-linecap="round" />
+
+                                      {/* Technical Laser / Build Beam (Visible strictly while engaged over stopped packet) */}
+                                      <g data-kuka-beam opacity="0">
+                                        <polygon points="-2,13 2,13 9,30 -9,30" fill="url(#kukaBeamGrad)" />
+                                        <line x1="0" y1="13" x2="0" y2="30" stroke="#72cf9e" stroke-width="1.5" />
+                                        <circle cx="0" cy="29" r="2.6" fill="#72cf9e" />
+                                      </g>
+                                    </g>
+                                  </g>
+                                </g>
                               </g>
-                              <text x="0" y="160" text-anchor="middle" fill="rgba(150,220,228,0.68)" font-size="9.5" font-family="ui-monospace, monospace">{c.b2AiLabel}</text>
+
+                              <text x="0" y="160" text-anchor="middle" fill="rgba(150,220,228,0.68)" font-size="8.5" font-family="ui-monospace, monospace" letter-spacing="0.06em">
+                                {c.b2AiLabel} · {aiStage}
+                              </text>
                             </g>
 
-                            {/* SCROLLING HUMAN INSPECTOR GATE + BOLD CHECKBOX + ROLE */}
-                            <g transform={`translate(${humanX}, 16)`}>
-                              <line x1="0" y1="0" x2="0" y2="28" stroke="rgba(114,207,158,0.4)" stroke-width="1.6" />
-                              <line x1="0" y1="74" x2="0" y2="122" stroke="#72cf9e" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="3 3" />
-                              {/* Prominent Human Medallion */}
-                              <circle cx="0" cy="50" r="22" fill="#142123" stroke="#96dce4" stroke-width="1.8" />
-                              <circle cx="0" cy="44" r="5" fill="none" stroke="#f7f8f6" stroke-width="1.9" />
-                              <path d="M -9 60 A 9 9 0 0 1 9 60" fill="none" stroke="#f7f8f6" stroke-width="1.9" stroke-linecap="round" />
-                              {/* Bold Approval Checkbox ✓ */}
-                              <g transform="translate(15, 22)" class="human-gate-check">
-                                <rect x="0" y="0" width="22" height="22" rx="6" fill="#72cf9e" />
-                                <path d="M 5.5 11.5 L 9.5 15.5 L 16.8 6.8" fill="none" stroke="#090b0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                            {/* HUMAN VERIFICATION INTERLOCK GATE (Bento 3 Card Aesthetic + Physical Lock Barrier) */}
+                            <g data-gate-station={gateIdx} transform={`translate(${humanX}, 16)`}>
+                              {/* Top mounting struts from gantry */}
+                              <line x1="-44" y1="0" x2="-44" y2="10" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+                              <line x1="44" y1="0" x2="44" y2="10" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+
+                              {/* Inspection Bay Frame Columns */}
+                              <line x1="-44" y1="84" x2="-44" y2="132" stroke="rgba(255,255,255,0.16)" stroke-width="1.4" />
+                              <line x1="44" y1="84" x2="44" y2="132" stroke="rgba(255,255,255,0.16)" stroke-width="1.4" />
+
+                              {/* Movable Physical Interlock Barrier at Bay Exit (Blocks packet until Human Verification!) */}
+                              <g data-gate-barrier transform="translate(0, 0)">
+                                <rect x="42" y="92" width="4" height="39" rx="1.8" fill="#96dce4" />
+                                <circle cx="44" cy="96" r="2.2" fill="#0e1415" />
                               </g>
-                              <text x="0" y="160" text-anchor="middle" fill="#f7f8f6" font-size="10.5" font-weight="600" font-family="ui-monospace, monospace">{roleName}</text>
+
+                              {/* Crisp Horizontal Verification Scan Beam inside Bay */}
+                              <rect data-gate-scan x="-40" y="102" width="80" height="2" fill="url(#gateScanGrad)" opacity="0" />
+
+                              {/* Structured Verification Panel (Matches Bento 3 docs/ Card) */}
+                              <rect
+                                data-gate-card
+                                x="-80"
+                                y="10"
+                                width="160"
+                                height="74"
+                                rx="9"
+                                fill="#121b1d"
+                                stroke="rgba(255,255,255,0.15)"
+                                stroke-width="1.15"
+                              />
+
+                              {/* Header: Minimal Human Silhouette + Role + Gate Index */}
+                              <rect x="-71" y="18" width="18" height="18" rx="4.5" fill="rgba(150,220,228,0.12)" stroke="rgba(150,220,228,0.32)" stroke-width="0.9" />
+                              <circle cx="-62" cy="24.2" r="2.6" fill="none" stroke="#f7f8f6" stroke-width="1.25" />
+                              <path d="M -66.8 32.5 A 4.8 4.8 0 0 1 -57.2 32.5" fill="none" stroke="#f7f8f6" stroke-width="1.25" stroke-linecap="round" />
+
+                              <text x="-47" y="30" fill="#f7f8f6" font-size="9.2" font-weight="600" font-family="ui-monospace, monospace" letter-spacing="0.03em">
+                                {roleName.toUpperCase()}
+                              </text>
+                              <text x="71" y="30" text-anchor="end" fill="rgba(255,255,255,0.4)" font-size="8.5" font-family="ui-monospace, monospace">
+                                0{pairIdx + 1}
+                              </text>
+
+                              <line x1="-71" y1="40.5" x2="71" y2="40.5" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+                              {/* Two Explicit Verification Criteria Chips */}
+                              <g data-gate-chk="0">
+                                <rect x="-71" y="45" width="68" height="15" rx="3.5" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8" />
+                                <text x="-37" y="55" text-anchor="middle" fill="rgba(255,255,255,0.48)" font-size="8" font-family="ui-monospace, monospace">
+                                  · {checks[0]}
+                                </text>
+                              </g>
+                              <g data-gate-chk="1">
+                                <rect x="3" y="45" width="68" height="15" rx="3.5" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8" />
+                                <text x="37" y="55" text-anchor="middle" fill="rgba(255,255,255,0.48)" font-size="8" font-family="ui-monospace, monospace">
+                                  · {checks[1]}
+                                </text>
+                              </g>
+
+                              {/* Sign-Off Status Bar */}
+                              <rect data-gate-pill-bg x="-71" y="64" width="142" height="14" rx="3.5" fill="rgba(150,220,228,0.12)" />
+                              <text
+                                data-gate-pill-text
+                                x="0"
+                                y="73.6"
+                                text-anchor="middle"
+                                fill="#96dce4"
+                                font-size="8"
+                                font-weight="700"
+                                font-family="ui-monospace, monospace"
+                                letter-spacing="0.07em"
+                              >
+                                {c.b2Reviewing}
+                              </text>
+
+                              <text x="0" y="160" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-size="8.5" font-family="ui-monospace, monospace" letter-spacing="0.06em">
+                                HUMAN GATE · 0{pairIdx + 1}
+                              </text>
                             </g>
                           </g>
                         );
@@ -1198,13 +1353,16 @@ const quadrantArcs = [
               }
             </g>
 
-            <!-- CAMERA-CENTERED </> CODE PACKET riding the belt continuously! -->
-            <g transform="translate(196, 114)" class="code-packet-bob">
-              <rect x="0" y="0" width="48" height="25" rx="7" fill="#152426" stroke="#96dce4" stroke-width="1.8" />
-              <text x="24" y="16.5" text-anchor="middle" fill="#96dce4" font-size="12.5" font-weight="700" font-family="ui-monospace, monospace">&lt;/&gt;</text>
+            <!-- CAMERA-CENTERED </> CODE PACKET (Halts cleanly under KUKA Arm AND inside Human Interlock Bay!) -->
+            <g transform="translate(186, 114)">
+              <rect data-packet-frame x="0" y="0" width="68" height="30" rx="6" fill="#111d1f" stroke="#96dce4" stroke-width="1.5" />
+              <text x="34" y="18" text-anchor="middle" fill="#e6f4f5" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">&lt;/&gt;</text>
+              {/* Internal precision progress track */}
+              <rect x="8" y="23.5" width="52" height="2.4" rx="1.2" fill="rgba(255,255,255,0.09)" />
+              <rect data-packet-bar x="8" y="23.5" width="18" height="2.4" rx="1.2" fill="#96dce4" />
             </g>
 
-            <rect x="0" y="0" width="440" height="200" fill="url(#beltFade)" pointer-events="none" />
+            <rect x="0" y="0" width="440" height="190" fill="url(#beltFade)" pointer-events="none" />
           </svg>
         </div>
       </article>
@@ -2016,6 +2174,248 @@ const quadrantArcs = [
     }
   }
 
+  // Bento Graphic 2: Synchronized Tactical Factory Line (3-Joint CAD KUKA Kinematics + Human Verification Interlocks)
+  const lineRoot = document.querySelector<HTMLElement>("[data-factory-line-root]");
+  if (lineRoot) {
+    const trackEl = lineRoot.querySelector<SVGGElement>("[data-belt-track]");
+    const ticksEl = lineRoot.querySelector<SVGLineElement>("[data-belt-ticks]");
+    const statusWrap = lineRoot.querySelector<HTMLElement>("[data-line-telemetry]");
+    const statusDot = lineRoot.querySelector<HTMLElement>("[data-line-dot]");
+    const statusText = lineRoot.querySelector<HTMLElement>("[data-line-telemetry-text]");
+    const packetFrame = lineRoot.querySelector<SVGRectElement>("[data-packet-frame]");
+    const packetBar = lineRoot.querySelector<SVGRectElement>("[data-packet-bar]");
+
+    const aiLabel = lineRoot.dataset.aiLabel || "AI AGENT";
+    const aiStages: string[] = JSON.parse(lineRoot.dataset.aiStages || "[]");
+    const roles: string[] = JSON.parse(lineRoot.dataset.roles || "[]");
+    const reviewingText = lineRoot.dataset.reviewing || "VERIFYING";
+    const verifiedText = lineRoot.dataset.verified || "VERIFIED";
+
+    const STATION_COUNT = 6;
+    const STEP_PX = 220;
+    const CYCLE_PX = STATION_COUNT * STEP_PX;
+    const STATION_MS = 3400; // 2550ms full stop (active work / verification) + 850ms smooth belt advance
+    const HOLD_RATIO = 0.75; // 0..0.75 halted at station, 0.75..1.00 advancing to next station
+
+    const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+    const kukaGroups = [0, 2, 4].map((idx) => [...lineRoot.querySelectorAll<SVGGElement>(`[data-kuka-station="${idx}"]`)]);
+    const gateGroups = [1, 3, 5].map((idx) => [...lineRoot.querySelectorAll<SVGGElement>(`[data-gate-station="${idx}"]`)]);
+
+    const applyKukaPose = (
+      groups: SVGGElement[],
+      carriageX: number,
+      shoulderDeg: number,
+      elbowDeg: number,
+      beamOpacity: number,
+    ) => {
+      const wristDeg = -(shoulderDeg + elbowDeg); // Keep tool head strictly vertical over code packet
+      for (const g of groups) {
+        const car = g.querySelector<SVGGElement>("[data-kuka-carriage]");
+        const up = g.querySelector<SVGGElement>("[data-kuka-upper]");
+        const fore = g.querySelector<SVGGElement>("[data-kuka-forearm]");
+        const wrist = g.querySelector<SVGGElement>("[data-kuka-wrist]");
+        const beam = g.querySelector<SVGGElement>("[data-kuka-beam]");
+        if (car) car.setAttribute("transform", `translate(${carriageX.toFixed(1)}, 0)`);
+        if (up) up.setAttribute("transform", `translate(0, 11) rotate(${shoulderDeg.toFixed(1)})`);
+        if (fore) fore.setAttribute("transform", `translate(0, 44) rotate(${elbowDeg.toFixed(1)})`);
+        if (wrist) wrist.setAttribute("transform", `translate(0, 38) rotate(${wristDeg.toFixed(1)})`);
+        if (beam) beam.setAttribute("opacity", beamOpacity.toFixed(2));
+      }
+    };
+
+    const applyGateState = (
+      groups: SVGGElement[],
+      check0: boolean,
+      check1: boolean,
+      verified: boolean,
+      barrierLift: number,
+      scanY: number,
+      scanOpacity: number,
+    ) => {
+      for (const g of groups) {
+        const card = g.querySelector<SVGRectElement>("[data-gate-card]");
+        const barrier = g.querySelector<SVGGElement>("[data-gate-barrier]");
+        const barrierRect = barrier?.querySelector<SVGRectElement>("rect");
+        const scan = g.querySelector<SVGRectElement>("[data-gate-scan]");
+        const pillBg = g.querySelector<SVGRectElement>("[data-gate-pill-bg]");
+        const pillText = g.querySelector<SVGTextElement>("[data-gate-pill-text]");
+        const chks = [
+          g.querySelector<SVGGElement>('[data-gate-chk="0"]'),
+          g.querySelector<SVGGElement>('[data-gate-chk="1"]'),
+        ];
+
+        if (card) card.setAttribute("stroke", verified ? "#72cf9e" : "rgba(255,255,255,0.16)");
+        if (barrier) {
+          barrier.setAttribute("transform", `translate(0, ${(-barrierLift * 30).toFixed(1)})`);
+          barrier.setAttribute("opacity", (1 - barrierLift * 0.72).toFixed(2));
+        }
+        if (barrierRect) barrierRect.setAttribute("fill", verified ? "#72cf9e" : "#96dce4");
+        if (scan) {
+          scan.setAttribute("y", scanY.toFixed(1));
+          scan.setAttribute("opacity", scanOpacity.toFixed(2));
+        }
+        if (pillBg) pillBg.setAttribute("fill", verified ? "#72cf9e" : "rgba(150,220,228,0.12)");
+        if (pillText) {
+          pillText.setAttribute("fill", verified ? "#090b0b" : "#96dce4");
+          pillText.textContent = verified ? `✓ ${verifiedText}` : reviewingText;
+        }
+        [check0, check1].forEach((done, ci) => {
+          const cg = chks[ci];
+          if (!cg) return;
+          const r = cg.querySelector<SVGRectElement>("rect");
+          const t = cg.querySelector<SVGTextElement>("text");
+          if (r) {
+            r.setAttribute("fill", done ? "rgba(114,207,158,0.16)" : "rgba(255,255,255,0.045)");
+            r.setAttribute("stroke", done ? "rgba(114,207,158,0.45)" : "rgba(255,255,255,0.08)");
+          }
+          if (t) {
+            t.setAttribute("fill", done ? "#72cf9e" : "rgba(255,255,255,0.48)");
+            const raw = t.textContent || "";
+            const label = raw.replace(/^[✓·]\s*/, "");
+            t.textContent = `${done ? "✓" : "·"} ${label}`;
+          }
+        });
+      }
+    };
+
+    const setTelemetry = (text: string, color: "cyan" | "green" | "slate") => {
+      if (statusText) statusText.textContent = text;
+      const hex = color === "green" ? "#72cf9e" : color === "cyan" ? "#96dce4" : "#e2e8f0";
+      if (statusWrap) {
+        statusWrap.style.color = hex;
+        statusWrap.style.backgroundColor = color === "green" ? "rgba(114,207,158,0.14)" : "rgba(255,255,255,0.06)";
+      }
+      if (statusDot) statusDot.style.backgroundColor = hex;
+    };
+
+    const renderFactoryFrame = (elapsedMs: number) => {
+      const cycleMs = STATION_COUNT * STATION_MS;
+      const cyc = ((elapsedMs % cycleMs) + cycleMs) % cycleMs;
+      const stationIdx = Math.floor(cyc / STATION_MS);
+      const localU = (cyc % STATION_MS) / STATION_MS; // 0..1 within current station
+
+      // Compute stepped trackX (completely frozen during 0..HOLD_RATIO, smooth ease during HOLD_RATIO..1)
+      let moveProgress = 0;
+      if (localU > HOLD_RATIO) {
+        moveProgress = easeInOut((localU - HOLD_RATIO) / (1 - HOLD_RATIO));
+      }
+      const trackX = -((stationIdx + moveProgress) * STEP_PX) % CYCLE_PX;
+
+      if (trackEl) trackEl.setAttribute("transform", `translate(${trackX.toFixed(2)}, 0)`);
+      if (ticksEl) ticksEl.setAttribute("stroke-dashoffset", (-trackX).toFixed(2));
+
+      // Park all KUKA arms by default
+      kukaGroups.forEach((groups) => applyKukaPose(groups, 0, -48, 108, 0));
+      // Reset all Gates by default (keep just-cleared gate open while exiting!)
+      gateGroups.forEach((groups) => applyGateState(groups, false, false, false, 0, 102, 0));
+
+      const isKuka = stationIdx % 2 === 0;
+      const pairIdx = Math.floor(stationIdx / 2);
+
+      if (isKuka) {
+        const workU = Math.min(1, localU / HOLD_RATIO); // 0..1 during stop
+        let carriage = 0;
+        let shoulder = -42;
+        let elbow = 94;
+        let beam = 0;
+        let barW = 14;
+
+        if (localU <= HOLD_RATIO) {
+          if (workU < 0.16) {
+            // Unfold smoothly from park to left engagement point
+            const p = easeInOut(workU / 0.16);
+            carriage = lerp(0, -20, p);
+            shoulder = lerp(-48, -36, p);
+            elbow = lerp(108, 76, p);
+            barW = lerp(10, 16, p);
+          } else if (workU < 0.84) {
+            // Active 3-joint kinematic sweep back & forth over </> packet with visible precision laser beam
+            const s = (workU - 0.16) / 0.68;
+            carriage = Math.sin(s * Math.PI * 3 - Math.PI / 2) * 20;
+            const reachPulse = Math.sin(s * Math.PI * 6);
+            shoulder = -38 + reachPulse * 6.5 + (carriage / 20) * 5;
+            elbow = 80 - reachPulse * 11 - (carriage / 20) * 7;
+            beam = 0.86 + 0.14 * Math.sin(s * Math.PI * 12);
+            barW = lerp(16, 52, s);
+          } else {
+            // Retract cleanly to parked clearance pose before belt resumes
+            const r = easeInOut((workU - 0.84) / 0.16);
+            carriage = lerp(20, 0, r);
+            shoulder = lerp(-36, -48, r);
+            elbow = lerp(76, 108, r);
+            barW = 52;
+          }
+        } else {
+          barW = 52;
+        }
+
+        applyKukaPose(kukaGroups[pairIdx], carriage, shoulder, elbow, beam);
+        if (packetFrame) packetFrame.setAttribute("stroke", "#96dce4");
+        if (packetBar) {
+          packetBar.setAttribute("width", barW.toFixed(1));
+          packetBar.setAttribute("fill", "#96dce4");
+        }
+        setTelemetry(`${aiLabel} · ${aiStages[pairIdx] || "BUILD"}`, "cyan");
+      } else {
+        // Human Verification Interlock Gate
+        const gateU = Math.min(1, localU / HOLD_RATIO);
+        const check0 = gateU >= 0.26;
+        const check1 = gateU >= 0.52;
+        const verified = gateU >= 0.64;
+        const barrierLift = verified ? easeInOut(Math.min(1, (gateU - 0.64) / 0.20)) : 0;
+        const scanActive = !verified && localU <= HOLD_RATIO;
+        const scanPhase = (gateU / 0.64) * Math.PI * 2;
+        const scanY = 100 + ((1 - Math.cos(scanPhase)) * 0.5) * 28;
+
+        applyGateState(
+          gateGroups[pairIdx],
+          check0,
+          check1,
+          verified,
+          verified ? (localU > HOLD_RATIO ? 1 : barrierLift) : 0,
+          scanY,
+          scanActive ? 0.92 : 0,
+        );
+
+        if (packetFrame) packetFrame.setAttribute("stroke", verified ? "#72cf9e" : "#96dce4");
+        if (packetBar) {
+          packetBar.setAttribute("width", verified ? "52" : (20 + Math.min(1, gateU / 0.64) * 32).toFixed(1));
+          packetBar.setAttribute("fill", verified ? "#72cf9e" : "#96dce4");
+        }
+        const roleUpper = (roles[pairIdx] || "GATE").toUpperCase();
+        if (verified) {
+          setTelemetry(`${roleUpper} · ${verifiedText}`, "green");
+        } else {
+          setTelemetry(`GATE 0${pairIdx + 1} · ${roleUpper}`, "slate");
+        }
+      }
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Crisp verified frame at Human Gate 02 (Entwicklung / Developer)
+      renderFactoryFrame(3 * STATION_MS + STATION_MS * 0.62);
+    } else {
+      let startTs: number | null = null;
+      let isVisible = true;
+      const io = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0]?.isIntersecting ?? true;
+        },
+        { threshold: 0.05 },
+      );
+      io.observe(lineRoot);
+
+      const tick = (ts: number) => {
+        if (startTs === null) startTs = ts - 1200; // Start mid-engagement on first KUKA build!
+        if (isVisible) renderFactoryFrame(ts - startTs);
+        window.requestAnimationFrame(tick);
+      };
+      window.requestAnimationFrame(tick);
+    }
+  }
+
   // Bento Graphic 3: Illuminate Docs File Tree items as Woven Textile Light Pulses arrive!
   const treeRoot = document.querySelector<HTMLElement>("[data-wiki-tree-root]");
   if (treeRoot && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -2185,60 +2585,6 @@ const quadrantArcs = [
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  /* Graphic 2: Camera-Centered </> Code Packet + Endless Scrolling KUKA Robots & Human Inspector Gates! */
-  .belt-dashes {
-    animation: beltMove 1.6s linear infinite;
-  }
-  @keyframes beltMove {
-    from { stroke-dashoffset: 0; }
-    to { stroke-dashoffset: 18; }
-  }
-
-  /* Smooth stop-and-go scroll over 840px (3 stations x 280px): pauses briefly at each Human Gate (0, -280, -560)! */
-  .factory-stations-track {
-    animation: factoryTrackScroll 12s cubic-bezier(0.42, 0, 0.58, 1) infinite;
-  }
-  @keyframes factoryTrackScroll {
-    0%, 10%   { transform: translateX(0px); }
-    24%, 43%  { transform: translateX(-280px); }
-    57%, 76%  { transform: translateX(-560px); }
-    90%, 100% { transform: translateX(-840px); }
-  }
-
-  .kuka-arm {
-    transform-origin: 0px 11px;
-    animation: kukaWork 1.9s ease-in-out infinite;
-  }
-  @keyframes kukaWork {
-    0%, 100% { transform: rotate(-4deg); }
-    50% { transform: rotate(5deg); }
-  }
-
-  .kuka-spark {
-    animation: sparkFlicker 0.95s ease-in-out infinite;
-  }
-  @keyframes sparkFlicker {
-    0%, 100% { opacity: 0.35; }
-    50% { opacity: 1; }
-  }
-
-  .human-gate-check {
-    animation: gateCheckPulse 4s ease-in-out infinite;
-  }
-  @keyframes gateCheckPulse {
-    0%, 28% { opacity: 0.32; }
-    42%, 70% { opacity: 1; }
-    85%, 100% { opacity: 0.32; }
-  }
-
-  .code-packet-bob {
-    animation: packetBob 1.4s ease-in-out infinite;
-  }
-  @keyframes packetBob {
-    0%, 100% { transform: translate(196px, 114px); }
-    50% { transform: translate(196px, 112px); }
-  }
-
   /* Graphic 3: 48 Fine Organic Woven Fiber Strands -> Kabiro Docs File Tree */
   .organic-pulse {
     stroke-dasharray: 20 260;
@@ -2255,7 +2601,7 @@ const quadrantArcs = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .guided-cursor, .belt-dashes, .factory-stations-track, .kuka-arm, .kuka-spark, .human-gate-check, .code-packet-bob, .organic-pulse {
+    .guided-cursor, .organic-pulse {
       animation: none !important;
     }
     .statement-word { opacity: 1 !important; }
