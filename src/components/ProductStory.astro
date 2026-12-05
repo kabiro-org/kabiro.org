@@ -195,6 +195,44 @@ const c = de
         { folder: false, name: "plz-validierung.md", tag: "neu" },
         { folder: false, name: "skills/form-qa.md", tag: "gelernt" },
       ],
+      studioEyebrow: "Agents Studio & OpenTelemetry",
+      studioTitle: "Eigene KI-Agenten & Workflows direkt im Projekt bauen.",
+      studioIntro:
+        "Neben Coding-Agenten bietet Kabiro ein integriertes Agents Studio auf Apache-2.0-Basis (@mastra/core) — mit visuellem Workflow-Canvas, Live-Suspend/Resume, Prompt-Diffs, Evals und schlankem OTel-Tracing.",
+      studioScreens: [
+        {
+          tag: "Workflow-Canvas",
+          title: "Verzweigte TypeScript-Workflows mit Live-Testlauf",
+          caption:
+            "Branches, parallele Pfade, Human-Approval-Gates (suspend/resume) und Ausführung eigener TypeScript-Steps direkt im aktiven Projekt-Workspace.",
+          light: "/screens/agents-workflow-light.jpg",
+          dark: "/screens/agents-workflow-dark.jpg",
+          alt: "Kabiro Agents Studio horizontaler Workflow-Canvas mit Verzweigungen und Live-Testlauf",
+        },
+        {
+          tag: "Agents Studio & OTel",
+          title: "Gemeinsamer Agenten-Editor, A/B-Diffs & OTLP-Traces",
+          caption:
+            "Instruktionen, Wissen, Skills, MCP-Tools und Regression-Evals im selben Repo wie Ihr Code — inklusive PII-bereinigter OpenTelemetry-Spuren (/v1/traces).",
+          light: "/screens/agents-studio-light.jpg",
+          dark: "/screens/agents-studio-dark.jpg",
+          alt: "Kabiro Agents Studio Agenten-Editor mit Live-Chat-Playground und Tests",
+        },
+      ],
+      studioHighlights: [
+        [
+          "1-Klick-Publish als Pull Request",
+          "Jede Agenten-Änderung generiert sauberen TypeScript-Code im Projekt-Repo und durchläuft dieselbe Prüfung & Freigabe wie Produktcode.",
+        ],
+        [
+          "A/B-Vergleich & Eval-Gate vor Delivery",
+          "Vergleichen Sie Entwürfe direkt gegen main, wandeln Sie Produktions-Traces in Regressionstests um und prüfen Sie Evals direkt im Ticket.",
+        ],
+        [
+          "Schlankes OTLP-Tracing ohne APM-Ballast",
+          "Standard-OTLP/HTTP-JSON mit automatischer PII-Schwärzung meldet Agenten-Regressionen zurück ins Triage — ohne Daten-Silo.",
+        ],
+      ],
       ownEyebrow: "Souveränes Self-Hosting",
       ownTitle: "Gebaut für regulierte Unternehmen. 100 % Apache-2.0.",
       ownBody:
@@ -364,6 +402,44 @@ const c = de
         { folder: false, name: "audit-policy.md", tag: "verified" },
         { folder: false, name: "postal-check.md", tag: "new" },
         { folder: false, name: "skills/form-qa.md", tag: "learned" },
+      ],
+      studioEyebrow: "Agents Studio & OpenTelemetry",
+      studioTitle: "Build and verify your own AI agents inside the factory.",
+      studioIntro:
+        "Beyond coding agents, Kabiro ships a native Apache-2.0 Agents Studio (@mastra/core) — complete with a branching workflow canvas, live suspend/resume, A/B prompt diffs, evals, and bounded OTel tracing.",
+      studioScreens: [
+        {
+          tag: "Workflow Canvas",
+          title: "Branching TypeScript workflows with live execution",
+          caption:
+            "Inspect conditional branches, parallel lanes, human approval gates (suspend/resume), and run custom TypeScript steps directly inside the awake project Workspace.",
+          light: "/screens/agents-workflow-light.jpg",
+          dark: "/screens/agents-workflow-dark.jpg",
+          alt: "Kabiro Agents Studio horizontal workflow canvas with branching paths and live test runner",
+        },
+        {
+          tag: "Agents Studio & OTel",
+          title: "Shared agent editor, A/B prompt diffs & OTLP traces",
+          caption:
+            "Keep instructions, grounded knowledge, Skills, MCP tools, and regression evals in the same repo as your app — backed by PII-redacted OpenTelemetry traces (/v1/traces).",
+          light: "/screens/agents-studio-light.jpg",
+          dark: "/screens/agents-studio-dark.jpg",
+          alt: "Kabiro Agents Studio agent document editor and live playground",
+        },
+      ],
+      studioHighlights: [
+        [
+          "One-click Publish to Pull Request",
+          "Every studio edit writes clean TypeScript into your repository and passes through the exact same review and verification gates as application code.",
+        ],
+        [
+          "Compare vs. main & Delivery eval gates",
+          "Diff draft prompts side by side against main, promote real traces into regression evals in one click, and surface eval results directly in Ticket Checks.",
+        ],
+        [
+          "Bounded OTLP tracing without APM bloat",
+          "Standard OTLP/HTTP JSON intake with automatic PII redaction routes failing or low-rated production agent traces straight back into Triage.",
+        ],
       ],
       ownEyebrow: "Sovereign Self-Hosting",
       ownTitle: "Built for regulated enterprises. 100% Apache-2.0.",
@@ -1458,6 +1534,64 @@ const quadrantArcs = [
           </div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 4.5: NATIVE AGENTS STUDIO & BOUNDED OPENTELEMETRY -->
+<section id="agents-studio" class="scroll-mt-20 border-t border-ink/[0.08] py-16 dark:border-white/[0.1] sm:py-24">
+  <div class="mx-auto max-w-[1100px] px-4 sm:px-6">
+    <div class="max-w-[700px]">
+      <p class="m-0 font-mono text-xs uppercase tracking-[0.1em] text-river">{c.studioEyebrow}</p>
+      <h2 class="mt-2.5 font-serif text-[clamp(1.9rem,3.8vw,3.15rem)] font-normal leading-[1.07] tracking-[-0.026em] text-ink">
+        {c.studioTitle}
+      </h2>
+      <p class="mt-3 mb-0 text-base leading-relaxed text-ink-muted">{c.studioIntro}</p>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      {
+        c.studioScreens.map((screen) => (
+          <figure class="bento-surface m-0 flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft">
+            <div class="px-6 pt-6 pb-4 sm:px-7 sm:pt-7">
+              <span class="font-mono text-[10.5px] uppercase tracking-[0.09em] text-river">{screen.tag}</span>
+              <h3 class="mt-1.5 mb-0 text-lg font-semibold tracking-tight text-ink sm:text-xl">{screen.title}</h3>
+              <p class="mt-1.5 mb-0 text-sm leading-relaxed text-ink-muted">{screen.caption}</p>
+            </div>
+            <div class="mx-4 mb-4 overflow-hidden rounded-[18px] border border-ink/[0.08] bg-paper shadow-sm dark:border-white/[0.12] sm:mx-6 sm:mb-6">
+              <img
+                src={screen.light}
+                alt={screen.alt}
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                class="block h-auto w-full dark:hidden"
+              />
+              <img
+                src={screen.dark}
+                alt={screen.alt}
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                class="hidden h-auto w-full dark:block"
+              />
+            </div>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="mt-9 grid gap-8 border-t border-ink/[0.08] pt-8 dark:border-white/[0.1] sm:grid-cols-3">
+      {
+        c.studioHighlights.map(([title, body]) => (
+          <div>
+            <h3 class="m-0 text-base font-semibold text-ink">{title}</h3>
+            <p class="mt-1.5 mb-0 text-sm leading-relaxed text-ink-muted">{body}</p>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
