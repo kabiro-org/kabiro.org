@@ -17,8 +17,8 @@ Kabiro startet sofort out of the box mit **eingebauten lokalen Konten** (E-Mail 
 
 Wenn Sie zentrales Firmen-SSO wünschen, unterstützt Kabiro **jeden standardkonformen OIDC-Provider** mit PKCE (`/.well-known/openid-configuration`), z. B. **Keycloak**, **Okta**, **Authentik**, **Google Workspace** oder **Microsoft Entra ID**:
 
-1. **OIDC verbinden (optional):** Hinterlegen Sie unter **Installations-Einstellungen → Firmen-Anmeldung** die HTTPS-Issuer-URL, Client-ID, Client-Secret und E-Mail-Domain Ihres Providers. Bei Nutzung von Microsoft Entra ID verwenden Sie einen mandantenspezifischen Issuer (`https://login.microsoftonline.com/<tenant-id>/v2.0`; Mehr-Mandanten-Issuer `common`/`organizations` werden abgelehnt).
-2. **SCIM-v2-Provisionierung (optional):** Erzeugen Sie ein SCIM-Bearer-Token und binden Sie Konten an den unveränderlichen Subject-Claim Ihres Providers (`sub` bzw. `oid` bei Entra ID).
+1. **OIDC verbinden (optional):** Hinterlegen Sie unter **Installations-Einstellungen → Firmen-Anmeldung** die HTTPS-Issuer-URL, Client-ID, Client-Secret und E-Mail-Domain Ihres Providers. Mehr-Mandanten-Wildcard-Issuer werden abgelehnt; jede Installation bindet an eine eindeutige Issuer-URL.
+2. **SCIM-v2-Provisionierung (optional):** Erzeugen Sie ein SCIM-Bearer-Token und binden Sie Konten an den unveränderlichen Subject-Claim Ihres Providers (standardmäßig `sub`, bzw. `oid` bei Microsoft Entra ID).
 3. **Keine impliziten Projektrollen:** Anmeldung oder Verzeichnis-Sync vergeben niemals automatisch Projektmitgliedschaften. Projektleitungen weisen **Fachbereich**, **Entwicklung** oder **Projektleitung** explizit pro Projekt zu; Administratoren behalten einen geschützten Notfall-Zugang.
 
 ## 3-stufige Modell-Governance & FinOps-Budgets

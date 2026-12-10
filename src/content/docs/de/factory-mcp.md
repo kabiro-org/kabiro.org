@@ -7,6 +7,7 @@ order: 1
 lang: "de"
 slugKey: "factory-mcp"
 githubPath: "apps/kabiro/src/integrations/mcp/external-factory.ts"
+agentPrompt: "Nutze den Kabiro-MCP-Server (siehe https://kabiro.org/de/docs/factory-mcp.md): rufe projects({ action: 'list' }), dann projects({ action: 'overview', projectID }) und ticket({ action: 'get', ticketID }) auf, um mein aktives Ticket zu prüfen."
 ---
 
 Verbinden Sie Ihren lokalen Coding-Agenten (**OpenCode**, **Claude Code**, **Cursor**, **Codex** oder `t3code`) direkt mit Kabiros Tickets, Wiki, Workspaces, Agents Studio, System Studio und Verifikations-Status über **OAuth 2.1 PKCE** (RFC-8414-Discovery unterstützt). Es werden weder statische API-Keys noch lokale Repo-Kopien benötigt.
@@ -57,17 +58,6 @@ Jeder Aufruf wird gegen Ihre authentifizierte Kabiro-Rolle und Projektmitgliedsc
 | 9 | `setup` | `scan`, `validate`, `readiness` | Bestands-Repositories übernehmen: Repo-Pfade scannen, `.kabiro/*` & Verifikations-YAML gegen Live-Zod-Schemas validieren oder Readiness prüfen. |
 | 10 | `workspace` | `list`, `open`, `start`, `pause`, `resume`, `takeOver`, `release`, `ssh`, `exec`, `execRead`, `execCancel` | Substrate-Workspaces steuern, Ticket-Writer-Ownership übergeben, OpenSSH-Koordinaten abrufen oder begrenzte Headless-Befehle ausführen/lesen/abbrechen. |
 | 11 | `delivery` | `status`, `submit` | Exact-Commit-Verifikation, unabhängige Review-Befunde, Writer-Epoch und Delivery-Freigaben prüfen oder einen gespeicherten Workspace-Stand einreichen. |
-
-## Die ersten 3 Tool-Aufrufe zum Ausprobieren
-
-Fügen Sie diesen Prompt in Ihren verbundenen lokalen Coding-Agenten ein:
-
-```text
-Nutze den Kabiro-MCP-Server:
-1. Rufe projects({ action: "list" }) auf, um meine zugänglichen Projekte zu finden.
-2. Rufe projects({ action: "overview", projectID: "<id>" }) für einen Gesamtüberblick auf, ohne Compute zu starten.
-3. Rufe ticket({ action: "get", ticketID: "<id>" }) und workspace({ action: "ssh", workspaceID: "<id>" }) auf, damit wir direkt am aktiven Ticket arbeiten können.
-```
 
 ## Ausgehende MCP-Governance
 

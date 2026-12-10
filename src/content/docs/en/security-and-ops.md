@@ -17,8 +17,8 @@ Kabiro works immediately out of the box with **built-in accounts** (email + pass
 
 When you want centralized company sign-in, Kabiro connects to **any standards-compliant OIDC provider** with PKCE (`/.well-known/openid-configuration`) such as **Keycloak**, **Okta**, **Authentik**, **Google Workspace**, or **Microsoft Entra ID**:
 
-1. **Configure OIDC (Optional):** Under **Installation Settings → Company Sign-In**, enter your provider's HTTPS issuer URL, client ID, client secret, and approved email domain. When using Microsoft Entra ID, use a tenant-specific issuer (`https://login.microsoftonline.com/<tenant-id>/v2.0`; multi-tenant `common`/`organizations` issuers are rejected).
-2. **Enable SCIM v2 Provisioning (Optional):** Generate a scoped SCIM bearer token and bind synced accounts to your provider's immutable subject claim (`sub`, or `oid` for Entra ID).
+1. **Configure OIDC (Optional):** Under **Installation Settings → Company Sign-In**, enter your provider's HTTPS issuer URL, client ID, client secret, and approved email domain. Multi-tenant wildcard issuers are rejected; each installation binds to one explicit issuer URL.
+2. **Enable SCIM v2 Provisioning (Optional):** Generate a scoped SCIM bearer token and bind synced accounts to your provider's immutable subject claim (typically `sub`, or `oid` on Microsoft Entra ID).
 3. **Zero Implicit Project Roles:** Signing in or syncing directory groups never assigns project membership automatically. Project Managers explicitly assign **Contributor**, **Developer**, or **Project Manager** per project while Administrators retain a protected break-glass emergency account.
 
 ## Three-Tier Model Governance & FinOps Budgets

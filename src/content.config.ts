@@ -13,6 +13,7 @@ const docs = defineCollection({
     lang: z.enum(["en", "de"]),
     slugKey: z.string(),
     githubPath: z.string().optional(),
+    agentPrompt: z.string().optional(),
   }),
 });
 

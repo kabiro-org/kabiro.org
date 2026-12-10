@@ -17,6 +17,7 @@ interface Props {
   prev?: DocEntry;
   next?: DocEntry;
   githubPath?: string;
+  agentPrompt?: string;
 }
 
 const {
@@ -31,14 +32,22 @@ const {
   prev,
   next,
   githubPath,
+  agentPrompt,
 } = Astro.props;
 
 const de = lang === "de";
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://kabiro.org";
 const docsHome = de ? "/de/docs/" : "/docs/";
 const mdPath = de ? `/de/docs/${currentSlugKey}.md` : `/docs/${currentSlugKey}.md`;
+const mdUrl = `${site}${mdPath}`;
 const llmsPath = de ? "/de/llms.txt" : "/llms.txt";
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const resolvedAgentPrompt =
+  agentPrompt ||
+  (de
+    ? `Lies ${mdUrl} und wende diese Kabiro-Anleitung direkt auf mein aktuelles Repository bzw. meinen Cluster an.`
+    : `Read ${mdUrl} and apply this Kabiro guide directly to my current repository or cluster.`);
 
 const githubUrl = githubPath
   ? githubPath.endsWith("/")
@@ -117,22 +126,13 @@ const jsonLd = {
         </button>
 
         <nav class="grid gap-6">
-          <div>
-            <a
-              href={docsHome}
-              class="block rounded-lg px-2.5 py-1.5 text-xs font-semibold text-ink-muted transition-colors hover:text-ink"
-            >
-              {de ? "← Docs-Übersicht" : "← Docs Home"}
-            </a>
-          </div>
-
           {
             sections.map((section) => (
               <div>
-                <div class="px-2.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-ink-faint">
+                <div class="px-2.5 text-xs font-semibold text-ink-faint">
                   {section.label}
                 </div>
-                <ul class="mt-2 mb-0 grid list-none gap-0.5 p-0">
+                <ul class="mt-1.5 mb-0 grid list-none gap-0.5 p-0">
                   {
                     section.items.map((item) => {
                       const active = item.data.slugKey === currentSlugKey;
@@ -172,23 +172,23 @@ const jsonLd = {
 
       <!-- CENTER CONTENT -->
       <article class="min-w-0">
-        <header class="mb-8 border-b border-ink/[0.08] pb-6 dark:border-white/[0.1]">
+        <header class="mb-7 border-b border-ink/[0.08] pb-6 dark:border-white/[0.1]">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-ink-muted">
               <a href={docsHome} class="transition-colors hover:text-ink">Docs</a>
               <span aria-hidden="true">/</span>
               <span class="text-ink-soft">{title}</span>
             </nav>
-            <!-- AI-AGENT READY ACTION BAR -->
+
             <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
               <button
                 type="button"
                 data-copy-page-md={mdPath}
-                data-label-default={de ? "Als Markdown kopieren" : "Copy as Markdown"}
+                data-label-default={de ? "Markdown kopieren" : "Copy Markdown"}
                 data-label-done={de ? "Kopiert ✓" : "Copied ✓"}
-                class="cursor-pointer rounded-full border border-ink/[0.12] bg-paper-soft px-3 py-1 text-ink-soft transition-colors hover:border-river-deep hover:text-ink dark:border-white/[0.14]"
+                class="cursor-pointer rounded-full border border-ink/[0.12] bg-paper-soft px-2.5 py-1 text-ink-soft transition-colors hover:border-river-deep hover:text-ink dark:border-white/[0.14]"
               >
-                {de ? "Als Markdown kopieren" : "Copy as Markdown"}
+                {de ? "Markdown kopieren" : "Copy Markdown"}
               </button>
               <a
                 href={mdPath}
@@ -205,10 +205,31 @@ const jsonLd = {
             </div>
           </div>
 
-          <h1 class="mt-2.5 mb-0 font-serif text-[clamp(2rem,4vw,3rem)] font-normal leading-[1.08] tracking-[-0.028em] text-ink">
+          <h1 class="mt-3 mb-0 font-serif text-[clamp(2rem,4vw,3rem)] font-normal leading-[1.08] tracking-[-0.028em] text-ink">
             {title}
           </h1>
           <p class="mt-3 mb-0 text-base leading-relaxed text-ink-muted">{description}</p>
+
+          <!-- POINT YOUR AI AGENT HERE: COMPACT TOP STRIP ON EVERY PAGE -->
+          <div class="mt-5 flex flex-col gap-2.5 rounded-2xl border border-ink/[0.1] bg-[#0e1415] px-4 py-3 text-white dark:border-white/[0.14] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <div class="min-w-0">
+              <div class="font-mono text-[10.5px] font-semibold text-[#72cf9e]">
+                {de ? "Agent direkt auf diese Seite ansetzen" : "Point your coding agent here"}
+              </div>
+              <p class="mt-0.5 mb-0 truncate font-mono text-xs text-white/80" title={resolvedAgentPrompt}>
+                {resolvedAgentPrompt}
+              </p>
+            </div>
+            <button
+              type="button"
+              data-copy-agent-prompt={resolvedAgentPrompt}
+              data-label-default={de ? "Prompt kopieren" : "Copy prompt"}
+              data-label-done={de ? "Kopiert ✓" : "Copied ✓"}
+              class="shrink-0 cursor-pointer rounded-full bg-[#72cf9e] px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#090b0b] transition-opacity hover:opacity-90"
+            >
+              {de ? "Prompt kopieren" : "Copy prompt"}
+            </button>
+          </div>
         </header>
 
         <div
@@ -280,7 +301,7 @@ const jsonLd = {
         {
           tocHeadings.length > 0 && (
             <div>
-              <div class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-ink-faint">
+              <div class="text-xs font-semibold text-ink-faint">
                 {de ? "Auf dieser Seite" : "On this page"}
               </div>
               <ul class="mt-2.5 mb-0 grid list-none gap-1.5 border-l border-ink/[0.08] p-0 pl-3 dark:border-white/[0.1]">
@@ -345,6 +366,20 @@ const jsonLd = {
       pre.appendChild(btn);
     });
 
+    // Copy page-specific AI agent prompt
+    const promptBtn = document.querySelector<HTMLButtonElement>("[data-copy-agent-prompt]");
+    promptBtn?.addEventListener("click", async () => {
+      const prompt = promptBtn.dataset.copyAgentPrompt;
+      if (!prompt) return;
+      try {
+        await navigator.clipboard.writeText(prompt);
+      } catch {}
+      promptBtn.textContent = promptBtn.dataset.labelDone || "Copied ✓";
+      window.setTimeout(() => {
+        promptBtn.textContent = promptBtn.dataset.labelDefault || "Copy prompt";
+      }, 1600);
+    });
+
     // Copy entire page as raw Markdown for AI coding agents
     const mdBtn = document.querySelector<HTMLButtonElement>("[data-copy-page-md]");
     mdBtn?.addEventListener("click", async () => {
@@ -356,7 +391,7 @@ const jsonLd = {
         await navigator.clipboard.writeText(raw);
         mdBtn.textContent = mdBtn.dataset.labelDone || "Copied ✓";
         window.setTimeout(() => {
-          mdBtn.textContent = mdBtn.dataset.labelDefault || "Copy as Markdown";
+          mdBtn.textContent = mdBtn.dataset.labelDefault || "Copy Markdown";
         }, 1800);
       } catch {}
     });

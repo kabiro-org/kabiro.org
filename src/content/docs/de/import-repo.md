@@ -7,6 +7,7 @@ order: 3
 lang: "de"
 slugKey: "import-repo"
 githubPath: "apps/kabiro/src/platform/setup/configuration.ts"
+agentPrompt: "Lies https://kabiro.org/de/docs/import-repo.md, rufe über Kabiro MCP setup({ action: 'scan' }) auf diesem Repo auf, erstelle .kabiro/actor-template.json, .kabiro/system.json und .forgejo/workflows/kabiro-verification.yml und validiere alle 3 per setup({ action: 'validate' })."
 ---
 
 Um ein bestehendes Repository ohne nested Docker oder Dev Containers in Kabiro aufzunehmen, benötigt das Repository **drei deklarative Dateien** in Git:
@@ -94,12 +95,3 @@ Sie müssen diese Dateien nicht von Hand schreiben. Verbinden Sie einen lokalen 
 - `setup({ action: "scan", paths: [...] })`: analysiert den Dateibaum auf Runtimes, CI, IaC, Mastra-Agenten und Env-Muster.
 - `setup({ action: "validate", files: [{ path, content }, ...] })`: prüft alle drei Dateien vor dem Commit gegen Kabiros Live-Zod-Schemas.
 - `setup({ action: "readiness", projectID })`: prüft, ob das Projekt bereit für Workspaces ist.
-
-## Fertiger AI-Agent-Übernahme-Prompt
-
-```text
-Lies https://kabiro.org/de/docs/import-repo.md und richte dieses Repository für Kabiro ein:
-1. Rufe über Kabiro MCP setup({ action: "scan", paths: [...] }) auf den Repo-Pfaden auf.
-2. Erstelle .kabiro/actor-template.json, .kabiro/system.json und .forgejo/workflows/kabiro-verification.yml ohne Anwendungscode zu verändern.
-3. Validiere alle drei Dateien mit setup({ action: "validate", files: [...] }), bis null Schema-Fehler verbleiben.
-```

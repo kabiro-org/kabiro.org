@@ -7,6 +7,7 @@ order: 2
 lang: "en"
 slugKey: "quickstart"
 githubPath: "README.md"
+agentPrompt: "Read https://kabiro.org/docs/quickstart.md and set up Kabiro locally using mise: run mise install, bun install --frozen-lockfile, bun run status, bun run deploy, and verify /health/ready."
 ---
 
 Choose the path that matches what you are doing right now:
@@ -60,15 +61,3 @@ mise exec -- bun run deploy
 | `mise exec -- bun run reset` | Reset stateful PVCs for a fresh Greenfield DB while keeping TLS/Substrate secrets. |
 | `mise exec -- bun run connect` | Keep loopback port-forwards open for a `development=true` Helm release without edge proxy. |
 | `mise exec -- bun run check` | Full source gate: `check:docs`, `db:check`, `format:check`, `lint`, `typecheck`, `test:unit`, and Go checks. |
-
-## Ready-to-Paste AI-Agent Bootstrap Prompt
-
-Paste this directly into **OpenCode**, **Claude Code**, **Codex**, or **Cursor** inside a clone of `kabiro-org/kabiro`:
-
-```text
-Read https://kabiro.org/llms.txt and deploy Kabiro locally using mise:
-1. Run `mise install` and `mise exec -- bun install --frozen-lockfile`.
-2. Inspect `deploy/helm/kabiro/README.md` and `deploy/substrate/README.md`.
-3. Check the cluster with `mise exec -- bun run status`.
-4. Deploy with `mise exec -- bun run deploy` and verify `/health/ready` returns 200.
-```

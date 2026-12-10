@@ -7,6 +7,7 @@ order: 3
 lang: "en"
 slugKey: "import-repo"
 githubPath: "apps/kabiro/src/platform/setup/configuration.ts"
+agentPrompt: "Read https://kabiro.org/docs/import-repo.md, call Kabiro MCP setup({ action: 'scan' }) on this repo, draft .kabiro/actor-template.json, .kabiro/system.json, and .forgejo/workflows/kabiro-verification.yml, and validate all 3 via setup({ action: 'validate' })."
 ---
 
 To admit an existing repository onto Kabiro without nested Docker or Dev Containers, a repository needs **three declarative files** checked into Git:
@@ -94,12 +95,3 @@ You do not have to hand-write these files from scratch. Connect a local coding a
 - `setup({ action: "scan", paths: [...] })`: inspects your repository tree for runtimes, CI, IaC, Mastra agents, and env patterns.
 - `setup({ action: "validate", files: [{ path, content }, ...] })`: validates all three files against Kabiro's live Zod schemas before committing.
 - `setup({ action: "readiness", projectID })`: checks whether the project is ready to admit Workspaces.
-
-## Ready-to-Paste AI-Agent Adoption Prompt
-
-```text
-Fetch https://kabiro.org/docs/import-repo.md and adopt this repository for Kabiro:
-1. Call Kabiro MCP setup({ action: "scan", paths: [...] }) on the repository paths.
-2. Draft .kabiro/actor-template.json, .kabiro/system.json, and .forgejo/workflows/kabiro-verification.yml without altering application logic.
-3. Validate all three files via setup({ action: "validate", files: [...] }) until zero schema errors remain.
-```

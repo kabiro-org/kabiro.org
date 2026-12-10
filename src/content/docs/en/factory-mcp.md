@@ -7,6 +7,7 @@ order: 1
 lang: "en"
 slugKey: "factory-mcp"
 githubPath: "apps/kabiro/src/integrations/mcp/external-factory.ts"
+agentPrompt: "Use the Kabiro MCP server (see https://kabiro.org/docs/factory-mcp.md): call projects({ action: 'list' }), then projects({ action: 'overview', projectID }) and ticket({ action: 'get', ticketID }) to inspect my active Ticket."
 ---
 
 Connect your local coding agent (**OpenCode**, **Claude Code**, **Cursor**, **Codex**, or `t3code`) directly to Kabiro's Tickets, Wiki, Workspaces, Agents Studio, System Studio, and Verification status over **OAuth 2.1 PKCE** (RFC 8414 discovery supported). No static API keys or local repo copies are required.
@@ -57,17 +58,6 @@ Every call is authorized against your authenticated Kabiro role and project memb
 | 9 | `setup` | `scan`, `validate`, `readiness` | Adopt existing repositories: scan repo paths, validate `.kabiro/*` & verification YAML against live Zod schemas, or check setup readiness. |
 | 10 | `workspace` | `list`, `open`, `start`, `pause`, `resume`, `takeOver`, `release`, `ssh`, `exec`, `execRead`, `execCancel` | Manage Substrate Workspaces, hand off Ticket writer ownership, retrieve OpenSSH coordinates, or run/read/cancel bounded headless commands. |
 | 11 | `delivery` | `status`, `submit` | Inspect exact-commit Verification, independent Review findings, writer epoch, and Delivery approvals, or submit a saved Workspace checkout. |
-
-## First 3 Tool Calls to Try
-
-Paste this prompt into your connected local coding agent:
-
-```text
-Use the Kabiro MCP server:
-1. Call projects({ action: "list" }) to find my accessible projects.
-2. Call projects({ action: "overview", projectID: "<id>" }) for a complete snapshot without waking compute.
-3. Call ticket({ action: "get", ticketID: "<id>" }) and workspace({ action: "ssh", workspaceID: "<id>" }) so we can work directly on the active Ticket.
-```
 
 ## Outbound MCP Governance
 

@@ -26,6 +26,7 @@ export interface DocSectionGroup {
 }
 
 export function docHref(lang: Locale, slugKey: string): string {
+  if (slugKey === "overview") return lang === "de" ? "/de/docs/" : "/docs/";
   return lang === "de" ? `/de/docs/${slugKey}/` : `/docs/${slugKey}/`;
 }
 

@@ -7,14 +7,12 @@ order: 1
 lang: "de"
 slugKey: "helm-production"
 githubPath: "deploy/helm/kabiro/README.md"
+agentPrompt: "Lies https://kabiro.org/de/docs/helm-production.md und hilf mir beim Erstellen von private-values.yaml, der SPIFFE-Freigabe auf atenet-router und der Helm-Installation."
 ---
 
 Kabiro wird als eigenständiges, anbieterunabhängiges Helm-Chart ausgeliefert und unterstützt **Azure AKS**, **AWS EKS**, **Google GKE**, **Hetzner** und **Bare-Metal-Kubernetes** auf `linux/arm64` und `linux/amd64`.
 
-<figure>
-  <img src="/diagrams/kabiro-architecture-de.svg" alt="Kabiro Helm Chart vs separater Substrate gVisor Runtime Pool" loading="lazy" />
-  <figcaption>Das Helm-Chart bündelt Control Plane, Traefik v3 Edge, PostgreSQL, Forgejo, OpenBao, Garage S3, Offline-Diktat und Pulumi Runner; Substrate v1.0.1 läuft separat auf dem dedizierten gVisor-Worker-Pool.</figcaption>
-</figure>
+> **Warum Substrate separat läuft:** Substrate v1.0.1 ist ein clusterweiter Sandbox-Runtime-Operator (einmalig pro Cluster auf dedizierten gVisor-Worker-Nodes installiert). Dadurch bleibt Kabiros eigenes Helm-Chart strikt namespace-gescopet mit **null Cluster-RBAC und null CRDs** (siehe [Überblick & Architektur](/de/docs/)).
 
 ## Voraussetzungen & Substrate-Einrichtung
 
