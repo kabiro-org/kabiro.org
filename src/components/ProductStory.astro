@@ -265,7 +265,7 @@ const c = de
         "Betreiben Sie Kabiro als eigenständiges Helm-Chart im eigenen Kubernetes-Cluster, inklusive Traefik v3 Edge, DNS-01-TLS, SSH-Gateway und voller Datenhoheit.",
       pillars: [
         ["Eigener Cluster, null Telemetrie", "gVisor- & Cloud-Hypervisor-Isolation, OpenBao-Secrets, integriertes Traefik v3 Edge mit DNS-01-TLS und eigene EU-Cloud- oder On-Prem-Modelle."],
-        ["Enterprise Identity & Bestands-IT", "Entra ID / OIDC / SCIM, 4 klare Rollen, Bestands-Repos, OAuth-2.1-MCP, Remote-SSH (:2222) und Direct Cloud Connect ohne Prod-Lock-in."],
+        ["Identität & Bestands-IT", "Eingebaute Accounts oder optionales OIDC/SCIM (Keycloak, Okta, Entra ID), 4 Rollen, Bestands-Repos, OAuth-2.1-MCP, Remote-SSH (:2222) und Direct Cloud Connect."],
         ["100 % Apache-2.0 Open Source", "Vollständig auditierbarer Quellcode, Monatsbudgets mit Abschlussreserve, 5-Komponenten-Backups, Cosign-Signaturen & SBOM."],
       ],
       enterpriseDeepLink: "Trust Center öffnen",
@@ -499,7 +499,7 @@ const c = de
         "Deploy Kabiro as a single self-contained Helm appliance on your Kubernetes cluster, complete with built-in Traefik v3 edge, DNS-01 wildcard TLS, and TCP SSH.",
       pillars: [
         ["Your cluster, zero telemetry", "gVisor & Cloud Hypervisor isolation, OpenBao secrets, built-in Traefik v3 edge with DNS-01 TLS, and EU cloud or on-prem models."],
-        ["Enterprise identity & brownfield IT", "Entra ID / OIDC / SCIM, 4 clear roles, existing repos, OAuth 2.1 MCP, Remote-SSH (:2222), and Direct Cloud Connect without prod lock-in."],
+        ["Identity & brownfield IT", "Built-in accounts or optional OIDC/SCIM (Keycloak, Okta, Entra ID), 4 roles, existing repos, OAuth 2.1 MCP, Remote-SSH (:2222), and Direct Cloud Connect."],
         ["100% Apache-2.0 open source", "Fully auditable source code, monthly budgets with completion reserve, 5-component verified backups, Cosign signatures & SBOM."],
       ],
       enterpriseDeepLink: "Open Trust Center",
@@ -523,10 +523,7 @@ const quadrantArcs = [
 <!-- ACT 1: HERO + REVERSIBLE SEAMLESS PAINTING-TO-DESKTOP REVEAL -->
 <section id="overview" class="scroll-mt-20 pt-10 pb-8 sm:pt-16 lg:pt-20">
   <div class="mx-auto max-w-[1040px] px-4 text-center sm:px-6">
-    <p class="m-0 font-mono text-[11px] uppercase tracking-[0.11em] text-river sm:text-xs">
-      {c.eyebrow}
-    </p>
-    <h1 class="mt-4 font-serif text-[clamp(2rem,4.1vw,3.95rem)] font-normal leading-[1.05] tracking-[-0.03em] text-ink">
+    <h1 class="m-0 font-serif text-[clamp(2rem,4.1vw,3.95rem)] font-normal leading-[1.05] tracking-[-0.03em] text-ink">
       {c.headline[0]}<br />
       <span class="text-river-deep">{c.headline[1]}</span>
     </h1>
@@ -1901,8 +1898,7 @@ const quadrantArcs = [
 <section id="agents-studio" class="scroll-mt-20 border-t border-ink/[0.08] py-16 dark:border-white/[0.1] sm:py-24">
   <div class="mx-auto max-w-[1100px] px-4 sm:px-6">
     <div class="max-w-[700px]">
-      <p class="m-0 font-mono text-xs uppercase tracking-[0.1em] text-river">{c.studioEyebrow}</p>
-      <h2 class="mt-2.5 font-serif text-[clamp(1.9rem,3.8vw,3.15rem)] font-normal leading-[1.07] tracking-[-0.026em] text-ink">
+      <h2 class="m-0 font-serif text-[clamp(1.9rem,3.8vw,3.15rem)] font-normal leading-[1.07] tracking-[-0.026em] text-ink">
         {c.studioTitle}
       </h2>
       <p class="mt-3 mb-0 text-base leading-relaxed text-ink-muted">{c.studioIntro}</p>
@@ -1960,8 +1956,7 @@ const quadrantArcs = [
   <div class="mx-auto max-w-[1100px] px-4 py-16 sm:px-6 sm:py-22">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div class="max-w-[680px]">
-        <p class="m-0 font-mono text-xs uppercase tracking-[0.1em] text-river">{c.ownEyebrow}</p>
-        <h2 class="mt-2.5 font-serif text-[clamp(1.9rem,3.8vw,3.1rem)] font-normal leading-[1.07] tracking-[-0.026em] text-ink">
+        <h2 class="m-0 font-serif text-[clamp(1.9rem,3.8vw,3.1rem)] font-normal leading-[1.07] tracking-[-0.026em] text-ink">
           {c.ownTitle}
         </h2>
         <p class="mt-3 mb-0 text-base leading-relaxed text-ink-muted">{c.ownBody}</p>

@@ -50,7 +50,7 @@ const c = de
         "Entwickler-Laptops, Control Plane, isolierte KI-Sandboxes und Ihre Produktions-Cloud teilen sich weder Secrets noch Trust-Domänen.",
       diagramFooter: "SOFTWARE-FACTORY-GRENZE: KABIRO HOSTET NIEMALS PRODUKTIV-TRAFFIC ODER KUNDEN-DATENBANKEN",
       zones: [
-        { tag: "ZONE 1", title: "User & Lokale IDE", lines: ["Entra ID OIDC · OAuth 2.1", "SSH Key (:2222) · WebMCP", "0 lokale Secrets / Repos"] },
+        { tag: "ZONE 1", title: "User & Lokale IDE", lines: ["Lokale Accounts / OIDC SSO", "OAuth 2.1 MCP · SSH (:2222)", "0 lokale Secrets / Repos"] },
         { tag: "ZONE 2", title: "Kabiro Control Plane", lines: ["Traefik v3 Edge · 0 RBAC", "Non-Root · Read-Only FS", "OpenBao · PG · Garage S3"] },
         { tag: "ZONE 3", title: "Substrate Runtime", lines: ["gVisor micro-Isolation", "Default-Deny Egress", "RO Auto-Reviewer (0 Shell)"] },
         { tag: "ZONE 4", title: "Kunden-Produktion", lines: ["Ephemeral OIDC Pulumi Pods", "KABIRO_OTEL_ENDPOINT rein", "Läuft völlig unabhängig"] },
@@ -68,7 +68,7 @@ const c = de
         ["System Topology Canvas & Staging Pulumi Plan", false, true, true, false],
         ["Produktions-Deploy-Targets & Prod-Apply-Freigabe", false, false, true, false],
         ["Projekt-Secrets (OpenBao), Skills & Budgets", false, false, true, false],
-        ["Entra ID / SCIM, Cluster-Modelle & Backups", false, false, false, true],
+        ["Accounts / OIDC / SCIM, Cluster-Modelle & Backups", false, false, false, true],
       ] as Array<[string, boolean, boolean, boolean, boolean]>,
       matrixEyebrow: "03 · Nachprüfbare Sicherheitskontrollen",
       matrixTitle: "Kontrollkatalog für Security-Review und Revision.",
@@ -87,16 +87,16 @@ const c = de
         {
           id: "id-1",
           cat: "identity",
-          name: "Microsoft Entra ID / OIDC",
-          enforcement: "Mandantenspezifischer Issuer (kein common/organizations), tägliche Sitzungs-Revalidierung, geschützter Notfall-Admin.",
+          name: "Eingebaute Accounts oder optionales OIDC SSO",
+          enforcement: "Startet sofort mit lokalen Konten (Passwort-Policy) oder verbindet jeden OIDC-Provider mit PKCE (z. B. Keycloak, Okta, Authentik, Entra ID) plus geschütztem Notfall-Admin.",
           evidenceLabel: "Docs: Security & Ops",
           evidenceHref: `${docsBase}/security-and-ops/`,
         },
         {
           id: "id-2",
           cat: "identity",
-          name: "SCIM v2 Provisioning",
-          enforcement: "Nutzer-Synchronisation gebunden an verifizierten oid-Claim; Verzeichnis-Sync vergibt niemals implizite Projektrollen.",
+          name: "Optionales SCIM v2 Provisioning",
+          enforcement: "Konten-Sync per konfigurierbarem Subject-Claim (z. B. sub oder oid); Verzeichnis-Sync vergibt niemals implizite Projektrollen.",
           evidenceLabel: "Docs: Security & Ops",
           evidenceHref: `${docsBase}/security-and-ops/`,
         },
@@ -253,7 +253,7 @@ const c = de
         "Developer laptops, the control plane, isolated AI sandboxes, and your production cloud never share credentials or trust domains.",
       diagramFooter: "SOFTWARE FACTORY BOUNDARY: KABIRO NEVER HOSTS PRODUCTION TRAFFIC OR CUSTOMER DATABASES",
       zones: [
-        { tag: "ZONE 1", title: "User & Local IDE", lines: ["Entra ID OIDC · OAuth 2.1", "SSH Key (:2222) · WebMCP", "0 local secrets or repos"] },
+        { tag: "ZONE 1", title: "User & Local IDE", lines: ["Local accounts / OIDC SSO", "OAuth 2.1 MCP · SSH (:2222)", "0 local secrets or repos"] },
         { tag: "ZONE 2", title: "Kabiro Control Plane", lines: ["Traefik v3 Edge · 0 RBAC", "Non-root · Read-only FS", "OpenBao · PG · Garage S3"] },
         { tag: "ZONE 3", title: "Substrate Runtime", lines: ["gVisor micro-isolation", "Default-deny egress", "RO Auto-Reviewer (0 shell)"] },
         { tag: "ZONE 4", title: "Customer Production", lines: ["Ephemeral OIDC Pulumi Pods", "KABIRO_OTEL_ENDPOINT in", "Runs completely standalone"] },
@@ -271,7 +271,7 @@ const c = de
         ["System Topology Canvas & staging Pulumi Plan", false, true, true, false],
         ["Production Deploy Targets & prod Apply gate", false, false, true, false],
         ["Project secrets (OpenBao), skills & budgets", false, false, true, false],
-        ["Entra ID / SCIM, cluster models & backups", false, false, false, true],
+        ["Accounts / OIDC / SCIM, cluster models & backups", false, false, false, true],
       ] as Array<[string, boolean, boolean, boolean, boolean]>,
       matrixEyebrow: "03 · Verifiable Security Controls",
       matrixTitle: "Auditable control catalog for security review.",
@@ -290,16 +290,16 @@ const c = de
         {
           id: "id-1",
           cat: "identity",
-          name: "Microsoft Entra ID / OIDC",
-          enforcement: "Tenant-specific issuer enforcement (never common/organizations), daily session revalidation, protected emergency admin.",
+          name: "Built-in Accounts or Optional OIDC SSO",
+          enforcement: "Works out of the box with built-in accounts, or connects any standards-compliant OIDC provider with PKCE (Keycloak, Okta, Authentik, Entra ID) plus a protected break-glass admin.",
           evidenceLabel: "Docs: Security & Ops",
           evidenceHref: `${docsBase}/security-and-ops/`,
         },
         {
           id: "id-2",
           cat: "identity",
-          name: "SCIM v2 Provisioning",
-          enforcement: "Directory sync bound to verified oid claims; group or user sync never implicitly assigns project roles.",
+          name: "Optional SCIM v2 Provisioning",
+          enforcement: "Directory sync bound to a configurable subject claim (such as sub or oid); directory sync never implicitly assigns project roles.",
           evidenceLabel: "Docs: Security & Ops",
           evidenceHref: `${docsBase}/security-and-ops/`,
         },
@@ -448,8 +448,7 @@ const c = de
 
     <!-- HEADER -->
     <header class="mt-6 max-w-[780px]">
-      <p class="m-0 font-mono text-xs uppercase tracking-[0.11em] text-river">{c.eyebrow}</p>
-      <h1 class="mt-3 font-serif text-[clamp(2.2rem,4.5vw,3.75rem)] font-normal leading-[1.06] tracking-[-0.03em] text-ink">
+      <h1 class="m-0 font-serif text-[clamp(2.2rem,4.5vw,3.75rem)] font-normal leading-[1.06] tracking-[-0.03em] text-ink">
         {c.headline}
       </h1>
       <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">{c.intro}</p>
@@ -487,8 +486,7 @@ const c = de
     <!-- 01 · 4-ZONE TRUST BOUNDARY ARCHITECTURAL DIAGRAM -->
     <section class="mt-16 border-t border-ink/[0.08] pt-12 dark:border-white/[0.1]">
       <div class="max-w-[740px]">
-        <p class="m-0 font-mono text-xs uppercase tracking-[0.1em] text-river">{c.diagramEyebrow}</p>
-        <h2 class="mt-2 font-serif text-[clamp(1.7rem,3vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
+        <h2 class="m-0 font-serif text-[clamp(1.7rem,3vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
           {c.diagramTitle}
         </h2>
         <p class="mt-2.5 mb-0 text-sm leading-relaxed text-ink-muted sm:text-base">{c.diagramSub}</p>
@@ -543,8 +541,7 @@ const c = de
     <!-- 02 · 4-ROLE AUTHORITY MATRIX -->
     <section class="mt-16 border-t border-ink/[0.08] pt-12 dark:border-white/[0.1]">
       <div class="max-w-[740px]">
-        <p class="m-0 font-mono text-xs uppercase tracking-[0.1em] text-river">{c.rolesEyebrow}</p>
-        <h2 class="mt-2 font-serif text-[clamp(1.7rem,3vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
+        <h2 class="m-0 font-serif text-[clamp(1.7rem,3vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
           {c.rolesTitle}
         </h2>
         <p class="mt-2.5 mb-0 text-sm leading-relaxed text-ink-muted sm:text-base">{c.rolesSub}</p>
@@ -589,8 +586,7 @@ const c = de
     <section data-trust-matrix class="mt-16 border-t border-ink/[0.08] pt-12 dark:border-white/[0.1]">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="max-w-[680px]">
-          <p class="m-0 font-mono text-xs uppercase tracking-[0.1em] text-river">{c.matrixEyebrow}</p>
-          <h2 class="mt-2 font-serif text-[clamp(1.7rem,3vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
+          <h2 class="m-0 font-serif text-[clamp(1.7rem,3vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
             {c.matrixTitle}
           </h2>
           <p class="mt-2.5 mb-0 text-sm leading-relaxed text-ink-muted sm:text-base">{c.matrixSub}</p>
@@ -646,8 +642,7 @@ const c = de
     <!-- 04 · 5-COMPONENT VERIFIED BACKUPS & SECURITY DISCLOSURE -->
     <section class="mt-16 grid gap-6 border-t border-ink/[0.08] pt-12 dark:border-white/[0.1] lg:grid-cols-[1.35fr_0.65fr]">
       <div class="rounded-[24px] border border-ink/[0.08] bg-paper-soft/85 p-6 dark:border-white/[0.12] sm:p-7">
-        <p class="m-0 font-mono text-xs uppercase tracking-[0.1em] text-river">{c.backupEyebrow}</p>
-        <h2 class="mt-2 font-serif text-2xl font-normal tracking-[-0.02em] text-ink">{c.backupTitle}</h2>
+        <h2 class="m-0 font-serif text-2xl font-normal tracking-[-0.02em] text-ink">{c.backupTitle}</h2>
         <div class="mt-5 divide-y divide-ink/[0.06] dark:divide-white/[0.08]">
           {
             c.backupComponents.map(([comp, method]) => (
@@ -662,8 +657,7 @@ const c = de
 
       <div class="flex flex-col justify-between rounded-[24px] border border-ink/[0.08] bg-[#0e1415] p-6 text-white dark:border-white/[0.12] sm:p-7">
         <div>
-          <p class="m-0 font-mono text-[11px] uppercase tracking-[0.1em] text-[#72cf9e]">SECURITY RESPONSE</p>
-          <h3 class="mt-2 font-serif text-2xl font-normal text-white">{c.disclosureTitle}</h3>
+          <h3 class="m-0 font-serif text-2xl font-normal text-white">{c.disclosureTitle}</h3>
           <p class="mt-3 mb-0 text-sm leading-relaxed text-white/75">{c.disclosureBody}</p>
         </div>
         <div class="mt-6 flex flex-wrap gap-2.5">

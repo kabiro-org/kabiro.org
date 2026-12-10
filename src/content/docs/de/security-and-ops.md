@@ -1,6 +1,6 @@
 ---
 title: "Identität, FinOps, Monitoring & Backups"
-description: "Entra ID OIDC & SCIM v2, 4-Rollen-Governance, FinOps-Budgets mit Abschlussreserve, OTLP-Monitoring und 5-Komponenten-Backups."
+description: "Eingebaute Konten oder optionales OIDC SSO (Keycloak, Okta, Authentik, Entra ID), optionales SCIM v2, 4-Rollen-Governance, FinOps-Budgets und 5-Komponenten-Backups."
 section: "operations"
 sectionOrder: 4
 order: 2
@@ -11,10 +11,14 @@ githubPath: "SECURITY.md"
 
 Alle Enterprise-Kontrollen für Identität, Sicherheit und FinOps liegen direkt im offenen Apache-2.0-Code. Im [Trust Center](/de/trust/) finden Sie das 4-Zonen-Architekturdiagramm, die 4-Rollen-Rechtematrix und den filterbaren Kontrollkatalog.
 
-## Microsoft Entra ID (OIDC) & SCIM v2
+## Eingebaute Accounts oder optionales OIDC SSO & SCIM v2
 
-1. **Enterprise App in Entra ID registrieren:** Konfigurieren Sie die OIDC-Redirect-URI `https://<domain>/api/auth/oauth2/callback/entra` und einen mandantenspezifischen Issuer (`https://login.microsoftonline.com/<tenant-id>/v2.0`). Mehr-Mandanten-Issuer (`common` oder `organizations`) werden abgelehnt.
-2. **SCIM-v2-Provisionierung aktivieren:** Erzeugen Sie unter **Installations-Einstellungen → Firmen-Anmeldung** ein SCIM-Bearer-Token und binden Sie Konten an verifizierte Verzeichnis-`oid`-Claims.
+Kabiro startet sofort out of the box mit **eingebauten lokalen Konten** (E-Mail + Passwort-Policy, 12 bis 128 Zeichen). Ein externer Identity Provider ist für den Einstieg nicht erforderlich.
+
+Wenn Sie zentrales Firmen-SSO wünschen, unterstützt Kabiro **jeden standardkonformen OIDC-Provider** mit PKCE (`/.well-known/openid-configuration`), z. B. **Keycloak**, **Okta**, **Authentik**, **Google Workspace** oder **Microsoft Entra ID**:
+
+1. **OIDC verbinden (optional):** Hinterlegen Sie unter **Installations-Einstellungen → Firmen-Anmeldung** die HTTPS-Issuer-URL, Client-ID, Client-Secret und E-Mail-Domain Ihres Providers. Bei Nutzung von Microsoft Entra ID verwenden Sie einen mandantenspezifischen Issuer (`https://login.microsoftonline.com/<tenant-id>/v2.0`; Mehr-Mandanten-Issuer `common`/`organizations` werden abgelehnt).
+2. **SCIM-v2-Provisionierung (optional):** Erzeugen Sie ein SCIM-Bearer-Token und binden Sie Konten an den unveränderlichen Subject-Claim Ihres Providers (`sub` bzw. `oid` bei Entra ID).
 3. **Keine impliziten Projektrollen:** Anmeldung oder Verzeichnis-Sync vergeben niemals automatisch Projektmitgliedschaften. Projektleitungen weisen **Fachbereich**, **Entwicklung** oder **Projektleitung** explizit pro Projekt zu; Administratoren behalten einen geschützten Notfall-Zugang.
 
 ## 3-stufige Modell-Governance & FinOps-Budgets

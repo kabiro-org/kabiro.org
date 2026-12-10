@@ -11,6 +11,11 @@ githubPath: "deploy/helm/kabiro/README.md"
 
 Kabiro wird als eigenständiges, anbieterunabhängiges Helm-Chart ausgeliefert und unterstützt **Azure AKS**, **AWS EKS**, **Google GKE**, **Hetzner** und **Bare-Metal-Kubernetes** auf `linux/arm64` und `linux/amd64`.
 
+<figure>
+  <img src="/diagrams/kabiro-architecture-de.svg" alt="Kabiro Helm Chart vs separater Substrate gVisor Runtime Pool" loading="lazy" />
+  <figcaption>Das Helm-Chart bündelt Control Plane, Traefik v3 Edge, PostgreSQL, Forgejo, OpenBao, Garage S3, Offline-Diktat und Pulumi Runner; Substrate v1.0.1 läuft separat auf dem dedizierten gVisor-Worker-Pool.</figcaption>
+</figure>
+
 ## Voraussetzungen & Substrate-Einrichtung
 
 1. **Kubernetes-Cluster:** Linux-`arm64`- oder `amd64`-Control-Plane-Nodes mit dynamischer RWO-`StorageClass` und POSIX-Rechten.

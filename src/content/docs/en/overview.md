@@ -17,6 +17,13 @@ Kabiro is a self-hosted, **requirements-first open-source software factory** (Ap
   <figcaption>Kabiro Project Board: manage Epics, Tickets, requirements approvals, and the Orchestrator assistant in one surface.</figcaption>
 </figure>
 
+## System Architecture at a Glance
+
+<figure>
+  <img src="/diagrams/kabiro-architecture-en.svg" alt="Kabiro System Architecture: Users and Local IDEs, Kabiro Helm Chart, Separate Substrate gVisor Runtime Pool, and Customer Production Cloud" loading="lazy" />
+  <figcaption>What ships inside the Kabiro Helm chart (Control Plane, Traefik Edge, PostgreSQL, Forgejo, OpenBao, Garage S3, Voice, Pulumi Runner) versus the separate Substrate gVisor runtime pool and your independent production cloud.</figcaption>
+</figure>
+
 ## The Software Factory Boundary
 
 Kabiro draws one strict architectural line between **building software** and **hosting production**:

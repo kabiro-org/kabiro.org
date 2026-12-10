@@ -174,9 +174,11 @@ const jsonLd = {
       <article class="min-w-0">
         <header class="mb-8 border-b border-ink/[0.08] pb-6 dark:border-white/[0.1]">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="m-0 font-mono text-[11px] uppercase tracking-[0.1em] text-river">
-              Kabiro Docs
-            </p>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-ink-muted">
+              <a href={docsHome} class="transition-colors hover:text-ink">Docs</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-ink-soft">{title}</span>
+            </nav>
             <!-- AI-AGENT READY ACTION BAR -->
             <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
               <button

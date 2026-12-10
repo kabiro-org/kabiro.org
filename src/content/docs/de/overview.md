@@ -17,6 +17,13 @@ Kabiro ist eine selbst gehostete, **anforderungsgetriebene Open-Source Software 
   <figcaption>Kabiro Projekt-Board: Epics, Tickets, Anforderungs-Freigaben und der Orchestrator-Assistent auf einer Oberfläche.</figcaption>
 </figure>
 
+## Systemarchitektur auf einen Blick
+
+<figure>
+  <img src="/diagrams/kabiro-architecture-de.svg" alt="Kabiro Systemarchitektur: Team und lokale IDEs, Kabiro Helm Chart, separater Substrate gVisor Runtime-Pool und eigene Produktions-Cloud" loading="lazy" />
+  <figcaption>Was im Kabiro-Helm-Chart gebündelt ist (Control Plane, Traefik Edge, PostgreSQL, Forgejo, OpenBao, Garage S3, Offline-Diktat, Pulumi Runner) versus dem separaten Substrate-gVisor-Pool und Ihrer unabhängigen Produktions-Cloud.</figcaption>
+</figure>
+
 ## Die Software-Factory-Grenze
 
 Kabiro zieht eine strikte architektonische Trennlinie zwischen **Softwareentwicklung** und **Produktivbetrieb**:
