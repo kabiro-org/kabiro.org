@@ -420,6 +420,179 @@
   transition-duration: 70ms;
 }
 
+/* Kabiro Documentation Editorial Prose */
+.docs-prose {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  line-height: 1.72;
+}
+
+.docs-prose h2 {
+  margin-top: 2.4rem;
+  margin-bottom: 0.85rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgb(29 33 29 / 8%);
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  scroll-margin-top: 5.5rem;
+}
+
+:root.dark .docs-prose h2 {
+  border-top-color: rgb(255 255 255 / 10%);
+}
+
+.docs-prose h3 {
+  margin-top: 1.65rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ink);
+  scroll-margin-top: 5.5rem;
+}
+
+.docs-prose p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.docs-prose ul,
+.docs-prose ol {
+  margin-top: 0;
+  margin-bottom: 1.15rem;
+  padding-left: 1.35rem;
+}
+
+.docs-prose li {
+  margin-bottom: 0.4rem;
+}
+
+.docs-prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.docs-prose a {
+  color: var(--brand-river-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.docs-prose a:hover {
+  opacity: 0.82;
+}
+
+.docs-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.14rem 0.38rem;
+  border-radius: 6px;
+  background: rgb(36 63 68 / 8%);
+  color: var(--ink);
+}
+
+:root.dark .docs-prose :not(pre) > code {
+  background: rgb(255 255 255 / 10%);
+  color: #96dce4;
+}
+
+.docs-prose pre {
+  position: relative;
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  border: 1px solid rgb(29 33 29 / 12%);
+  background: #0e1415 !important;
+  color: #e4ece8 !important;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.62;
+}
+
+:root.dark .docs-prose pre {
+  border-color: rgb(255 255 255 / 14%);
+}
+
+.docs-prose pre code {
+  background: transparent !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-size: inherit;
+}
+
+.docs-prose blockquote {
+  margin: 1.35rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--brand-river-deep);
+  border-radius: 0 14px 14px 0;
+  background: rgb(36 63 68 / 6%);
+  color: var(--ink);
+}
+
+:root.dark .docs-prose blockquote {
+  background: rgb(150 220 228 / 7%);
+}
+
+.docs-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.docs-prose table {
+  width: 100%;
+  margin: 1.35rem 0 1.6rem;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.docs-prose th,
+.docs-prose td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid rgb(29 33 29 / 8%);
+  text-align: left;
+  vertical-align: top;
+}
+
+:root.dark .docs-prose th,
+:root.dark .docs-prose td {
+  border-bottom-color: rgb(255 255 255 / 10%);
+}
+
+.docs-prose th {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.docs-copy-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 7px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  background: rgb(20 31 33 / 90%);
+  color: rgb(255 255 255 / 80%);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.docs-copy-btn:hover {
+  background: rgb(150 220 228 / 18%);
+  color: #ffffff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

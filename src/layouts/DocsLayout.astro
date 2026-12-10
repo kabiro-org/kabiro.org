@@ -1,0 +1,411 @@
+---
+import Layout from "./Layout.astro";
+import type { MarkdownHeading } from "astro";
+import type { Locale } from "../i18n/content";
+import { docHref, type DocEntry, type DocSectionGroup } from "../lib/docs";
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternatePath: string;
+  currentSlugKey: string;
+  sections: DocSectionGroup[];
+  headings: MarkdownHeading[];
+  prev?: DocEntry;
+  next?: DocEntry;
+  githubPath?: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  canonicalPath,
+  alternatePath,
+  currentSlugKey,
+  sections,
+  headings,
+  prev,
+  next,
+  githubPath,
+} = Astro.props;
+
+const de = lang === "de";
+const docsHome = de ? "/de/docs/" : "/docs/";
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const searchIndexUrl = de ? "/docs-index-de.json" : "/docs-index-en.json";
+const githubUrl = githubPath
+  ? `https://github.com/kabiro-org/kabiro/blob/main/${githubPath}`
+  : "https://github.com/kabiro-org/kabiro";
+---
+
+<Layout
+  lang={lang}
+  title={`${title} | Kabiro Docs`}
+  description={description}
+  canonicalPath={canonicalPath}
+  alternatePath={alternatePath}
+>
+  <div class="mx-auto max-w-[1280px] px-4 pt-6 pb-20 sm:px-6 lg:pt-10">
+    <!-- Mobile Sidebar & Search Bar -->
+    <div class="mb-6 flex items-center gap-2 lg:hidden">
+      <button
+        type="button"
+        data-docs-mobile-toggle
+        aria-expanded="false"
+        class="glass-pill inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold text-ink"
+      >
+        <span>☰</span>
+        <span>{de ? "Navigation" : "Menu"}</span>
+      </button>
+      <button
+        type="button"
+        data-docs-search-open
+        class="glass-pill flex min-h-10 flex-1 items-center justify-between rounded-full px-4 font-mono text-xs text-ink-muted"
+      >
+        <span>{de ? "Docs durchsuchen…" : "Search docs…"}</span>
+        <kbd class="rounded border border-ink/15 px-1.5 py-0.5 text-[10px] dark:border-white/15">⌘K</kbd>
+      </button>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-[248px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)_210px] xl:gap-10">
+      <!-- LEFT SIDEBAR -->
+      <aside
+        data-docs-sidebar
+        class="hidden lg:sticky lg:top-20 lg:block lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pr-2"
+        aria-label="Documentation Navigation"
+      >
+        <button
+          type="button"
+          data-docs-search-open
+          class="mb-6 hidden w-full cursor-pointer items-center justify-between rounded-xl border border-ink/[0.1] bg-paper-soft px-3.5 py-2 font-mono text-xs text-ink-muted transition-colors hover:border-river-deep hover:text-ink dark:border-white/[0.12] lg:flex"
+        >
+          <span>{de ? "Suchen…" : "Search…"}</span>
+          <kbd class="rounded border border-ink/15 px-1.5 py-0.5 text-[10px] dark:border-white/15">⌘K</kbd>
+        </button>
+
+        <nav class="grid gap-6">
+          <div>
+            <a
+              href={docsHome}
+              class:list={[
+                "block rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors",
+                currentSlugKey === "index"
+                  ? "bg-river/12 text-river-deep dark:bg-white/10 dark:text-ink"
+                  : "text-ink-muted hover:text-ink",
+              ]}
+            >
+              {de ? "← Docs-Übersicht" : "← Docs Home"}
+            </a>
+          </div>
+
+          {
+            sections.map((section) => (
+              <div>
+                <div class="px-2.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-ink-faint">
+                  {section.label}
+                </div>
+                <ul class="mt-2 mb-0 grid list-none gap-0.5 p-0">
+                  {
+                    section.items.map((item) => {
+                      const active = item.data.slugKey === currentSlugKey;
+                      return (
+                        <li>
+                          <a
+                            href={docHref(lang, item.data.slugKey)}
+                            aria-current={active ? "page" : undefined}
+                            class:list={[
+                              "block rounded-lg px-2.5 py-1.5 text-[0.87rem] transition-colors",
+                              active
+                                ? "bg-river/12 font-semibold text-river-deep dark:bg-white/10 dark:text-[#96dce4]"
+                                : "text-ink-muted hover:bg-ink/[0.03] hover:text-ink dark:hover:bg-white/[0.04]",
+                            ]}
+                          >
+                            {item.data.title}
+                          </a>
+                        </li>
+                      );
+                    })
+                  }
+                </ul>
+              </div>
+            ))
+          }
+
+          <div class="border-t border-ink/[0.08] pt-4 dark:border-white/[0.1]">
+            <a
+              href={de ? "/de/trust/" : "/trust/"}
+              class="block rounded-lg px-2.5 py-1.5 font-mono text-xs text-river-deep transition-opacity hover:opacity-80"
+            >
+              Trust Center →
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CENTER CONTENT -->
+      <article class="min-w-0">
+        <header class="mb-8 border-b border-ink/[0.08] pb-6 dark:border-white/[0.1]">
+          <p class="m-0 font-mono text-[11px] uppercase tracking-[0.1em] text-river">
+            Kabiro Docs
+          </p>
+          <h1 class="mt-2 mb-0 font-serif text-[clamp(2rem,4vw,3rem)] font-normal leading-[1.08] tracking-[-0.028em] text-ink">
+            {title}
+          </h1>
+          <p class="mt-3 mb-0 text-base leading-relaxed text-ink-muted">{description}</p>
+        </header>
+
+        <div class="docs-prose" data-docs-prose>
+          <slot />
+        </div>
+
+        <!-- FOOTER NAV & SOURCE LINK -->
+        <div class="mt-12 border-t border-ink/[0.08] pt-6 dark:border-white/[0.1]">
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center gap-1 font-mono transition-colors hover:text-ink"
+            >
+              <span>{de ? "Quellcode auf GitHub prüfen" : "Inspect source on GitHub"}</span>
+              <span>↗</span>
+            </a>
+            <a
+              href={de ? "/de/trust/" : "/trust/"}
+              class="font-mono text-river-deep transition-opacity hover:opacity-80"
+            >
+              Trust Center →
+            </a>
+          </div>
+
+          {
+            (prev || next) && (
+              <div class="mt-6 grid gap-3 sm:grid-cols-2">
+                {prev ? (
+                  <a
+                    href={docHref(lang, prev.data.slugKey)}
+                    class="rounded-2xl border border-ink/[0.08] bg-paper-soft/80 p-4 transition-colors hover:border-river-deep dark:border-white/[0.12]"
+                  >
+                    <div class="font-mono text-[10.5px] uppercase tracking-wider text-ink-faint">
+                      ← {de ? "Zurück" : "Previous"}
+                    </div>
+                    <div class="mt-1 text-sm font-semibold text-ink">{prev.data.title}</div>
+                  </a>
+                ) : (
+                  <div />
+                )}
+                {next && (
+                  <a
+                    href={docHref(lang, next.data.slugKey)}
+                    class="rounded-2xl border border-ink/[0.08] bg-paper-soft/80 p-4 text-right transition-colors hover:border-river-deep dark:border-white/[0.12]"
+                  >
+                    <div class="font-mono text-[10.5px] uppercase tracking-wider text-ink-faint">
+                      {de ? "Weiter" : "Next"} →
+                    </div>
+                    <div class="mt-1 text-sm font-semibold text-ink">{next.data.title}</div>
+                  </a>
+                )}
+              </div>
+            )
+          }
+        </div>
+      </article>
+
+      <!-- RIGHT TOC -->
+      <aside class="hidden xl:sticky xl:top-20 xl:block xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto">
+        {
+          tocHeadings.length > 0 && (
+            <div>
+              <div class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-ink-faint">
+                {de ? "Auf dieser Seite" : "On this page"}
+              </div>
+              <ul class="mt-2.5 mb-0 grid list-none gap-1.5 border-l border-ink/[0.08] p-0 pl-3 dark:border-white/[0.1]">
+                {
+                  tocHeadings.map((h) => (
+                    <li>
+                      <a
+                        href={`#${h.slug}`}
+                        data-toc-link={h.slug}
+                        class:list={[
+                          "block text-xs leading-snug text-ink-muted transition-colors hover:text-ink",
+                          h.depth === 3 && "pl-2.5 text-[11.5px]",
+                        ]}
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </div>
+
+  <!-- CLIENT-SIDE ⌘K SEARCH MODAL -->
+  <div
+    data-docs-search-modal
+    data-index-url={searchIndexUrl}
+    data-empty-label={de ? "Keine Treffer gefunden." : "No matching docs found."}
+    hidden
+    class="fixed inset-0 z-[100] flex items-start justify-center bg-black/45 px-4 pt-20 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-label={de ? "Dokumentation durchsuchen" : "Search documentation"}
+  >
+    <div class="w-full max-w-[600px] overflow-hidden rounded-[22px] border border-ink/[0.12] bg-paper shadow-2xl dark:border-white/[0.16] dark:bg-[#111516]">
+      <div class="flex items-center gap-3 border-b border-ink/[0.08] px-4 py-3 dark:border-white/[0.1]">
+        <span class="font-mono text-xs text-ink-faint">⌕</span>
+        <input
+          data-docs-search-input
+          type="search"
+          placeholder={de ? "Suchen in Docs (z. B. MCP, SSH, Pulumi, AKS, OIDC)…" : "Search docs (e.g. MCP, SSH, Pulumi, AKS, OIDC)…"}
+          class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint"
+        />
+        <button
+          type="button"
+          data-docs-search-close
+          class="cursor-pointer rounded border border-ink/15 px-2 py-0.5 font-mono text-[10px] text-ink-muted dark:border-white/15"
+        >
+          ESC
+        </button>
+      </div>
+      <div data-docs-search-results class="max-h-[60vh] overflow-y-auto p-2"></div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile sidebar toggle
+    const mobToggle = document.querySelector<HTMLButtonElement>("[data-docs-mobile-toggle]");
+    const sidebar = document.querySelector<HTMLElement>("[data-docs-sidebar]");
+    mobToggle?.addEventListener("click", () => {
+      if (!sidebar) return;
+      const open = sidebar.classList.toggle("hidden");
+      mobToggle.setAttribute("aria-expanded", String(!open));
+      if (!open) {
+        sidebar.classList.add("mb-6", "rounded-2xl", "border", "border-ink/[0.08]", "bg-paper-soft", "p-4", "dark:border-white/[0.12]");
+      }
+    });
+
+    // Inject Copy buttons on all code blocks
+    document.querySelectorAll<HTMLPreElement>("[data-docs-prose] pre").forEach((pre) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "docs-copy-btn";
+      btn.textContent = "Copy";
+      btn.addEventListener("click", async () => {
+        const code = pre.querySelector("code")?.textContent || pre.textContent || "";
+        try {
+          await navigator.clipboard.writeText(code.trim());
+        } catch {}
+        btn.textContent = "✓";
+        window.setTimeout(() => {
+          btn.textContent = "Copy";
+        }, 1400);
+      });
+      pre.appendChild(btn);
+    });
+
+    // Active TOC highlight
+    const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
+    if (tocLinks.length) {
+      const headingEls = tocLinks
+        .map((a) => document.getElementById(a.dataset.tocLink || ""))
+        .filter((el): el is HTMLElement => Boolean(el));
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((e) => e.isIntersecting);
+          if (!visible) return;
+          tocLinks.forEach((a) => {
+            const match = a.dataset.tocLink === visible.target.id;
+            a.classList.toggle("text-river-deep", match);
+            a.classList.toggle("font-semibold", match);
+          });
+        },
+        { rootMargin: "-80px 0px -70% 0px" },
+      );
+      headingEls.forEach((el) => observer.observe(el));
+    }
+
+    // Client-side ⌘K Search Modal
+    const modal = document.querySelector<HTMLElement>("[data-docs-search-modal]");
+    const input = modal?.querySelector<HTMLInputElement>("[data-docs-search-input]");
+    const resultsEl = modal?.querySelector<HTMLElement>("[data-docs-search-results]");
+    type SearchDoc = { title: string; description: string; section: string; url: string; body: string };
+    let indexCache: SearchDoc[] | null = null;
+
+    const renderResults = (query: string) => {
+      if (!resultsEl || !indexCache) return;
+      const q = query.trim().toLowerCase();
+      const matches = (
+        q
+          ? indexCache.filter(
+              (d) =>
+                d.title.toLowerCase().includes(q) ||
+                d.description.toLowerCase().includes(q) ||
+                d.body.toLowerCase().includes(q),
+            )
+          : indexCache
+      ).slice(0, 10);
+
+      if (!matches.length) {
+        resultsEl.innerHTML = `<div class="p-4 text-center font-mono text-xs text-ink-muted">${modal?.dataset.emptyLabel || "No results"}</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = matches
+        .map(
+          (d) => `
+          <a href="${d.url}" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-river/10">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-ink">${d.title}</span>
+              <span class="font-mono text-[10px] text-ink-faint">${d.section}</span>
+            </div>
+            <div class="mt-0.5 text-xs text-ink-muted line-clamp-1">${d.description}</div>
+          </a>`,
+        )
+        .join("");
+    };
+
+    const openSearch = async () => {
+      if (!modal || !input) return;
+      modal.hidden = false;
+      input.focus();
+      input.select();
+      if (!indexCache) {
+        try {
+          const res = await fetch(modal.dataset.indexUrl || "/docs-index-en.json");
+          indexCache = await res.json();
+        } catch {
+          indexCache = [];
+        }
+      }
+      renderResults(input.value);
+    };
+
+    const closeSearch = () => {
+      if (modal) modal.hidden = true;
+    };
+
+    document.querySelectorAll("[data-docs-search-open]").forEach((btn) => btn.addEventListener("click", openSearch));
+    modal?.querySelector("[data-docs-search-close]")?.addEventListener("click", closeSearch);
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) closeSearch();
+    });
+    input?.addEventListener("input", () => renderResults(input.value));
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (modal?.hidden) openSearch();
+        else closeSearch();
+      } else if (e.key === "Escape" && modal && !modal.hidden) {
+        closeSearch();
+      }
+    });
+  </script>
+</Layout>

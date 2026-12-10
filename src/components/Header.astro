@@ -11,11 +11,18 @@ const { lang, content, alternatePath } = Astro.props;
 const homeHref = lang === "de" ? "/de/" : "/";
 const themeLabel = lang === "de" ? "Hell-/Dunkelmodus umschalten" : "Toggle light or dark mode";
 const menuOpenLabel = lang === "de" ? "Menü öffnen" : "Open menu";
+const currentPath = Astro.url.pathname;
+const docsHref = lang === "de" ? "/de/docs/" : "/docs/";
+const trustHref = lang === "de" ? "/de/trust/" : "/trust/";
 const navItems = [
-  { label: content.lifecycle, href: `${homeHref}#lifecycle` },
-  { label: lang === "de" ? "Plattform" : "Platform", href: `${homeHref}#governance` },
-  { label: "Enterprise", href: lang === "de" ? "/de/enterprise/" : "/enterprise/" },
-  { label: content.selfHosting, href: `${homeHref}#architecture` },
+  { label: lang === "de" ? "Plattform" : "Platform", href: `${homeHref}#governance`, active: false },
+  { label: "Docs", href: docsHref, active: currentPath.startsWith(docsHref) },
+  {
+    label: "Trust Center",
+    href: trustHref,
+    active: currentPath.startsWith(trustHref) || currentPath.startsWith(lang === "de" ? "/de/enterprise" : "/enterprise"),
+  },
+  { label: content.selfHosting, href: `${homeHref}#architecture`, active: false },
 ];
 ---
 
@@ -31,7 +38,11 @@ const navItems = [
       {
         navItems.map((item) => (
           <a
-            class="rounded-full px-3.5 py-1.5 transition-colors hover:bg-river/10 hover:text-river-deep"
+            aria-current={item.active ? "page" : undefined}
+            class:list={[
+              "rounded-full px-3.5 py-1.5 transition-colors hover:bg-river/10 hover:text-river-deep",
+              item.active && "bg-river/12 font-semibold text-river-deep dark:bg-white/10 dark:text-ink",
+            ]}
             href={item.href}
           >
             {item.label}

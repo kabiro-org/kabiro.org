@@ -8,7 +8,8 @@ interface Props {
 const { lang } = Astro.props;
 const de = lang === "de";
 const repo = "https://github.com/kabiro-org/kabiro";
-const enterpriseHref = de ? "/de/enterprise/" : "/enterprise/";
+const trustHref = de ? "/de/trust/" : "/trust/";
+const docsHref = de ? "/de/docs/" : "/docs/";
 const pilotHref = de
   ? "mailto:hello@kabiro.org?subject=Kabiro%20Pilot%20%2F%20Architektur-Briefing"
   : "mailto:hello@kabiro.org?subject=Kabiro%20Pilot%20%2F%20Architecture%20Briefing";
@@ -48,12 +49,15 @@ const c = de
       intro:
         "Die selbst gehostete Software Factory für delegierte Agenten, klare Freigaben und volle Transparenz.",
       watch: "Desktop entdecken",
-      enterpriseCta: "Enterprise & Sicherheit",
+      enterpriseCta: "Trust Center",
+      docsCta: "Dokumentation",
       proofBar: "Self-hosted auf Kubernetes · 100 % Apache-2.0 · Null Telemetrie",
       project: "Mitgliederportal",
       taskRef: "KBR-142",
       taskTitle: "Adressänderung mit PLZ-Prüfung & Protokoll",
       dockHome: "Home",
+      dockAgents: "Agents",
+      dockSystem: "System",
       dockWiki: "Wiki",
       dockIde: "IDE",
       dockPreview: "Preview",
@@ -195,10 +199,32 @@ const c = de
         { folder: false, name: "plz-validierung.md", tag: "neu" },
         { folder: false, name: "skills/form-qa.md", tag: "gelernt" },
       ],
+      b4Title: "Agents Studio & Workflow-Canvas.",
+      b4Sub: "Baut eigene Mastra-Agenten und verzweigte Workflows mit Prompt-Historie, Evals, interaktiven suspend()-Freigaben und OTel-Replay.",
+      b4BadgeRun: "WORKFLOW LÄUFT",
+      b4BadgeGate: "FREIGABE-GATE · SUSPEND()",
+      b4BadgeDone: "FREIGEGEBEN · RESUMED",
+      b4GateNode: "Freigabe-Gate",
+      b4ApprovePill: "✓ Freigeben",
+      b4Trace: "210 ms · 8 Steps · Mastra · OTel Replay",
+      b5Title: "System Studio & Direct Cloud Connect.",
+      b5Sub: "Apps, Datenbanken und Agenten auf einem 2D-Topologie-Canvas: Brownfield-Observed oder Pulumi-TypeScript-Plan per OIDC.",
+      b5States: ["OBSERVED · LIVE OTEL", "PULUMI PLAN · +1 ~2", "FREIGABE · PROD", "APPLIED · HEALTHY"],
+      b5Boundary: "Läuft in Ihrer Cloud · nie bei Kabiro",
+      b6Title: "Eigene IDE. Eigene lokale Agenten. Null lokale Secrets.",
+      b6Sub: "Verbindet VS Code, Cursor, Zed, OpenCode, Claude Code oder Codex per nativem SSH (:2222) oder 11-Tool-MCP (OAuth 2.1 PKCE) direkt mit isolierten Sandboxes.",
+      b6TabMcp: "MCP · OAuth 2.1",
+      b6TabSsh: "Remote-SSH · :2222",
+      b6Copy: "Kopieren",
+      b6Copied: "Kopiert ✓",
+      b6TunnelMcp: "OAuth 2.1 PKCE · 11 Factory Tools",
+      b6TunnelSsh: "Ed25519 Key · Traefik TCP :2222",
+      b6SandboxTitle: "SUBSTRATE SANDBOX · KBR-142",
+      b6SandboxPills: ["0 Secrets lokal", "Kein sshd", "Yjs Live-Sync", "Auto-Wake"],
       studioEyebrow: "Agents Studio & OpenTelemetry",
       studioTitle: "Eigene KI-Agenten & Workflows direkt im Projekt bauen.",
       studioIntro:
-        "Neben Coding-Agenten bietet Kabiro ein integriertes Agents Studio auf Apache-2.0-Basis (@mastra/core) — mit visuellem Workflow-Canvas, Live-Suspend/Resume, Prompt-Diffs, Evals und schlankem OTel-Tracing.",
+        "Neben Coding-Agenten bietet Kabiro ein integriertes Agents Studio auf Apache-2.0-Basis (@mastra/core), mit visuellem Workflow-Canvas, Live-Suspend/Resume, Prompt-Diffs, Evals und schlankem OTel-Tracing.",
       studioScreens: [
         {
           tag: "Workflow-Canvas",
@@ -213,7 +239,7 @@ const c = de
           tag: "Agents Studio & OTel",
           title: "Gemeinsamer Agenten-Editor, A/B-Diffs & OTLP-Traces",
           caption:
-            "Instruktionen, Wissen, Skills, MCP-Tools und Regression-Evals im selben Repo wie Ihr Code — inklusive PII-bereinigter OpenTelemetry-Spuren (/v1/traces).",
+            "Instruktionen, Wissen, Skills, MCP-Tools und Regression-Evals im selben Repo wie Ihr Code, inklusive PII-bereinigter OpenTelemetry-Spuren (/v1/traces).",
           light: "/screens/agents-studio-light.jpg",
           dark: "/screens/agents-studio-dark.jpg",
           alt: "Kabiro Agents Studio Agenten-Editor mit Live-Chat-Playground und Tests",
@@ -230,19 +256,20 @@ const c = de
         ],
         [
           "Schlankes OTLP-Tracing ohne APM-Ballast",
-          "Standard-OTLP/HTTP-JSON mit automatischer PII-Schwärzung meldet Agenten-Regressionen zurück ins Triage — ohne Daten-Silo.",
+          "Standard-OTLP/HTTP-JSON mit automatischer PII-Schwärzung meldet Agenten-Regressionen zurück ins Triage, ganz ohne Daten-Silo.",
         ],
       ],
       ownEyebrow: "Souveränes Self-Hosting",
       ownTitle: "Gebaut für regulierte Unternehmen. 100 % Apache-2.0.",
       ownBody:
-        "Betreiben Sie Kabiro vollständig im eigenen Kubernetes-Cluster, mit voller Hoheit über Identität, Modelle, Budgets und Quellcode.",
+        "Betreiben Sie Kabiro als eigenständiges Helm-Chart im eigenen Kubernetes-Cluster, inklusive Traefik v3 Edge, DNS-01-TLS, SSH-Gateway und voller Datenhoheit.",
       pillars: [
-        ["Eigener Cluster, null Telemetrie", "gVisor- & Cloud-Hypervisor-Isolation, OpenBao-Secrets und eigene EU-Cloud- oder On-Prem-Modelle."],
-        ["Enterprise Identity & Bestands-IT", "Entra ID / OIDC / SCIM, klare Rollen, Bestands-Repos & OAuth-2.1-MCP, ohne Prod-GitOps anzutasten."],
-        ["100 % Apache-2.0 Open Source", "Vollständig auditierbarer Quellcode, Monatsbudgets mit Abschlussreserve, Cosign-Signaturen & SBOM."],
+        ["Eigener Cluster, null Telemetrie", "gVisor- & Cloud-Hypervisor-Isolation, OpenBao-Secrets, integriertes Traefik v3 Edge mit DNS-01-TLS und eigene EU-Cloud- oder On-Prem-Modelle."],
+        ["Enterprise Identity & Bestands-IT", "Entra ID / OIDC / SCIM, 4 klare Rollen, Bestands-Repos, OAuth-2.1-MCP, Remote-SSH (:2222) und Direct Cloud Connect ohne Prod-Lock-in."],
+        ["100 % Apache-2.0 Open Source", "Vollständig auditierbarer Quellcode, Monatsbudgets mit Abschlussreserve, 5-Komponenten-Backups, Cosign-Signaturen & SBOM."],
       ],
-      enterpriseDeepLink: "Alle Enterprise- & Sicherheits-Details",
+      enterpriseDeepLink: "Trust Center öffnen",
+      docsDeepLink: "Zur Dokumentation",
       finaleTitle: "Ihre Software Factory. In eigener Hand.",
       finaleSub:
         "Starten Sie ein kompaktes Architektur-Briefing oder prüfen Sie den gesamten Apache-2.0-Quellcode direkt auf GitHub.",
@@ -256,12 +283,15 @@ const c = de
       intro:
         "The self-hosted software factory for delegated agents, clear approvals, and full visibility.",
       watch: "Explore the desktop",
-      enterpriseCta: "Enterprise & Security",
+      enterpriseCta: "Trust Center",
+      docsCta: "Documentation",
       proofBar: "Self-hosted on Kubernetes · 100% Apache-2.0 · Zero telemetry",
       project: "Member Portal",
       taskRef: "KBR-142",
       taskTitle: "Address update with postal validation & history",
       dockHome: "Home",
+      dockAgents: "Agents",
+      dockSystem: "System",
       dockWiki: "Wiki",
       dockIde: "IDE",
       dockPreview: "Preview",
@@ -403,10 +433,32 @@ const c = de
         { folder: false, name: "postal-check.md", tag: "new" },
         { folder: false, name: "skills/form-qa.md", tag: "learned" },
       ],
+      b4Title: "Agents Studio & Workflow Canvas.",
+      b4Sub: "Author Mastra agents and branching workflows with prompt history, evals, interactive suspend() approvals, and OTel replay.",
+      b4BadgeRun: "WORKFLOW RUNNING",
+      b4BadgeGate: "APPROVAL GATE · SUSPEND()",
+      b4BadgeDone: "APPROVED · RESUMED",
+      b4GateNode: "Approval Gate",
+      b4ApprovePill: "✓ Approve",
+      b4Trace: "210 ms · 8 steps · Mastra · OTel Replay",
+      b5Title: "System Studio & Direct Cloud Connect.",
+      b5Sub: "Apps, datastores, and AI agents on one 2D topology canvas: zero-credential brownfield discovery or OIDC-federated Pulumi plans.",
+      b5States: ["OBSERVED · LIVE OTEL", "PULUMI PLAN · +1 ~2", "APPROVAL · PROD", "APPLIED · HEALTHY"],
+      b5Boundary: "Runs in your cloud · never hosted by Kabiro",
+      b6Title: "Your own IDE. Your local agents. Zero local secrets.",
+      b6Sub: "Connect VS Code, Cursor, Zed, OpenCode, Claude Code, or Codex over native Remote-SSH (:2222) or 11-tool Factory MCP (OAuth 2.1 PKCE).",
+      b6TabMcp: "MCP · OAuth 2.1",
+      b6TabSsh: "Remote-SSH · :2222",
+      b6Copy: "Copy",
+      b6Copied: "Copied ✓",
+      b6TunnelMcp: "OAuth 2.1 PKCE · 11 Factory Tools",
+      b6TunnelSsh: "Ed25519 Key · Traefik TCP :2222",
+      b6SandboxTitle: "SUBSTRATE SANDBOX · KBR-142",
+      b6SandboxPills: ["0 local secrets", "No sshd", "Yjs live sync", "Auto-wake"],
       studioEyebrow: "Agents Studio & OpenTelemetry",
       studioTitle: "Build and verify your own AI agents inside the factory.",
       studioIntro:
-        "Beyond coding agents, Kabiro ships a native Apache-2.0 Agents Studio (@mastra/core) — complete with a branching workflow canvas, live suspend/resume, A/B prompt diffs, evals, and bounded OTel tracing.",
+        "Beyond coding agents, Kabiro ships a native Apache-2.0 Agents Studio (@mastra/core), complete with a branching workflow canvas, live suspend/resume, A/B prompt diffs, evals, and bounded OTel tracing.",
       studioScreens: [
         {
           tag: "Workflow Canvas",
@@ -421,7 +473,7 @@ const c = de
           tag: "Agents Studio & OTel",
           title: "Shared agent editor, A/B prompt diffs & OTLP traces",
           caption:
-            "Keep instructions, grounded knowledge, Skills, MCP tools, and regression evals in the same repo as your app — backed by PII-redacted OpenTelemetry traces (/v1/traces).",
+            "Keep instructions, grounded knowledge, Skills, MCP tools, and regression evals in the same repo as your app, backed by PII-redacted OpenTelemetry traces (/v1/traces).",
           light: "/screens/agents-studio-light.jpg",
           dark: "/screens/agents-studio-dark.jpg",
           alt: "Kabiro Agents Studio agent document editor and live playground",
@@ -444,13 +496,14 @@ const c = de
       ownEyebrow: "Sovereign Self-Hosting",
       ownTitle: "Built for regulated enterprises. 100% Apache-2.0.",
       ownBody:
-        "Run Kabiro completely inside your own Kubernetes cluster, with full control over identity, models, budgets, and source code.",
+        "Deploy Kabiro as a single self-contained Helm appliance on your Kubernetes cluster, complete with built-in Traefik v3 edge, DNS-01 wildcard TLS, and TCP SSH.",
       pillars: [
-        ["Your cluster, zero telemetry", "gVisor & Cloud Hypervisor isolation, OpenBao secrets, and your own EU cloud or on-prem models."],
-        ["Enterprise identity & brownfield IT", "Entra ID / OIDC / SCIM, clear roles, existing repos & OAuth 2.1 MCP, leaving prod GitOps intact."],
-        ["100% Apache-2.0 open source", "Fully auditable source code, monthly budgets with completion reserve, Cosign signatures & SBOM."],
+        ["Your cluster, zero telemetry", "gVisor & Cloud Hypervisor isolation, OpenBao secrets, built-in Traefik v3 edge with DNS-01 TLS, and EU cloud or on-prem models."],
+        ["Enterprise identity & brownfield IT", "Entra ID / OIDC / SCIM, 4 clear roles, existing repos, OAuth 2.1 MCP, Remote-SSH (:2222), and Direct Cloud Connect without prod lock-in."],
+        ["100% Apache-2.0 open source", "Fully auditable source code, monthly budgets with completion reserve, 5-component verified backups, Cosign signatures & SBOM."],
       ],
-      enterpriseDeepLink: "Explore all Enterprise & Security details",
+      enterpriseDeepLink: "Open Trust Center",
+      docsDeepLink: "Read the Docs",
       finaleTitle: "Own your software factory.",
       finaleSub:
         "Start a concise architecture briefing or audit the complete Apache-2.0 codebase directly on GitHub.",
@@ -488,8 +541,14 @@ const quadrantArcs = [
         {c.watch}&nbsp;↓
       </a>
       <a
-        href={enterpriseHref}
-        class="glass-pill inline-flex min-h-11 items-center rounded-full px-6 text-sm font-medium text-ink"
+        href={docsHref}
+        class="glass-pill inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium text-ink"
+      >
+        {c.docsCta}
+      </a>
+      <a
+        href={trustHref}
+        class="glass-pill inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium text-ink"
       >
         {c.enterpriseCta}&nbsp;→
       </a>
@@ -568,13 +627,15 @@ const quadrantArcs = [
                 </div>
               </div>
 
-              <div class="factory-glass absolute left-1/2 inline-flex h-12 -translate-x-1/2 items-center gap-1 rounded-full px-2 text-[15px] font-medium text-ink-soft">
-                <button type="button" data-desktop-tab="0" aria-selected="true" class="dock-btn cursor-pointer rounded-full px-4.5 py-2 transition-colors">{c.dockHome}</button>
-                <span class="rounded-full px-4 py-2 opacity-60">{c.dockWiki}</span>
-                <button type="button" data-desktop-tab="2" aria-selected="false" class="dock-btn cursor-pointer rounded-full px-4.5 py-2 transition-colors">{c.dockIde}</button>
-                <button type="button" data-desktop-tab="3" aria-selected="false" class="dock-btn cursor-pointer rounded-full px-4.5 py-2 transition-colors">{c.dockPreview}</button>
+              <div class="factory-glass absolute left-1/2 inline-flex h-12 -translate-x-1/2 items-center gap-0.5 rounded-full px-2 text-[14.5px] font-medium text-ink-soft">
+                <button type="button" data-desktop-tab="0" aria-selected="true" class="dock-btn cursor-pointer rounded-full px-3.5 py-2 transition-colors">{c.dockHome}</button>
+                <span class="rounded-full px-3.5 py-2 opacity-65">{c.dockAgents}</span>
+                <span class="rounded-full px-3.5 py-2 opacity-65">{c.dockSystem}</span>
+                <span class="rounded-full px-3.5 py-2 opacity-65">{c.dockWiki}</span>
+                <button type="button" data-desktop-tab="2" aria-selected="false" class="dock-btn cursor-pointer rounded-full px-3.5 py-2 transition-colors">{c.dockIde}</button>
+                <button type="button" data-desktop-tab="3" aria-selected="false" class="dock-btn cursor-pointer rounded-full px-3.5 py-2 transition-colors">{c.dockPreview}</button>
                 <span class="mx-1 h-5 w-px bg-ink/15 dark:bg-white/18"></span>
-                <button type="button" data-desktop-tab="1" aria-selected="false" class="dock-btn cursor-pointer rounded-full px-4 py-2 font-mono text-[13.5px] transition-colors">
+                <button type="button" data-desktop-tab="1" aria-selected="false" class="dock-btn cursor-pointer rounded-full px-3.5 py-2 font-mono text-[13px] transition-colors">
                   {c.taskRef}
                 </button>
               </div>
@@ -1534,6 +1595,304 @@ const quadrantArcs = [
           </div>
         </div>
       </article>
+
+      <!-- GRAPHIC 4 (Half-width): AGENTS STUDIO & HORIZONTAL WORKFLOW CANVAS WITH SUSPEND() APPROVAL GATE -->
+      <article class="bento-surface flex min-w-0 flex-col justify-between overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft">
+        <div class="px-6 pt-7 pb-5 sm:px-8 sm:pt-8">
+          <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{c.b4Title}</h3>
+          <p class="mt-1.5 mb-0 text-[0.95rem] text-ink-muted">{c.b4Sub}</p>
+        </div>
+
+        <div
+          data-agents-canvas-root
+          data-run={c.b4BadgeRun}
+          data-gate={c.b4BadgeGate}
+          data-done={c.b4BadgeDone}
+          class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
+        >
+          <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
+            <span class="tracking-wider text-white/75">AGENTS STUDIO · TRIAGE</span>
+            <span
+              data-wf-status
+              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#96dce4]"
+            >
+              <span data-wf-dot class="h-1.5 w-1.5 rounded-full bg-[#96dce4]"></span>
+              <span data-wf-status-text>{c.b4BadgeRun}</span>
+            </span>
+          </div>
+
+          <svg viewBox="0 0 440 166" class="my-1.5 h-auto w-full" aria-hidden="true">
+            <defs>
+              <pattern id="wfGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r="0.8" fill="rgba(255,255,255,0.08)" />
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="440" height="166" fill="url(#wfGrid)" />
+
+            <!-- Branching Workflow Connectors -->
+            <g fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.4">
+              <path data-wf-edge="0" d="M 78 82 L 106 82" />
+              <path data-wf-edge="1" d="M 184 82 C 198 82 198 46 212 46" />
+              <path data-wf-edge="2" d="M 184 82 C 198 82 198 118 212 118" />
+              <path data-wf-edge="3" d="M 314 46 C 330 46 330 82 346 82" />
+              <path data-wf-edge="4" d="M 314 118 C 330 118 330 82 346 82" />
+            </g>
+
+            <!-- Node 0: Trigger -->
+            <g data-wf-node="0" transform="translate(10, 62)">
+              <rect width="68" height="40" rx="8" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="10" y="16" fill="rgba(150,220,228,0.7)" font-size="7.5" font-family="ui-monospace, monospace">TRIGGER</text>
+              <text x="10" y="30" fill="#f7f8f6" font-size="9" font-weight="600" font-family="ui-monospace, monospace">Ticket</text>
+            </g>
+
+            <!-- Node 1: Classifier Agent -->
+            <g data-wf-node="1" transform="translate(106, 62)">
+              <rect width="78" height="40" rx="8" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <circle cx="14" cy="14" r="3.2" fill="#96dce4" />
+              <text x="22" y="16.5" fill="rgba(150,220,228,0.75)" font-size="7.5" font-family="ui-monospace, monospace">AGENT</text>
+              <text x="10" y="30.5" fill="#f7f8f6" font-size="9" font-weight="600" font-family="ui-monospace, monospace">Classify</text>
+            </g>
+
+            <!-- Node 2 (Top Branch): Suspend() Human Approval Gate -->
+            <g data-wf-node="2" transform="translate(212, 16)">
+              <rect data-wf-gate-box width="102" height="58" rx="9" fill="#131d1f" stroke="rgba(150,220,228,0.45)" stroke-width="1.3" />
+              <text x="10" y="15" fill="#96dce4" font-size="7.3" font-weight="600" font-family="ui-monospace, monospace">SUSPEND() GATE</text>
+              <text x="10" y="29" fill="#f7f8f6" font-size="8.8" font-weight="600" font-family="ui-monospace, monospace">{c.b4GateNode}</text>
+              <rect data-wf-approve-bg x="10" y="36" width="82" height="15" rx="4" fill="rgba(114,207,158,0.16)" />
+              <text data-wf-approve-txt x="51" y="46.2" text-anchor="middle" fill="#72cf9e" font-size="7.8" font-weight="700" font-family="ui-monospace, monospace">
+                {c.b4ApprovePill}
+              </text>
+            </g>
+
+            <!-- Node 3 (Bottom Branch): Policy & Order Lookup -->
+            <g data-wf-node="3" transform="translate(212, 96)">
+              <rect width="102" height="44" rx="8" fill="#131d1f" stroke="rgba(255,255,255,0.14)" stroke-width="1.15" />
+              <circle cx="14" cy="14" r="3" fill="#c4b5fd" />
+              <text x="22" y="16.5" fill="rgba(196,181,253,0.8)" font-size="7.5" font-family="ui-monospace, monospace">TOOL · EVAL</text>
+              <text x="10" y="32" fill="#f7f8f6" font-size="8.8" font-weight="600" font-family="ui-monospace, monospace">Policy Check</text>
+            </g>
+
+            <!-- Node 4: Resolved Output -->
+            <g data-wf-node="4" transform="translate(346, 62)">
+              <rect width="84" height="40" rx="8" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="10" y="16" fill="rgba(114,207,158,0.75)" font-size="7.5" font-family="ui-monospace, monospace">OUTPUT</text>
+              <text x="10" y="30" fill="#f7f8f6" font-size="9" font-weight="600" font-family="ui-monospace, monospace">Resolved</text>
+            </g>
+          </svg>
+
+          <div class="flex items-center justify-between gap-2 border-t border-white/10 pt-2.5 font-mono text-[10px] text-white/55">
+            <span>{c.b4Trace}</span>
+            <span class="text-[#72cf9e]">Apache-2.0</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- GRAPHIC 5 (Half-width): SYSTEM STUDIO 2D TOPOLOGY & DIRECT CLOUD CONNECT (PULUMI TS + OIDC) -->
+      <article class="bento-surface flex min-w-0 flex-col justify-between overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft">
+        <div class="px-6 pt-7 pb-5 sm:px-8 sm:pt-8">
+          <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{c.b5Title}</h3>
+          <p class="mt-1.5 mb-0 text-[0.95rem] text-ink-muted">{c.b5Sub}</p>
+        </div>
+
+        <div
+          data-system-canvas-root
+          data-states={JSON.stringify(c.b5States)}
+          class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
+        >
+          <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
+            <span class="tracking-wider text-white/75">SYSTEM · PRODUCTION</span>
+            <span
+              data-sys-status
+              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#96dce4]"
+            >
+              <span data-sys-dot class="h-1.5 w-1.5 rounded-full bg-[#96dce4]"></span>
+              <span data-sys-status-text>{c.b5States[0]}</span>
+            </span>
+          </div>
+
+          <svg viewBox="0 0 440 166" class="my-1.5 h-auto w-full" aria-hidden="true">
+            <defs>
+              <pattern id="sysGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="0.8" />
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="440" height="166" fill="url(#sysGrid)" />
+
+            <!-- Topology Edges -->
+            <g fill="none" stroke="rgba(150,220,228,0.28)" stroke-width="1.3">
+              <path d="M 142 54 L 182 54" />
+              <path d="M 142 54 C 162 54 162 118 182 118" />
+              <path d="M 300 54 C 318 54 318 86 334 86" />
+              <path d="M 300 118 C 318 118 318 86 334 86" />
+            </g>
+            <!-- Dashed OTel Telemetry Feedback Loop -->
+            <path
+              data-sys-otel-line
+              d="M 380 112 C 380 150 76 150 76 82"
+              fill="none"
+              stroke="#72cf9e"
+              stroke-opacity="0.45"
+              stroke-width="1.2"
+              stroke-dasharray="4 5"
+            />
+
+            <!-- Node: Web Portal -->
+            <g transform="translate(18, 28)">
+              <rect data-sys-node="0" width="124" height="52" rx="9" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="11" y="18" fill="rgba(150,220,228,0.75)" font-size="7.5" font-family="ui-monospace, monospace">APP · CONTAINER</text>
+              <text x="11" y="34" fill="#f7f8f6" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">Web Portal</text>
+              <text x="11" y="45.5" fill="rgba(255,255,255,0.45)" font-size="7.5" font-family="ui-monospace, monospace">v1.8.4 · 14 ms</text>
+              <g data-sys-diff="0" opacity="0">
+                <rect x="92" y="8" width="24" height="14" rx="4" fill="#96dce4" />
+                <text x="104" y="17.8" text-anchor="middle" fill="#090b0b" font-size="8" font-weight="700" font-family="ui-monospace, monospace">~1</text>
+              </g>
+            </g>
+
+            <!-- Node: PostgreSQL -->
+            <g transform="translate(182, 28)">
+              <rect data-sys-node="1" width="118" height="52" rx="9" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="11" y="18" fill="rgba(150,220,228,0.75)" font-size="7.5" font-family="ui-monospace, monospace">DATASTORE</text>
+              <text x="11" y="34" fill="#f7f8f6" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">PostgreSQL</text>
+              <text x="11" y="45.5" fill="rgba(255,255,255,0.45)" font-size="7.5" font-family="ui-monospace, monospace">eu-central · HA</text>
+              <g data-sys-diff="1" opacity="0">
+                <rect x="86" y="8" width="24" height="14" rx="4" fill="#72cf9e" />
+                <text x="98" y="17.8" text-anchor="middle" fill="#090b0b" font-size="8" font-weight="700" font-family="ui-monospace, monospace">✓</text>
+              </g>
+            </g>
+
+            <!-- Node: Support Agent -->
+            <g transform="translate(182, 92)">
+              <rect data-sys-node="2" width="118" height="52" rx="9" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="11" y="18" fill="rgba(196,181,253,0.8)" font-size="7.5" font-family="ui-monospace, monospace">MASTRA AGENT</text>
+              <text x="11" y="34" fill="#f7f8f6" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">Triage Agent</text>
+              <text x="11" y="45.5" fill="rgba(255,255,255,0.45)" font-size="7.5" font-family="ui-monospace, monospace">gen_ai.* traces</text>
+              <g data-sys-diff="2" opacity="0">
+                <rect x="86" y="8" width="24" height="14" rx="4" fill="#72cf9e" />
+                <text x="98" y="17.8" text-anchor="middle" fill="#090b0b" font-size="8" font-weight="700" font-family="ui-monospace, monospace">+1</text>
+              </g>
+            </g>
+
+            <!-- Node: OTel Signals -->
+            <g transform="translate(334, 60)">
+              <rect data-sys-node="3" width="90" height="52" rx="9" fill="#131d1f" stroke="rgba(114,207,158,0.42)" stroke-width="1.2" />
+              <text x="10" y="18" fill="#72cf9e" font-size="7.5" font-family="ui-monospace, monospace">OTLP / JSON</text>
+              <text x="10" y="34" fill="#f7f8f6" font-size="9.2" font-weight="600" font-family="ui-monospace, monospace">Signals</text>
+              <text x="10" y="45.5" fill="rgba(114,207,158,0.8)" font-size="7.5" font-family="ui-monospace, monospace">0 incidents</text>
+            </g>
+
+            <text x="220" y="156" text-anchor="middle" fill="rgba(114,207,158,0.68)" font-size="7.6" font-family="ui-monospace, monospace" letter-spacing="0.04em">
+              KABIRO_OTEL_ENDPOINT · {c.b5Boundary.toUpperCase()}
+            </text>
+          </svg>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 font-mono text-[9.5px] text-white/55">
+            <span>AWS · Azure · GCP OIDC</span>
+            <span class="text-[#96dce4]">Pulumi TS · Cloudflare · Hetzner · K8s</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- GRAPHIC 6 (Full-width, COMPACT): REMOTE DEVELOPMENT - LOCAL IDEs & LOCAL AGENTS VIA MCP & NATIVE SSH (:2222) -->
+      <article class="bento-surface flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft md:col-span-2">
+        <div class="px-6 pt-6 pb-4 sm:px-9 sm:pt-8">
+          <h3 class="m-0 text-xl font-semibold tracking-tight text-ink sm:text-[1.45rem]">{c.b6Title}</h3>
+          <p class="mt-1.5 mb-0 max-w-[740px] text-[0.96rem] text-ink-muted">{c.b6Sub}</p>
+        </div>
+
+        <div
+          data-remote-dev-root
+          data-copy-label={c.b6Copy}
+          data-copied-label={c.b6Copied}
+          data-tunnel-mcp={c.b6TunnelMcp}
+          data-tunnel-ssh={c.b6TunnelSsh}
+          class="mx-4 mb-4 flex flex-col gap-4 overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] px-5 py-4 text-white dark:border-white/[0.12] sm:mx-9 sm:mb-7 sm:px-6 sm:py-5"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px]">
+            <span class="tracking-wider text-white/80">REMOTE DEV · MCP &amp; SSH GATEWAY</span>
+            <div class="inline-flex rounded-full border border-white/12 bg-white/[0.04] p-0.5 text-[10.5px]">
+              <button
+                type="button"
+                data-remote-tab="mcp"
+                aria-pressed="true"
+                class="cursor-pointer rounded-full bg-[#96dce4] px-3 py-1 font-semibold text-[#090b0b] transition-colors"
+              >
+                {c.b6TabMcp}
+              </button>
+              <button
+                type="button"
+                data-remote-tab="ssh"
+                aria-pressed="false"
+                class="cursor-pointer rounded-full px-3 py-1 font-semibold text-white/65 transition-colors hover:text-white"
+              >
+                {c.b6TabSsh}
+              </button>
+            </div>
+          </div>
+
+          <div class="grid items-center gap-4 lg:grid-cols-[minmax(0,1.25fr)_160px_minmax(0,1fr)]">
+            <!-- Left: Local Tools + Real Copyable Command -->
+            <div class="min-w-0 rounded-xl border border-white/12 bg-white/[0.03] p-3.5">
+              <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-white/70">
+                <span class="rounded bg-white/[0.07] px-2 py-0.5">VS Code</span>
+                <span class="rounded bg-white/[0.07] px-2 py-0.5">Cursor</span>
+                <span class="rounded bg-white/[0.07] px-2 py-0.5">Zed</span>
+                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#96dce4]">OpenCode</span>
+                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#96dce4]">Claude Code</span>
+                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#96dce4]">Codex</span>
+              </div>
+
+              <div class="mt-3 flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#090d0e] px-3 py-2.5 font-mono text-[11.5px]">
+                <code data-remote-cmd class="truncate text-[#96dce4]">opencode mcp add kabiro --url https://factory.example.com/api/mcp</code>
+                <button
+                  type="button"
+                  data-remote-copy
+                  class="cursor-pointer shrink-0 rounded bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-white/85 transition-colors hover:bg-white/20"
+                >
+                  {c.b6Copy}
+                </button>
+              </div>
+            </div>
+
+            <!-- Center: Encrypted Conduit -->
+            <div class="flex flex-col items-center justify-center gap-1.5 px-1 text-center font-mono">
+              <svg viewBox="0 0 180 34" class="h-8 w-full max-w-[190px]" aria-hidden="true">
+                <line x1="6" y1="17" x2="174" y2="17" stroke="rgba(150,220,228,0.22)" stroke-width="2" />
+                <line
+                  x1="6"
+                  y1="17"
+                  x2="174"
+                  y2="17"
+                  stroke="#72cf9e"
+                  stroke-width="2"
+                  stroke-dasharray="10 18"
+                  class="remote-tunnel-flow"
+                />
+                <circle cx="90" cy="17" r="9" fill="#111d1f" stroke="#72cf9e" stroke-width="1.4" />
+                <path d="M 86.5 17 L 89 19.5 L 94 14.5" fill="none" stroke="#72cf9e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span data-remote-tunnel-label class="text-[10px] text-[#72cf9e]">{c.b6TunnelMcp}</span>
+            </div>
+
+            <!-- Right: Isolated Substrate Sandbox -->
+            <div class="rounded-xl border border-[#72cf9e]/30 bg-[#111c1e] p-3.5 font-mono">
+              <div class="flex items-center justify-between text-[10.5px]">
+                <span class="font-semibold text-white/90">{c.b6SandboxTitle}</span>
+                <span class="rounded bg-[#72cf9e]/18 px-1.5 py-0.5 text-[9.5px] font-bold text-[#72cf9e]">gVisor</span>
+              </div>
+              <div class="mt-2.5 grid grid-cols-2 gap-1.5 text-[10px] text-white/75">
+                {
+                  c.b6SandboxPills.map((pill) => (
+                    <div class="flex items-center gap-1.5 rounded bg-white/[0.04] px-2 py-1">
+                      <span class="text-[#72cf9e]">✓</span>
+                      <span class="truncate">{pill}</span>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1607,12 +1966,20 @@ const quadrantArcs = [
         </h2>
         <p class="mt-3 mb-0 text-base leading-relaxed text-ink-muted">{c.ownBody}</p>
       </div>
-      <a
-        href={enterpriseHref}
-        class="glass-pill inline-flex min-h-10 items-center rounded-full px-5 text-xs font-semibold text-ink"
-      >
-        {c.enterpriseDeepLink}&nbsp;→
-      </a>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a
+          href={docsHref}
+          class="glass-pill inline-flex min-h-10 items-center rounded-full px-5 text-xs font-semibold text-ink"
+        >
+          {c.docsDeepLink}
+        </a>
+        <a
+          href={trustHref}
+          class="glass-pill inline-flex min-h-10 items-center rounded-full px-5 text-xs font-semibold text-ink"
+        >
+          {c.enterpriseDeepLink}&nbsp;→
+        </a>
+      </div>
     </div>
 
     <div class="mt-9 grid gap-8 border-t border-ink/[0.08] pt-8 dark:border-white/[0.1] sm:grid-cols-3">
@@ -2576,6 +2943,154 @@ const quadrantArcs = [
     }, 1450);
   }
 
+  // Bento Graphic 4: Agents Studio Horizontal Workflow Canvas with suspend() Human Approval Gate
+  const wfRoot = document.querySelector<HTMLElement>("[data-agents-canvas-root]");
+  if (wfRoot) {
+    const wfNodes = [0, 1, 2, 3, 4].map((i) => wfRoot.querySelector<SVGGElement>(`[data-wf-node="${i}"] rect`));
+    const wfEdges = [0, 1, 2, 3, 4].map((i) => wfRoot.querySelector<SVGPathElement>(`[data-wf-edge="${i}"]`));
+    const wfStatus = wfRoot.querySelector<HTMLElement>("[data-wf-status]");
+    const wfDot = wfRoot.querySelector<HTMLElement>("[data-wf-dot]");
+    const wfText = wfRoot.querySelector<HTMLElement>("[data-wf-status-text]");
+    const approveBg = wfRoot.querySelector<SVGRectElement>("[data-wf-approve-bg]");
+    const approveTxt = wfRoot.querySelector<SVGTextElement>("[data-wf-approve-txt]");
+    const runTxt = wfRoot.dataset.run || "RUNNING";
+    const gateTxt = wfRoot.dataset.gate || "APPROVAL GATE";
+    const doneTxt = wfRoot.dataset.done || "RESUMED";
+
+    const renderWfPhase = (phase: number) => {
+      // 0: Trigger -> Classify, 1: Branch to Policy + Pause at suspend() Gate, 2: Approved! -> Output
+      wfNodes.forEach((r) => {
+        if (r) r.setAttribute("stroke", "rgba(255,255,255,0.16)");
+      });
+      wfEdges.forEach((e) => {
+        if (e) e.setAttribute("stroke", "rgba(255,255,255,0.16)");
+      });
+
+      if (phase === 0) {
+        wfNodes[0]?.setAttribute("stroke", "#96dce4");
+        wfNodes[1]?.setAttribute("stroke", "#96dce4");
+        wfEdges[0]?.setAttribute("stroke", "#96dce4");
+        if (approveBg) approveBg.setAttribute("fill", "rgba(150,220,228,0.12)");
+        if (approveTxt) approveTxt.setAttribute("fill", "#96dce4");
+        if (wfText) wfText.textContent = runTxt;
+        if (wfStatus) wfStatus.style.color = "#96dce4";
+        if (wfDot) wfDot.style.backgroundColor = "#96dce4";
+      } else if (phase === 1) {
+        wfNodes[1]?.setAttribute("stroke", "#96dce4");
+        wfNodes[2]?.setAttribute("stroke", "#96dce4");
+        wfNodes[3]?.setAttribute("stroke", "#c4b5fd");
+        wfEdges[0]?.setAttribute("stroke", "#96dce4");
+        wfEdges[1]?.setAttribute("stroke", "#96dce4");
+        wfEdges[2]?.setAttribute("stroke", "#c4b5fd");
+        if (approveBg) approveBg.setAttribute("fill", "rgba(150,220,228,0.18)");
+        if (approveTxt) approveTxt.setAttribute("fill", "#ffffff");
+        if (wfText) wfText.textContent = gateTxt;
+        if (wfStatus) wfStatus.style.color = "#e2e8f0";
+        if (wfDot) wfDot.style.backgroundColor = "#e2e8f0";
+      } else {
+        wfNodes[2]?.setAttribute("stroke", "#72cf9e");
+        wfNodes[3]?.setAttribute("stroke", "#72cf9e");
+        wfNodes[4]?.setAttribute("stroke", "#72cf9e");
+        wfEdges[1]?.setAttribute("stroke", "#72cf9e");
+        wfEdges[2]?.setAttribute("stroke", "#72cf9e");
+        wfEdges[3]?.setAttribute("stroke", "#72cf9e");
+        wfEdges[4]?.setAttribute("stroke", "#72cf9e");
+        if (approveBg) approveBg.setAttribute("fill", "#72cf9e");
+        if (approveTxt) approveTxt.setAttribute("fill", "#090b0b");
+        if (wfText) wfText.textContent = doneTxt;
+        if (wfStatus) wfStatus.style.color = "#72cf9e";
+        if (wfDot) wfDot.style.backgroundColor = "#72cf9e";
+      }
+    };
+
+    renderWfPhase(2);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let wfStep = 0;
+      window.setInterval(() => {
+        wfStep = (wfStep + 1) % 3;
+        renderWfPhase(wfStep);
+      }, 2100);
+    }
+  }
+
+  // Bento Graphic 5: System Studio 2D Topology + Pulumi Plan Diff Cycle
+  const sysRoot = document.querySelector<HTMLElement>("[data-system-canvas-root]");
+  if (sysRoot) {
+    const states: string[] = JSON.parse(sysRoot.dataset.states || "[]");
+    const sysStatus = sysRoot.querySelector<HTMLElement>("[data-sys-status]");
+    const sysDot = sysRoot.querySelector<HTMLElement>("[data-sys-dot]");
+    const sysText = sysRoot.querySelector<HTMLElement>("[data-sys-status-text]");
+    const nodes = [0, 1, 2, 3].map((i) => sysRoot.querySelector<SVGRectElement>(`[data-sys-node="${i}"]`));
+    const diffs = [0, 1, 2].map((i) => sysRoot.querySelector<SVGGElement>(`[data-sys-diff="${i}"]`));
+
+    const renderSysPhase = (phase: number) => {
+      const showDiffs = phase === 1 || phase === 2;
+      const isApplied = phase === 3;
+      diffs.forEach((d) => {
+        if (d) d.setAttribute("opacity", showDiffs || isApplied ? "1" : "0");
+      });
+      nodes[0]?.setAttribute("stroke", isApplied ? "#72cf9e" : showDiffs ? "#96dce4" : "rgba(255,255,255,0.16)");
+      nodes[1]?.setAttribute("stroke", isApplied ? "#72cf9e" : "rgba(255,255,255,0.16)");
+      nodes[2]?.setAttribute("stroke", isApplied ? "#72cf9e" : showDiffs ? "#72cf9e" : "rgba(255,255,255,0.16)");
+      if (sysText) sysText.textContent = states[phase] || "";
+      const color = isApplied ? "#72cf9e" : phase === 2 ? "#e2e8f0" : "#96dce4";
+      if (sysStatus) sysStatus.style.color = color;
+      if (sysDot) sysDot.style.backgroundColor = color;
+    };
+
+    renderSysPhase(1);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let sysStep = 0;
+      window.setInterval(() => {
+        sysStep = (sysStep + 1) % 4;
+        renderSysPhase(sysStep);
+      }, 2200);
+    }
+  }
+
+  // Bento Graphic 6: Remote Dev Interactive MCP / SSH Switcher & Copy Button
+  const remoteRoot = document.querySelector<HTMLElement>("[data-remote-dev-root]");
+  if (remoteRoot) {
+    const tabs = [...remoteRoot.querySelectorAll<HTMLButtonElement>("[data-remote-tab]")];
+    const cmdEl = remoteRoot.querySelector<HTMLElement>("[data-remote-cmd]");
+    const copyBtn = remoteRoot.querySelector<HTMLButtonElement>("[data-remote-copy]");
+    const tunnelLabel = remoteRoot.querySelector<HTMLElement>("[data-remote-tunnel-label]");
+    const copyLabel = remoteRoot.dataset.copyLabel || "Copy";
+    const copiedLabel = remoteRoot.dataset.copiedLabel || "Copied ✓";
+    const tunnelMcp = remoteRoot.dataset.tunnelMcp || "";
+    const tunnelSsh = remoteRoot.dataset.tunnelSsh || "";
+    const cmds: Record<string, string> = {
+      mcp: "opencode mcp add kabiro --url https://factory.example.com/api/mcp",
+      ssh: "ssh kbr-142@factory.example.com -p 2222",
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.remoteTab || "mcp";
+        tabs.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle("bg-[#96dce4]", active);
+          b.classList.toggle("text-[#090b0b]", active);
+          b.classList.toggle("text-white/65", !active);
+        });
+        if (cmdEl) cmdEl.textContent = cmds[mode] || cmds.mcp;
+        if (tunnelLabel) tunnelLabel.textContent = mode === "ssh" ? tunnelSsh : tunnelMcp;
+      });
+    });
+
+    copyBtn?.addEventListener("click", async () => {
+      const text = cmdEl?.textContent || "";
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {}
+      copyBtn.textContent = copiedLabel;
+      window.setTimeout(() => {
+        copyBtn.textContent = copyLabel;
+      }, 1600);
+    });
+  }
+
   // Interactive Lifecycle Ring
   const lifecycleRoot = document.querySelector<HTMLElement>("[data-lifecycle-root]");
   if (lifecycleRoot) {
@@ -2729,13 +3244,22 @@ const quadrantArcs = [
     to { stroke-dashoffset: 0; }
   }
 
+  /* Graphic 6: Remote Dev Encrypted Tunnel Flow */
+  .remote-tunnel-flow {
+    animation: tunnelDash 1.4s linear infinite;
+  }
+  @keyframes tunnelDash {
+    from { stroke-dashoffset: 28; }
+    to { stroke-dashoffset: 0; }
+  }
+
   .statement-word {
     opacity: 0.48;
     transition: opacity 160ms ease-out;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .guided-cursor, .organic-pulse {
+    .guided-cursor, .organic-pulse, .remote-tunnel-flow {
       animation: none !important;
     }
     .statement-word { opacity: 1 !important; }
