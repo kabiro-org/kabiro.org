@@ -9,22 +9,22 @@ slugKey: "wiki-and-skills"
 githubPath: "apps/kabiro/src/planning/knowledge/"
 ---
 
-Jede geprüfte Änderung, jeder Review-Thread und jeder Produktiv-Incident enthält wertvolles Fachwissen, das Teams nach einem Merge häufig verlieren. Kabiro hält dieses Wissen in einem lebenden **Wiki- & Skill-System** fest.
+Jede geprüfte Änderung, jeder Review-Thread und jeder Produktiv-Incident enthält wertvolles Fachwissen, das nach einem Merge sonst verloren geht. Kabiro hält es strukturiert und versioniert im **Wiki- & Skill-System** fest.
 
 ## Projekt-Wiki mit voller Historie
 
-- Fachbereich, Entwicklung und Projektleitung pflegen Fachregeln, Architektur-Entscheidungen und Runbooks direkt im **Wiki** (`Wiki` im Top-Dock).
-- Jede Seite besitzt eine lückenlose Revisions-Historie mit Diffs. Das Bearbeiten von Wiki-Seiten startet **niemals** ungefragt KI-Inferenz.
-- Sowohl der Orchestrator als auch lokale MCP-Agenten (`listWikiPages`, `readWikiPage`, `searchWiki`) nutzen das Wiki als verifizierten Projektkontext.
+- Fachbereich, Entwicklung und Projektleitung pflegen Fachregeln, Architektur-Entscheidungen (ADRs) und Runbooks direkt im **Wiki** (`Wiki` im Top-Dock).
+- Jede Seite besitzt eine vollständige Revisions-Historie mit Diffs. Das Lesen oder Bearbeiten von Wiki-Seiten startet **niemals** ungefragt KI-Inferenz.
+- Lokale Agenten lesen verifizierte Wiki-Seiten rein lesend über MCP `wiki({ action: "list" | "read" | "search", projectID })`, ohne Workspace-Compute aufzuwecken.
 
 ## Gegliederte Skill-Bibliothek
 
 Skills kapseln wiederholbare Engineering- und QA-Praktiken (z. B. `form-qa.md`, Migrations-Checklisten oder Validierungsregeln):
 
-- **Persönliche Skills:** Privat für einzelne Nutzer zum Ausprobieren.
-- **Projekt- & System-Skills:** Versioniert und explizit durch Projektleitung oder Administratoren gepinnt, damit Coding-Agenten deterministischen Team-Standards folgen.
-- Unabhängige QA-Review-Läufe mounten bewusst keine Build-Skills, um das Ergebnis objektiv zu prüfen.
+1. **Persönliche Skills:** Privat für einzelne Nutzer zum Ausprobieren.
+2. **Projekt- & System-Skills:** Versioniert und explizit durch Projektleitung oder Administratoren gepinnt, damit Coding-Agenten deterministischen Team-Standards folgen.
+3. **Unabhängige QA-Review-Isolation:** Read-Only-QA-Review-Läufe mounten bewusst keine Build-Skills, um Code objektiv gegen die freigegebene Spezifikation zu prüfen.
 
-## Gesteuertes Self-Learning
+## Gesteuerte Self-Learning-Vorschläge
 
-Signale aus abgeschlossenen Reviews, wiederkehrenden QA-Hinweisen und diagnostizierten Monitoring-Incidents erscheinen als **Learning Proposals**. Erst nach menschlicher Prüfung und Freigabe aktualisieren sie ein Wiki-Dokument oder pinnen eine neue Skill-Version.
+Signale aus abgeschlossenen Reviews, wiederkehrenden App-QA-Befunden und diagnostizierten Produktiv-Incidents erscheinen als **Learning Proposals**. Nichts ändert sich stillschweigend im Hintergrund: Ein Mensch prüft und genehmigt jeden Vorschlag, bevor ein Wiki-Dokument aktualisiert oder eine neue Skill-Version gepinnt wird.

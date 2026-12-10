@@ -1,6 +1,6 @@
 ---
 title: "Production Helm Chart & Azure AKS"
-description: "Kabiro produktiv deployen mit integriertem Traefik v3 Edge, automatischem Let's Encrypt DNS-01 Wildcard-TLS, TCP-SSH und AKS-≥1.37-Checkliste."
+description: "Kabiro produktiv deployen mit integriertem Traefik v3 Edge, Let's Encrypt DNS-01 TLS, Substrate-SPIFFE-Freigabe und AKS >= 1.37."
 section: "operations"
 sectionOrder: 4
 order: 1
@@ -9,14 +9,21 @@ slugKey: "helm-production"
 githubPath: "deploy/helm/kabiro/README.md"
 ---
 
-Kabiro erscheint als eigenständiges, anbieterunabhängiges Helm-Chart für **Azure AKS**, **AWS EKS**, **Google GKE**, **Hetzner** und **Bare-Metal-Kubernetes** auf `linux/arm64` und `linux/amd64`.
+Kabiro wird als eigenständiges, anbieterunabhängiges Helm-Chart ausgeliefert und unterstützt **Azure AKS**, **AWS EKS**, **Google GKE**, **Hetzner** und **Bare-Metal-Kubernetes** auf `linux/arm64` und `linux/amd64`.
 
-## Voraussetzungen
+## Voraussetzungen & Substrate-Einrichtung
 
-- **Kubernetes-Cluster** mit Linux-`arm64`- oder `amd64`-Control-Plane-Nodes und dynamischer RWO-`StorageClass` mit POSIX-Rechten.
-- **Offizielles Substrate v1.0.1** auf einem dedizierten **gVisor**-Runtime-Worker-Pool (`kabiro.dev/role=runtime:NoSchedule`, siehe `deploy/substrate/worker-pool.yaml`).
-- **Projected Identities (`PodCertificateRequest` & `ClusterTrustBundle`):** Nutzen Sie auf **Azure AKS** **Kubernetes >= 1.37**, wo beide APIs standardmäßig aktiv sind. Geben Sie Kabiros exakte SPIFFE-Identität auf dem `atenet-router` frei.
-- **DNS:** Richten Sie drei DNS-Einträge auf die LoadBalancer-IP von `<release>-edge` ein: `<domain>`, `git.<domain>` und `*.runtime.<domain>`. Ein separater Ingress-Controller oder `cert-manager` ist nicht erforderlich.
+1. **Kubernetes-Cluster:** Linux-`arm64`- oder `amd64`-Control-Plane-Nodes mit dynamischer RWO-`StorageClass` und POSIX-Rechten.
+2. **Projected-Identity-APIs:** Cluster-Unterstützung für `PodCertificateRequest` und `ClusterTrustBundle`. Nutzen Sie auf **Azure AKS** **Kubernetes >= 1.37** (beide APIs standardmäßig aktiv).
+3. **Offizielles Substrate v1.0.1:** Installiert auf einem dedizierten **gVisor**-Runtime-Worker-Pool (`kabiro.dev/role=runtime:NoSchedule`, siehe `deploy/substrate/worker-pool.yaml`).
+4. **Kabiro-SPIFFE-Identität auf `atenet-router` freigeben:**
+   - Erlauben Sie **ausschließlich** die exakte SPIFFE-Identität des Kabiro-Pods auf dem Substrate-Router:
+     `spiffe://cluster.local/ns/<namespace>/sa/<service-account>`
+   - Lassen Sie niemals Projekt-/Workspace-Identitäten zu und teilen Sie keine `ate-system/atenet-client`-Credentials.
+   - Stellen Sie zwei Kubernetes-Secrets im Kabiro-Namespace bereit:
+     - `substrate.workspaceConfigurationSecret` (enthält Substrate-API/Atespace `configuration.json`)
+     - `substrate.provisionerTokenSecret` (enthält den separat rotierten globalen Owner-Token)
+5. **DNS-Einträge:** Richten Sie drei DNS-Einträge auf die LoadBalancer-IP von `<release>-edge` ein: `<domain>`, `git.<domain>` und `*.runtime.<domain>`. Ein separater Ingress-Controller oder `cert-manager` ist nicht erforderlich.
 
 ## Beispiel für `private-values.yaml` in Produktion
 
@@ -36,28 +43,43 @@ substrate:
   provisionerTokenSecret: "kabiro-native-provisioner"
 ```
 
-Mit `tls.mode: acme` stellt der integrierte, namespace-gescopete **Traefik-v3**-Edge automatisch öffentliche Let's-Encrypt-Wildcard-Zertifikate (`<domain>`, `git.<domain>`, `*.runtime.<domain>`) aus und erneuert sie selbstständig.
+Mit `tls.mode: acme` stellt der eingebaute, namespace-gescopete **Traefik-v3**-Edge (null Cluster-RBAC, null CRDs) automatisch öffentliche Let's-Encrypt-Wildcard-Zertifikate (`<domain>`, `git.<domain>`, `*.runtime.<domain>`) über DNS-01 aus und erneuert sie selbstständig.
 
 ## Installation & Prüfung
 
 ```sh
-mise exec -- kubectl create namespace kabiro
-mise exec -- kubectl label namespace kabiro ate.dev/api-access=true
-mise exec -- helm install kabiro ./deploy/helm/kabiro \
+kubectl create namespace kabiro
+kubectl label namespace kabiro ate.dev/api-access=true
+helm install kabiro ./deploy/helm/kabiro \
   --namespace kabiro --values private-values.yaml \
   --wait --timeout 10m
-mise exec -- helm test kabiro --namespace kabiro
+helm test kabiro --namespace kabiro
 ```
+
+## Wichtige Helm-Values im Überblick
+
+| Value | Standard / Zweck |
+| :--- | :--- |
+| `image` | Erforderliches unveränderliches `@sha256`-Kabiro-Image. |
+| `domain` | Zentrale Quelle für `https://<domain>`, `https://git.<domain>`, `*.runtime.<domain>` und SSH `<domain>:2222`. |
+| `edge.enabled` / `edge.serviceType` | Integrierter Traefik-v3-Edge-Proxy (`true`, `LoadBalancer` für Cloud; `ClusterIP` + `edge.hostPorts=true` für Kind). |
+| `tls.mode` | `local` (Installations-CA), `acme` (Let's Encrypt DNS-01 Wildcard) oder `secret` (eigenes TLS-Secret). |
+| `ssh.enabled` / `ssh.port` | Natives TCP-SSH-Gateway (Standard `true`, Port `2222`, automatisch hinter `edge`). |
+| `substrate.workspaceConfigurationSecret` | Secret mit Substrate-API/Atespace-Konfiguration. |
+| `substrate.provisionerTokenSecret` | Secret mit separat rotiertem globalem Owner-Token. |
+| `postgres.enabled=false` + `externalDatabase.existingSecret` | Anbindung an verwaltetes PostgreSQL (Azure Flexible Server, RDS, Cloud SQL). |
+| `objectStorage.enabled=false` + `externalObjectStorage.*` | Anbindung an verwaltetes S3 statt gebündeltem Garage S3. |
+| `metrics.serviceMonitor.enabled` | Erstellt einen Prometheus-Operator-`ServiceMonitor` für `<release>-internal:3000/metrics` (`404` am öffentlichen Edge). |
+| `voice.enabled` | Eingebautes cluster-lokales Speech-to-Text (`kabiro-voice`) für Offline-Diktat im Browser. |
 
 ## Azure-AKS-Checkliste (>= 1.37)
 
 1. AKS mit **Kubernetes >= 1.37** und Azure CNI Powered by Cilium (für `NetworkPolicy`-Durchsetzung) bereitstellen.
-2. Zwei Linux-Node-Pools anlegen: einen Control-Pool für Kabiro + Datendienste und einen dedizierten **gVisor**-Runtime-Pool.
-3. Substrate v1.0.1 (`kubectl-ate install`, gVisor-Profil) installieren und Kabiros SPIFFE-Identität auf dem `atenet-router` freigeben.
-4. Kabiro mit `domain`, `tls.mode: acme` und `edge.serviceType: LoadBalancer` installieren und DNS auf `kubectl -n kabiro get svc kabiro-edge` zeigen lassen.
+2. Zwei Linux-Node-Pools anlegen: einen Control-Pool für Kabiro + Datendienste und einen dedizierten **gVisor**-Runtime-Worker-Pool.
+3. Substrate v1.0.1 (`kubectl-ate install`, gVisor-Profil) installieren und `spiffe://cluster.local/ns/kabiro/sa/kabiro` auf dem `atenet-router` freigeben.
+4. Kabiro mit `domain`, `tls.mode: acme` und `edge.serviceType: LoadBalancer` installieren und DNS auf `kubectl -n kabiro get svc kabiro-edge` setzen.
 
-## Upgrades & externe Datendienste
+## RWO-sichere Upgrades & Migrationen
 
-- **Externes PostgreSQL / S3:** Über `postgres.enabled=false` + `externalDatabase.existingSecret` bzw. `objectStorage.enabled=false` + `externalObjectStorage.*` binden Sie verwaltete Cloud-Datenbanken oder Buckets an.
-- **RWO-sichere Upgrades:** `deploy/kabiro` nutzt `Recreate` mit `preStop`-Drain, sodass `kabiro-state` ohne Multi-Attach-Deadlocks übergeben wird. Forward-Migrationen (`packages/db/migrations/`) laufen transaktional unter einem PostgreSQL-Advisory-Lock mit SHA-256-Prüfung.
-- **Prometheus-Metriken:** Aktivieren Sie `metrics.serviceMonitor.enabled=true` für das interne Scraping von `<release>-internal:3000/metrics` (`404` am öffentlichen Edge).
+- `deploy/kabiro` nutzt `Recreate` mit `preStop`-Readiness-Drain (`rm -f /tmp/kabiro-ready.json && sleep 3`), damit `kabiro-state` ohne Multi-Attach-Deadlocks übergeben wird.
+- Forward-Datenbankmigrationen (`packages/db/migrations/`) laufen transaktional unter einem PostgreSQL-Advisory-Lock mit SHA-256-Prüfung.

@@ -1,0 +1,185 @@
+---
+import type { Locale } from "../i18n/content";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === "de";
+const searchIndexUrl = de ? "/docs-index-de.json" : "/docs-index-en.json";
+---
+
+<div
+  data-docs-search-modal
+  data-index-url={searchIndexUrl}
+  data-empty-label={de ? "Keine Treffer gefunden." : "No matching docs found."}
+  hidden
+  class="fixed inset-0 z-[100] flex items-start justify-center bg-black/45 px-4 pt-16 backdrop-blur-xs sm:pt-20"
+  role="dialog"
+  aria-modal="true"
+  aria-label={de ? "Dokumentation durchsuchen" : "Search documentation"}
+>
+  <div class="w-full max-w-[640px] overflow-hidden rounded-[22px] border border-ink/[0.12] bg-paper shadow-2xl dark:border-white/[0.16] dark:bg-[#111516]">
+    <div class="flex items-center gap-3 border-b border-ink/[0.08] px-4 py-3.5 dark:border-white/[0.1]">
+      <span class="font-mono text-xs text-ink-faint">⌕</span>
+      <input
+        data-docs-search-input
+        type="search"
+        autocomplete="off"
+        placeholder={de ? "Docs durchsuchen (z. B. MCP, ws-, Pulumi, AKS, suspend, OIDC)…" : "Search docs (e.g. MCP, ws-, Pulumi, AKS, suspend, OIDC)…"}
+        class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint"
+      />
+      <button
+        type="button"
+        data-docs-search-close
+        class="cursor-pointer rounded border border-ink/15 px-2 py-0.5 font-mono text-[10px] text-ink-muted dark:border-white/15"
+      >
+        ESC
+      </button>
+    </div>
+    <div data-docs-search-results class="max-h-[60vh] overflow-y-auto p-2" role="listbox"></div>
+    <div class="flex items-center justify-between border-t border-ink/[0.08] px-4 py-2 font-mono text-[10px] text-ink-faint dark:border-white/[0.1]">
+      <span>↑↓ {de ? "navigieren · ↵ öffnen" : "navigate · ↵ open"}</span>
+      <a href={de ? "/de/llms.txt" : "/llms.txt"} class="text-river-deep hover:underline">
+        {de ? "KI-Agent? /de/llms.txt →" : "AI Agent? /llms.txt →"}
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.querySelector<HTMLElement>("[data-docs-search-modal]");
+  const input = modal?.querySelector<HTMLInputElement>("[data-docs-search-input]");
+  const resultsEl = modal?.querySelector<HTMLElement>("[data-docs-search-results]");
+  type SearchDoc = {
+    title: string;
+    description: string;
+    section: string;
+    url: string;
+    headings: string[];
+    body: string;
+  };
+  let indexCache: SearchDoc[] | null = null;
+  let activeIndex = 0;
+
+  const escapeHtml = (s: string) =>
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const snippetFor = (body: string, q: string) => {
+    if (!q) return "";
+    const pos = body.toLowerCase().indexOf(q);
+    if (pos === -1) return "";
+    const start = Math.max(0, pos - 48);
+    const end = Math.min(body.length, pos + q.length + 84);
+    return `${start > 0 ? "…" : ""}${body.slice(start, end)}${end < body.length ? "…" : ""}`;
+  };
+
+  const syncActiveRow = () => {
+    if (!resultsEl) return;
+    const links = [...resultsEl.querySelectorAll<HTMLAnchorElement>("a[data-search-item]")];
+    links.forEach((a, idx) => {
+      const sel = idx === activeIndex;
+      a.setAttribute("aria-selected", String(sel));
+      a.classList.toggle("bg-river/12", sel);
+      if (sel) a.scrollIntoView({ block: "nearest" });
+    });
+  };
+
+  const renderResults = (query: string) => {
+    if (!resultsEl || !indexCache) return;
+    const q = query.trim().toLowerCase();
+    const scored = indexCache
+      .map((doc) => {
+        if (!q) return { doc, score: 1, snippet: doc.description };
+        let score = 0;
+        if (doc.title.toLowerCase().includes(q)) score += 10;
+        if (doc.headings.some((h) => h.toLowerCase().includes(q))) score += 6;
+        if (doc.description.toLowerCase().includes(q)) score += 4;
+        if (doc.body.toLowerCase().includes(q)) score += 2;
+        const snippet = snippetFor(doc.body, q) || doc.description;
+        return { doc, score, snippet };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 10);
+
+    activeIndex = 0;
+    if (!scored.length) {
+      resultsEl.innerHTML = `<div class="p-4 text-center font-mono text-xs text-ink-muted">${escapeHtml(modal?.dataset.emptyLabel || "No results")}</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = scored
+      .map(
+        ({ doc, snippet }, i) => `
+        <a
+          href="${doc.url}"
+          data-search-item="${i}"
+          role="option"
+          aria-selected="${i === 0 ? "true" : "false"}"
+          class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-river/10 ${i === 0 ? "bg-river/12" : ""}"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-ink">${escapeHtml(doc.title)}</span>
+            <span class="shrink-0 font-mono text-[10px] text-ink-faint">${escapeHtml(doc.section)}</span>
+          </div>
+          <div class="mt-0.5 text-xs text-ink-muted line-clamp-2">${escapeHtml(snippet)}</div>
+        </a>`,
+      )
+      .join("");
+  };
+
+  const openSearch = async () => {
+    if (!modal || !input) return;
+    modal.hidden = false;
+    input.focus();
+    input.select();
+    if (!indexCache) {
+      try {
+        const res = await fetch(modal.dataset.indexUrl || "/docs-index-en.json");
+        indexCache = await res.json();
+      } catch {
+        indexCache = [];
+      }
+    }
+    renderResults(input.value);
+  };
+
+  const closeSearch = () => {
+    if (modal) modal.hidden = true;
+  };
+
+  document.querySelectorAll("[data-docs-search-open]").forEach((btn) => btn.addEventListener("click", openSearch));
+  modal?.querySelector("[data-docs-search-close]")?.addEventListener("click", closeSearch);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeSearch();
+  });
+  input?.addEventListener("input", () => renderResults(input.value));
+  input?.addEventListener("keydown", (e) => {
+    const links = [...(resultsEl?.querySelectorAll<HTMLAnchorElement>("a[data-search-item]") || [])];
+    if (!links.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      activeIndex = (activeIndex + 1) % links.length;
+      syncActiveRow();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      activeIndex = (activeIndex - 1 + links.length) % links.length;
+      syncActiveRow();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      links[activeIndex]?.click();
+    }
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (modal?.hidden) openSearch();
+      else closeSearch();
+    } else if (e.key === "Escape" && modal && !modal.hidden) {
+      closeSearch();
+    }
+  });
+</script>

@@ -1,43 +1,105 @@
 ---
 title: "Bestands-Repositories übernehmen"
-description: "Bestehende Repositories mit .kabiro/actor-template.json, Repo Adoption Scanner und Repository-Mirrors einbinden."
+description: "Die exakt 3 erforderlichen Dateien (.kabiro/actor-template.json, .kabiro/system.json, kabiro-verification.yml) und der Repo Adoption Scanner."
 section: "getting-started"
 sectionOrder: 1
 order: 3
 lang: "de"
 slugKey: "import-repo"
-githubPath: "deploy/substrate/README.md"
+githubPath: "apps/kabiro/src/platform/setup/configuration.ts"
 ---
 
-Kabiro arbeitet nahtlos mit bestehenden Unternehmens-Repositories zusammen, ohne Neuschreiben und ohne unsicheres Docker-in-Docker.
+Um ein bestehendes Repository ohne nested Docker oder Dev Containers in Kabiro aufzunehmen, benötigt das Repository **drei deklarative Dateien** in Git:
 
-## Native Projekt-Container (`.kabiro/actor-template.json`)
+1. `.kabiro/actor-template.json`: definiert die Substrate-Container und dauerhaften Volumes.
+2. `.kabiro/system.json`: definiert startbare Preview-Apps, Ports und Health-Check-Pfade.
+3. `.forgejo/workflows/kabiro-verification.yml`: definiert deterministische Verifikations-Befehle am exakten Commit.
 
-Jedes Projekt definiert seinen Laufzeit-Container, Build-Befehle, Preview-Port und Verifikations-Schritte direkt in `.kabiro/actor-template.json`. Weil Substrate native Projekt-Container auf gVisor ausführt, starten Workspaces blitzschnell, pausieren dauerhaft und benötigen keinen Host-Docker-Socket.
+## 1. `.kabiro/actor-template.json` (Substrate-Container)
+
+Jedes Image muss per unveränderlichem `@sha256`-Digest gepinnt sein. Umgebungsvariablen in `actor-template.json` sind **strikte Literale** (`${...}`- und `$(...)`-Interpolation wird abgelehnt; hinterlegen Sie Secrets stattdessen in **Project Environments / OpenBao**).
 
 ```json
 {
-  "image": "ghcr.io/your-org/project-runtime@sha256:...",
-  "workdir": "/workspace",
-  "ports": [
-    { "name": "app", "containerPort": 3000 }
+  "containers": [
+    {
+      "name": "work",
+      "image": "registry.example.com/project-dev@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "volumeMounts": [
+        { "name": "source", "mountPath": "/workspaces/monorepo" }
+      ]
+    },
+    {
+      "name": "database",
+      "image": "registry.example.com/postgres@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "command": ["/usr/local/bin/docker-entrypoint.sh", "postgres"],
+      "env": [{ "name": "PGDATA", "value": "/data/pgdata" }],
+      "volumeMounts": [
+        { "name": "database", "mountPath": "/data" }
+      ]
+    }
   ],
-  "verify": [
-    "bun run typecheck",
-    "bun test"
+  "volumes": [
+    { "name": "source", "durableDir": {} },
+    { "name": "database", "durableDir": {} }
   ]
 }
 ```
 
-## Repo Adoption Scanner
+## 2. `.kabiro/system.json` (Live App Previews)
 
-Beim Import eines bestehenden Git-Repositories analysiert der **Repo Adoption Scanner** die Projektstruktur ohne Eingriff in den Anwendungscode:
+Deklariert 1 bis 4 startbare Preview-Apps (`version: 1`). Shell-Wrapper wie `["sh", "-c", "..."]` werden aus Sicherheitsgründen abgelehnt; übergeben Sie direkte Argument-Arrays.
 
-- Erkennt Paketmanager, Build-Tools, Test-Suites und Infrastruktur-Dateien (`infra/*.ts`, Terraform, Dockerfiles).
-- Erkennt vorhandene KI-Agenten und Workflows (`src/mastra/...`) und bietet deren Synchronisation ins **Agents Studio** an.
-- Erzeugt valide `.kabiro/actor-template.json`- und optionale `.kabiro/system.json`-Verträge zur Prüfung vor der Freigabe.
+```json
+{
+  "version": 1,
+  "primaryApp": "web",
+  "apps": [
+    {
+      "id": "web",
+      "label": "Web app",
+      "command": ["npm", "run", "dev"],
+      "port": 4300,
+      "healthPath": "/health"
+    }
+  ]
+}
+```
 
-## Repository-Mirrors & bestehendes GitOps
+## 3. `.forgejo/workflows/kabiro-verification.yml` (Exact-Commit-Verifikation)
 
-- **Spiegelung:** Synchronisiert bestehende GitHub-, GitLab-, Azure-DevOps- oder Forgejo-Repositories fortlaufend, während internes Forgejo als schnelle Git-Autorität für Workspaces dient.
-- **Kein Rip-and-Replace:** Veröffentlichen liefert geprüfte Staging-Stände und formale Release-Artefakte mit Checksums. Ihr bestehendes Produktiv-GitOps/CD bleibt unangetastet, oder Sie nutzen optional verwaltete Pulumi-Deployments im **System Studio**.
+Verifikations-Jobs müssen `runs-on: kabiro-verification` nutzen und im Verzeichnis `${{ env.KABIRO_CHECKOUT_ROOT }}` laufen:
+
+```yaml
+name: Kabiro Verification
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+jobs:
+  verify:
+    runs-on: kabiro-verification
+    steps:
+      - name: Zugewiesenen Commit bestätigen
+        working-directory: ${{ env.KABIRO_CHECKOUT_ROOT }}
+        run: test "$(git rev-parse HEAD)" = "${{ forgejo.event.pull_request.head.sha }}"
+      - name: Checks ausführen
+        working-directory: ${{ env.KABIRO_CHECKOUT_ROOT }}
+        run: npm run check
+```
+
+## Automatische Übernahme per MCP (`setup`)
+
+Sie müssen diese Dateien nicht von Hand schreiben. Verbinden Sie einen lokalen Coding-Agenten über [External Factory MCP](/de/docs/factory-mcp/) und nutzen Sie das eingebaute `setup`-Tool:
+
+- `setup({ action: "scan", paths: [...] })`: analysiert den Dateibaum auf Runtimes, CI, IaC, Mastra-Agenten und Env-Muster.
+- `setup({ action: "validate", files: [{ path, content }, ...] })`: prüft alle drei Dateien vor dem Commit gegen Kabiros Live-Zod-Schemas.
+- `setup({ action: "readiness", projectID })`: prüft, ob das Projekt bereit für Workspaces ist.
+
+## Fertiger AI-Agent-Übernahme-Prompt
+
+```text
+Lies https://kabiro.org/de/docs/import-repo.md und richte dieses Repository für Kabiro ein:
+1. Rufe über Kabiro MCP setup({ action: "scan", paths: [...] }) auf den Repo-Pfaden auf.
+2. Erstelle .kabiro/actor-template.json, .kabiro/system.json und .forgejo/workflows/kabiro-verification.yml ohne Anwendungscode zu verändern.
+3. Validiere alle drei Dateien mit setup({ action: "validate", files: [...] }), bis null Schema-Fehler verbleiben.
+```

@@ -1,6 +1,6 @@
 ---
 title: "Identität, FinOps, Monitoring & Backups"
-description: "Entra ID OIDC & SCIM v2, 4-Rollen-Governance, Modell-Budgets mit Abschlussreserve, OTLP-Monitoring und 5-Komponenten-Backups."
+description: "Entra ID OIDC & SCIM v2, 4-Rollen-Governance, FinOps-Budgets mit Abschlussreserve, OTLP-Monitoring und 5-Komponenten-Backups."
 section: "operations"
 sectionOrder: 4
 order: 2
@@ -9,39 +9,41 @@ slugKey: "security-and-ops"
 githubPath: "SECURITY.md"
 ---
 
-Alle Enterprise-Kontrollen für Identität, Sicherheit und Betrieb liegen direkt im offenen Apache-2.0-Code. Im [Trust Center](/de/trust/) finden Sie zusätzlich das 4-Zonen-Architekturdiagramm und die filterbare Kontrollmatrix.
+Alle Enterprise-Kontrollen für Identität, Sicherheit und FinOps liegen direkt im offenen Apache-2.0-Code. Im [Trust Center](/de/trust/) finden Sie das 4-Zonen-Architekturdiagramm, die 4-Rollen-Rechtematrix und den filterbaren Kontrollkatalog.
 
 ## Microsoft Entra ID (OIDC) & SCIM v2
 
-- **Mandantenspezifischer Issuer:** Kabiro erzwingt eine eindeutige Tenant-Issuer-URL (kein `common` oder `organizations`) und revalidiert aktive Sitzungen täglich.
-- **Verifiziertes `oid`-Binding:** SCIM-v2-Provisionierung bindet Konten an verifizierte Verzeichnis-`oid`-Claims und schützt einen Notfall-Administrator.
-- **Keine impliziten Rollen:** Anmeldung oder Verzeichnis-Sync vergeben **niemals** automatisch Projektmitgliedschaften. Projektleitungen weisen Fachbereich, Entwicklung oder Projektleitung explizit pro Projekt zu.
+1. **Enterprise App in Entra ID registrieren:** Konfigurieren Sie die OIDC-Redirect-URI `https://<domain>/api/auth/oauth2/callback/entra` und einen mandantenspezifischen Issuer (`https://login.microsoftonline.com/<tenant-id>/v2.0`). Mehr-Mandanten-Issuer (`common` oder `organizations`) werden abgelehnt.
+2. **SCIM-v2-Provisionierung aktivieren:** Erzeugen Sie unter **Installations-Einstellungen → Firmen-Anmeldung** ein SCIM-Bearer-Token und binden Sie Konten an verifizierte Verzeichnis-`oid`-Claims.
+3. **Keine impliziten Projektrollen:** Anmeldung oder Verzeichnis-Sync vergeben niemals automatisch Projektmitgliedschaften. Projektleitungen weisen **Fachbereich**, **Entwicklung** oder **Projektleitung** explizit pro Projekt zu; Administratoren behalten einen geschützten Notfall-Zugang.
 
 ## 3-stufige Modell-Governance & FinOps-Budgets
 
-Kabiro steuert Modell-Endpunkte und Kostenlimits über drei klare Ebenen (**Installation → Projekt → Persönlich**):
+Kabiro trennt Modell-Endpunkte und Ausgabengrenzen über drei Ebenen (**Installation → Projekt → Persönlich**):
 
-- Binden Sie eigene **EU-Cloud- oder On-Premises-Endpunkte** (Azure OpenAI EU, AWS Bedrock, selbst gehostetes vLLM) mit getrennten Planungs- und Coding-Modell-Slots sowie sperrbaren Vorgaben an.
-- Definieren Sie monatliche USD-Budgets mit eigenen Vertragspreis-Tabellen, gleichzeitigen Sandbox-/CPU-/RAM-Quotas und einer **Abschlussreserve**, damit laufende Coding-Läufe sauber zu Ende geführt werden statt mitten im Commit abzubrechen.
+- **EU-Cloud- & On-Prem-Endpunkte:** Binden Sie Azure OpenAI EU, AWS Bedrock oder selbst gehostetes vLLM mit getrennten Planungs- und Coding-Modell-Slots sowie sperrbaren Vorgaben an.
+- **Monatsbudgets & Abschlussreserve:** Setzen Sie monatliche USD-Coding-Obergrenzen, eigene Vertragspreis-Tabellen und gleichzeitige Sandbox-/CPU-/RAM-Quotas. Die **Abschlussreserve** stellt sicher, dass laufende Coding-Läufe sauber abschließen und committen statt mitten im Edit abzubrechen.
 
 ## Begrenztes OTLP-Monitoring & Incident-Diagnose
 
 Kabiro nimmt begrenzte OTLP/HTTP-JSON-Traces und Fehler-Payloads über `monitoring/` entgegen (auf verwalteten Deploy-Targets automatisch per `KABIRO_OTEL_ENDPOINT` verdrahtet):
 
 - Anwendungsfehler erscheinen in **System Studio → Signale** inklusive automatischer Ursachen-Diagnosevorschläge.
-- `gen_ai.*`-Traces verlinken direkt ins **Agents Studio** für Offline-Evals und Workflow-Replay.
+- `gen_ai.*`-Traces werden automatisch PII-bereinigt und verlinken direkt ins **Agents Studio** für Offline-Replay und Eval-Generierung.
 
-## Geprüfte 5-Komponenten-Backups
+## Verifizierte 5-Komponenten-Backups & Restore-Prüfung
 
-Mit `backup.enabled=true` sichert ein täglicher CronJob (`17 2 * * *`) fünf Komponenten atomar mit Integritätsprüfung und optionalem Offsite-`rclone`-Sync:
+Mit `backup.enabled=true` läuft `<release>-backup` täglich (`17 2 * * *`), hält ein Non-Blocking-Lock unter `/backup/.lock` und sichert fünf verifizierte Artefakte vor dem Schreiben von `COMPLETE` und optionalem Offsite-`rclone`-Sync:
 
 ```sh
 # Sofortiges verifiziertes Backup auslösen
 kubectl -n kabiro create job "manual-backup-$(date +%s)" --from=cronjob/kabiro-backup
 ```
 
-1. **PostgreSQL:** `pg_dump --format=custom`, geprüft per `pg_restore --list`.
-2. **Forgejo:** Konsistentes SQLite-Online-Backup + Git-Repositories & Konfiguration.
-3. **Garage S3:** Artefakte, Anhänge und verschlüsselter Pulumi-State.
-4. **OpenBao Raft:** Verschlüsselter Raft-Snapshot aller Secrets.
-5. **Factory State:** Persistenter Control-Plane-Zustand vor dem Schreiben von `COMPLETE`.
+| Schritt | Artefakt | Prüfmethode |
+| :--- | :--- | :--- |
+| 1. PostgreSQL | `postgres.dump` | `pg_dump --format=custom`, geprüft per `pg_restore --list` |
+| 2. Forgejo | `forgejo.tar.gz` | Konsistentes SQLite-Online-Backup (Integrität + FK geprüft) + Repos/Config |
+| 3. Garage S3 | `garage.tar.gz` | Content-adressierte Artefakte, Anhänge und verschlüsselter Pulumi-State |
+| 4. OpenBao Raft | `openbao.snap` | Verschlüsselter Raft-Snapshot aller Projekt- und Integrations-Secrets |
+| 5. Factory State | `state.tar.gz` | Control-Plane-Zustandsarchiv vor dem Schreiben von `COMPLETE` |

@@ -4,10 +4,19 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { LANDING_CONTENT, type Locale } from "../i18n/content";
-interface Props { lang: Locale; title: string; description: string; canonicalPath: string; alternatePath: string; }
-const {lang,title,description,canonicalPath,alternatePath} = Astro.props;
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternatePath: string;
+  markdownAlternatePath?: string;
+  jsonLd?: Record<string, unknown>;
+}
+const { lang, title, description, canonicalPath, alternatePath, markdownAlternatePath, jsonLd } = Astro.props;
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://kabiro.org";
 const canonicalUrl = `${site}${canonicalPath}`;
+const xDefaultUrl = lang === "en" ? canonicalUrl : `${site}${alternatePath}`;
 const content = LANDING_CONTENT[lang];
 const landing = canonicalPath === "/" || canonicalPath === "/de/";
 ---
@@ -22,7 +31,8 @@ const landing = canonicalPath === "/" || canonicalPath === "/de/";
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang={lang} href={canonicalUrl} />
     <link rel="alternate" hreflang={lang === "en" ? "de" : "en"} href={`${site}${alternatePath}`} />
-    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+    {markdownAlternatePath && <link rel="alternate" type="text/markdown" href={`${site}${markdownAlternatePath}`} />}
     <meta name="theme-color" content="#f5f3ed" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c1111" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
@@ -43,6 +53,7 @@ const landing = canonicalPath === "/" || canonicalPath === "/de/";
         {"@type":"SoftwareApplication",name:"Kabiro",applicationCategory:"DeveloperApplication",operatingSystem:"Kubernetes (Linux)",license:"https://www.apache.org/licenses/LICENSE-2.0",isAccessibleForFree:true,url:canonicalUrl,description,offers:{"@type":"Offer",price:"0",priceCurrency:"EUR"}}
       ]
     })} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <Font cssVariable="--font-serif" preload />
     <Font cssVariable="--font-brand" preload />
     <Font cssVariable="--font-sans" preload />

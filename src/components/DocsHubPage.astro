@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import DocsSearchModal from "../components/DocsSearchModal.astro";
 import type { Locale } from "../i18n/content";
 import { docHref, getDocsForLang, groupDocsBySection } from "../lib/docs";
 
@@ -14,7 +15,56 @@ const sections = groupDocsBySection(lang, entries);
 const canonicalPath = de ? "/de/docs/" : "/docs/";
 const alternatePath = de ? "/docs/" : "/de/docs/";
 const trustHref = de ? "/de/trust/" : "/trust/";
-const searchIndexUrl = de ? "/docs-index-de.json" : "/docs-index-en.json";
+const llmsPath = de ? "/de/llms.txt" : "/llms.txt";
+const llmsFullPath = de ? "/de/llms-full.txt" : "/llms-full.txt";
+
+const personas = de
+  ? [
+      {
+        role: "PLATTFORM & DEVOPS",
+        title: "Auf Kubernetes deployen",
+        desc: "Helm-Chart mit integriertem Traefik v3 Edge, DNS-01-TLS, Substrate-gVisor-Pool und Azure-AKS-≥1.37-Checkliste.",
+        href: docHref(lang, "helm-production"),
+        cta: "Helm & AKS Guide →",
+      },
+      {
+        role: "ENTWICKLUNG & AGENTEN",
+        title: "Lokale IDE & MCP verbinden",
+        desc: "Alle 11 Factory-MCP-Tools per OAuth 2.1 PKCE (OpenCode, Claude Code, Cursor, Codex) plus natives Remote-SSH (:2222).",
+        href: docHref(lang, "factory-mcp"),
+        cta: "MCP & SSH verbinden →",
+      },
+      {
+        role: "FACHBEREICH & SECURITY",
+        title: "Ablauf, Studios & Audit",
+        desc: "Anforderungen, Live-Preview-QA, Agents Studio, 4-Zonen-Trust-Architecture und überprüfbare Sicherheitskontrollen.",
+        href: docHref(lang, "overview"),
+        cta: "Architektur verstehen →",
+      },
+    ]
+  : [
+      {
+        role: "PLATFORM & DEVOPS",
+        title: "Deploy on Kubernetes",
+        desc: "Self-contained Helm chart with built-in Traefik v3 edge, DNS-01 wildcard TLS, Substrate gVisor pool, and AKS >= 1.37 checklist.",
+        href: docHref(lang, "helm-production"),
+        cta: "Helm & AKS Guide →",
+      },
+      {
+        role: "DEVELOPERS & AGENTS",
+        title: "Connect Local IDE & MCP",
+        desc: "All 11 Factory MCP tools over OAuth 2.1 PKCE (OpenCode, Claude Code, Cursor, Codex) plus native Remote-SSH (:2222).",
+        href: docHref(lang, "factory-mcp"),
+        cta: "Connect MCP & SSH →",
+      },
+      {
+        role: "PRODUCT & SECURITY",
+        title: "Workflow, Studios & Audit",
+        desc: "Requirements-first tickets, Live Preview QA, Agents Studio, 4-zone trust boundaries, and auditable security controls.",
+        href: docHref(lang, "overview"),
+        cta: "Understand Architecture →",
+      },
+    ];
 ---
 
 <Layout
@@ -22,38 +72,39 @@ const searchIndexUrl = de ? "/docs-index-de.json" : "/docs-index-en.json";
   title={de ? "Dokumentation | Kabiro" : "Documentation | Kabiro"}
   description={
     de
-      ? "Offizielle Kabiro-Dokumentation: Architektur, Quickstart, Agents Studio, System Studio, Factory MCP, Remote-SSH (:2222), Production Helm Chart und Enterprise Security."
-      : "Official Kabiro documentation: architecture, quickstart, Agents Studio, System Studio, Factory MCP, Remote-SSH (:2222), production Helm chart, and enterprise security."
+      ? "Offizielle Kabiro-Dokumentation: Architektur, Quickstart, Agents Studio, System Studio, 11-Tool Factory MCP, Remote-SSH (:2222), Production Helm Chart, Troubleshooting und llms.txt."
+      : "Official Kabiro documentation: architecture, quickstart, Agents Studio, System Studio, 11-tool Factory MCP, Remote-SSH (:2222), production Helm chart, troubleshooting, and llms.txt."
   }
   canonicalPath={canonicalPath}
   alternatePath={alternatePath}
+  markdownAlternatePath={llmsPath}
 >
   <section class="mx-auto max-w-[1120px] px-4 pt-10 pb-20 sm:px-6 sm:pt-14">
-    <header class="max-w-[760px]">
+    <header class="max-w-[780px]">
       <p class="m-0 font-mono text-xs uppercase tracking-[0.11em] text-river">
-        {de ? "Dokumentation · Apache-2.0" : "Documentation · Apache-2.0"}
+        {de ? "Dokumentation · Apache-2.0 · Agent-Ready" : "Documentation · Apache-2.0 · Agent-Ready"}
       </p>
       <h1 class="mt-3 font-serif text-[clamp(2.2rem,4.5vw,3.65rem)] font-normal leading-[1.06] tracking-[-0.03em] text-ink">
-        {de ? "Alles über die Kabiro Software Factory." : "Everything you need to run Kabiro."}
+        {de ? "Klar für Teams. Sofort lesbar für Agenten." : "Clear for teams. Instant for AI agents."}
       </h1>
       <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
         {
           de
-            ? "Von lokalem Kubernetes-Quickstart über Agents Studio, System Studio und Remote-SSH bis zum produktiven Helm-Deployment auf AKS, EKS, GKE oder Bare Metal."
-            : "From local Kubernetes quickstart to Agents Studio, System Studio, Remote-SSH, Factory MCP, and production Helm deployments on AKS, EKS, GKE, or bare metal."
+            ? "Verifizierte Anleitungen vom ersten Helm-Install über die 3 Repo-Dateien, 11 Factory-MCP-Tools und Remote-SSH bis zum produktiven Betrieb. Jede Seite ist auch direkt als reines Markdown (.md) und über /de/llms.txt abrufbar."
+            : "Verified guides from production Helm deployment to the 3 repository adoption files, all 11 Factory MCP tools, and native Remote-SSH. Every page is also served as clean Markdown (.md) and indexed in /llms.txt."
         }
       </p>
 
       <div class="mt-6 flex flex-wrap items-center gap-3">
         <a
-          href={docHref(lang, "quickstart")}
+          href={docHref(lang, "overview")}
           class="glass-primary inline-flex min-h-11 items-center rounded-full px-6 text-sm font-semibold"
         >
-          {de ? "Quickstart starten" : "Start Quickstart"}&nbsp;→
+          {de ? "Architektur & Einstieg" : "Architecture & Start"}&nbsp;→
         </a>
         <button
           type="button"
-          data-hub-search-open
+          data-docs-search-open
           class="glass-pill cursor-pointer inline-flex min-h-11 items-center gap-3 rounded-full px-5 font-mono text-xs text-ink-muted hover:text-ink"
         >
           <span>{de ? "Docs durchsuchen…" : "Search docs…"}</span>
@@ -65,25 +116,74 @@ const searchIndexUrl = de ? "/docs-index-de.json" : "/docs-index-en.json";
       </div>
     </header>
 
-    <!-- QUICK INSTALL STRIP -->
-    <div class="mt-10 overflow-hidden rounded-[22px] border border-ink/[0.1] bg-[#0e1415] p-5 text-white dark:border-white/[0.12] sm:p-6">
+    <!-- 3-CARD START BY ROLE STRIP -->
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      {
+        personas.map((p) => (
+          <a
+            href={p.href}
+            class="bento-surface group flex flex-col justify-between rounded-[22px] border border-ink/[0.08] bg-paper-soft/90 p-5 transition-colors hover:border-river-deep dark:border-white/[0.12]"
+          >
+            <div>
+              <span class="font-mono text-[10px] font-semibold tracking-[0.1em] text-river">{p.role}</span>
+              <h2 class="mt-1.5 mb-0 text-base font-semibold text-ink group-hover:text-river-deep">{p.title}</h2>
+              <p class="mt-1.5 mb-0 text-sm leading-relaxed text-ink-muted">{p.desc}</p>
+            </div>
+            <div class="mt-4 font-mono text-[11px] font-semibold text-river-deep">{p.cta}</div>
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- QUICKSTART + AI AGENT READY STRIP WITH COPY BUTTONS -->
+    <div
+      data-hub-copy-strip
+      data-copy-label={de ? "Kopieren" : "Copy"}
+      data-copied-label={de ? "Kopiert ✓" : "Copied ✓"}
+      class="mt-8 overflow-hidden rounded-[22px] border border-ink/[0.1] bg-[#0e1415] p-5 text-white dark:border-white/[0.12] sm:p-6"
+    >
       <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-white/60">
-        <span class="tracking-wider text-white/85">QUICKSTART · HELM &amp; LOCAL AGENT CONNECT</span>
-        <span class="text-[#72cf9e]">Kubernetes arm64 / amd64 · Traefik v3 · Substrate</span>
-      </div>
-      <div class="mt-4 grid gap-3 md:grid-cols-2">
-        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 font-mono text-xs">
-          <div class="text-[10px] text-white/50"># {de ? "Production Helm Install" : "Production Helm Install"}</div>
-          <code class="mt-1.5 block overflow-x-auto text-[#96dce4]">helm install kabiro ./deploy/helm/kabiro -n kabiro -f private-values.yaml --wait</code>
+        <span class="tracking-wider text-white/85">QUICK COMMANDS · HUMAN &amp; AI AGENT READY</span>
+        <div class="flex items-center gap-3">
+          <a href={llmsPath} class="text-[#72cf9e] hover:underline">{llmsPath}</a>
+          <a href={llmsFullPath} class="text-[#96dce4] hover:underline">{llmsFullPath}</a>
         </div>
-        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 font-mono text-xs">
-          <div class="text-[10px] text-white/50"># {de ? "Lokalen Coding-Agent verbinden (OAuth 2.1)" : "Connect local coding agent (OAuth 2.1)"}</div>
-          <code class="mt-1.5 block overflow-x-auto text-[#72cf9e]">opencode mcp add kabiro --url https://factory.example.com/api/mcp</code>
+      </div>
+
+      <div class="mt-4 grid gap-3 lg:grid-cols-3">
+        <div class="min-w-0 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 font-mono text-xs">
+          <div class="flex items-center justify-between gap-2 text-[10px] text-white/50">
+            <span># {de ? "Production Helm Install" : "Production Helm Install"}</span>
+            <button type="button" data-hub-copy="helm install kabiro ./deploy/helm/kabiro -n kabiro -f private-values.yaml --wait" class="cursor-pointer rounded bg-white/10 px-2 py-0.5 text-[9.5px] text-white/85 hover:bg-white/20">
+              {de ? "Kopieren" : "Copy"}
+            </button>
+          </div>
+          <code class="mt-2 block overflow-x-auto whitespace-nowrap text-[#96dce4]">helm install kabiro ./deploy/helm/kabiro -n kabiro -f private-values.yaml --wait</code>
+        </div>
+
+        <div class="min-w-0 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 font-mono text-xs">
+          <div class="flex items-center justify-between gap-2 text-[10px] text-white/50">
+            <span># {de ? "Lokalen Agent per MCP verbinden" : "Connect local agent via MCP"}</span>
+            <button type="button" data-hub-copy="opencode mcp add kabiro --url https://factory.example.com/api/mcp" class="cursor-pointer rounded bg-white/10 px-2 py-0.5 text-[9.5px] text-white/85 hover:bg-white/20">
+              {de ? "Kopieren" : "Copy"}
+            </button>
+          </div>
+          <code class="mt-2 block overflow-x-auto whitespace-nowrap text-[#72cf9e]">opencode mcp add kabiro --url https://factory.example.com/api/mcp</code>
+        </div>
+
+        <div class="min-w-0 rounded-xl border border-[#72cf9e]/28 bg-[#101c1a] p-3.5 font-mono text-xs">
+          <div class="flex items-center justify-between gap-2 text-[10px] text-[#72cf9e]">
+            <span># {de ? "KI-Agent? Komplette Doku laden" : "AI Agent? Fetch full docs"}</span>
+            <button type="button" data-hub-copy={`curl -fsSL https://kabiro.org${llmsFullPath}`} class="cursor-pointer rounded bg-[#72cf9e]/20 px-2 py-0.5 text-[9.5px] text-[#72cf9e] hover:bg-[#72cf9e]/30">
+              {de ? "Kopieren" : "Copy"}
+            </button>
+          </div>
+          <code class="mt-2 block overflow-x-auto whitespace-nowrap text-white/90">{`curl -fsSL https://kabiro.org${llmsFullPath}`}</code>
         </div>
       </div>
     </div>
 
-    <!-- ALL 4 DOCS SECTIONS -->
+    <!-- ALL 4 DOCS SECTIONS (SMART GRID, ZERO ORPHAN HOLES) -->
     <div class="mt-12 grid gap-10">
       {
         sections.map((section) => (
@@ -91,7 +191,12 @@ const searchIndexUrl = de ? "/docs-index-de.json" : "/docs-index-en.json";
             <h2 class="m-0 font-mono text-xs font-semibold uppercase tracking-[0.11em] text-river">
               {section.label}
             </h2>
-            <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              class:list={[
+                "mt-4 grid gap-4 sm:grid-cols-2",
+                section.items.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3",
+              ]}
+            >
               {
                 section.items.map((item) => (
                   <a
@@ -106,8 +211,9 @@ const searchIndexUrl = de ? "/docs-index-de.json" : "/docs-index-en.json";
                         {item.data.description}
                       </p>
                     </div>
-                    <div class="mt-4 font-mono text-[11px] font-medium text-river-deep">
-                      {de ? "Lesen" : "Read"} →
+                    <div class="mt-4 flex items-center justify-between font-mono text-[11px]">
+                      <span class="font-medium text-river-deep">{de ? "Lesen" : "Read"} →</span>
+                      <span class="text-ink-faint">.md</span>
                     </div>
                   </a>
                 ))
@@ -119,110 +225,22 @@ const searchIndexUrl = de ? "/docs-index-de.json" : "/docs-index-en.json";
     </div>
   </section>
 
-  <!-- SHARED SEARCH MODAL FOR HUB -->
-  <div
-    data-hub-search-modal
-    data-index-url={searchIndexUrl}
-    data-empty-label={de ? "Keine Treffer gefunden." : "No matching docs found."}
-    hidden
-    class="fixed inset-0 z-[100] flex items-start justify-center bg-black/45 px-4 pt-20 backdrop-blur-xs"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="w-full max-w-[600px] overflow-hidden rounded-[22px] border border-ink/[0.12] bg-paper shadow-2xl dark:border-white/[0.16] dark:bg-[#111516]">
-      <div class="flex items-center gap-3 border-b border-ink/[0.08] px-4 py-3 dark:border-white/[0.1]">
-        <span class="font-mono text-xs text-ink-faint">⌕</span>
-        <input
-          data-hub-search-input
-          type="search"
-          placeholder={de ? "Suchen in Docs (z. B. MCP, SSH, Pulumi, AKS, OIDC)…" : "Search docs (e.g. MCP, SSH, Pulumi, AKS, OIDC)…"}
-          class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint"
-        />
-        <button
-          type="button"
-          data-hub-search-close
-          class="cursor-pointer rounded border border-ink/15 px-2 py-0.5 font-mono text-[10px] text-ink-muted dark:border-white/15"
-        >
-          ESC
-        </button>
-      </div>
-      <div data-hub-search-results class="max-h-[60vh] overflow-y-auto p-2"></div>
-    </div>
-  </div>
+  <DocsSearchModal lang={lang} />
 
   <script>
-    const modal = document.querySelector<HTMLElement>("[data-hub-search-modal]");
-    const input = modal?.querySelector<HTMLInputElement>("[data-hub-search-input]");
-    const resultsEl = modal?.querySelector<HTMLElement>("[data-hub-search-results]");
-    type SearchDoc = { title: string; description: string; section: string; url: string; body: string };
-    let indexCache: SearchDoc[] | null = null;
-
-    const renderResults = (query: string) => {
-      if (!resultsEl || !indexCache) return;
-      const q = query.trim().toLowerCase();
-      const matches = (
-        q
-          ? indexCache.filter(
-              (d) =>
-                d.title.toLowerCase().includes(q) ||
-                d.description.toLowerCase().includes(q) ||
-                d.body.toLowerCase().includes(q),
-            )
-          : indexCache
-      ).slice(0, 10);
-
-      if (!matches.length) {
-        resultsEl.innerHTML = `<div class="p-4 text-center font-mono text-xs text-ink-muted">${modal?.dataset.emptyLabel || "No results"}</div>`;
-        return;
-      }
-
-      resultsEl.innerHTML = matches
-        .map(
-          (d) => `
-          <a href="${d.url}" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-river/10">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-semibold text-ink">${d.title}</span>
-              <span class="font-mono text-[10px] text-ink-faint">${d.section}</span>
-            </div>
-            <div class="mt-0.5 text-xs text-ink-muted line-clamp-1">${d.description}</div>
-          </a>`,
-        )
-        .join("");
-    };
-
-    const openSearch = async () => {
-      if (!modal || !input) return;
-      modal.hidden = false;
-      input.focus();
-      if (!indexCache) {
+    const strip = document.querySelector<HTMLElement>("[data-hub-copy-strip]");
+    const defLabel = strip?.dataset.copyLabel || "Copy";
+    const doneLabel = strip?.dataset.copiedLabel || "Copied ✓";
+    strip?.querySelectorAll<HTMLButtonElement>("[data-hub-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
         try {
-          const res = await fetch(modal.dataset.indexUrl || "/docs-index-en.json");
-          indexCache = await res.json();
-        } catch {
-          indexCache = [];
-        }
-      }
-      renderResults(input.value);
-    };
-
-    const closeSearch = () => {
-      if (modal) modal.hidden = true;
-    };
-
-    document.querySelectorAll("[data-hub-search-open]").forEach((btn) => btn.addEventListener("click", openSearch));
-    modal?.querySelector("[data-hub-search-close]")?.addEventListener("click", closeSearch);
-    modal?.addEventListener("click", (e) => {
-      if (e.target === modal) closeSearch();
-    });
-    input?.addEventListener("input", () => renderResults(input.value));
-    window.addEventListener("keydown", (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        if (modal?.hidden) openSearch();
-        else closeSearch();
-      } else if (e.key === "Escape" && modal && !modal.hidden) {
-        closeSearch();
-      }
+          await navigator.clipboard.writeText(btn.dataset.hubCopy || "");
+        } catch {}
+        btn.textContent = doneLabel;
+        window.setTimeout(() => {
+          btn.textContent = defLabel;
+        }, 1500);
+      });
     });
   </script>
 </Layout>

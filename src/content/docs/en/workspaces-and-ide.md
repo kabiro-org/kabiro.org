@@ -1,6 +1,6 @@
 ---
 title: "Workspaces, Browser IDE & Yjs"
-description: "Isolated Substrate Workspaces with durable memory suspend/resume, browser Theia IDE, VNC desktop, and real-time Yjs collaboration."
+description: "Isolated Substrate Workspaces with durable MEMORY/ROOTFS suspend, Browser Theia IDE, Remote Desktop VNC, and Yjs collaboration."
 section: "product"
 sectionOrder: 2
 order: 2
@@ -9,23 +9,29 @@ slugKey: "workspaces-and-ide"
 githubPath: "deploy/substrate/README.md"
 ---
 
-Every Ticket and personal coding session runs inside an isolated **Substrate Actor** on dedicated gVisor or Cloud Hypervisor runtime worker nodes.
+Every Ticket and personal coding session runs inside a native **Substrate Actor** on dedicated gVisor (`runsc`) or Cloud Hypervisor microVM worker nodes.
+
+<figure>
+  <img src="/screens/ide-light.jpg" alt="Kabiro isolated Kubernetes Workspace with Browser Theia IDE, terminal, and running services" class="dark:hidden" loading="lazy" />
+  <img src="/screens/ide-dark.jpg" alt="Kabiro Browser Theia IDE workspace in dark mode" class="hidden dark:block" loading="lazy" />
+  <figcaption>Isolated Workspace: Browser Theia IDE, upgraded terminal, live services, and durable Pause/Resume inside a gVisor Actor.</figcaption>
+</figure>
 
 ## Durable Suspend & Resume
 
-- A Workspace retains its native Actor and canonical files after first admission.
-- **Pause** executes native durable suspend (preferring `MEMORY` snapshots with `ROOTFS` cold fallback) so idle Workspaces consume zero compute while keeping their exact filesystem and process state.
-- **Resume** wakes paused compute in milliseconds when you open files, run commands, or attach via SSH/MCP. Waking compute for file access **never** starts AI inference.
-- Compute tiers support **OOM auto-step-up** and self-healing idle pause recovery.
+After first Source admission, the native Actor stays the canonical owner of your Workspace files:
+
+1. **Pause (Durable Suspend):** Calls synchronous `SuspendActor` and verifies `durableSnapshot.state=COMPLETED` with `MEMORY` fidelity (falling back cleanly to `ROOTFS` cold snapshots). Idle Workspaces consume zero compute while keeping all canonical files intact.
+2. **Resume (Instant Wake):** Restores the original Actor without copying source files or starting AI inference. Accessing files, running terminal commands, or attaching over SSH/MCP wakes paused compute automatically.
+3. **Self-Healing & Compute Tiers:** Workspaces support configurable compute tiers, DB-backed **OOM auto-step-up**, and automatic idle-pause recovery.
 
 ## Browser Theia IDE, Terminal & Remote Desktop VNC
 
-- Open the full **Browser Theia IDE** directly from the top dock (`IDE`) with an upgraded integrated terminal and live service controls.
-- Inspect GUI apps or automated browser runs through the built-in lean **Remote Desktop VNC** view.
-- App health never gates source access or UI interaction: even if the app under development fails to boot, the IDE, terminal, and file tree remain responsive.
+- Open the **Browser Theia IDE** directly from the top dock (`IDE`) with an integrated terminal and live service controls.
+- Inspect graphical applications or browser test sessions inside the built-in **Remote Desktop VNC** view.
+- **App health never gates source access:** Even if the app fails to compile or start, the IDE, terminal, and file tree remain fully interactive.
 
-## Yjs Real-Time Collaboration & Writer Handoff
+## Yjs Collaboration & Explicit Writer Ownership
 
-- Personal Workspaces are **private by default** and can be shared explicitly for observation or live editing.
-- Multiple developers, local MCP agents, and browser IDE sessions edit shared buffers under their authenticated identities via **Yjs** real-time synchronization.
-- Ticket Workspaces enforce explicit writer ownership (`takeOverTicketEditing` / `releaseTicketEditing`) so concurrent human and agent edits never clobber one another.
+- Personal Workspaces are **private by default** and can be shared explicitly for observation or collaborative editing via **Yjs** real-time buffer sync.
+- Ticket Workspaces enforce deterministic writer ownership so human developers and coding agents never clobber edits. Use the UI controls or MCP `workspace({ action: "takeOver", workspaceID })` and `workspace({ action: "release", workspaceID })` to hand off active editing cleanly.

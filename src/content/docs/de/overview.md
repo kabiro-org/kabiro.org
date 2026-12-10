@@ -1,6 +1,6 @@
 ---
 title: "Überblick & Architektur"
-description: "Wie Kabiro Planung, isolierte KI-Ausführung, Verifikation und produktive Infrastruktur-Grenzen sauber voneinander trennt."
+description: "Mentales Modell, verständliches Glossar, Software-Factory-Grenze und die 6 Top-Level-Apps von Kabiro."
 section: "getting-started"
 sectionOrder: 1
 order: 1
@@ -9,37 +9,51 @@ slugKey: "overview"
 githubPath: "README.md"
 ---
 
-Kabiro ist eine selbst gehostete, **anforderungsgetriebene Open-Source Software Factory** unter Apache-2.0-Lizenz mit null Telemetrie. Sie läuft auf Kubernetes (`linux/arm64` und `linux/amd64`) und nutzt **gepinntes offizielles Substrate** (gVisor + native ActorTemplates) als einzige Laufzeitumgebung.
+Kabiro ist eine selbst gehostete, **anforderungsgetriebene Open-Source Software Factory** (Apache-2.0, null Telemetrie) für Kubernetes (`linux/arm64` und `linux/amd64`). Teams planen Anforderungen, delegieren die Umsetzung an Coding-Agenten in isolierten Sandboxes, prüfen exakte Git-Commits, bauen eigene KI-Agenten und deployen sicher in ihre eigene Cloud.
+
+<figure>
+  <img src="/screens/board-light.jpg" alt="Kabiro Projekt-Board mit Epics, Tickets und Orchestrator" class="dark:hidden" loading="lazy" />
+  <img src="/screens/board-dark.jpg" alt="Kabiro Projekt-Board im Dunkelmodus" class="hidden dark:block" loading="lazy" />
+  <figcaption>Kabiro Projekt-Board: Epics, Tickets, Anforderungs-Freigaben und der Orchestrator-Assistent auf einer Oberfläche.</figcaption>
+</figure>
 
 ## Die Software-Factory-Grenze
 
-Kabiro zieht eine harte Grenze zwischen **Softwareentwicklung** und **Produktiv-Hosting**:
+Kabiro zieht eine strikte architektonische Trennlinie zwischen **Softwareentwicklung** und **Produktivbetrieb**:
 
-- **Kabiro verantwortet:** Planung, Spezifikationen, Wiki, isolierte Workspaces, autonome Coding-Agenten, Verifikation am exakten Commit, unabhängiges QA-Review, Agents Studio, Release-Artefakte und IaC-Deployment-Pläne.
+- **Kabiro verantwortet:** Planung, Spezifikationen, Wiki, isolierte Coding-Workspaces, autonome Agenten, Verifikation am exakten Commit, unabhängiges QA-Review, Agents Studio, unveränderliche Release-Artefakte und prüfbare IaC-Deployment-Pläne.
 - **Kabiro verantwortet niemals:** produktiven Kunden-Traffic, 24/7-Produktiv-SLAs, kundeneigene Produktiv-Domains oder hochvolumige APM-Log-Lakes.
 
 > Wird Kabiro gestoppt, aktualisiert oder neu gestartet, laufen alle deployten Produktiv-Anwendungen und KI-Agenten ungestört in Ihrer eigenen Cloud oder Ihrem Cluster weiter.
 
-## Zentrale System-Komponenten
+## Komponenten-Glossar in Klartext
 
-Standardmäßig installiert sich Kabiro als eigenständige Helm-Appliance mit optionalen Overrides für verwaltetes PostgreSQL und S3:
+Alle Bausteine werden gemeinsam über ein einziges Helm-Chart installiert (mit optionalen Overrides für verwaltetes PostgreSQL und S3):
 
-| Komponente | Aufgabe |
+| Komponente | Verständliche Aufgabe |
 | :--- | :--- |
-| **Kabiro App** (`apps/kabiro`) | Solid 2 + TanStack Start Web-UI, authentifizierte Server-Functions, PostgreSQL `LISTEN/NOTIFY` SSE-Sync, Orchestrator, Agents Studio und System Studio. |
-| **Substrate Runtime** | Dedizierter gVisor-Worker-Pool für native Project-Actor-Container mit dauerhaftem `MEMORY`- / `ROOTFS`-Suspend & Resume. |
-| **Traefik v3 Edge** | Namespace-gescopeter Edge-Proxy ohne Cluster-RBAC oder CRDs, automatisches Let's Encrypt DNS-01 TLS und TCP-SSH-Passthrough auf Port `2222`. |
-| **PostgreSQL + Forgejo** | Transaktionaler Planungs- und Release-Zustand (`packages/db`) kombiniert mit internem Git-Hosting und optionalen Repository-Mirrors. |
-| **OpenBao + Garage S3** | Nach Zweck getrennte verschlüsselte Secrets und Content-adressierter Object-Store (Artefakte, Anhänge, verschlüsselter Pulumi-State). |
-| **Runtime Connector** | Go-Service im Actor für Dateizugriffe, Yjs-Sync, eingebetteten Pure-Go-SSH-Server (ohne `sshd`) und SPIFFE-mTLS-Kommunikation. |
+| **Kabiro App** (`apps/kabiro`) | Web-UI (Solid 2 + TanStack Start), authentifizierte Server-Functions, PostgreSQL `LISTEN/NOTIFY` Live-Sync, Orchestrator, Agents Studio und System Studio. |
+| **Substrate & Actors** | Gepinnte offizielle Runtime (`v1.0.1`) auf dedizierten **gVisor**- (oder Cloud-Hypervisor-)Nodes. Jeder Workspace ist ein isolierter *Actor*-Container mit dauerhaftem `MEMORY`- / `ROOTFS`-Suspend & Resume ohne nested Docker. |
+| **Traefik v3 Edge** | Namespace-gescopeter Reverse-Proxy (ohne Cluster-RBAC, ohne CRDs) für HTTPS, automatisches Let's Encrypt DNS-01 Wildcard-TLS und natives TCP-SSH auf Port `2222`. |
+| **Forgejo + PostgreSQL** | Interne Git-Repository-Autorität (optional mit externen Mirrors) und transaktionale Datenbank (`packages/db`). |
+| **OpenBao + Garage S3** | Nach Zweck getrennter verschlüsselter Secret-Tresor (Write-Only nach Speichern) und Content-adressierter Object-Store (Anhänge, Release-Artefakte, verschlüsselter Pulumi-State). |
+| **Runtime Connector** | Schlanker Go-Prozess in jedem Actor für Dateizugriffe, Terminals, Live-App-Previews, Yjs-Buffer und eingebettetes Pure-Go-SSH (ohne `sshd`) über SPIFFE-mTLS. |
 
 ## Die sechs Top-Level-Apps im Dock
 
-In jedem Kabiro-Projekt vereint das schwebende Top-Dock alle Arbeitsbereiche:
+Jedes Kabiro-Projekt bietet sechs Apps im schwebenden Top-Dock:
 
-1. **Home:** Kanban-Board, Epics, Tickets, Anforderungs-Freigabe und der Orchestrator-Assistent.
-2. **Agents:** Natives Mastra Agents Studio mit Prompt-Historie, Evals, Live-Chat und horizontalem Workflow-Canvas.
-3. **System:** Einheitlicher 2D-Topologie-Canvas, Releases, OTLP-Signale/Incidents und Direct Cloud Connect Deploy-Targets.
-4. **Wiki:** Mitwachsende Projekt-Dokumentation und versionierte Skills.
-5. **IDE:** Browser-Theia-IDE, Terminal und Yjs-Echtzeit-Kollaboration in isolierten Substrate-Workspaces.
+1. **Home:** Kanban-Board, Epics, Tickets, Anforderungs-Freigabe und Orchestrator-Assistent.
+2. **Agents:** Natives Mastra Agents Studio mit Prompt-Historie, Evals, Live-Test-Chat und horizontalem Workflow-Canvas.
+3. **System:** Einheitlicher 2D-Architektur-Canvas, Releases, OTLP-Signale/Incidents und Direct Cloud Connect Deploy-Targets.
+4. **Wiki:** Mitwachsende Projekt-Dokumentation und gegliederte Skills.
+5. **IDE:** Browser-Theia-IDE, integriertes Terminal, Remote-Desktop VNC und Yjs-Kollaboration.
 6. **Preview:** Live laufende Anwendungs-Vorschau (`*.runtime.<domain>`) mit angehefteten Multi-User-App-QA-Kommentaren.
+
+## Für KI-Coding-Agenten
+
+Richten Sie OpenCode, Claude Code, Codex oder Cursor direkt auf unsere maschinenlesbaren Endpunkte:
+
+- Kompakter Index: `https://kabiro.org/de/llms.txt` (Englisch: `https://kabiro.org/llms.txt`)
+- Gesamte Doku in einer Datei: `https://kabiro.org/de/llms-full.txt`
+- Jede Einzelseite als reines Markdown: `.md` anhängen (z. B. `https://kabiro.org/de/docs/factory-mcp.md`)

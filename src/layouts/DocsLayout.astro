@@ -1,5 +1,6 @@
 ---
 import Layout from "./Layout.astro";
+import DocsSearchModal from "../components/DocsSearchModal.astro";
 import type { MarkdownHeading } from "astro";
 import type { Locale } from "../i18n/content";
 import { docHref, type DocEntry, type DocSectionGroup } from "../lib/docs";
@@ -33,12 +34,39 @@ const {
 } = Astro.props;
 
 const de = lang === "de";
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://kabiro.org";
 const docsHome = de ? "/de/docs/" : "/docs/";
+const mdPath = de ? `/de/docs/${currentSlugKey}.md` : `/docs/${currentSlugKey}.md`;
+const llmsPath = de ? "/de/llms.txt" : "/llms.txt";
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
-const searchIndexUrl = de ? "/docs-index-de.json" : "/docs-index-en.json";
+
 const githubUrl = githubPath
-  ? `https://github.com/kabiro-org/kabiro/blob/main/${githubPath}`
+  ? githubPath.endsWith("/")
+    ? `https://github.com/kabiro-org/kabiro/tree/main/${githubPath}`
+    : `https://github.com/kabiro-org/kabiro/blob/main/${githubPath}`
   : "https://github.com/kabiro-org/kabiro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      headline: title,
+      description,
+      inLanguage: lang,
+      url: `${site}${canonicalPath}`,
+      publisher: { "@type": "Organization", name: "Kabiro", url: site },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Kabiro", item: `${site}${de ? "/de/" : "/"}` },
+        { "@type": "ListItem", position: 2, name: "Docs", item: `${site}${docsHome}` },
+        { "@type": "ListItem", position: 3, name: title, item: `${site}${canonicalPath}` },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout
@@ -47,6 +75,8 @@ const githubUrl = githubPath
   description={description}
   canonicalPath={canonicalPath}
   alternatePath={alternatePath}
+  markdownAlternatePath={mdPath}
+  jsonLd={jsonLd}
 >
   <div class="mx-auto max-w-[1280px] px-4 pt-6 pb-20 sm:px-6 lg:pt-10">
     <!-- Mobile Sidebar & Search Bar -->
@@ -70,7 +100,7 @@ const githubUrl = githubPath
       </button>
     </div>
 
-    <div class="grid gap-8 lg:grid-cols-[248px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)_210px] xl:gap-10">
+    <div class="grid gap-8 lg:grid-cols-[248px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)_215px] xl:gap-10">
       <!-- LEFT SIDEBAR -->
       <aside
         data-docs-sidebar
@@ -90,12 +120,7 @@ const githubUrl = githubPath
           <div>
             <a
               href={docsHome}
-              class:list={[
-                "block rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors",
-                currentSlugKey === "index"
-                  ? "bg-river/12 text-river-deep dark:bg-white/10 dark:text-ink"
-                  : "text-ink-muted hover:text-ink",
-              ]}
+              class="block rounded-lg px-2.5 py-1.5 text-xs font-semibold text-ink-muted transition-colors hover:text-ink"
             >
               {de ? "← Docs-Übersicht" : "← Docs Home"}
             </a>
@@ -134,11 +159,11 @@ const githubUrl = githubPath
             ))
           }
 
-          <div class="border-t border-ink/[0.08] pt-4 dark:border-white/[0.1]">
-            <a
-              href={de ? "/de/trust/" : "/trust/"}
-              class="block rounded-lg px-2.5 py-1.5 font-mono text-xs text-river-deep transition-opacity hover:opacity-80"
-            >
+          <div class="grid gap-1 border-t border-ink/[0.08] pt-4 font-mono text-xs dark:border-white/[0.1]">
+            <a href={llmsPath} class="block rounded-lg px-2.5 py-1 text-ink-muted transition-colors hover:text-ink">
+              llms.txt ↗
+            </a>
+            <a href={de ? "/de/trust/" : "/trust/"} class="block rounded-lg px-2.5 py-1 text-river-deep transition-opacity hover:opacity-80">
               Trust Center →
             </a>
           </div>
@@ -148,16 +173,48 @@ const githubUrl = githubPath
       <!-- CENTER CONTENT -->
       <article class="min-w-0">
         <header class="mb-8 border-b border-ink/[0.08] pb-6 dark:border-white/[0.1]">
-          <p class="m-0 font-mono text-[11px] uppercase tracking-[0.1em] text-river">
-            Kabiro Docs
-          </p>
-          <h1 class="mt-2 mb-0 font-serif text-[clamp(2rem,4vw,3rem)] font-normal leading-[1.08] tracking-[-0.028em] text-ink">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="m-0 font-mono text-[11px] uppercase tracking-[0.1em] text-river">
+              Kabiro Docs
+            </p>
+            <!-- AI-AGENT READY ACTION BAR -->
+            <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+              <button
+                type="button"
+                data-copy-page-md={mdPath}
+                data-label-default={de ? "Als Markdown kopieren" : "Copy as Markdown"}
+                data-label-done={de ? "Kopiert ✓" : "Copied ✓"}
+                class="cursor-pointer rounded-full border border-ink/[0.12] bg-paper-soft px-3 py-1 text-ink-soft transition-colors hover:border-river-deep hover:text-ink dark:border-white/[0.14]"
+              >
+                {de ? "Als Markdown kopieren" : "Copy as Markdown"}
+              </button>
+              <a
+                href={mdPath}
+                class="rounded-full border border-ink/[0.12] bg-paper-soft px-2.5 py-1 text-ink-muted transition-colors hover:border-river-deep hover:text-ink dark:border-white/[0.14]"
+              >
+                .md
+              </a>
+              <a
+                href={llmsPath}
+                class="rounded-full border border-ink/[0.12] bg-paper-soft px-2.5 py-1 text-river-deep transition-colors hover:border-river-deep dark:border-white/[0.14]"
+              >
+                llms.txt
+              </a>
+            </div>
+          </div>
+
+          <h1 class="mt-2.5 mb-0 font-serif text-[clamp(2rem,4vw,3rem)] font-normal leading-[1.08] tracking-[-0.028em] text-ink">
             {title}
           </h1>
           <p class="mt-3 mb-0 text-base leading-relaxed text-ink-muted">{description}</p>
         </header>
 
-        <div class="docs-prose" data-docs-prose>
+        <div
+          class="docs-prose"
+          data-docs-prose
+          data-copy-text={de ? "Kopieren" : "Copy"}
+          data-copied-text={de ? "Kopiert ✓" : "Copied ✓"}
+        >
           <slot />
         </div>
 
@@ -173,12 +230,14 @@ const githubUrl = githubPath
               <span>{de ? "Quellcode auf GitHub prüfen" : "Inspect source on GitHub"}</span>
               <span>↗</span>
             </a>
-            <a
-              href={de ? "/de/trust/" : "/trust/"}
-              class="font-mono text-river-deep transition-opacity hover:opacity-80"
-            >
-              Trust Center →
-            </a>
+            <div class="flex items-center gap-4 font-mono">
+              <a href={de ? "/de/llms-full.txt" : "/llms-full.txt"} class="text-ink-muted transition-colors hover:text-ink">
+                llms-full.txt
+              </a>
+              <a href={de ? "/de/trust/" : "/trust/"} class="text-river-deep transition-opacity hover:opacity-80">
+                Trust Center →
+              </a>
+            </div>
           </div>
 
           {
@@ -247,37 +306,7 @@ const githubUrl = githubPath
     </div>
   </div>
 
-  <!-- CLIENT-SIDE ⌘K SEARCH MODAL -->
-  <div
-    data-docs-search-modal
-    data-index-url={searchIndexUrl}
-    data-empty-label={de ? "Keine Treffer gefunden." : "No matching docs found."}
-    hidden
-    class="fixed inset-0 z-[100] flex items-start justify-center bg-black/45 px-4 pt-20 backdrop-blur-xs"
-    role="dialog"
-    aria-modal="true"
-    aria-label={de ? "Dokumentation durchsuchen" : "Search documentation"}
-  >
-    <div class="w-full max-w-[600px] overflow-hidden rounded-[22px] border border-ink/[0.12] bg-paper shadow-2xl dark:border-white/[0.16] dark:bg-[#111516]">
-      <div class="flex items-center gap-3 border-b border-ink/[0.08] px-4 py-3 dark:border-white/[0.1]">
-        <span class="font-mono text-xs text-ink-faint">⌕</span>
-        <input
-          data-docs-search-input
-          type="search"
-          placeholder={de ? "Suchen in Docs (z. B. MCP, SSH, Pulumi, AKS, OIDC)…" : "Search docs (e.g. MCP, SSH, Pulumi, AKS, OIDC)…"}
-          class="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint"
-        />
-        <button
-          type="button"
-          data-docs-search-close
-          class="cursor-pointer rounded border border-ink/15 px-2 py-0.5 font-mono text-[10px] text-ink-muted dark:border-white/15"
-        >
-          ESC
-        </button>
-      </div>
-      <div data-docs-search-results class="max-h-[60vh] overflow-y-auto p-2"></div>
-    </div>
-  </div>
+  <DocsSearchModal lang={lang} />
 
   <script>
     // Mobile sidebar toggle
@@ -285,30 +314,49 @@ const githubUrl = githubPath
     const sidebar = document.querySelector<HTMLElement>("[data-docs-sidebar]");
     mobToggle?.addEventListener("click", () => {
       if (!sidebar) return;
-      const open = sidebar.classList.toggle("hidden");
-      mobToggle.setAttribute("aria-expanded", String(!open));
-      if (!open) {
+      const hidden = sidebar.classList.toggle("hidden");
+      mobToggle.setAttribute("aria-expanded", String(!hidden));
+      if (!hidden) {
         sidebar.classList.add("mb-6", "rounded-2xl", "border", "border-ink/[0.08]", "bg-paper-soft", "p-4", "dark:border-white/[0.12]");
       }
     });
 
-    // Inject Copy buttons on all code blocks
-    document.querySelectorAll<HTMLPreElement>("[data-docs-prose] pre").forEach((pre) => {
+    // Localized Copy buttons on all code blocks
+    const proseEl = document.querySelector<HTMLElement>("[data-docs-prose]");
+    const copyText = proseEl?.dataset.copyText || "Copy";
+    const copiedText = proseEl?.dataset.copiedText || "Copied ✓";
+    proseEl?.querySelectorAll<HTMLPreElement>("pre").forEach((pre) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "docs-copy-btn";
-      btn.textContent = "Copy";
+      btn.textContent = copyText;
       btn.addEventListener("click", async () => {
         const code = pre.querySelector("code")?.textContent || pre.textContent || "";
         try {
           await navigator.clipboard.writeText(code.trim());
         } catch {}
-        btn.textContent = "✓";
+        btn.textContent = copiedText;
         window.setTimeout(() => {
-          btn.textContent = "Copy";
-        }, 1400);
+          btn.textContent = copyText;
+        }, 1500);
       });
       pre.appendChild(btn);
+    });
+
+    // Copy entire page as raw Markdown for AI coding agents
+    const mdBtn = document.querySelector<HTMLButtonElement>("[data-copy-page-md]");
+    mdBtn?.addEventListener("click", async () => {
+      const url = mdBtn.dataset.copyPageMd;
+      if (!url) return;
+      try {
+        const res = await fetch(url);
+        const raw = await res.text();
+        await navigator.clipboard.writeText(raw);
+        mdBtn.textContent = mdBtn.dataset.labelDone || "Copied ✓";
+        window.setTimeout(() => {
+          mdBtn.textContent = mdBtn.dataset.labelDefault || "Copy as Markdown";
+        }, 1800);
+      } catch {}
     });
 
     // Active TOC highlight
@@ -331,81 +379,5 @@ const githubUrl = githubPath
       );
       headingEls.forEach((el) => observer.observe(el));
     }
-
-    // Client-side ⌘K Search Modal
-    const modal = document.querySelector<HTMLElement>("[data-docs-search-modal]");
-    const input = modal?.querySelector<HTMLInputElement>("[data-docs-search-input]");
-    const resultsEl = modal?.querySelector<HTMLElement>("[data-docs-search-results]");
-    type SearchDoc = { title: string; description: string; section: string; url: string; body: string };
-    let indexCache: SearchDoc[] | null = null;
-
-    const renderResults = (query: string) => {
-      if (!resultsEl || !indexCache) return;
-      const q = query.trim().toLowerCase();
-      const matches = (
-        q
-          ? indexCache.filter(
-              (d) =>
-                d.title.toLowerCase().includes(q) ||
-                d.description.toLowerCase().includes(q) ||
-                d.body.toLowerCase().includes(q),
-            )
-          : indexCache
-      ).slice(0, 10);
-
-      if (!matches.length) {
-        resultsEl.innerHTML = `<div class="p-4 text-center font-mono text-xs text-ink-muted">${modal?.dataset.emptyLabel || "No results"}</div>`;
-        return;
-      }
-
-      resultsEl.innerHTML = matches
-        .map(
-          (d) => `
-          <a href="${d.url}" class="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-river/10">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-semibold text-ink">${d.title}</span>
-              <span class="font-mono text-[10px] text-ink-faint">${d.section}</span>
-            </div>
-            <div class="mt-0.5 text-xs text-ink-muted line-clamp-1">${d.description}</div>
-          </a>`,
-        )
-        .join("");
-    };
-
-    const openSearch = async () => {
-      if (!modal || !input) return;
-      modal.hidden = false;
-      input.focus();
-      input.select();
-      if (!indexCache) {
-        try {
-          const res = await fetch(modal.dataset.indexUrl || "/docs-index-en.json");
-          indexCache = await res.json();
-        } catch {
-          indexCache = [];
-        }
-      }
-      renderResults(input.value);
-    };
-
-    const closeSearch = () => {
-      if (modal) modal.hidden = true;
-    };
-
-    document.querySelectorAll("[data-docs-search-open]").forEach((btn) => btn.addEventListener("click", openSearch));
-    modal?.querySelector("[data-docs-search-close]")?.addEventListener("click", closeSearch);
-    modal?.addEventListener("click", (e) => {
-      if (e.target === modal) closeSearch();
-    });
-    input?.addEventListener("input", () => renderResults(input.value));
-    window.addEventListener("keydown", (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        if (modal?.hidden) openSearch();
-        else closeSearch();
-      } else if (e.key === "Escape" && modal && !modal.hidden) {
-        closeSearch();
-      }
-    });
   </script>
 </Layout>
