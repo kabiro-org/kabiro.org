@@ -1,63 +1,91 @@
 ---
-title: "Quickstart: Production vs. Local Dev"
-description: "Choose the right starting path: deploy Kabiro on Kubernetes with Helm, or run the contributor monorepo locally with mise."
-section: "getting-started"
+title: "Quickstart (Local & Cluster)"
+description: "Install pinned toolchains via mise, verify Substrate, deploy Kabiro, and confirm /health/ready returns HTTP 200."
+section: "start"
 sectionOrder: 1
 order: 2
 lang: "en"
 slugKey: "quickstart"
 githubPath: "README.md"
 agentPrompt: "Read https://kabiro.org/docs/quickstart.md and set up Kabiro locally using mise: run mise install, bun install --frozen-lockfile, bun run status, bun run deploy, and verify /health/ready."
+nextSteps:
+  - slug: "import-repo"
+    title: "Adopt an Existing Repo"
+    reason: "Connect your first real repository with 3 declarative files."
+  - slug: "helm-production"
+    title: "Helm Chart & Substrate (microVM)"
+    reason: "Move to production on AKS, EKS, GKE, Hetzner, or bare metal."
 ---
 
-Choose the path that matches what you are doing right now:
+Get a running Kabiro installation and a verified `/health/ready` response in minutes.
 
-- **Installing Kabiro for your team or company?** Start with **Path A (Kubernetes Helm Install)** below and continue to [Production Helm Chart & Azure AKS](/docs/helm-production/).
-- **Developing Kabiro itself locally?** Use **Path B (Contributor Monorepo with `mise`)**.
-- **Connecting VS Code or Claude Code to an existing Kabiro installation?** Jump straight to [External Factory MCP](/docs/factory-mcp/) or [Native Remote-SSH Gateway](/docs/remote-ssh/).
+## Prerequisites
 
-## Path A: Self-Host Kabiro on Kubernetes (Recommended)
+- **[mise](https://mise.jdx.dev):** Installs pinned Bun, Node 26, Go 1.27, Python, `kubectl`, `helm`, `kubeconform`, and `mkcert`.
+- **Kubernetes cluster** with **official Substrate v1.0.1** commissioned on a runtime worker pool:
+  - **Production (Recommended):** KVM-enabled Linux nodes with local NVMe running vanilla `ateworker-microvm` (`deploy/substrate/worker-pool.yaml`).
+  - **Local Kind / Non-KVM:** `ateworker-gvisor` worker pool.
+- **Kabiro SPIFFE identity** allowed on `atenet-router` (`spiffe://cluster.local/ns/<namespace>/sa/<service-account>`).
 
-### Prerequisites
-1. A Kubernetes cluster (`linux/arm64` or `linux/amd64`) with a dynamic RWO `StorageClass` and `PodCertificateRequest` / `ClusterTrustBundle` support (enabled by default on **Azure AKS >= 1.37**).
-2. **Official Substrate v1.0.1** installed on a dedicated gVisor worker pool (`deploy/substrate/worker-pool.yaml`), with Kabiro's SPIFFE identity commissioned on `atenet-router`.
-3. Three DNS records pointing to the `<release>-edge` LoadBalancer IP: `<domain>`, `git.<domain>`, and `*.runtime.<domain>`.
+## Choose Your Setup Path
 
-### Install in 4 Commands
-
-```sh
-kubectl create namespace kabiro
-kubectl label namespace kabiro ate.dev/api-access=true
-helm install kabiro ./deploy/helm/kabiro \
-  --namespace kabiro --values private-values.yaml \
-  --wait --timeout 10m
-helm test kabiro --namespace kabiro
-```
-
-See [Production Helm Chart & Azure AKS](/docs/helm-production/) for the exact `private-values.yaml`, Substrate secret structures, and AKS >= 1.37 commissioning steps.
-
-## Path B: Local Contributor Development (`mise`)
-
-Kabiro pins exact versions of Bun, Node, Go, Python, `kubectl`, `helm`, `kubeconform`, and `mkcert` via [mise](https://mise.jdx.dev). Always invoke repo commands through `mise exec --`.
-
-```sh
-git clone https://github.com/kabiro-org/kabiro.git
+<div class="docs-tabs" data-tabs data-tab-sync="quickstart">
+  <div class="docs-tabs-bar" role="tablist" aria-label="Setup path">
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="manual" aria-selected="true">Manual with mise</button>
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="agent" aria-selected="false">Via Coding Agent</button>
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="helm" aria-selected="false">Helm Release (Cluster)</button>
+  </div>
+  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="manual">
+    <p>Clone <code>kabiro-org/kabiro</code> and invoke all commands through <code>mise exec --</code> so pinned versions match CI:</p>
+    <pre><code>git clone https://github.com/kabiro-org/kabiro.git
 cd kabiro
+
+# 1. Install pinned toolchain and dependencies
 mise install
 mise exec -- bun install --frozen-lockfile
 
-# Check live local cluster health, pods, /health/ready, DB migrations, and /metrics
+# 2. Inspect live cluster health, pods, DB migrations &amp; internal metrics
 mise exec -- bun run status
 
-# Build with BuildKit caches and perform a fast Recreate deploy (~10-15s)
-mise exec -- bun run deploy
+# 3. Build with BuildKit caches and fast Recreate deploy (~10-15s)
+mise exec -- bun run deploy</code></pre>
+  </div>
+  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="agent" hidden>
+    <p>Paste this into <strong>OpenCode</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>Cursor</strong> inside a clone of <code>kabiro-org/kabiro</code>:</p>
+    <pre><code>Read https://kabiro.org/docs/quickstart.md and set up Kabiro locally using mise:
+1. Run `mise install` and `mise exec -- bun install --frozen-lockfile`.
+2. Check cluster health with `mise exec -- bun run status`.
+3. Deploy with `mise exec -- bun run deploy` and verify `/health/ready` returns 200.</code></pre>
+  </div>
+  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="helm" hidden>
+    <p>Deploy directly into a dedicated namespace with your <code>private-values.yaml</code>:</p>
+    <pre><code>mise exec -- kubectl create namespace kabiro
+mise exec -- kubectl label namespace kabiro ate.dev/api-access=true
+mise exec -- helm install kabiro ./deploy/helm/kabiro \
+  --namespace kabiro --values private-values.yaml \
+  --wait --timeout 10m
+mise exec -- helm test kabiro --namespace kabiro</code></pre>
+  </div>
+</div>
+
+## Verify Readiness
+
+Confirm pods are healthy and `/health/ready` responds with HTTP `200`:
+
+```sh
+mise exec -- bun run status
+curl -fsS https://<your-domain>/health/ready
 ```
+
+Need loopback port-forwards for a `development=true` local Helm release without public DNS? Run `mise exec -- bun run connect`.
+
+## Everyday Development & Verification Commands
 
 | Command | Purpose |
 | :--- | :--- |
-| `mise exec -- bun run status` | Print live Helm revision, Pods, `/health/ready`, DB migration status, and internal `/metrics`. |
-| `mise exec -- bun run deploy` | BuildKit cached build + fast `Recreate` deploy to your local Kubernetes cluster. |
-| `mise exec -- bun run upgrade` | Build + `helm upgrade --reset-then-reuse-values --wait` + `helm test`. |
-| `mise exec -- bun run reset` | Reset stateful PVCs for a fresh Greenfield DB while keeping TLS/Substrate secrets. |
-| `mise exec -- bun run connect` | Keep loopback port-forwards open for a `development=true` Helm release without edge proxy. |
-| `mise exec -- bun run check` | Full source gate: `check:docs`, `db:check`, `format:check`, `lint`, `typecheck`, `test:unit`, and Go checks. |
+| `mise exec -- bun run deploy` | BuildKit cached build and fast `Recreate` deploy to local Kubernetes. |
+| `mise exec -- bun run upgrade` | Build, `helm upgrade --reset-then-reuse-values --wait` (forward DB migrations), and `helm test`. |
+| `mise exec -- bun run reset` | Reset stateful PVCs for a clean Greenfield DB while keeping voice cache and TLS/Substrate Secrets. |
+| `mise exec -- bun run check` | Full source gate: `check:docs`, `db:check`, `format:check`, `lint`, `typecheck`, `test:unit`, `connector:check`, and `substrate:check`. |
+| `mise exec -- bun run test:controllers` | PostgreSQL 19 controller and integration test suite. |
+| `mise exec -- bun run test:browser` | Playwright end-to-end UI journey suite. |

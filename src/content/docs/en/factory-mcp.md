@@ -1,64 +1,68 @@
 ---
-title: "External Factory MCP (/api/mcp)"
-description: "Complete reference for all 11 consolidated Kabiro MCP tools over OAuth 2.1 PKCE for OpenCode, Claude Code, Cursor, and Codex."
-section: "remote-dev"
+title: "Factory MCP (10 Tools) & Auth"
+description: "Connect local coding agents (OpenCode, Claude Code, Codex, Cursor) to Kabiro over OAuth 2.1 PKCE and the 10 external Factory MCP tools."
+section: "reference"
 sectionOrder: 3
-order: 1
+order: 2
 lang: "en"
 slugKey: "factory-mcp"
 githubPath: "apps/kabiro/src/integrations/mcp/external-factory.ts"
 agentPrompt: "Use the Kabiro MCP server (see https://kabiro.org/docs/factory-mcp.md): call projects({ action: 'list' }), then projects({ action: 'overview', projectID }) and ticket({ action: 'get', ticketID }) to inspect my active Ticket."
+nextSteps:
+  - slug: "remote-ssh"
+    title: "Native Remote-SSH (:2222)"
+    reason: "Pair MCP context with native SSH access inside VS Code, Cursor, or Zed."
+  - slug: "repo-contracts"
+    title: "Repository Contracts (.kabiro/*)"
+    reason: "Use setup({ action: 'validate' }) against live Zod schemas."
 ---
 
-Connect your local coding agent (**OpenCode**, **Claude Code**, **Cursor**, **Codex**, or `t3code`) directly to Kabiro's Tickets, Wiki, Workspaces, Agents Studio, System Studio, and Verification status over **OAuth 2.1 PKCE** (RFC 8414 discovery supported). No static API keys or local repo copies are required.
+Kabiro exposes a remote Model Context Protocol (MCP) server at `https://<your-kabiro>/api/mcp` authenticated with **OAuth 2.1 + PKCE** (`/.well-known/oauth-authorization-server`, RFC 8414). Local coding agents inspect Tickets, Wiki, Verification, Agents Studio, System Topology, and Workspaces without static API keys or copying secrets to your laptop.
 
-## Connect Your Client
+## Connect Your Coding Agent
 
-Copy your installation's MCP URL in one click from the **Account** popover in Kabiro (`https://<your-kabiro>/api/mcp`):
-
-### OpenCode
-
-```sh
-opencode mcp add kabiro --url https://factory.example.com/api/mcp
-# Sign in interactively via /mcps using OAuth 2.1 PKCE (scope: kabiro:work)
-```
-
-### Claude Code
-
-```sh
-claude mcp add --transport http kabiro https://factory.example.com/api/mcp
-```
-
-### Cursor / Generic HTTP MCP Client (`.cursor/mcp.json`)
-
-```json
-{
+<div class="docs-tabs" data-tabs data-tab-sync="mcp-client">
+  <div class="docs-tabs-bar" role="tablist" aria-label="MCP client setup">
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="opencode" aria-selected="true">OpenCode</button>
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="claude" aria-selected="false">Claude Code</button>
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="cursor" aria-selected="false">Cursor / JSON Config</button>
+  </div>
+  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="opencode">
+    <pre><code>opencode mcp add kabiro --url https://factory.example.com/api/mcp
+# Then sign in via /mcps in your browser (OAuth 2.1 PKCE)</code></pre>
+  </div>
+  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="claude" hidden>
+    <pre><code>claude mcp add --transport http kabiro https://factory.example.com/api/mcp
+# Complete the browser OAuth 2.1 PKCE prompt when first invoked</code></pre>
+  </div>
+  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="cursor" hidden>
+    <pre><code>{
   "mcpServers": {
     "kabiro": {
       "url": "https://factory.example.com/api/mcp"
     }
   }
-}
-```
+}</code></pre>
+  </div>
+</div>
 
-## Complete Reference: All 11 Consolidated MCP Tools
+## Complete Reference: The 10 External Factory MCP Tools
 
-Every call is authorized against your authenticated Kabiro role and project membership:
+Read-only queries (`projects`, `wiki`, `ticket` get/list, `delivery` get, `system`, `conversations`) **never wake sandbox compute and never trigger AI inference**.
 
-| # | Tool | Actions (`action`) | Purpose & Guardrails |
-| :-: | :--- | :--- | :--- |
-| 1 | `projects` | `list`, `overview` | Read-only. List projects or fetch a 1-call overview (Tickets, Wiki index, Workspaces, Agents, Deploy Targets, Releases, open Incidents) without waking compute. |
-| 2 | `wiki` | `list`, `read`, `search` | Read-only. Browse, read, or full-text search verified Project Wiki pages. Never wakes compute. |
-| 3 | `ticket` | `list`, `get`, `create`, `saveRequirements`, `implement` | Inspect tickets (approved spec revisions, technical design, active Change), author drafts, or approve and start implementation. |
-| 4 | `agents` | `list`, `createAgent`, `updateAgent`, `syncRepo`, `publishToRepo` | Inspect and manage Project Agents Studio (agents, workflows, runs, evals), sync from Git, or publish edits to a repo PR. |
-| 5 | `system` | `topology`, `incidents` | Read-only. Inspect live System Studio topology (services, OTLP edges, releases, targets) or open production incidents. |
-| 6 | `deploy` | `list`, `scaffold`, `plan`, `reconcile`, `promote` | Manage Pulumi TypeScript Deploy Targets & dry-run plans. **`promote` applies non-production hashes only; production always requires human UI approval.** |
-| 7 | `releases` | `list`, `publish` | List or publish immutable Project Release artifacts with checksums. |
-| 8 | `conversations` | `list`, `read` | Read-only. Continue shared Ticket Orchestrator threads or your own private Project threads started in the browser. |
-| 9 | `setup` | `scan`, `validate`, `readiness` | Adopt existing repositories: scan repo paths, validate `.kabiro/*` & verification YAML against live Zod schemas, or check setup readiness. |
-| 10 | `workspace` | `list`, `open`, `start`, `pause`, `resume`, `takeOver`, `release`, `ssh`, `exec`, `execRead`, `execCancel` | Manage Substrate Workspaces, hand off Ticket writer ownership, retrieve OpenSSH coordinates, or run/read/cancel bounded headless commands. |
-| 11 | `delivery` | `status`, `submit` | Inspect exact-commit Verification, independent Review findings, writer epoch, and Delivery approvals, or submit a saved Workspace checkout. |
+| # | Tool | Primary Actions | What It Does |
+| :--- | :--- | :--- | :--- |
+| 1 | `projects` | `list`, `overview` | List accessible Projects or fetch a 1-call Project snapshot (Tickets, Wiki index, Workspaces, Agents, Releases, open Incidents). |
+| 2 | `wiki` | `list`, `read`, `search` | Browse, read, or search Project Wiki pages (architecture, decisions, runbooks). |
+| 3 | `ticket` | `list`, `get`, `create`, `saveRequirements`, `implement` | Inspect approved spec revisions and technical design, create/update requirements, or approve and start implementation. |
+| 4 | `workspace` | `list`, `open`, `start`, `pause`, `ssh`, `takeOver`, `release`, `exec`, ... | Manage Substrate Workspaces, retrieve native SSH coordinates, hand off writer ownership, or run bounded headless commands. |
+| 5 | `delivery` | `get`, `submit` | Inspect exact-commit Verification checks, Read-Only Auto-Review findings, App QA evidence, and PR status, or submit a saved Workspace checkout. |
+| 6 | `agents` | `list`, `scaffold`, `saveInstructions`, `runEvals` | Inspect repo agents/workflows/runs/evals from `.kabiro/agents.json`, scaffold an agent, update instructions, or run evals. |
+| 7 | `system` | `topology`, `incidents` | Inspect observed System Studio topology (services, OTLP edges, releases, MCPs) and open production incidents. |
+| 8 | `releases` | `list`, `publish` | List or publish immutable Project Release artifacts with commit SHAs and checksums. |
+| 9 | `conversations` | `list`, `read` | Read accessible Kabiro Web Orchestrator threads (shared Ticket threads and your private Project threads) to continue work seamlessly from your local terminal. |
+| 10 | `setup` | `scan`, `validate`, `readiness` | Scan an existing repository for runtimes/CI/IaC/Agents, validate `.kabiro/*` & verification files against live schemas, and inspect Project readiness. |
 
 ## Outbound MCP Governance
 
-When Kabiro projects connect to *outbound* third-party MCP servers, Project Managers or Administrators must inspect schemas and explicitly approve tools before agents can call them. Read-only Auto-Reviewers never receive project MCP tools.
+For external MCP servers *consumed* by Kabiro coding agents inside Workspaces, Administrators and Project Managers approve explicit server URLs and inject credentials via OpenBao. Unapproved outbound MCP endpoints are blocked by default.

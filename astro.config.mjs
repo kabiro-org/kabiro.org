@@ -46,15 +46,15 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: "Inter",
+      name: "IBM Plex Sans",
       cssVariable: "--font-sans",
-      weights: ["300 700"],
+      weights: ["400", "500", "600", "700"],
     },
     {
       provider: fontProviders.google(),
       name: "IBM Plex Mono",
       cssVariable: "--font-mono",
-      weights: ["400", "500"],
+      weights: ["400", "500", "600"],
     },
   ],
 });

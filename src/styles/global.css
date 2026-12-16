@@ -4,7 +4,7 @@
 @theme inline {
   --font-serif: var(--font-serif), Georgia, serif;
   --font-brand: var(--font-brand), Georgia, serif;
-  --font-sans: var(--font-sans), Inter, system-ui, sans-serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 
   --color-paper: var(--surface-page);
@@ -19,99 +19,100 @@
   --color-success: var(--brand-success);
 }
 
+/* Kabiro Gulf of Marseille Maritime Blue Palette (Light: Cool Mineral Porcelain, zero beige/gold) */
 :root {
   color-scheme: light;
-  --surface-page: #f7f5ef;
-  --surface-soft: #eeece4;
+  --surface-page: #f6f8fb;
+  --surface-soft: #ebf0f6;
   --surface-elevated: #ffffff;
-  --text-primary: #1a1e1a;
-  --text-soft: #2a302a;
-  --text-muted: #525b53;
-  --text-faint: #7d867e;
-  --brand-river: #4f6f74;
-  --brand-river-deep: #243f44;
-  --brand-success: #36654d;
+  --text-primary: #0f1923;
+  --text-soft: #1f2f3f;
+  --text-muted: #4b5e71;
+  --text-faint: #6f8396;
+  --brand-river: #4b7294;
+  --brand-river-deep: #234766;
+  --brand-success: #2a6e52;
 
-  --glass-bg-card: rgb(255 255 253 / 88%);
-  --glass-bg-card-hover: rgb(255 255 254 / 96%);
-  --glass-bg-bar: rgb(252 251 248 / 84%);
-  --glass-bg-pill: rgb(255 255 253 / 88%);
-  --factory-glass-bg: rgb(250 250 247 / 78%);
-  --factory-glass-strong: rgb(253 253 251 / 91%);
-  --glass-border: rgb(255 255 255 / 82%);
-  --glass-border-outer: rgb(23 27 23 / 10%);
+  --glass-bg-card: rgb(252 254 255 / 88%);
+  --glass-bg-card-hover: rgb(255 255 255 / 96%);
+  --glass-bg-bar: rgb(248 251 254 / 86%);
+  --glass-bg-pill: rgb(252 254 255 / 90%);
+  --factory-glass-bg: rgb(244 249 252 / 80%);
+  --factory-glass-strong: rgb(250 253 255 / 92%);
+  --glass-border: rgb(255 255 255 / 84%);
+  --glass-border-outer: rgb(15 25 35 / 11%);
   --glass-specular-top: rgb(255 255 255 / 92%);
-  --glass-specular-glow: rgb(255 255 255 / 32%);
-  --glass-specular-glow-strong: rgb(255 255 255 / 50%);
+  --glass-specular-glow: rgb(255 255 255 / 34%);
+  --glass-specular-glow-strong: rgb(255 255 255 / 52%);
   --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 36%) 0%, rgb(255 255 255 / 8%) 44%, rgb(255 255 255 / 0%) 100%);
   --glass-sheen-hover: linear-gradient(180deg, rgb(255 255 255 / 48%) 0%, rgb(255 255 255 / 14%) 46%, rgb(255 255 255 / 2%) 100%);
   --ease-glass-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
   --glass-shadow-card:
-    0 8px 28px rgb(20 28 26 / 6%),
-    0 1px 2px rgb(20 28 26 / 4%),
+    0 8px 28px rgb(15 30 46 / 6%),
+    0 1px 2px rgb(15 30 46 / 4%),
     inset 0 1px 0 var(--glass-specular-top);
   --glass-shadow-card-hover:
-    0 14px 38px rgb(20 28 26 / 10%),
-    0 2px 4px rgb(20 28 26 / 5%),
+    0 14px 38px rgb(15 30 46 / 10%),
+    0 2px 4px rgb(15 30 46 / 5%),
     inset 0 1px 0 var(--glass-specular-top);
   --glass-shadow-pill:
-    0 4px 16px rgb(20 28 26 / 7%),
+    0 4px 16px rgb(15 30 46 / 7%),
     inset 0 1px 0 var(--glass-specular-top);
   --factory-glass-shadow:
-    0 20px 54px rgb(16 24 24 / 20%),
-    0 2px 8px rgb(16 24 24 / 8%),
+    0 20px 54px rgb(12 24 38 / 20%),
+    0 2px 8px rgb(12 24 38 / 8%),
     inset 0 1px 0 rgb(255 255 255 / 92%),
     inset 0 0 0 0.5px rgb(255 255 255 / 62%);
-  --glass-primary-bg: linear-gradient(180deg, #3a5a5f 0%, #243f44 100%);
+  --glass-primary-bg: linear-gradient(180deg, #355978 0%, #234766 100%);
   --glass-primary-shadow:
-    0 6px 20px rgb(36 63 68 / 26%),
-    inset 0 1px 0 rgb(255 255 255 / 32%);
+    0 6px 20px rgb(35 71 102 / 26%),
+    inset 0 1px 0 rgb(255 255 255 / 30%);
 }
 
-/* Crisp, high-contrast Dark Mode (deep obsidian page, clear elevation steps, sharp specular edges) */
+/* Crisp Maritime Night Dark Mode (Deep Slate-Navy, Luminous Steel-Sky Accent) */
 :root.dark {
   color-scheme: dark;
-  --surface-page: #090b0b;
-  --surface-soft: #111515;
-  --surface-elevated: #171d1d;
-  --text-primary: #f7f8f6;
-  --text-soft: #dde4df;
-  --text-muted: #a9b6b1;
-  --text-faint: #7d8b86;
-  --brand-river: #74b4bc;
-  --brand-river-deep: #96dce4;
-  --brand-success: #72cf9e;
+  --surface-page: #080c12;
+  --surface-soft: #0f1620;
+  --surface-elevated: #151f2d;
+  --text-primary: #f1f5f9;
+  --text-soft: #d5e0ec;
+  --text-muted: #93a7bc;
+  --text-faint: #6c8198;
+  --brand-river: #6fa4cf;
+  --brand-river-deep: #8ac4f0;
+  --brand-success: #58c996;
 
-  --glass-bg-card: rgb(20 26 26 / 88%);
-  --glass-bg-card-hover: rgb(26 33 33 / 95%);
-  --glass-bg-bar: rgb(16 21 21 / 88%);
-  --glass-bg-pill: rgb(24 31 31 / 92%);
-  --factory-glass-bg: rgb(16 21 21 / 84%);
-  --factory-glass-strong: rgb(19 25 25 / 94%);
-  --glass-border: rgb(255 255 255 / 20%);
-  --glass-border-outer: rgb(255 255 255 / 14%);
-  --glass-specular-top: rgb(255 255 255 / 22%);
-  --glass-specular-glow: rgb(255 255 255 / 5.5%);
-  --glass-specular-glow-strong: rgb(255 255 255 / 10%);
-  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 11%) 0%, rgb(255 255 255 / 3%) 42%, rgb(255 255 255 / 0%) 100%);
-  --glass-sheen-hover: linear-gradient(180deg, rgb(255 255 255 / 18%) 0%, rgb(255 255 255 / 6%) 46%, rgb(255 255 255 / 1%) 100%);
+  --glass-bg-card: rgb(16 24 35 / 88%);
+  --glass-bg-card-hover: rgb(21 31 45 / 95%);
+  --glass-bg-bar: rgb(13 20 29 / 88%);
+  --glass-bg-pill: rgb(20 30 43 / 92%);
+  --factory-glass-bg: rgb(14 21 31 / 84%);
+  --factory-glass-strong: rgb(17 25 36 / 94%);
+  --glass-border: rgb(255 255 255 / 19%);
+  --glass-border-outer: rgb(186 216 245 / 14%);
+  --glass-specular-top: rgb(255 255 255 / 20%);
+  --glass-specular-glow: rgb(138 196 240 / 8%);
+  --glass-specular-glow-strong: rgb(138 196 240 / 13%);
+  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 10%) 0%, rgb(255 255 255 / 3%) 42%, rgb(255 255 255 / 0%) 100%);
+  --glass-sheen-hover: linear-gradient(180deg, rgb(255 255 255 / 16%) 0%, rgb(255 255 255 / 6%) 46%, rgb(255 255 255 / 1%) 100%);
   --glass-shadow-card:
-    0 14px 38px rgb(0 0 0 / 50%),
+    0 14px 38px rgb(0 0 0 / 52%),
     inset 0 1px 0 var(--glass-specular-top);
   --glass-shadow-card-hover:
-    0 20px 48px rgb(0 0 0 / 60%),
-    inset 0 1px 0 rgb(255 255 255 / 32%);
+    0 20px 48px rgb(0 0 0 / 62%),
+    inset 0 1px 0 rgb(255 255 255 / 30%);
   --glass-shadow-pill:
-    0 6px 20px rgb(0 0 0 / 42%),
+    0 6px 20px rgb(0 0 0 / 44%),
     inset 0 1px 0 var(--glass-specular-top);
   --factory-glass-shadow:
     0 26px 68px rgb(0 0 0 / 68%),
     0 2px 10px rgb(0 0 0 / 42%),
-    inset 0 1px 0 rgb(255 255 255 / 26%),
+    inset 0 1px 0 rgb(255 255 255 / 24%),
     inset 0 0 0 0.5px rgb(255 255 255 / 14%);
-  --glass-primary-bg: linear-gradient(180deg, #9be0e8 0%, #70b0b8 100%);
+  --glass-primary-bg: linear-gradient(180deg, #9ad0f7 0%, #6ba5d3 100%);
   --glass-primary-shadow:
-    0 8px 26px rgb(112 176 184 / 30%),
+    0 8px 26px rgb(107 165 211 / 30%),
     inset 0 1px 0 rgb(255 255 255 / 55%);
 }
 
@@ -148,7 +149,7 @@
   -webkit-backdrop-filter: blur(20px) saturate(1.55);
   border: 1px solid var(--glass-border-outer);
   box-shadow: var(--glass-shadow-card);
-  transition: background-color 180ms ease, box-shadow 180ms ease, translate 180ms var(--ease-glass-spring);
+  transition: background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .glass-card:hover {
@@ -191,7 +192,7 @@
 
 .glass-primary {
   background: var(--glass-primary-bg);
-  color: #f8f7f2;
+  color: #f6f9fc;
   box-shadow: var(--glass-primary-shadow);
   transition:
     translate 65ms ease-out,
@@ -201,10 +202,10 @@
 }
 
 :root.dark .glass-primary {
-  color: #090b0b;
+  color: #080c12;
 }
 
-/* Vesence-Inspired Seamless Continuous Painting-to-Desktop Hero Architecture */
+/* Seamless Hero Painting + 1:1 Desktop Reveal */
 .kabiro-hero-stage {
   --desktop-scale: 0.94;
 }
@@ -214,45 +215,48 @@
 }
 
 .kabiro-hero-painting {
-  pointer-events: none;
   position: absolute;
-  top: -16%;
-  left: 50%;
-  width: 100vw;
-  height: 132%;
-  transform: translateX(-50%);
+  inset: 0;
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  transition: background-image 420ms ease, opacity 500ms ease;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  opacity: 0.72;
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-image 420ms ease;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
 }
 
 :root.dark .kabiro-hero-painting {
-  filter: brightness(0.62) saturate(0.92);
+  opacity: 0.42;
+  filter: brightness(0.68) saturate(0.95);
+}
+
+.kabiro-hero-stage[data-revealed="true"] .kabiro-hero-painting {
+  opacity: 0;
 }
 
 .kabiro-desktop-canvas {
-  aspect-ratio: 1520 / 990;
-  width: 100%;
   position: relative;
-  overflow: clip;
-  border-radius: 16px;
+  width: 100%;
+  aspect-ratio: 1520 / 990;
   container-type: inline-size;
-  transform: scale(var(--desktop-scale, 0.94));
-  transform-origin: 50% 50%;
+  overflow: hidden;
+  border-radius: clamp(18px, 2.2vw, 30px);
+  transform: scale(var(--desktop-scale));
+  transform-origin: center center;
   transition:
     transform 760ms cubic-bezier(0.34, 1.18, 0.64, 1),
-    box-shadow 760ms ease;
+    box-shadow 680ms ease;
   box-shadow:
-    0 24px 72px rgb(16 24 24 / 20%),
-    0 6px 20px rgb(16 24 24 / 10%);
+    0 28px 80px rgb(12 24 38 / 22%),
+    0 6px 20px rgb(12 24 38 / 10%);
 }
 
 :root.dark .kabiro-desktop-canvas {
   box-shadow:
-    0 32px 90px rgb(0 0 0 / 72%),
+    0 32px 90px rgb(0 0 0 / 74%),
     0 8px 24px rgb(0 0 0 / 48%);
 }
 
@@ -270,7 +274,6 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
 }
 
-/* Pixel-exact match to .kabiro-hero-painting so painting continues seamlessly through the display glass */
 .kabiro-desktop-wallpaper {
   position: absolute;
   top: -16%;
@@ -288,19 +291,19 @@
 }
 
 :root.dark .kabiro-desktop-wallpaper {
-  filter: brightness(0.68) saturate(0.94);
+  filter: brightness(0.68) saturate(0.95);
 }
 
 .kabiro-desktop-scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 42%, rgb(15 22 22 / 4%) 0%, rgb(15 22 22 / 22%) 100%);
+  background: radial-gradient(circle at 50% 42%, rgb(12 22 34 / 4%) 0%, rgb(12 22 34 / 22%) 100%);
   opacity: 0;
   transition: opacity 650ms ease;
 }
 
 :root.dark .kabiro-desktop-scrim {
-  background: radial-gradient(circle at 50% 42%, rgb(7 10 10 / 28%) 0%, rgb(7 10 10 / 56%) 100%);
+  background: radial-gradient(circle at 50% 42%, rgb(7 11 17 / 30%) 0%, rgb(7 11 17 / 58%) 100%);
   opacity: 0.45;
 }
 
@@ -325,7 +328,6 @@
   transform: scale(0.94);
 }
 
-/* True 1520x990 1:1 Desktop surface scaled cleanly via CSS Container Queries */
 .kabiro-desktop-design {
   position: absolute;
   top: 0;
@@ -336,7 +338,6 @@
   transform: scale(calc(100cqw / 1520px));
 }
 
-/* Top Dock is already softly visible on the unbroken painting before reveal (just like Vesence!) */
 .kabiro-desktop-dock {
   opacity: 0.68;
   transition: opacity 600ms ease;
@@ -346,7 +347,6 @@
   opacity: 1;
 }
 
-/* Desktop windows fade cleanly in on scroll reveal */
 .kabiro-desktop-body {
   opacity: 0;
   translate: 0 18px;
@@ -360,7 +360,6 @@
   translate: 0 0;
 }
 
-/* Calm, zero-bounce Lifecycle gate pill (no magnetic shift or spring jump!) */
 .lifecycle-gate-pill {
   background-color: var(--glass-bg-pill);
   backdrop-filter: blur(16px) saturate(1.55);
@@ -374,11 +373,11 @@
   border-color: var(--brand-river);
 }
 
-/* 1:1 Kabiro Liquid Glass Pointer-Tracking Specular Light & Magnetic Spring Physics */
+/* Liquid Glass Pointer-Tracking Specular Light (Header, Hero Desktop & Interactive Controls only) */
 @media (hover: hover) and (pointer: fine) {
   :is(.glass-pill, .glass-primary, .dock-btn, [data-glass-lift])[data-glass-hover="true"]:not(:disabled) {
     translate: var(--glass-mx, 0px) var(--glass-my, 0px);
-    scale: 1.02;
+    scale: 1.015;
   }
 
   :is(.glass-pill, .dock-btn, [data-glass-lift])[data-glass-hover="true"]:not(:disabled):not([aria-pressed="true"]):not([aria-selected="true"]) {
@@ -401,13 +400,12 @@
       var(--glass-primary-bg);
   }
 
-  :is(.glass-card, .factory-glass, .factory-glass-strong)[data-glass-hover="true"] {
+  :is(.factory-glass, .factory-glass-strong)[data-glass-hover="true"] {
     background-image:
       radial-gradient(220px circle at var(--glass-px, 50%) var(--glass-py, 0%), var(--glass-specular-glow) 0%, transparent 70%),
       var(--glass-sheen);
   }
 
-  /* Subtle specular light cone on large Bento surfaces (ZERO movement/wobble!) */
   .bento-surface[data-glass-hover="true"] {
     background-image:
       radial-gradient(320px circle at var(--glass-px, 50%) var(--glass-py, 20%), var(--glass-specular-glow-strong) 0%, transparent 72%);
@@ -416,72 +414,83 @@
 
 :is(.glass-pill, .glass-primary, .dock-btn, [data-glass-lift]):active:not(:disabled) {
   translate: calc(var(--glass-mx, 0px) * 0.35) calc(var(--glass-my, 0px) * 0.35);
-  scale: 0.965;
+  scale: 0.97;
   transition-duration: 70ms;
 }
 
-/* Kabiro Documentation Editorial Prose */
+/* ==========================================================================
+   Kabiro Documentation Editorial Prose (Anthropic Frontend-Design Discipline)
+   ========================================================================== */
 .docs-prose {
   color: var(--text-soft);
-  font-size: 0.99rem;
-  line-height: 1.74;
+  font-size: 0.985rem;
+  line-height: 1.76;
+  max-width: 72ch;
+}
+
+.docs-prose > figure,
+.docs-prose > table,
+.docs-prose > .docs-tabs,
+.docs-prose > .docs-code-file {
+  max-width: none;
 }
 
 .docs-prose h2 {
-  margin-top: 2.5rem;
+  margin-top: 2.75rem;
   margin-bottom: 0.85rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid rgb(29 33 29 / 8%);
+  padding-top: 0.85rem;
+  border-top: 1px solid rgb(15 25 35 / 9%);
   font-family: var(--font-serif);
-  font-size: clamp(1.48rem, 2.5vw, 1.88rem);
+  font-size: clamp(1.48rem, 2.4vw, 1.88rem);
   font-weight: 400;
-  line-height: 1.16;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--text-primary);
   scroll-margin-top: 5.5rem;
 }
 
 :root.dark .docs-prose h2 {
-  border-top-color: rgb(255 255 255 / 10%);
+  border-top-color: rgb(186 216 245 / 11%);
 }
 
 .docs-prose h2 code,
 .docs-prose h3 code {
-  font-size: 0.74em;
+  font-size: 0.76em;
   vertical-align: 0.04em;
 }
 
 .docs-prose h3 {
-  margin-top: 1.75rem;
+  margin-top: 1.85rem;
   margin-bottom: 0.55rem;
   font-family: var(--font-sans);
-  font-size: 1.06rem;
+  font-size: 1.05rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   scroll-margin-top: 5.5rem;
 }
 
 .docs-prose p {
   margin-top: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 1.05rem;
 }
 
 .docs-prose ul {
   list-style-type: disc;
   margin-top: 0;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.25rem;
   padding-left: 1.45rem;
 }
 
 .docs-prose ol {
   list-style-type: decimal;
   margin-top: 0;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.25rem;
   padding-left: 1.45rem;
 }
 
 .docs-prose li {
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.48rem;
   padding-left: 0.15rem;
 }
 
@@ -498,44 +507,47 @@
 .docs-prose a {
   color: var(--brand-river-deep);
   text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--brand-river-deep) 40%, transparent);
   text-underline-offset: 3px;
+  transition: text-decoration-color 140ms ease;
 }
 
 .docs-prose a:hover {
-  opacity: 0.82;
+  text-decoration-color: var(--brand-river-deep);
 }
 
 .docs-prose :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.84em;
   padding: 0.14rem 0.38rem;
-  border-radius: 6px;
-  background: rgb(36 63 68 / 8%);
+  border-radius: 5px;
+  background: rgb(35 71 102 / 8%);
   color: var(--text-primary);
   overflow-wrap: anywhere;
 }
 
 :root.dark .docs-prose :not(pre) > code {
-  background: rgb(255 255 255 / 10%);
-  color: #96dce4;
+  background: rgb(138 196 240 / 12%);
+  color: #a6d4f7;
 }
 
 .docs-prose pre {
   position: relative;
-  margin: 1.25rem 0 1.5rem;
-  padding: 1rem 5.6rem 1rem 1.15rem;
-  border-radius: 16px;
-  border: 1px solid rgb(29 33 29 / 12%);
-  background: #0e1415 !important;
-  color: #e4ece8 !important;
+  margin: 1.2rem 0 1.55rem;
+  padding: 1rem 5.4rem 1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid rgb(15 25 35 / 14%);
+  background: #0b121b !important;
+  color: #dce7f3 !important;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.83rem;
-  line-height: 1.62;
+  font-size: 0.825rem;
+  line-height: 1.64;
 }
 
 :root.dark .docs-prose pre {
-  border-color: rgb(255 255 255 / 14%);
+  border-color: rgb(186 216 245 / 15%);
+  background: #0c141f !important;
 }
 
 .docs-prose pre code {
@@ -545,33 +557,160 @@
   font-size: inherit;
 }
 
-.docs-prose blockquote {
-  margin: 1.4rem 0;
+/* File-header wrapper for code blocks */
+.docs-code-file {
+  margin: 1.3rem 0 1.6rem;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgb(15 25 35 / 14%);
+  background: #0b121b;
+}
+
+:root.dark .docs-code-file {
+  border-color: rgb(186 216 245 / 15%);
+}
+
+.docs-code-file-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.48rem 0.95rem;
+  border-bottom: 1px solid rgb(255 255 255 / 9%);
+  background: #101925;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #8ac4f0;
+}
+
+.docs-code-file pre {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Callout blocks (Boundary / Note / Warning) */
+.docs-prose blockquote,
+.docs-callout {
+  margin: 1.45rem 0;
   padding: 0.95rem 1.15rem;
   border-left: 3px solid var(--brand-river-deep);
-  border-radius: 0 14px 14px 0;
-  background: rgb(36 63 68 / 6%);
+  border-radius: 0 10px 10px 0;
+  background: rgb(35 71 102 / 5.5%);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+}
+
+:root.dark .docs-prose blockquote,
+:root.dark .docs-callout {
+  background: rgb(138 196 240 / 7%);
+}
+
+.docs-callout[data-tone="boundary"] {
+  border-left-color: var(--brand-success);
+  background: rgb(42 110 82 / 6%);
+}
+
+:root.dark .docs-callout[data-tone="boundary"] {
+  background: rgb(88 201 150 / 8%);
+}
+
+.docs-callout-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--brand-river-deep);
+}
+
+.docs-callout[data-tone="boundary"] .docs-callout-title {
+  color: var(--brand-success);
+}
+
+.docs-prose blockquote p:last-child,
+.docs-callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* Accessible Docs Tabs (microVM vs gVisor, OpenCode vs Claude Code vs Cursor, HTTP vs CLI) */
+.docs-tabs {
+  margin: 1.4rem 0 1.7rem;
+  border: 1px solid rgb(15 25 35 / 11%);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-elevated);
+}
+
+:root.dark .docs-tabs {
+  border-color: rgb(186 216 245 / 13%);
+  background: var(--surface-soft);
+}
+
+.docs-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  padding: 0.4rem 0.5rem 0;
+  border-bottom: 1px solid rgb(15 25 35 / 9%);
+  background: var(--surface-soft);
+}
+
+:root.dark .docs-tabs-bar {
+  border-bottom-color: rgb(186 216 245 / 10%);
+  background: rgb(8 12 18 / 65%);
+}
+
+.docs-tab-btn {
+  cursor: pointer;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.docs-tab-btn:hover {
   color: var(--text-primary);
 }
 
-:root.dark .docs-prose blockquote {
-  background: rgb(150 220 228 / 7%);
+.docs-tab-btn[aria-selected="true"] {
+  color: var(--brand-river-deep);
+  border-bottom-color: var(--brand-river-deep);
+  font-weight: 600;
 }
 
-.docs-prose blockquote p:last-child {
+.docs-tab-panel {
+  padding: 1rem 1.15rem;
+}
+
+.docs-tab-panel[hidden] {
+  display: none;
+}
+
+.docs-tab-panel > pre:first-child,
+.docs-tab-panel > .docs-code-file:first-child {
+  margin-top: 0.2rem;
+}
+
+.docs-tab-panel > :last-child {
   margin-bottom: 0;
 }
 
 .docs-prose figure {
-  margin: 1.5rem 0 1.75rem;
+  margin: 1.65rem 0 1.85rem;
   overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid rgb(29 33 29 / 10%);
-  background: var(--bg-paper-soft);
+  border-radius: 14px;
+  border: 1px solid rgb(15 25 35 / 11%);
+  background: var(--surface-elevated);
 }
 
 :root.dark .docs-prose figure {
-  border-color: rgb(255 255 255 / 12%);
+  border-color: rgb(186 216 245 / 13%);
+  background: var(--surface-soft);
 }
 
 .docs-prose figure img {
@@ -581,20 +720,21 @@
 }
 
 .docs-prose figcaption {
-  padding: 0.65rem 1rem;
-  border-top: 1px solid rgb(29 33 29 / 7%);
+  padding: 0.7rem 1rem;
+  border-top: 1px solid rgb(15 25 35 / 8%);
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  line-height: 1.5;
   color: var(--text-muted);
 }
 
 :root.dark .docs-prose figcaption {
-  border-top-color: rgb(255 255 255 / 8%);
+  border-top-color: rgb(186 216 245 / 9%);
 }
 
 .docs-prose table {
   width: 100%;
-  margin: 1.35rem 0 1.6rem;
+  margin: 1.35rem 0 1.65rem;
   border-collapse: collapse;
   font-size: 0.88rem;
   display: block;
@@ -603,35 +743,34 @@
 
 .docs-prose th,
 .docs-prose td {
-  padding: 0.68rem 0.82rem;
-  border-bottom: 1px solid rgb(29 33 29 / 8%);
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid rgb(15 25 35 / 9%);
   text-align: left;
   vertical-align: top;
 }
 
 :root.dark .docs-prose th,
 :root.dark .docs-prose td {
-  border-bottom-color: rgb(255 255 255 / 10%);
+  border-bottom-color: rgb(186 216 245 / 10%);
 }
 
 .docs-prose th {
   font-family: var(--font-mono);
   font-size: 0.73rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 600;
   color: var(--text-muted);
   white-space: nowrap;
 }
 
 .docs-copy-btn {
   position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
-  padding: 0.22rem 0.55rem;
-  border-radius: 7px;
+  top: 0.62rem;
+  right: 0.62rem;
+  padding: 0.22rem 0.56rem;
+  border-radius: 6px;
   border: 1px solid rgb(255 255 255 / 16%);
-  background: rgb(20 31 33 / 92%);
-  color: rgb(255 255 255 / 82%);
+  background: rgb(17 29 44 / 92%);
+  color: rgb(220 231 243 / 88%);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   cursor: pointer;
@@ -639,7 +778,7 @@
 }
 
 .docs-copy-btn:hover {
-  background: rgb(150 220 228 / 18%);
+  background: rgb(138 196 240 / 20%);
   color: #ffffff;
 }
 
@@ -647,22 +786,13 @@
   html {
     scroll-behavior: auto;
   }
-  .kabiro-hero-stage {
-    --desktop-scale: 1 !important;
-  }
+  .kabiro-desktop-canvas,
+  .kabiro-desktop-wallpaper,
+  .kabiro-hero-painting,
   .kabiro-desktop-body,
-  .kabiro-desktop-dock {
-    opacity: 1 !important;
-    translate: 0 0 !important;
-  }
-  .kabiro-desktop-watermark {
-    opacity: 0 !important;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .glass-pill,
+  .glass-primary,
+  .glass-card {
+    transition: none !important;
   }
 }

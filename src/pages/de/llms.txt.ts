@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lines: string[] = [
     "# Kabiro (Deutsch)",
     "",
-    "> Kabiro ist eine selbst gehostete, anforderungsgetriebene Open-Source Software Factory (Apache-2.0, null Telemetrie) auf Kubernetes mit isolierten Substrate-gVisor-Workspaces, autonomen Coding-Agenten, Agents Studio, System Studio (Pulumi TypeScript + kurzlebiges OIDC), External Factory MCP (11 Tools per OAuth 2.1 PKCE) und nativem Remote-SSH (:2222).",
+    "> Kabiro ist eine selbst gehostete, anforderungsgetriebene Open-Source Software Factory (Apache-2.0, null Telemetrie) auf Kubernetes mit isolierten Substrate-microVM-Workspaces (Empfehlung für Produktion; gVisor-Fallback für Non-KVM/Kind), geteilter stateless Developer IDE, autonomen Coding-Agenten, Focus Review Video, framework-unabhängigem Agents Studio (.kabiro/agents.json), GitOps-System-Studio (null Produktions-Cloud-Credentials), External Factory MCP (10 Tools per OAuth 2.1 PKCE) und nativem Remote-SSH (:2222).",
     "",
     `- Vollständige Doku in einer Datei: ${base}/de/llms-full.txt`,
     `- Trust Center (Architektur, 4-Rollen-Matrix, Sicherheitskontrollen): ${base}/de/trust/`,

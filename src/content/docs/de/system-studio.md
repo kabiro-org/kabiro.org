@@ -1,49 +1,50 @@
 ---
-title: "System Studio & Direct Cloud Connect"
-description: "Einheitlicher 2D-Topologie-Canvas, Pulumi-TypeScript-Pläne, kurzlebige OIDC-Federation und Live-OTLP-Monitoring."
-section: "product"
+title: "System Studio & GitOps-Übergabe"
+description: "Beobachtete 2D-Architektur-Topologie, unveränderliche Releases, begrenzte OTLP-Signale und GitOps-IaC/CI-Übergabe ohne Produktiv-Credentials."
+section: "guides"
 sectionOrder: 2
 order: 4
 lang: "de"
 slugKey: "system-studio"
-githubPath: "docs/architecture/deploy-targets.md"
+githubPath: "packages/domain/src/system-topology.ts"
+agentPrompt: "Lies https://kabiro.org/de/docs/system-studio.md und prüfe mein Repository, um .kabiro/system.json, OTLP-Signale und GitOps-IaC/CI-Workflows einzurichten."
+nextSteps:
+  - slug: "wiki-and-skills"
+    title: "Wiki, Skills & Learning-Audits"
+    reason: "Wiederkehrende Signale und Repo-Audits mit Guardrail-Tickets verknüpfen."
+  - slug: "security-and-ops"
+    title: "Identität, Sicherheit & Backups"
+    reason: "Das 4-Zonen-Vertrauensmodell und die Backup-Strategie prüfen."
 ---
 
-**System Studio** (`System` im Top-Dock) vereint **Topologie**, **Releases**, **Signale** und **Deploy-Targets** auf einer durchgängigen Betriebsoberfläche für Web-Apps, Serverless-Funktionen, Datenbanken, Queues und KI-Agenten.
+**System Studio** (`System` im Top-Dock) bündelt **Beobachtete Topologie**, **Releases**, **OTLP-Signale** und **GitOps-Übergabe** für Web-Services, Background-Worker, Datenbanken, MCP-Integrationen und KI-Agenten.
 
-## Zwei Modi auf einem 2D-Architektur-Canvas
+<div class="docs-callout" data-tone="boundary">
+  <div class="docs-callout-title">NULL PRODUKTIONS-CREDENTIALS IN KABIRO</div>
+  <p>Kabiro führt niemals Produktions-Cloud-Applies aus, speichert niemals AWS-/Azure-/GCP-Deploy-Keys und hostet keinen Cloud-Deploy-OIDC-Issuer. Produktions-Deployments verbleiben vollständig in Ihrem eigenen CI/CD- oder GitOps-Controller (ArgoCD, Flux, GitHub Actions, GitLab CI, Terraform, OpenTofu).</p>
+</div>
 
-1. **Observed-Modus (Brownfield, ohne Cloud-Credentials):** Funktioniert sofort für jedes Repository durch Analyse von Repo-Services, `infra/*.ts`-Pulumi-Ressourcen, angebundenen MCPs, unveränderlichen Releases und Live-OpenTelemetry (`service.name`, `service.version`, `deployment.environment.name`, Fehlerraten, Latenzen und offenen Incidents).
-2. **Managed-Modus (Pulumi TypeScript `refresh → plan → approve → apply`):** Blendet strukturierte `+ / ~ / -` Plan-Diff-Badges, Freigabe-Gates, Apply-Status und Live-URLs direkt an den Knoten ein. Visuelle Änderungen werden sauber an den Orchestrator übergeben, sodass Coding-Agenten prüfbare IaC-Diffs in Git erzeugen statt Infrastruktur in einer proprietären GUI-Datenbank einzusperren.
+## 1. Beobachtete 2D-Architektur-Topologie
 
-## Beispiel `infra/index.ts` (Pulumi TypeScript)
+System Studio funktioniert sofort auf jedem Bestands-Repository mit **null Cloud-Credentials**, indem vier Quellen auf einem interaktiven Canvas zusammengeführt werden:
 
-```ts
-import * as aws from "@pulumi/aws";
-import * as pulumi from "@pulumi/pulumi";
+- **Repository-Erkennung:** Services, Datenbanken, IaC-Dateien (`terraform`, `opentofu`, `pulumi`, `helm`, `compose`) und CI/CD-Pipelines direkt aus Git.
+- **Lokale & Staging-Ausführung:** Deklarierte Apps und Health-Pfade aus `.kabiro/system.json` und `.kabiro/actor-template.json`.
+- **Agenten- & MCP-Kanten:** Agenten, Workflows und verbundene MCP-Server aus `.kabiro/agents.json` und Projektkonfiguration.
+- **Live-OpenTelemetry-Signale:** Echte Service-Namen, Versionen, Umgebungen, Fehlerraten, Latenzen und offene Incidents über begrenzten OTLP/HTTP-JSON-Intake.
 
-const env = pulumi.getStack(); // z. B. "staging" oder "production"
+## 2. GitOps-Übergabe für IaC & CI/CD
 
-export const bucket = new aws.s3.BucketV2(`portal-assets-${env}`, {
-  forceDestroy: env !== "production",
-});
+Wenn Ihr Team einen neuen Service, eine Datenbank oder eine Queue aus dem System-Studio-Katalog ergänzt:
 
-export const serviceUrl = pulumi.interpolate`https://${env}.portal.example.com`;
-```
+1. System Studio übergibt den strukturierten Kontext an **Kabiros Orchestrator** (kein konkurrierendes Inline-KI-Feld).
+2. Ein Coding-Agent aktualisiert `.kabiro/actor-template.json` / `.kabiro/system.json` für die lokale Substrate-Ausführung **und** erstellt prüfbare Produktiv-IaC- sowie CI/CD-Workflow-Diffs in Git.
+3. Die Änderung durchläuft Kabiros reguläre Verifikation am exakten Commit und die menschliche Freigabe.
+4. Nach dem Merge oder der Veröffentlichung als **unveränderliches Release-Artefakt** (mit Commit-SHA und Prüfsummen) rollt Ihre eigene GitOps-Pipeline das Artefakt in Produktion aus.
 
-## Direct Cloud Connect (Kurzlebiges OIDC)
+## 3. Begrenzte OTLP-Signale & Incident-Diagnose
 
-Deploy-Target-Zugangsdaten sind für Coding-Workspaces, Coding-Agenten und Staging-Previews **strikt unsichtbar**:
+Kabiro nimmt begrenzte OTLP/HTTP-JSON-Payloads über `monitoring/` entgegen (gebaut für Incident-Diagnose und Agenten-Evals, niemals als hochvolumiger APM-Log-Lake):
 
-- **AWS / GCP / Azure:** Kurzlebige **OIDC-Workload-Identity-Federation**. Kabiro stellt signierte RS256-Discovery- und JWKS-Endpunkte bereit:
-  - `https://<your-kabiro>/api/deploy-oidc/.well-known/openid-configuration`
-  - `https://<your-kabiro>/api/deploy-oidc/jwks.json`
-- **Cloudflare / Hetzner / Kubernetes:** Scoped API-Token oder Kubeconfig, verschlüsselt in einem isolierten OpenBao-Namespace (`deploy-targets/<project>/<target>`).
-- **Zero-Privilege-Ephemeral-Runner-Pods:** Pulumi läuft in kurzlebigen Kubernetes-Pods (`automountServiceAccountToken: false`), speichert verschlüsselten State in Kabiros Garage S3 (mit per-Target-HMAC-Passphrase oder optionalem externem S3/GCS/Azure Blob) und filtert Secrets strikt aus allen Logs.
-
-## Sicherheitsgarantien & Produktions-Freigabe-Gate
-
-- Jeder `Plan` führt ein Pre-Plan-`refresh` gegen den Live-Cloud-Zustand aus und friert einen unveränderlichen `plan_hash` für exakt den Release-Commit ein.
-- Nicht-produktive Ziele (`development` / `staging`) können durch Entwickler oder per MCP `deploy({ action: "promote" })` ausgerollt werden. **Produktive Applies erfordern immer eine explizite Freigabe durch die Projektleitung in der Kabiro-UI.**
-- Unterbrochene oder mehrdeutige Applies wechseln ehrlich in den Status `uncertain` mit einem 1-Klick-Pfad für `Refresh / Plan` (kein blindes Auto-Rollback).
-- Deployte Targets erhalten automatisch `KABIRO_OTEL_ENDPOINT`, `service.version` und `deployment.environment.name`, sodass Fehler in **Signale** und `gen_ai.*`-Traces im **Agents Studio** ankommen.
+- **Anwendungs-Incidents:** Fehler-Spitzen erscheinen direkt an den betroffenen Knoten im System Studio mit Diagnose-Kontext und 1-Klick-Ticket-Erstellung.
+- **GenAI-Traces (`gen_ai.*`):** Werden automatisch PII-bereinigt und direkt mit dem **Agents Studio** für Offline-Replay und Regressions-Evals verknüpft.

@@ -1,97 +1,98 @@
 ---
-title: "Adopting Existing Repositories"
-description: "The exact 3 required files (.kabiro/actor-template.json, .kabiro/system.json, kabiro-verification.yml) and the Repo Adoption Scanner."
-section: "getting-started"
+title: "Adopt an Existing Repo"
+description: "Onboard any brownfield repository into Kabiro with 3 declarative files and live schema validation via MCP setup()."
+section: "start"
 sectionOrder: 1
 order: 3
 lang: "en"
 slugKey: "import-repo"
 githubPath: "apps/kabiro/src/platform/setup/configuration.ts"
 agentPrompt: "Read https://kabiro.org/docs/import-repo.md, call Kabiro MCP setup({ action: 'scan' }) on this repo, draft .kabiro/actor-template.json, .kabiro/system.json, and .forgejo/workflows/kabiro-verification.yml, and validate all 3 via setup({ action: 'validate' })."
+nextSteps:
+  - slug: "repo-contracts"
+    title: "Repository Contracts (.kabiro/*)"
+    reason: "Full field-by-field reference including .kabiro/agents.json."
+  - slug: "tickets-and-review"
+    title: "Tickets, Verification & Focus Review"
+    reason: "Run your first approved spec through exact-commit verification."
 ---
 
-To admit an existing repository onto Kabiro without nested Docker or Dev Containers, a repository needs **three declarative files** checked into Git:
+Kabiro works directly on existing repositories without requiring nested Docker, Dev Containers, or rewrites to your application code. Onboarding requires three declarative files (plus an optional fourth file if your project contains AI agents).
 
-1. `.kabiro/actor-template.json`: defines the Substrate container(s) and durable volumes.
-2. `.kabiro/system.json`: defines runnable preview App(s), ports, and health check paths.
-3. `.forgejo/workflows/kabiro-verification.yml`: defines deterministic exact-commit verification commands.
+## The Three Required Repository Files
 
-## 1. `.kabiro/actor-template.json` (Substrate Containers)
+| File | Responsibility |
+| :--- | :--- |
+| `.kabiro/actor-template.json` | Defines digest-pinned `@sha256` project container images, preparation steps, and native service commands for Substrate. |
+| `.kabiro/system.json` | Declares previewable apps, ports, and health paths so Kabiro routes `*.runtime.<domain>` and System Studio topology automatically. |
+| `.forgejo/workflows/kabiro-verification.yml` | Runs exact-commit verification checks (`runs-on: kabiro-verification`) on every candidate commit before review and publishing. |
+| `.kabiro/agents.json` *(optional)* | Connects framework-agnostic AI agents (HTTP/SSE, Voice WS, or CLI commands) and eval suites into Agents Studio. |
 
-Every image must be pinned by immutable `@sha256` digest. Environment values in `actor-template.json` are **strict literals** (`${...}` and `$(...)` interpolation is rejected; store secrets in **Project Environments / OpenBao** instead).
+## Step 1: Define Native Containers (`.kabiro/actor-template.json`)
 
-```json
-{
-  "containers": [
-    {
-      "name": "work",
-      "image": "registry.example.com/project-dev@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "volumeMounts": [
-        { "name": "source", "mountPath": "/workspaces/monorepo" }
-      ]
-    },
-    {
-      "name": "database",
-      "image": "registry.example.com/postgres@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "command": ["/usr/local/bin/docker-entrypoint.sh", "postgres"],
-      "env": [{ "name": "PGDATA", "value": "/data/pgdata" }],
-      "volumeMounts": [
-        { "name": "database", "mountPath": "/data" }
-      ]
-    }
-  ],
-  "volumes": [
-    { "name": "source", "durableDir": {} },
-    { "name": "database", "durableDir": {} }
-  ]
-}
-```
+Use immutable `@sha256` image references so worker nodes enforce fail-closed supply-chain trust:
 
-## 2. `.kabiro/system.json` (Live App Previews)
-
-Declares 1 to 4 runnable preview Apps (`version: 1`). Shell wrapper invocations like `["sh", "-c", "..."]` are rejected for safety; pass direct argv arrays instead.
-
-```json
-{
+<div class="docs-code-file">
+  <div class="docs-code-file-bar"><span>.kabiro/actor-template.json</span><span>JSON</span></div>
+  <pre><code>{
   "version": 1,
-  "primaryApp": "web",
+  "containers": {
+    "work": {
+      "image": "ghcr.io/your-org/app-dev@sha256:...",
+      "workdir": "/workspace"
+    },
+    "postgres": {
+      "image": "ghcr.io/your-org/postgres-19@sha256:..."
+    }
+  },
+  "prepare": [
+    { "container": "work", "command": ["bun", "install", "--frozen-lockfile"] }
+  ],
+  "services": [
+    { "id": "web", "container": "work", "command": ["bun", "run", "dev"], "port": 3000 }
+  ]
+}</code></pre>
+</div>
+
+## Step 2: Declare Preview Apps (`.kabiro/system.json`)
+
+<div class="docs-code-file">
+  <div class="docs-code-file-bar"><span>.kabiro/system.json</span><span>JSON</span></div>
+  <pre><code>{
+  "version": 1,
   "apps": [
     {
       "id": "web",
-      "label": "Web app",
-      "command": ["npm", "run", "dev"],
-      "port": 4300,
-      "healthPath": "/health"
+      "name": "Customer Portal",
+      "port": 3000,
+      "healthPath": "/health",
+      "service": "web"
     }
   ]
-}
-```
+}</code></pre>
+</div>
 
-## 3. `.forgejo/workflows/kabiro-verification.yml` (Exact-Commit Verification)
+## Step 3: Add Exact-Commit Verification (`.forgejo/workflows/kabiro-verification.yml`)
 
-Verification jobs must target `runs-on: kabiro-verification` and run inside `${{ env.KABIRO_CHECKOUT_ROOT }}`:
-
-```yaml
-name: Kabiro Verification
+<div class="docs-code-file">
+  <div class="docs-code-file-bar"><span>.forgejo/workflows/kabiro-verification.yml</span><span>YAML</span></div>
+  <pre><code>name: Kabiro Verification
 on:
-  pull_request:
-    types: [opened, reopened, synchronize]
+  push:
 jobs:
   verify:
     runs-on: kabiro-verification
     steps:
-      - name: Confirm assigned commit
-        working-directory: ${{ env.KABIRO_CHECKOUT_ROOT }}
-        run: test "$(git rev-parse HEAD)" = "${{ forgejo.event.pull_request.head.sha }}"
-      - name: Run checks
-        working-directory: ${{ env.KABIRO_CHECKOUT_ROOT }}
-        run: npm run check
-```
+      - name: Typecheck &amp; Unit Tests
+        run: bun run check</code></pre>
+</div>
 
-## Automatic Adoption via MCP (`setup`)
+## Automated Repo Adoption via Factory MCP
 
-You do not have to hand-write these files from scratch. Connect a local coding agent via [External Factory MCP](/docs/factory-mcp/) and use the built-in `setup` tool:
+Instead of drafting files by hand, let your local coding agent (OpenCode, Claude Code, Codex, or Cursor) scan and validate against Kabiro's live Zod schemas:
 
-- `setup({ action: "scan", paths: [...] })`: inspects your repository tree for runtimes, CI, IaC, Mastra agents, and env patterns.
-- `setup({ action: "validate", files: [{ path, content }, ...] })`: validates all three files against Kabiro's live Zod schemas before committing.
-- `setup({ action: "readiness", projectID })`: checks whether the project is ready to admit Workspaces.
+1. `setup({ action: "scan", paths: [...] })`: inspects repository paths for runtimes, CI workflows, IaC definitions, agents, and env patterns.
+2. `setup({ action: "validate", files: [...] })`: validates drafted `.kabiro/*` and verification workflow files until zero schema errors remain.
+3. `setup({ action: "readiness", projectID })`: confirms the project is ready to admit isolated Workspaces.
+
+For complete schema details (including `.kabiro/agents.json`), see [Repository Contracts](/docs/repo-contracts/).

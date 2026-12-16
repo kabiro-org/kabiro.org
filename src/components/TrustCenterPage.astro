@@ -29,55 +29,50 @@ const c = de
   ? {
       title: "Trust Center, Architektur & Sicherheit | Kabiro",
       description:
-        "Nachprüfbare Sicherheitsarchitektur von Kabiro: 4-Zonen-Vertrauensgrenzen, lokale Konten & optionales OIDC/SCIM, 4-Rollen-Matrix, gVisor-Isolation, OpenBao, OIDC Deploy-Targets, 5-Komponenten-Backups und 100 % Apache-2.0.",
-      eyebrow: "Trust Center · Architektur & Sicherheit",
+        "Nachprüfbare Sicherheitsarchitektur von Kabiro: 4-Zonen-Vertrauensgrenzen, GitOps-Grenze ohne Produktiv-Credentials, Substrate microVM, lokale Konten & optionales OIDC/SCIM, 4-Rollen-Matrix und 100 % Apache-2.0.",
       headline: "Sicherheitsgrenzen im Code statt auf Folien.",
       intro:
-        "Jede Enterprise-Kontrolle liegt direkt im offenen Apache-2.0-Repository, ohne separate Enterprise-Paywall. Diese Seite dokumentiert Vertrauenszonen, Rollen-Grenzen und technisch durchgesetzte Kontrollen für CISO-Reviews, Revision und Plattform-Betrieb.",
-      back: "Zurück zur Übersicht",
+        "Jede Enterprise-Kontrolle liegt direkt im offenen Apache-2.0-Repository, ohne separate Enterprise-Paywall. Diese Übersicht dokumentiert Vertrauenszonen, Rollen-Grenzen und technisch durchgesetzte Kontrollen für CISO-Reviews, Revision und Plattform-Betrieb.",
       pilotCta: "Architektur-Briefing anfragen",
       pilotHref: "mailto:hello@kabiro.org?subject=Kabiro%20Trust%20%26%20Architektur-Briefing",
-      docsCta: "Zur Dokumentation",
+      docsCta: "Dokumentation öffnen",
       facts: [
-        ["100 % Apache-2.0", "Keine Enterprise-Paywall", "Alle SSO-, Isolation-, Budget- und Governance-Kontrollen im offenen Code."],
+        ["100 % Apache-2.0", "Keine Enterprise-Paywall", "Alle SSO-, Isolation-, Rollen- und Lieferketten-Kontrollen direkt im offenen Code."],
         ["0 Bytes Telemetrie", "Kein Phone-Home", "Keine externen Tracking-Aufrufe, cluster-lokales Offline-Diktat, volle Netzhoheit."],
-        ["gVisor + SPIFFE mTLS", "Echte Sandbox-Grenze", "Kein nested Docker, kein Host-Socket, automatische kubelet-Zertifikatsrotation."],
-        ["Cosign · SBOM · SLSA", "Geprüfte Lieferkette", "Alle Images und Helm-Charts sind @sha256-gepinnt und kryptografisch signiert."],
+        ["microVM + SPIFFE mTLS", "Hardware-Sandbox-Grenze", "Empfohlenes Substrate microVM (Fallback gVisor), kein nested Docker, automatische kubelet-Rotation."],
+        ["0 Prod-Credentials", "Strikte GitOps-Grenze", "Kabiro führt niemals Produktiv-Cloud-Applies aus und speichert keine Cloud-Deploy-Keys."],
       ],
-      diagramEyebrow: "01 · Vertrauenszonen",
       diagramTitle: "Vier strikt getrennte Sicherheitsgrenzen.",
       diagramSub:
         "Entwickler-Laptops, Control Plane, isolierte KI-Sandboxes und Ihre Produktions-Cloud teilen sich weder Secrets noch Trust-Domänen.",
-      diagramFooter: "SOFTWARE-FACTORY-GRENZE: KABIRO HOSTET NIEMALS PRODUKTIV-TRAFFIC ODER KUNDEN-DATENBANKEN",
+      diagramFooter: "SOFTWARE-FACTORY- & GITOPS-GRENZE: KABIRO HOSTET NIEMALS PRODUKTIV-TRAFFIC UND HÄLT NIEMALS PRODUKTIV-CLOUD-CREDENTIALS",
       zones: [
-        { tag: "ZONE 1", title: "User & Lokale IDE", lines: ["Lokale Accounts / OIDC SSO", "OAuth 2.1 MCP · SSH (:2222)", "0 lokale Secrets / Repos"] },
-        { tag: "ZONE 2", title: "Kabiro Control Plane", lines: ["Traefik v3 Edge · 0 RBAC", "Non-Root · Read-Only FS", "OpenBao · PG · Garage S3"] },
-        { tag: "ZONE 3", title: "Substrate Runtime", lines: ["gVisor micro-Isolation", "Default-Deny Egress", "RO Auto-Reviewer (0 Shell)"] },
-        { tag: "ZONE 4", title: "Kunden-Produktion", lines: ["Ephemeral OIDC Pulumi Pods", "KABIRO_OTEL_ENDPOINT rein", "Läuft völlig unabhängig"] },
+        { tag: "ZONE 1", title: "Team & Lokale IDE", lines: ["Lokale Konten oder OIDC/SCIM", "OAuth 2.1 MCP (10 Tools) · SSH :2222", "0 lokale Repos oder Secrets"] },
+        { tag: "ZONE 2", title: "Kabiro Control Plane", lines: ["Traefik v3 Edge · 0 Cluster-RBAC", "Shared Stateless IDE · PG 19 (0 Trigger)", "Non-Root · Read-Only FS · OpenBao"] },
+        { tag: "ZONE 3", title: "Substrate Runtime", lines: ["microVM (KVM) · Fallback gVisor", "Per-Project Egress Allowlist", "RO Auto-Reviewer (0 Shell / 0 Secrets)"] },
+        { tag: "ZONE 4", title: "Ihr GitOps & Cloud", lines: ["Unveränderliche Releases & IaC-PRs", "Applies laufen nur in IHRER CI/Cloud", "Begrenzter OTLP-Rückkanal (PII-bereinigt)"] },
       ],
-      rolesEyebrow: "02 · Rollen- & Rechte-Matrix",
-      rolesTitle: "Explizite Berechtigungen statt impliziter AD-Gruppen.",
+      rolesTitle: "Explizite Berechtigungen statt impliziter Verzeichnis-Gruppen.",
       rolesSub:
-        "Anmeldung oder Verzeichnis-Sync vergeben niemals automatisch Projektrollen. Jede Rolle sieht nur exakt den Bereich, den sie verantwortet.",
+        "Anmeldung oder SCIM-Sync vergeben niemals automatisch Projektrollen. Jede Rolle sieht exakt den Bereich, den sie verantwortet.",
       roleHeaders: ["Fähigkeit / Bereich", "Fachbereich", "Entwicklung", "Projektleitung", "Admin"],
       roleRows: [
         ["Tickets, Interviews, Specs & Wiki", true, true, true, false],
-        ["Live-Preview App-QA & blockierende Kommentare", true, true, true, false],
-        ["Quellcode, Browser-IDE, Remote-SSH (:2222) & MCP", false, true, true, false],
-        ["Agents Studio (Agenten, Workflows, Evals)", false, true, true, false],
-        ["System Topology Canvas & Staging Pulumi Plan", false, true, true, false],
-        ["Produktions-Deploy-Targets & Prod-Apply-Freigabe", false, false, true, false],
-        ["Projekt-Secrets (OpenBao), Skills & Budgets", false, false, true, false],
-        ["Accounts / OIDC / SCIM, Cluster-Modelle & Backups", false, false, false, true],
+        ["Live-Preview, Focus Review Video & blockierende Kommentare", true, true, true, false],
+        ["Agents Studio Suggestion-PRs (ohne Shell / IDE)", true, true, true, false],
+        ["Quellcode, Shared IDE, Remote-SSH (:2222) & Factory MCP", false, true, true, false],
+        ["Agents Studio Live-Workspace, Evals & System-Topologie", false, true, true, false],
+        ["Unveränderliche Releases & GitOps-Handover freigeben", false, false, true, false],
+        ["Projekt-Secrets (OpenBao), Skills & Egress-Allowlist", false, false, true, false],
+        ["Konten / OIDC / SCIM, Cluster-Modelle & Plattform-Betrieb", false, false, false, true],
       ] as Array<[string, boolean, boolean, boolean, boolean]>,
-      matrixEyebrow: "03 · Nachprüfbare Sicherheitskontrollen",
-      matrixTitle: "Kontrollkatalog für Security-Review und Revision.",
+      matrixTitle: "Nachprüfbarer Kontrollkatalog für Security-Review und Revision.",
       matrixSub: "Filtern Sie nach Prüfbereich und springen Sie direkt zur technischen Doku oder in den offenen Quellcode.",
       filterLabels: {
         all: "Alle (16)",
         identity: "Identität & Zugriff",
         isolation: "Isolation & Netzwerk",
-        ai: "KI, Daten & FinOps",
+        ai: "KI, Daten & GitOps",
         ops: "Lieferkette & Betrieb",
       },
       colControl: "Kontrolle",
@@ -87,24 +82,24 @@ const c = de
         {
           id: "id-1",
           cat: "identity",
-          name: "Eingebaute Accounts oder optionales OIDC SSO",
-          enforcement: "Startet sofort mit lokalen Konten (Passwort-Policy) oder verbindet jeden OIDC-Provider mit PKCE (z. B. Keycloak, Okta, Authentik, Entra ID) plus geschütztem Notfall-Admin.",
-          evidenceLabel: "Docs: Security & Ops",
+          name: "Eingebaute Konten oder optionales OIDC SSO",
+          enforcement: "Startet sofort mit lokalen Konten (Passwort-Policy) oder verbindet jeden OIDC-Provider mit PKCE (Keycloak, Okta, Authentik, Google Workspace, Entra ID) plus geschütztem Notfall-Admin.",
+          evidenceLabel: "Docs: Security & Backups",
           evidenceHref: `${docsBase}/security-and-ops/`,
         },
         {
           id: "id-2",
           cat: "identity",
           name: "Optionales SCIM v2 Provisioning",
-          enforcement: "Konten-Sync per konfigurierbarem Subject-Claim (z. B. sub oder oid); Verzeichnis-Sync vergibt niemals implizite Projektrollen.",
-          evidenceLabel: "Docs: Security & Ops",
+          enforcement: "Konten-Sync per unveränderlichem Subject-Claim (sub oder oid); Verzeichnis-Sync vergibt niemals implizite Projektrollen.",
+          evidenceLabel: "Docs: Security & Backups",
           evidenceHref: `${docsBase}/security-and-ops/`,
         },
         {
           id: "id-3",
           cat: "identity",
-          name: "External MCP (OAuth 2.1 PKCE)",
-          enforcement: "RFC-8414-Discovery + PKCE pro Nutzer für OpenCode, Claude Code, Codex & Cursor; kein statisches Key-Sharing.",
+          name: "External Factory MCP (10 Tools, OAuth 2.1 PKCE)",
+          enforcement: "RFC-8414-Discovery + PKCE pro Nutzer für OpenCode, Claude Code, Codex und Cursor; kein statisches Key-Sharing.",
           evidenceLabel: "Docs: Factory MCP",
           evidenceHref: `${docsBase}/factory-mcp/`,
         },
@@ -112,175 +107,174 @@ const c = de
           id: "id-4",
           cat: "identity",
           name: "Hintergrundarbeit ohne Personal-Tokens",
-          enforcement: "Geplante Läufe, Auto-Review und Delegation erben niemals persönliche Zugangsdaten oder Modell-Keys einzelner Nutzer.",
-          evidenceLabel: "Docs: Tickets & Review",
+          enforcement: "Coding-Läufe, Read-Only-Auto-Review und Learning-Repo-Audits erben niemals persönliche Zugangsdaten oder Modell-Keys einzelner Nutzer.",
+          evidenceLabel: "Docs: Tickets & Focus Review",
           evidenceHref: `${docsBase}/tickets-and-review/`,
         },
         {
           id: "iso-1",
           cat: "isolation",
-          name: "gVisor & Cloud Hypervisor Sandboxes",
-          enforcement: "Jeder Workspace läuft als nativer Substrate Actor ohne nested Docker, ohne Host-Socket und ohne Kabiro-ServiceAccount.",
-          evidenceLabel: "Docs: Workspaces",
-          evidenceHref: `${docsBase}/workspaces-and-ide/`,
+          name: "Substrate microVM (Empfehlung) & gVisor Fallback",
+          enforcement: "Dedizierter Kernel pro microVM-Sandbox (userfaultfd + virtio-fs), kein nested Docker, kein Host-Socket, kein Kabiro-ServiceAccount im Actor.",
+          evidenceLabel: "deploy/substrate/README.md",
+          evidenceHref: `${repo}/blob/main/deploy/substrate/README.md`,
+          external: true,
         },
         {
           id: "iso-2",
           cat: "isolation",
-          name: "Default-Deny NetworkPolicy & Egress",
-          enforcement: "Standardmäßig blockierter Ingress/Egress; nur explizit freigegebene interne Flüsse, Modell-Endpunkte und TCP-SSH :2222.",
-          evidenceLabel: "Helm Chart (GitHub)",
-          evidenceHref: `${repo}/tree/main/deploy/helm/kabiro`,
-          external: true,
+          name: "Separater Cluster-Operator & 0 Cluster-RBAC für Kabiro",
+          enforcement: "Substrate verwaltet clusterweite CRDs isoliert in ate-system; Kabiros eigenes Helm-Chart läuft strikt namespace-gescopet mit 0 Cluster-RBAC und 0 CRDs.",
+          evidenceLabel: "Docs: Helm & Substrate",
+          evidenceHref: `${docsBase}/helm-production/`,
         },
         {
           id: "iso-3",
           cat: "isolation",
-          name: "Natives Remote-SSH ohne sshd",
-          enforcement: "Eingebetteter Pure-Go-SSH-Server im runtime-connector, nur Loopback-Forwarding, Authentifizierung per Ed25519-Public-Key.",
-          evidenceLabel: "Docs: Remote-SSH",
-          evidenceHref: `${docsBase}/remote-ssh/`,
+          name: "SPIFFE mTLS, Per-Project Egress & NetworkPolicies",
+          enforcement: "Default-Deny-Ingress per NetworkPolicy, projektbezogene Egress-Allowlist und kubelet-rotierte SPIFFE-Zertifikate auf atenet-router.",
+          evidenceLabel: "Docs: Helm & Substrate",
+          evidenceHref: `${docsBase}/helm-production/`,
         },
         {
           id: "iso-4",
           cat: "isolation",
-          name: "Zero-RBAC Traefik v3 Edge",
-          enforcement: "Namespace-gescopeter File-Provider ohne ClusterRole und ohne CRDs; Non-Root, Read-Only Root-FS, dropped Capabilities.",
-          evidenceLabel: "Docs: Helm Production",
-          evidenceHref: `${docsBase}/helm-production/`,
+          name: "Shared Stateless IDE & Pure-Go SSH (:2222)",
+          enforcement: "Geteiltes zustandsloses Theia-Deployment statt Per-User-Pods; eingebetteter Pure-Go-SSH-Server ohne sshd im Container und striktes Loopback-Forwarding.",
+          evidenceLabel: "Docs: Remote-SSH",
+          evidenceHref: `${docsBase}/remote-ssh/`,
         },
         {
           id: "ai-1",
           cat: "ai",
-          name: "Read-Only Auto-Reviewer",
-          enforcement: "Prüft am exakten Git-Commit ohne Shell, ohne Schreibzugriff, ohne OpenBao-Secrets und ohne Projekt-MCP-Tools.",
-          evidenceLabel: "Docs: Tickets & Review",
-          evidenceHref: `${docsBase}/tickets-and-review/`,
+          name: "Strikte GitOps-Grenze (0 Produktiv-Cloud-Credentials)",
+          enforcement: "Kabiro hält niemals AWS/Azure/GCP-Deploy-Keys, hostet keinen Cloud-Deploy-OIDC-Issuer und führt keine Produktiv-Applies aus; Übergabe erfolgt als prüfbarer Git-PR und Release.",
+          evidenceLabel: "Docs: System Studio",
+          evidenceHref: `${docsBase}/system-studio/`,
         },
         {
           id: "ai-2",
           cat: "ai",
-          name: "OpenBao Secret-Trennung",
-          enforcement: "Verschlüsselte Secrets getrennt nach Entwicklung, Live-App, Verifikation und Deploy-Targets; nach Speicherung Write-Only.",
-          evidenceLabel: "Docs: Security & Ops",
-          evidenceHref: `${docsBase}/security-and-ops/`,
+          name: "Read-Only Auto-Reviewer & Focus Review Video",
+          enforcement: "Unabhängiges Commit-Review mit 0 Shell, 0 Schreibrechten, 0 Secrets und 0 Projekt-MCPs, ergänzt durch automatisches Focus Review Video.",
+          evidenceLabel: "Docs: Tickets & Focus Review",
+          evidenceHref: `${docsBase}/tickets-and-review/`,
         },
         {
           id: "ai-3",
           cat: "ai",
-          name: "3-stufige Modell-Governance & EU-Endpunkte",
-          enforcement: "Installation → Projekt → Persönlich mit sperrbaren Vorgaben und eigenen Endpunkten (Azure EU, Bedrock, vLLM, On-Prem).",
-          evidenceLabel: "Docs: Security & Ops",
-          evidenceHref: `${docsBase}/security-and-ops/`,
+          name: "Repo-first Agents Studio (.kabiro/agents.json)",
+          enforcement: "Zod-validierter 64-KiB-Vertrag ohne Pfad-Traversal, ohne Framework-Lock-in; Fachbereich erzeugt ausschließlich non-destructive Suggestion-PRs.",
+          evidenceLabel: "Docs: Repository-Verträge",
+          evidenceHref: `${docsBase}/repo-contracts/`,
         },
         {
           id: "ai-4",
           cat: "ai",
-          name: "FinOps-Budgets & Abschlussreserve",
-          enforcement: "Monatliche USD-Obergrenzen, eigene Vertragspreis-Tabellen, Sandbox-/CPU-/RAM-Quotas plus Abschlussreserve für laufende Runs.",
-          evidenceLabel: "Docs: Security & Ops",
+          name: "OpenBao Secrets, EU-/On-Prem-Modelle & OTLP PII-Redaction",
+          enforcement: "Write-Only-Secrets in OpenBao, dreistufige Modell-Governance (Installation/Projekt/Privat) und automatische PII-Schwärzung bei gen_ai.*-Traces.",
+          evidenceLabel: "Docs: Security & Backups",
           evidenceHref: `${docsBase}/security-and-ops/`,
         },
         {
           id: "ops-1",
           cat: "ops",
-          name: "Direct Cloud Connect (Short-Lived OIDC)",
-          enforcement: "Signiertes RS256-JWKS für AWS/GCP/Azure Workload Identity; Zero-Privilege-Ephemeral-Pulumi-Pods mit strengem Log-Scrubbing.",
-          evidenceLabel: "Docs: System Studio",
-          evidenceHref: `${docsBase}/system-studio/`,
+          name: "Fail-Closed @sha256 Supply Chain & Trivy-CRITICAL-frei",
+          enforcement: "Digest-gepinnte Images ohne öffentlichen Fallback, Cosign-Signaturen, SBOM, SLSA-Provenance und Trivy-CRITICAL-geprüfte Container-Builds.",
+          evidenceLabel: "SECURITY.md",
+          evidenceHref: `${repo}/blob/main/SECURITY.md`,
+          external: true,
         },
         {
           id: "ops-2",
           cat: "ops",
-          name: "Cosign-Signaturen, SBOM & @sha256-Pinning",
-          enforcement: "Fail-Closed-Image-Pulls nur per unveränderlichem Digest; keyless Cosign-Signaturen und SLSA-Provenance für Chart & Images.",
-          evidenceLabel: "SECURITY.md (GitHub)",
-          evidenceHref: `${repo}/blob/main/SECURITY.md`,
+          name: "Non-Root, Read-Only FS & triggerfreies PostgreSQL 19",
+          enforcement: "Alle Workloads inklusive Traefik v3 Edge laufen non-root mit Read-Only-RootFS und RuntimeDefault-Seccomp; schlankes PG-19-Schema mit 0 Triggern.",
+          evidenceLabel: "deploy/helm/kabiro/README.md",
+          evidenceHref: `${repo}/blob/main/deploy/helm/kabiro/README.md`,
           external: true,
         },
         {
           id: "ops-3",
           cat: "ops",
-          name: "Geprüfte 5-Komponenten-Backups",
-          enforcement: "Täglicher CronJob sichert PostgreSQL, Forgejo, Garage S3, OpenBao Raft und State atomar mit Verifikation & rclone-Offsite.",
-          evidenceLabel: "Docs: Helm Production",
-          evidenceHref: `${docsBase}/helm-production/`,
+          name: "Kubernetes-native Backups & PVC-Erhalt bei Uninstall",
+          enforcement: "Saubere Integration mit Managed PG / CloudNativePG, OpenBao Raft Snapshots, S3-Versionierung und Velero; helm uninstall löscht niemals PVCs oder Secrets.",
+          evidenceLabel: "Docs: Security & Backups",
+          evidenceHref: `${docsBase}/security-and-ops/`,
         },
         {
           id: "ops-4",
           cat: "ops",
-          name: "Klare Factory-Grenze vor Produktion",
-          enforcement: "Kabiro hostet niemals Kunden-Produktionstraffic; auch bei einem Factory-Neustart laufen alle deployten Apps & Agenten weiter.",
-          evidenceLabel: "Docs: Überblick",
-          evidenceHref: `${docsBase}/overview/`,
+          name: "RWO-sichere Upgrades & internes /metrics",
+          enforcement: "Recreate-Rollouts mit preStop-Drain, transaktionale SQL-Forward-Migrationen mit SHA-256-Prüfung und internes Prometheus-/metrics (404 am Edge).",
+          evidenceLabel: "Docs: Helm & Substrate",
+          evidenceHref: `${docsBase}/helm-production/`,
         },
       ] as SecurityControl[],
-      backupEyebrow: "04 · Resilienz & Disclosure",
-      backupTitle: "Verifizierte Backups & transparente Sicherheitsmeldung.",
-      backupComponents: [
-        ["PostgreSQL", "pg_dump --format=custom + pg_restore --list Integritätsprüfung"],
-        ["Forgejo Git", "Konsistentes Online-Backup inkl. Repositories und Konfiguration"],
-        ["Garage S3", "Content-adressierte Artefakte, Attachments & verschlüsselter Pulumi-State"],
-        ["OpenBao Raft", "Verschlüsselter Raft-Snapshot aller Projekt- und Integrations-Secrets"],
-        ["Factory State", "Persistenter Cluster-Zustand + optionaler rclone-Offsite-Sync"],
+      opsTitle: "Backups, Datensicherheit & Schwachstellen-Meldung.",
+      backupIntro:
+        "Kabiro nutzt bewusst standardisierte Kubernetes- und Cloud-Backup-Mechanismen statt eines proprietären Chart-Daemons. Bei helm uninstall bleiben PVCs und Secrets geschützt.",
+      backupSteps: [
+        ["PostgreSQL 19", "Managed-DB-Backups oder CloudNativePG / pg_dump --format=custom mit pg_restore --list"],
+        ["OpenBao Vault", "Verschlüsselte Raft-Snapshots aller Projekt-, Modell- und OIDC-Secrets"],
+        ["Garage S3 / External S3", "Bucket-Versionierung und Lifecycle-Policies für Anhänge und unveränderliche Releases"],
+        ["Forgejo & Factory State", "Velero VolumeSnapshots der Namespace-PVCs plus optionales Git-Mirroring"],
       ],
-      disclosureTitle: "Schwachstellen melden (Coordinated Disclosure)",
+      disclosureTitle: "Responsible Disclosure & Sicherheitspostfach",
       disclosureBody:
-        "Sicherheitslücken in Kabiro, dem Helm-Chart oder dem Runtime-Connector melden Sie bitte direkt an security@kabiro.org oder über GitHub Private Vulnerability Reporting.",
-      disclosureCta: "security@kabiro.org",
+        "Sicherheitslücken bitte niemals öffentlich als GitHub Issue melden, sondern direkt über GitHub Security Advisories oder per E-Mail an security@kabiro.org.",
+      disclosureLinks: [
+        { label: "SECURITY.md prüfen", href: `${repo}/blob/main/SECURITY.md`, external: true },
+        { label: "security@kabiro.org", href: "mailto:security@kabiro.org", external: false },
+      ],
     }
   : {
       title: "Trust Center, Architecture & Security | Kabiro",
       description:
-        "Auditable Kabiro security architecture: 4-zone trust boundaries, built-in accounts & optional OIDC/SCIM, 4-role authority matrix, gVisor isolation, OpenBao, OIDC Deploy Targets, 5-component backups, and 100% Apache-2.0.",
-      eyebrow: "Trust Center · Architecture & Security",
-      headline: "Security boundaries enforced in code, not slide decks.",
+        "Auditable Kabiro security architecture: 4-zone trust boundaries, GitOps boundary with zero production cloud credentials, Substrate microVM, built-in accounts and optional OIDC/SCIM, 4-role matrix, and 100% Apache-2.0.",
+      headline: "Security boundaries in code, not slide decks.",
       intro:
-        "Every enterprise control ships directly inside the open Apache-2.0 repository with zero enterprise paywall. This Trust Center documents Kabiro's trust zones, role boundaries, and verifiable enforcement mechanisms for CISOs, auditors, and platform teams.",
-      back: "Back to overview",
+        "Every enterprise control lives directly in the open Apache-2.0 repository with no Enterprise paywall. This page documents trust zones, role boundaries, and technically enforced controls for CISO reviews, audit teams, and platform operators.",
       pilotCta: "Request architecture briefing",
       pilotHref: "mailto:hello@kabiro.org?subject=Kabiro%20Trust%20%26%20Architecture%20Briefing",
-      docsCta: "Read the Docs",
+      docsCta: "Open documentation",
       facts: [
-        ["100% Apache-2.0", "Zero enterprise paywall", "All SSO, isolation, budget, and governance controls ship in open source."],
-        ["0 Bytes Telemetry", "Zero phone-home", "No outbound tracking beacons, cluster-local voice dictation, full egress control."],
-        ["gVisor + SPIFFE mTLS", "Hard sandbox boundary", "No nested Docker, no host socket, kubelet-rotated SPIFFE client certificates."],
-        ["Cosign · SBOM · SLSA", "Verifiable supply chain", "All container images and Helm charts are @sha256-pinned and cryptographically signed."],
+        ["100% Apache-2.0", "Zero Enterprise paywall", "All SSO, isolation, role governance, and supply-chain controls ship in open source."],
+        ["0 Bytes Telemetry", "Zero phone-home", "No outbound tracking calls, cluster-local offline voice dictation, full network sovereignty."],
+        ["microVM + SPIFFE mTLS", "Hardware sandbox boundary", "Recommended Substrate microVM (gVisor fallback), no nested Docker, kubelet-rotated certs."],
+        ["0 Prod Credentials", "Strict GitOps boundary", "Kabiro never executes production cloud applies and never stores cloud deploy keys."],
       ],
-      diagramEyebrow: "01 · Trust Zones",
-      diagramTitle: "Four strictly separated security boundaries.",
+      diagramTitle: "Four strictly separated security zones.",
       diagramSub:
-        "Developer laptops, the control plane, isolated AI sandboxes, and your production cloud never share credentials or trust domains.",
-      diagramFooter: "SOFTWARE FACTORY BOUNDARY: KABIRO NEVER HOSTS PRODUCTION TRAFFIC OR CUSTOMER DATABASES",
+        "Developer laptops, the control plane, isolated AI sandboxes, and your production cloud never share secrets or trust domains.",
+      diagramFooter: "SOFTWARE FACTORY & GITOPS BOUNDARY: KABIRO NEVER HOSTS PRODUCTION TRAFFIC AND NEVER HOLDS PRODUCTION CLOUD CREDENTIALS",
       zones: [
-        { tag: "ZONE 1", title: "User & Local IDE", lines: ["Local accounts / OIDC SSO", "OAuth 2.1 MCP · SSH (:2222)", "0 local secrets or repos"] },
-        { tag: "ZONE 2", title: "Kabiro Control Plane", lines: ["Traefik v3 Edge · 0 RBAC", "Non-root · Read-only FS", "OpenBao · PG · Garage S3"] },
-        { tag: "ZONE 3", title: "Substrate Runtime", lines: ["gVisor micro-isolation", "Default-deny egress", "RO Auto-Reviewer (0 shell)"] },
-        { tag: "ZONE 4", title: "Customer Production", lines: ["Ephemeral OIDC Pulumi Pods", "KABIRO_OTEL_ENDPOINT in", "Runs completely standalone"] },
+        { tag: "ZONE 1", title: "Team & Local IDE", lines: ["Built-in accounts or OIDC/SCIM", "OAuth 2.1 MCP (10 tools) · SSH :2222", "0 local repos or secrets"] },
+        { tag: "ZONE 2", title: "Kabiro Control Plane", lines: ["Traefik v3 Edge · 0 Cluster RBAC", "Shared Stateless IDE · PG 19 (0 triggers)", "Non-root · Read-only FS · OpenBao"] },
+        { tag: "ZONE 3", title: "Substrate Runtime", lines: ["microVM (KVM) · Fallback gVisor", "Per-Project Egress Allowlist", "RO Auto-Reviewer (0 shell / 0 secrets)"] },
+        { tag: "ZONE 4", title: "Your GitOps & Cloud", lines: ["Immutable Releases & IaC PRs", "Applies run only in YOUR CI/Cloud", "Bounded OTLP return (PII-redacted)"] },
       ],
-      rolesEyebrow: "02 · Role & Authority Matrix",
-      rolesTitle: "Explicit permissions with zero implicit directory escalation.",
+      rolesTitle: "Explicit permissions instead of implicit directory groups.",
       rolesSub:
-        "Signing in or syncing directory groups never grants project membership automatically. Every role sees only the surface it is accountable for.",
-      roleHeaders: ["Capability / Surface", "Contributor", "Developer", "Project Manager", "Admin"],
+        "Sign-in or SCIM sync never assigns project roles automatically. Every role sees only the surface it owns.",
+      roleHeaders: ["Capability / Area", "Contributor", "Developer", "Project Manager", "Admin"],
       roleRows: [
         ["Tickets, interviews, specs & Wiki", true, true, true, false],
-        ["Live Preview App QA & blocking threads", true, true, true, false],
-        ["Source code, Browser IDE, Remote-SSH (:2222) & MCP", false, true, true, false],
-        ["Agents Studio (agents, workflows, evals)", false, true, true, false],
-        ["System Topology Canvas & staging Pulumi Plan", false, true, true, false],
-        ["Production Deploy Targets & prod Apply gate", false, false, true, false],
-        ["Project secrets (OpenBao), skills & budgets", false, false, true, false],
-        ["Accounts / OIDC / SCIM, cluster models & backups", false, false, false, true],
+        ["Live Preview, Focus Review Video & blocking comments", true, true, true, false],
+        ["Agents Studio suggestion PRs (no shell / IDE)", true, true, true, false],
+        ["Source code, Shared IDE, Remote-SSH (:2222) & Factory MCP", false, true, true, false],
+        ["Agents Studio live workspace, evals & System Topology", false, true, true, false],
+        ["Publish immutable Releases & GitOps handover", false, false, true, false],
+        ["Project secrets (OpenBao), Skills & Egress Allowlist", false, false, true, false],
+        ["Accounts / OIDC / SCIM, cluster models & platform ops", false, false, false, true],
       ] as Array<[string, boolean, boolean, boolean, boolean]>,
-      matrixEyebrow: "03 · Verifiable Security Controls",
-      matrixTitle: "Auditable control catalog for security review.",
-      matrixSub: "Filter by security domain and jump straight to technical documentation or the open-source implementation.",
+      matrixTitle: "Auditable control catalog for security reviews.",
+      matrixSub: "Filter by domain and jump directly to technical documentation or the open source implementation.",
       filterLabels: {
         all: "All (16)",
         identity: "Identity & Access",
         isolation: "Isolation & Network",
-        ai: "AI, Data & FinOps",
+        ai: "AI, Data & GitOps",
         ops: "Supply Chain & Ops",
       },
       colControl: "Control",
@@ -290,147 +284,151 @@ const c = de
         {
           id: "id-1",
           cat: "identity",
-          name: "Built-in Accounts or Optional OIDC SSO",
-          enforcement: "Works out of the box with built-in accounts, or connects any standards-compliant OIDC provider with PKCE (Keycloak, Okta, Authentik, Entra ID) plus a protected break-glass admin.",
-          evidenceLabel: "Docs: Security & Ops",
+          name: "Built-In Accounts or Optional OIDC SSO",
+          enforcement: "Starts immediately with built-in accounts (password policy) or connects any standards-compliant OIDC provider with PKCE (Keycloak, Okta, Authentik, Google Workspace, Entra ID) plus protected break-glass admin.",
+          evidenceLabel: "Docs: Security & Backups",
           evidenceHref: `${docsBase}/security-and-ops/`,
         },
         {
           id: "id-2",
           cat: "identity",
           name: "Optional SCIM v2 Provisioning",
-          enforcement: "Directory sync bound to a configurable subject claim (such as sub or oid); directory sync never implicitly assigns project roles.",
-          evidenceLabel: "Docs: Security & Ops",
+          enforcement: "Directory sync bound to immutable subject claims (sub or oid); sync never grants implicit project roles.",
+          evidenceLabel: "Docs: Security & Backups",
           evidenceHref: `${docsBase}/security-and-ops/`,
         },
         {
           id: "id-3",
           cat: "identity",
-          name: "External MCP (OAuth 2.1 PKCE)",
-          enforcement: "RFC 8414 discovery + per-user PKCE for OpenCode, Claude Code, Codex & Cursor with zero static key sharing.",
+          name: "External Factory MCP (10 Tools, OAuth 2.1 PKCE)",
+          enforcement: "RFC 8414 discovery + per-user PKCE for OpenCode, Claude Code, Codex, and Cursor; zero static API key sharing.",
           evidenceLabel: "Docs: Factory MCP",
           evidenceHref: `${docsBase}/factory-mcp/`,
         },
         {
           id: "id-4",
           cat: "identity",
-          name: "Credential-free Background Execution",
-          enforcement: "Scheduled jobs, Auto-Review, and delegated runs never inherit personal user tokens or personal model keys.",
-          evidenceLabel: "Docs: Tickets & Review",
+          name: "Background Work Without Personal Tokens",
+          enforcement: "Coding runs, Read-Only Auto-Review, and Learning Repo Audits never inherit personal credentials or user model keys.",
+          evidenceLabel: "Docs: Tickets & Focus Review",
           evidenceHref: `${docsBase}/tickets-and-review/`,
         },
         {
           id: "iso-1",
           cat: "isolation",
-          name: "gVisor & Cloud Hypervisor Sandboxes",
-          enforcement: "Every Workspace runs as a native Substrate Actor with no nested Docker, no host socket, and no Kabiro ServiceAccount.",
-          evidenceLabel: "Docs: Workspaces",
-          evidenceHref: `${docsBase}/workspaces-and-ide/`,
+          name: "Substrate microVM (Recommended) & gVisor Fallback",
+          enforcement: "Dedicated kernel per microVM sandbox (userfaultfd + virtio-fs), no nested Docker, no host socket, no Kabiro ServiceAccount inside Actors.",
+          evidenceLabel: "deploy/substrate/README.md",
+          evidenceHref: `${repo}/blob/main/deploy/substrate/README.md`,
+          external: true,
         },
         {
           id: "iso-2",
           cat: "isolation",
-          name: "Default-Deny NetworkPolicy & Egress",
-          enforcement: "Default-deny ingress and egress allowing only explicit internal flows, allowlisted model endpoints, and TCP SSH :2222.",
-          evidenceLabel: "Helm Chart (GitHub)",
-          evidenceHref: `${repo}/tree/main/deploy/helm/kabiro`,
-          external: true,
+          name: "Separate Cluster Operator & 0 Cluster RBAC for Kabiro",
+          enforcement: "Substrate owns cluster-wide CRDs in ate-system; Kabiro's Helm chart stays strictly namespace-scoped with 0 cluster RBAC and 0 CRDs.",
+          evidenceLabel: "Docs: Helm & Substrate",
+          evidenceHref: `${docsBase}/helm-production/`,
         },
         {
           id: "iso-3",
           cat: "isolation",
-          name: "Native Remote-SSH without sshd",
-          enforcement: "Embedded pure-Go SSH server in runtime-connector, loopback-only forwarding, authenticated via registered Ed25519 keys.",
-          evidenceLabel: "Docs: Remote-SSH",
-          evidenceHref: `${docsBase}/remote-ssh/`,
+          name: "SPIFFE mTLS, Per-Project Egress & NetworkPolicies",
+          enforcement: "Default-deny ingress NetworkPolicies, per-project egress allowlists, and kubelet-rotated SPIFFE client certificates on atenet-router.",
+          evidenceLabel: "Docs: Helm & Substrate",
+          evidenceHref: `${docsBase}/helm-production/`,
         },
         {
           id: "iso-4",
           cat: "isolation",
-          name: "Zero-RBAC Traefik v3 Edge",
-          enforcement: "Namespace-scoped File Provider with zero cluster-wide RBAC and zero CRDs; non-root, read-only root FS, dropped caps.",
-          evidenceLabel: "Docs: Helm Production",
-          evidenceHref: `${docsBase}/helm-production/`,
+          name: "Shared Stateless IDE & Pure-Go SSH (:2222)",
+          enforcement: "Shared stateless Theia Deployment instead of per-user pods; embedded pure-Go SSH server with zero sshd in project containers and loopback-only forwarding.",
+          evidenceLabel: "Docs: Remote-SSH",
+          evidenceHref: `${docsBase}/remote-ssh/`,
         },
         {
           id: "ai-1",
           cat: "ai",
-          name: "Read-Only Auto-Reviewer",
-          enforcement: "Inspects the exact Git commit with zero shell access, zero write access, zero OpenBao secrets, and zero project MCP tools.",
-          evidenceLabel: "Docs: Tickets & Review",
-          evidenceHref: `${docsBase}/tickets-and-review/`,
+          name: "Strict GitOps Boundary (0 Production Cloud Credentials)",
+          enforcement: "Kabiro never stores AWS/Azure/GCP deploy keys, never hosts a cloud deploy OIDC issuer, and never executes production applies; hands off reviewable Git PRs and Releases.",
+          evidenceLabel: "Docs: System Studio",
+          evidenceHref: `${docsBase}/system-studio/`,
         },
         {
           id: "ai-2",
           cat: "ai",
-          name: "OpenBao Purpose-Split Secrets",
-          enforcement: "Encrypted secrets strictly isolated across Development, Live App, Verification, and Deploy Targets; write-only after saving.",
-          evidenceLabel: "Docs: Security & Ops",
-          evidenceHref: `${docsBase}/security-and-ops/`,
+          name: "Read-Only Auto-Reviewer & Focus Review Video",
+          enforcement: "Independent exact-commit review with 0 shell, 0 write access, 0 secrets, and 0 project MCPs, paired with automated Focus Review Video QA.",
+          evidenceLabel: "Docs: Tickets & Focus Review",
+          evidenceHref: `${docsBase}/tickets-and-review/`,
         },
         {
           id: "ai-3",
           cat: "ai",
-          name: "Three-Tier Model Governance & EU Endpoints",
-          enforcement: "Installation → Project → Personal policies with lockable defaults and custom endpoints (Azure EU, Bedrock, vLLM, on-prem).",
-          evidenceLabel: "Docs: Security & Ops",
-          evidenceHref: `${docsBase}/security-and-ops/`,
+          name: "Repo-First Agents Studio (.kabiro/agents.json)",
+          enforcement: "Zod-validated 64 KiB contract blocking path traversal with zero framework lock-in; Contributors create non-destructive suggestion PRs only.",
+          evidenceLabel: "Docs: Repo Contracts",
+          evidenceHref: `${docsBase}/repo-contracts/`,
         },
         {
           id: "ai-4",
           cat: "ai",
-          name: "FinOps Budgets & Completion Reserve",
-          enforcement: "Monthly USD coding caps, custom contract pricing tables, concurrent sandbox/CPU/RAM quotas, plus completion reserve.",
-          evidenceLabel: "Docs: Security & Ops",
+          name: "OpenBao Secrets, EU/On-Prem Models & OTLP PII Redaction",
+          enforcement: "Write-only secrets in OpenBao, three-tier model governance (Installation/Project/Personal), and automatic PII redaction on gen_ai.* traces.",
+          evidenceLabel: "Docs: Security & Backups",
           evidenceHref: `${docsBase}/security-and-ops/`,
         },
         {
           id: "ops-1",
           cat: "ops",
-          name: "Direct Cloud Connect (Short-Lived OIDC)",
-          enforcement: "Signed RS256 JWKS for AWS/GCP/Azure workload identity; zero-privilege ephemeral Pulumi pods with strict log scrubbing.",
-          evidenceLabel: "Docs: System Studio",
-          evidenceHref: `${docsBase}/system-studio/`,
+          name: "Fail-Closed @sha256 Supply Chain & Trivy CRITICAL Clean",
+          enforcement: "Digest-pinned images without public fallback, Cosign signatures, SBOM, SLSA provenance, and Trivy CRITICAL clean container builds.",
+          evidenceLabel: "SECURITY.md",
+          evidenceHref: `${repo}/blob/main/SECURITY.md`,
+          external: true,
         },
         {
           id: "ops-2",
           cat: "ops",
-          name: "Cosign Signatures, SBOM & @sha256 Pinning",
-          enforcement: "Fail-closed image pulls pinned by immutable digest; keyless Cosign signatures and SLSA provenance for charts and images.",
-          evidenceLabel: "SECURITY.md (GitHub)",
-          evidenceHref: `${repo}/blob/main/SECURITY.md`,
+          name: "Non-Root, Read-Only FS & Zero-Trigger PostgreSQL 19",
+          enforcement: "All workloads including Traefik v3 edge run non-root with read-only rootFS and RuntimeDefault seccomp; lean PG 19 schema with 0 triggers.",
+          evidenceLabel: "deploy/helm/kabiro/README.md",
+          evidenceHref: `${repo}/blob/main/deploy/helm/kabiro/README.md`,
           external: true,
         },
         {
           id: "ops-3",
           cat: "ops",
-          name: "Verified 5-Component Backups",
-          enforcement: "Daily CronJob atomically captures PostgreSQL, Forgejo, Garage S3, OpenBao Raft, and state with integrity checks & rclone sync.",
-          evidenceLabel: "Docs: Helm Production",
-          evidenceHref: `${docsBase}/helm-production/`,
+          name: "Kubernetes-Native Backups & PVC Retention on Uninstall",
+          enforcement: "Clean integration with Managed PG / CloudNativePG, OpenBao Raft snapshots, S3 versioning, and Velero; helm uninstall retains PVCs and Secrets.",
+          evidenceLabel: "Docs: Security & Backups",
+          evidenceHref: `${docsBase}/security-and-ops/`,
         },
         {
           id: "ops-4",
           cat: "ops",
-          name: "Hard Software Factory Boundary",
-          enforcement: "Kabiro never hosts customer production traffic; deployed apps and agents keep running undisturbed even if Kabiro restarts.",
-          evidenceLabel: "Docs: Overview",
-          evidenceHref: `${docsBase}/overview/`,
+          name: "RWO-Safe Upgrades & Internal-Only /metrics",
+          enforcement: "Recreate rollouts with preStop drain, transactional forward SQL migrations with SHA-256 verification, and internal Prometheus /metrics (404 on Edge).",
+          evidenceLabel: "Docs: Helm & Substrate",
+          evidenceHref: `${docsBase}/helm-production/`,
         },
       ] as SecurityControl[],
-      backupEyebrow: "04 · Resilience & Disclosure",
-      backupTitle: "Verified backups and responsible security disclosure.",
-      backupComponents: [
-        ["PostgreSQL", "pg_dump --format=custom verified with pg_restore --list"],
-        ["Forgejo Git", "Consistent online SQLite backup plus repositories and config"],
-        ["Garage S3", "Content-addressed artifacts, attachments, and encrypted Pulumi state"],
-        ["OpenBao Raft", "Encrypted Raft snapshot of all project and integration secrets"],
-        ["Factory State", "Persistent control-plane state with optional offsite rclone sync"],
+      opsTitle: "Backups, data protection & vulnerability disclosure.",
+      backupIntro:
+        "Kabiro relies on standard Kubernetes and cloud-native backup primitives instead of a fragile custom in-chart backup daemon. helm uninstall intentionally retains PVCs and Secrets.",
+      backupSteps: [
+        ["PostgreSQL 19", "Managed DB automated backups or CloudNativePG / pg_dump --format=custom verified via pg_restore --list"],
+        ["OpenBao Vault", "Scheduled encrypted Raft snapshots covering project, model, and OIDC secrets"],
+        ["Garage S3 / External S3", "Bucket versioning and retention policies for attachments and immutable Releases"],
+        ["Forgejo & Factory State", "Velero VolumeSnapshots on namespace PVCs plus optional corporate Git mirroring"],
       ],
-      disclosureTitle: "Report a vulnerability (Coordinated Disclosure)",
+      disclosureTitle: "Responsible disclosure & security inbox",
       disclosureBody:
-        "Please report security findings in Kabiro, the Helm chart, or the Runtime Connector directly to security@kabiro.org or via GitHub Private Vulnerability Reporting.",
-      disclosureCta: "security@kabiro.org",
+        "Please never file vulnerabilities as public GitHub issues. Report directly via GitHub Security Advisories or email security@kabiro.org.",
+      disclosureLinks: [
+        { label: "Read SECURITY.md", href: `${repo}/blob/main/SECURITY.md`, external: true },
+        { label: "security@kabiro.org", href: "mailto:security@kabiro.org", external: false },
+      ],
     };
 ---
 
@@ -441,136 +439,124 @@ const c = de
   canonicalPath={canonicalPath}
   alternatePath={alternatePath}
 >
-  <section class="mx-auto max-w-[1120px] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
-    <a href={de ? "/de/" : "/"} class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-ink">
-      ← {c.back}
-    </a>
-
-    <!-- HEADER -->
-    <header class="mt-6 max-w-[780px]">
-      <h1 class="m-0 font-serif text-[clamp(2.2rem,4.5vw,3.75rem)] font-normal leading-[1.06] tracking-[-0.03em] text-ink">
+  <article class="mx-auto max-w-[1140px] px-4 pt-10 pb-24 sm:px-6 lg:pt-16">
+    <!-- HERO -->
+    <header class="max-w-[780px]">
+      <h1 class="m-0 font-serif text-[clamp(2.2rem,4.8vw,3.65rem)] font-normal leading-[1.06] tracking-[-0.03em] text-ink">
         {c.headline}
       </h1>
-      <p class="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">{c.intro}</p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href={c.pilotHref} class="glass-primary inline-flex min-h-11 items-center rounded-full px-6 text-sm font-semibold">
+      <p class="mt-4 max-w-[66ch] text-[1.02rem] leading-relaxed text-ink-muted">{c.intro}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={c.pilotHref}
+          class="glass-primary inline-flex min-h-11 items-center rounded-full px-6 text-sm font-semibold"
+        >
           {c.pilotCta}
         </a>
-        <a href={`${docsBase}/`} class="glass-pill inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium text-ink">
-          {c.docsCta}&nbsp;→
-        </a>
         <a
-          href={`${repo}/blob/main/SECURITY.md`}
-          target="_blank"
-          rel="noreferrer"
-          class="glass-pill inline-flex min-h-11 items-center rounded-full px-5 font-mono text-xs font-medium text-ink"
+          href={`${docsBase}/`}
+          class="inline-flex min-h-11 items-center rounded-full border border-ink/[0.14] bg-paper-elevated px-5 text-sm font-medium text-ink transition-colors hover:border-river-deep dark:border-white/[0.15] dark:bg-paper-soft"
         >
-          SECURITY.md&nbsp;↗
+          {c.docsCta}
         </a>
       </div>
     </header>
 
-    <!-- 4 VERIFIED ARCHITECTURAL PROOF CARDS -->
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- 4 ARCHITECTURAL PROOF STRIP (Clean 1px Hairline Grid, no SaaS card wall) -->
+    <section class="mt-12 grid border-y border-ink/[0.11] dark:border-white/[0.11] sm:grid-cols-2 lg:grid-cols-4">
       {
-        c.facts.map(([metric, sub, detail]) => (
-          <div class="bento-surface rounded-[22px] border border-ink/[0.08] bg-paper-soft/85 p-5 dark:border-white/[0.12]">
+        c.facts.map(([metric, label, detail], idx) => (
+          <div
+            class:list={[
+              "py-6 sm:px-5",
+              idx > 0 && "border-t border-ink/[0.09] dark:border-white/[0.09] sm:border-t-0 lg:border-l",
+              idx === 0 && "sm:pl-0",
+              idx === 2 && "sm:border-t lg:border-t-0",
+              idx === 3 && "sm:border-t lg:border-t-0 sm:pr-0",
+            ]}
+          >
             <div class="font-mono text-sm font-semibold text-river-deep">{metric}</div>
-            <div class="mt-1 text-sm font-semibold text-ink">{sub}</div>
+            <div class="mt-1 text-base font-semibold text-ink">{label}</div>
             <p class="mt-1.5 mb-0 text-xs leading-relaxed text-ink-muted">{detail}</p>
           </div>
         ))
       }
-    </div>
+    </section>
 
-    <!-- 01 · 4-ZONE TRUST BOUNDARY ARCHITECTURAL DIAGRAM -->
-    <section class="mt-16 border-t border-ink/[0.08] pt-12 dark:border-white/[0.1]">
-      <div class="max-w-[740px]">
-        <h2 class="m-0 font-serif text-[clamp(1.7rem,3vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
+    <!-- 4-ZONE TRUST BOUNDARY DIAGRAM -->
+    <section class="mt-16">
+      <div class="max-w-[700px]">
+        <h2 class="m-0 font-serif text-[clamp(1.7rem,3.2vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
           {c.diagramTitle}
         </h2>
         <p class="mt-2.5 mb-0 text-sm leading-relaxed text-ink-muted sm:text-base">{c.diagramSub}</p>
       </div>
 
-      <div class="mt-6 overflow-hidden rounded-[24px] border border-ink/[0.1] bg-[#0e1415] p-5 text-white dark:border-white/[0.12] sm:p-7">
-        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-white/60">
-          <span class="tracking-wider text-white/85">TRUST ARCHITECTURE · ZERO SHARED CREDENTIALS</span>
-          <span class="text-[#72cf9e]">SPIFFE mTLS · OAuth 2.1 PKCE · OIDC Federation</span>
-        </div>
-
-        <div class="mt-5 grid gap-3 lg:grid-cols-4">
+      <div class="mt-7 overflow-hidden rounded-[20px] border border-ink/[0.12] bg-[#0a1018] p-5 text-white dark:border-white/[0.14] sm:p-7">
+        <div class="grid gap-3.5 md:grid-cols-2 lg:grid-cols-4">
           {
-            c.zones.map((zone, idx) => (
-              <div class:list={[
-                "relative flex flex-col justify-between rounded-2xl border p-4 font-mono",
-                idx === 2
-                  ? "border-[#96dce4]/40 bg-[#121e20]"
-                  : idx === 3
-                    ? "border-[#72cf9e]/40 bg-[#101c19]"
-                    : "border-white/12 bg-white/[0.03]",
-              ]}>
-                <div>
-                  <div class="flex items-center justify-between text-[10px]">
-                    <span class:list={[idx === 3 ? "text-[#72cf9e]" : "text-[#96dce4]"]}>{zone.tag}</span>
-                    {idx < 3 && <span class="hidden text-white/35 lg:inline">→</span>}
-                  </div>
-                  <div class="mt-1.5 font-sans text-[15px] font-semibold text-white">{zone.title}</div>
-                  <ul class="mt-3 mb-0 grid list-none gap-1.5 p-0 text-[11px] text-white/75">
-                    {
-                      zone.lines.map((line) => (
-                        <li class="flex items-start gap-1.5">
-                          <span class:list={["mt-0.5 text-[10px]", idx === 3 ? "text-[#72cf9e]" : "text-[#96dce4]"]}>·</span>
-                          <span>{line}</span>
-                        </li>
-                      ))
-                    }
-                  </ul>
+            c.zones.map((z, idx) => (
+              <div
+                class:list={[
+                  "rounded-xl border p-4 font-mono",
+                  idx === 2
+                    ? "border-[#58c996]/38 bg-[#10201d]"
+                    : idx === 3
+                      ? "border-dashed border-[#8ac4f0]/40 bg-[#0f1824]"
+                      : "border-white/12 bg-[#111b28]",
+                ]}
+              >
+                <div class:list={["text-[10px] font-semibold tracking-wider", idx === 2 ? "text-[#58c996]" : "text-[#8ac4f0]"]}>
+                  {z.tag}
                 </div>
+                <div class="mt-1.5 font-sans text-sm font-semibold text-white">{z.title}</div>
+                <ul class="mt-3 mb-0 grid list-none gap-1.5 p-0 text-[11px] text-white/75">
+                  {z.lines.map((line) => (
+                    <li class="flex items-start gap-1.5">
+                      <span class={idx === 2 ? "text-[#58c996]" : "text-[#8ac4f0]"}>›</span>
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))
           }
         </div>
-
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 font-mono text-[10px] text-[#72cf9e]">
-          <span>{c.diagramFooter}</span>
-          <span class="text-white/50">Linux arm64 · amd64</span>
+        <div class="mt-4 rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-center font-mono text-[10.5px] tracking-wide text-[#8ac4f0]">
+          {c.diagramFooter}
         </div>
       </div>
     </section>
 
-    <!-- 02 · 4-ROLE AUTHORITY MATRIX -->
-    <section class="mt-16 border-t border-ink/[0.08] pt-12 dark:border-white/[0.1]">
-      <div class="max-w-[740px]">
-        <h2 class="m-0 font-serif text-[clamp(1.7rem,3vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
+    <!-- 4-ROLE AUTHORITY MATRIX -->
+    <section class="mt-16 border-t border-ink/[0.09] pt-14 dark:border-white/[0.1]">
+      <div class="max-w-[700px]">
+        <h2 class="m-0 font-serif text-[clamp(1.7rem,3.2vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
           {c.rolesTitle}
         </h2>
         <p class="mt-2.5 mb-0 text-sm leading-relaxed text-ink-muted sm:text-base">{c.rolesSub}</p>
       </div>
 
-      <div class="mt-6 overflow-x-auto rounded-[22px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12]">
-        <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+      <div class="mt-7 overflow-x-auto rounded-[16px] border border-ink/[0.1] bg-paper-elevated dark:border-white/[0.11] dark:bg-paper-soft">
+        <table class="w-full min-w-[660px] border-collapse text-left text-sm">
           <thead>
-            <tr class="border-b border-ink/[0.08] font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:border-white/[0.1]">
-              {
-                c.roleHeaders.map((h, i) => (
-                  <th class:list={["px-4 py-3.5 font-semibold", i > 0 && "text-center"]}>{h}</th>
-                ))
-              }
+            <tr class="border-b border-ink/[0.09] bg-paper-soft/75 font-mono text-[11px] text-ink-muted dark:border-white/[0.1] dark:bg-white/[0.03]">
+              {c.roleHeaders.map((h, idx) => (
+                <th class:list={["px-4 py-3 font-semibold", idx > 0 && "text-center"]}>{h}</th>
+              ))}
             </tr>
           </thead>
-          <tbody class="divide-y divide-ink/[0.06] dark:divide-white/[0.07]">
+          <tbody>
             {
-              c.roleRows.map(([cap, r1, r2, r3, r4]) => (
-                <tr class="transition-colors hover:bg-ink/[0.02] dark:hover:bg-white/[0.02]">
-                  <td class="px-4 py-3 font-medium text-ink">{cap}</td>
-                  {[r1, r2, r3, r4].map((allowed) => (
-                    <td class="px-4 py-3 text-center">
+              c.roleRows.map(([capability, contrib, dev, pm, admin]) => (
+                <tr class="border-b border-ink/[0.07] last:border-b-0 dark:border-white/[0.07]">
+                  <td class="px-4 py-3 font-medium text-ink">{capability}</td>
+                  {[contrib, dev, pm, admin].map((allowed) => (
+                    <td class="px-4 py-3 text-center font-mono text-xs">
                       {allowed ? (
-                        <span class="inline-grid h-6 w-6 place-items-center rounded-full bg-success/16 font-mono text-xs font-bold text-success">
-                          ✓
-                        </span>
+                        <span class="inline-grid h-5 w-5 place-items-center rounded-full bg-success/15 font-bold text-success">✓</span>
                       ) : (
-                        <span class="font-mono text-xs text-ink-faint">·</span>
+                        <span class="text-ink-faint">·</span>
                       )}
                     </td>
                   ))}
@@ -582,132 +568,137 @@ const c = de
       </div>
     </section>
 
-    <!-- 03 · INTERACTIVE FILTERABLE SECURITY CONTROL MATRIX -->
-    <section data-trust-matrix class="mt-16 border-t border-ink/[0.08] pt-12 dark:border-white/[0.1]">
+    <!-- FILTERABLE 16-CONTROL SECURITY CATALOG -->
+    <section class="mt-16 border-t border-ink/[0.09] pt-14 dark:border-white/[0.1]" data-trust-catalog>
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="max-w-[680px]">
-          <h2 class="m-0 font-serif text-[clamp(1.7rem,3vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
+          <h2 class="m-0 font-serif text-[clamp(1.7rem,3.2vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
             {c.matrixTitle}
           </h2>
           <p class="mt-2.5 mb-0 text-sm leading-relaxed text-ink-muted sm:text-base">{c.matrixSub}</p>
         </div>
 
-        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Control categories">
-          {(["all", "identity", "isolation", "ai", "ops"] as const).map((key) => (
+        <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Control categories">
+          {(["all", "identity", "isolation", "ai", "ops"] as const).map((cat) => (
             <button
               type="button"
-              data-trust-filter={key}
-              aria-pressed={key === "all" ? "true" : "false"}
-              class="trust-filter-btn cursor-pointer rounded-full border border-ink/[0.1] bg-paper-soft px-3.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:text-ink dark:border-white/[0.14]"
+              role="tab"
+              data-trust-filter={cat}
+              aria-selected={cat === "all" ? "true" : "false"}
+              class:list={[
+                "cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors",
+                cat === "all"
+                  ? "border-river-deep bg-river-deep font-semibold text-[#f6f8fb] dark:border-[#8ac4f0] dark:bg-[#8ac4f0] dark:text-[#080c12]"
+                  : "border-ink/[0.12] bg-paper-elevated text-ink-muted hover:border-river-deep hover:text-ink dark:border-white/[0.12] dark:bg-paper-soft",
+              ]}
             >
-              {c.filterLabels[key]}
+              {c.filterLabels[cat]}
             </button>
           ))}
         </div>
       </div>
 
-      <div class="mt-6 overflow-hidden rounded-[22px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12]">
-        <div class="hidden grid-cols-[1.15fr_2fr_0.8fr] border-b border-ink/[0.08] px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-ink-muted dark:border-white/[0.1] md:grid">
-          <span>{c.colControl}</span>
-          <span>{c.colEnforcement}</span>
-          <span class="text-right">{c.colEvidence}</span>
-        </div>
-        <div class="divide-y divide-ink/[0.06] dark:divide-white/[0.07]">
-          {
-            c.controls.map((ctrl) => (
-              <div
-                data-trust-row={ctrl.cat}
-                class="grid gap-2 px-5 py-4 transition-colors hover:bg-ink/[0.02] dark:hover:bg-white/[0.02] md:grid-cols-[1.15fr_2fr_0.8fr] md:items-center md:gap-4"
-              >
-                <div class="font-semibold text-ink">{ctrl.name}</div>
-                <p class="m-0 text-sm leading-relaxed text-ink-muted">{ctrl.enforcement}</p>
-                <div class="md:text-right">
-                  <a
-                    href={ctrl.evidenceHref}
-                    target={ctrl.external ? "_blank" : undefined}
-                    rel={ctrl.external ? "noreferrer" : undefined}
-                    class="inline-flex items-center gap-1 rounded-full border border-ink/[0.1] px-3 py-1 font-mono text-[11px] font-medium text-river-deep transition-colors hover:border-river-deep dark:border-white/[0.14]"
-                  >
-                    <span>{ctrl.evidenceLabel}</span>
-                    <span>{ctrl.external ? "↗" : "→"}</span>
-                  </a>
-                </div>
-              </div>
-            ))
-          }
-        </div>
+      <div class="mt-7 overflow-x-auto rounded-[16px] border border-ink/[0.1] bg-paper-elevated dark:border-white/[0.11] dark:bg-paper-soft">
+        <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-ink/[0.09] bg-paper-soft/75 font-mono text-[11px] text-ink-muted dark:border-white/[0.1] dark:bg-white/[0.03]">
+              <th class="w-[29%] px-4 py-3 font-semibold">{c.colControl}</th>
+              <th class="w-[51%] px-4 py-3 font-semibold">{c.colEnforcement}</th>
+              <th class="w-[20%] px-4 py-3 font-semibold">{c.colEvidence}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              c.controls.map((ctrl) => (
+                <tr
+                  data-trust-row={ctrl.cat}
+                  class="border-b border-ink/[0.07] last:border-b-0 dark:border-white/[0.07]"
+                >
+                  <td class="px-4 py-3.5 align-top font-semibold text-ink">{ctrl.name}</td>
+                  <td class="px-4 py-3.5 align-top text-xs leading-relaxed text-ink-muted">{ctrl.enforcement}</td>
+                  <td class="px-4 py-3.5 align-top font-mono text-xs">
+                    <a
+                      href={ctrl.evidenceHref}
+                      target={ctrl.external ? "_blank" : undefined}
+                      rel={ctrl.external ? "noreferrer" : undefined}
+                      class="text-river-deep hover:underline"
+                    >
+                      {ctrl.evidenceLabel}{ctrl.external ? " ↗" : ""}
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- 04 · 5-COMPONENT VERIFIED BACKUPS & SECURITY DISCLOSURE -->
-    <section class="mt-16 grid gap-6 border-t border-ink/[0.08] pt-12 dark:border-white/[0.1] lg:grid-cols-[1.35fr_0.65fr]">
-      <div class="rounded-[24px] border border-ink/[0.08] bg-paper-soft/85 p-6 dark:border-white/[0.12] sm:p-7">
-        <h2 class="m-0 font-serif text-2xl font-normal tracking-[-0.02em] text-ink">{c.backupTitle}</h2>
-        <div class="mt-5 divide-y divide-ink/[0.06] dark:divide-white/[0.08]">
-          {
-            c.backupComponents.map(([comp, method]) => (
-              <div class="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                <span class="font-mono text-xs font-semibold text-ink">{comp}</span>
-                <span class="text-xs text-ink-muted sm:text-right">{method}</span>
-              </div>
-            ))
-          }
-        </div>
-      </div>
+    <!-- KUBERNETES-NATIVE BACKUPS & DISCLOSURE -->
+    <section class="mt-16 border-t border-ink/[0.09] pt-14 dark:border-white/[0.1]">
+      <h2 class="m-0 font-serif text-[clamp(1.7rem,3.2vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.024em] text-ink">
+        {c.opsTitle}
+      </h2>
 
-      <div class="flex flex-col justify-between rounded-[24px] border border-ink/[0.08] bg-[#0e1415] p-6 text-white dark:border-white/[0.12] sm:p-7">
+      <div class="mt-7 grid gap-8 lg:grid-cols-[1.35fr_0.65fr]">
         <div>
-          <h3 class="m-0 font-serif text-2xl font-normal text-white">{c.disclosureTitle}</h3>
-          <p class="mt-3 mb-0 text-sm leading-relaxed text-white/75">{c.disclosureBody}</p>
+          <p class="mt-0 text-sm leading-relaxed text-ink-muted">{c.backupIntro}</p>
+          <dl class="mt-5 mb-0 divide-y divide-ink/[0.08] border-y border-ink/[0.09] dark:divide-white/[0.09] dark:border-white/[0.1]">
+            {
+              c.backupSteps.map(([comp, desc]) => (
+                <div class="grid gap-1 py-3.5 sm:grid-cols-[190px_1fr] sm:gap-4">
+                  <dt class="font-mono text-xs font-semibold text-ink">{comp}</dt>
+                  <dd class="m-0 text-xs leading-relaxed text-ink-muted">{desc}</dd>
+                </div>
+              ))
+            }
+          </dl>
         </div>
-        <div class="mt-6 flex flex-wrap gap-2.5">
-          <a
-            href="mailto:security@kabiro.org"
-            class="inline-flex min-h-10 items-center rounded-full bg-[#72cf9e] px-4 font-mono text-xs font-bold text-[#090b0b] transition-opacity hover:opacity-90"
-          >
-            {c.disclosureCta}
-          </a>
-          <a
-            href={`${repo}/blob/main/SECURITY.md`}
-            target="_blank"
-            rel="noreferrer"
-            class="inline-flex min-h-10 items-center rounded-full border border-white/18 px-4 font-mono text-xs font-medium text-white/90 transition-colors hover:border-white/40"
-          >
-            SECURITY.md&nbsp;↗
-          </a>
-        </div>
+
+        <aside class="rounded-[16px] border border-ink/[0.11] bg-paper-soft/80 p-6 dark:border-white/[0.12] dark:bg-paper-soft">
+          <h3 class="m-0 font-serif text-xl font-normal text-ink">{c.disclosureTitle}</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{c.disclosureBody}</p>
+          <div class="mt-5 flex flex-col gap-2 font-mono text-xs">
+            {
+              c.disclosureLinks.map((lnk) => (
+                <a
+                  href={lnk.href}
+                  target={lnk.external ? "_blank" : undefined}
+                  rel={lnk.external ? "noreferrer" : undefined}
+                  class="inline-flex items-center justify-between rounded-lg border border-ink/[0.12] bg-paper-elevated px-3.5 py-2.5 font-medium text-ink transition-colors hover:border-river-deep dark:border-white/[0.12] dark:bg-[#0b1119]"
+                >
+                  <span>{lnk.label}</span>
+                  <span>{lnk.external ? "↗" : "✉"}</span>
+                </a>
+              ))
+            }
+          </div>
+        </aside>
       </div>
     </section>
-  </section>
+  </article>
 
   <script>
-    const root = document.querySelector<HTMLElement>("[data-trust-matrix]");
-    if (root) {
-      const btns = [...root.querySelectorAll<HTMLButtonElement>("[data-trust-filter]")];
-      const rows = [...root.querySelectorAll<HTMLElement>("[data-trust-row]")];
-      btns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const cat = btn.dataset.trustFilter || "all";
-          btns.forEach((b) => {
-            b.setAttribute("aria-pressed", String(b === btn));
-          });
-          rows.forEach((row) => {
-            const match = cat === "all" || row.dataset.trustRow === cat;
-            row.hidden = !match;
-          });
+    const catalog = document.querySelector<HTMLElement>("[data-trust-catalog]");
+    const buttons = [...(catalog?.querySelectorAll<HTMLButtonElement>("[data-trust-filter]") || [])];
+    const rows = [...(catalog?.querySelectorAll<HTMLTableRowElement>("[data-trust-row]") || [])];
+
+    const ACTIVE = ["border-river-deep", "bg-river-deep", "font-semibold", "text-[#f6f8fb]", "dark:border-[#8ac4f0]", "dark:bg-[#8ac4f0]", "dark:text-[#080c12]"];
+    const INACTIVE = ["border-ink/[0.12]", "bg-paper-elevated", "text-ink-muted", "hover:border-river-deep", "hover:text-ink", "dark:border-white/[0.12]", "dark:bg-paper-soft"];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.trustFilter || "all";
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-selected", String(active));
+          b.classList.remove(...(active ? INACTIVE : ACTIVE));
+          b.classList.add(...(active ? ACTIVE : INACTIVE));
+        });
+        rows.forEach((row) => {
+          row.hidden = cat !== "all" && row.dataset.trustRow !== cat;
         });
       });
-    }
+    });
   </script>
-
-  <style>
-    .trust-filter-btn[aria-pressed="true"] {
-      border-color: var(--brand-river-deep);
-      background-color: var(--brand-river-deep);
-      color: #ffffff;
-    }
-    :global(:root.dark) .trust-filter-btn[aria-pressed="true"] {
-      color: #090b0b;
-    }
-  </style>
 </Layout>

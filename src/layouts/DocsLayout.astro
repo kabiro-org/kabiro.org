@@ -5,6 +5,12 @@ import type { MarkdownHeading } from "astro";
 import type { Locale } from "../i18n/content";
 import { docHref, type DocEntry, type DocSectionGroup } from "../lib/docs";
 
+interface NextStep {
+  slug: string;
+  title: string;
+  reason: string;
+}
+
 interface Props {
   lang: Locale;
   title: string;
@@ -18,6 +24,7 @@ interface Props {
   next?: DocEntry;
   githubPath?: string;
   agentPrompt?: string;
+  nextSteps?: NextStep[];
 }
 
 const {
@@ -33,6 +40,7 @@ const {
   next,
   githubPath,
   agentPrompt,
+  nextSteps,
 } = Astro.props;
 
 const de = lang === "de";
@@ -87,14 +95,14 @@ const jsonLd = {
   markdownAlternatePath={mdPath}
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-[1280px] px-4 pt-6 pb-20 sm:px-6 lg:pt-10">
+  <div class="mx-auto max-w-[1320px] px-4 pt-6 pb-20 sm:px-6 lg:pt-10">
     <!-- Mobile Sidebar & Search Bar -->
     <div class="mb-6 flex items-center gap-2 lg:hidden">
       <button
         type="button"
         data-docs-mobile-toggle
         aria-expanded="false"
-        class="glass-pill inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold text-ink"
+        class="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-ink/[0.12] bg-paper-elevated px-3.5 text-xs font-semibold text-ink dark:border-white/[0.14] dark:bg-paper-soft"
       >
         <span>☰</span>
         <span>{de ? "Navigation" : "Menu"}</span>
@@ -102,26 +110,26 @@ const jsonLd = {
       <button
         type="button"
         data-docs-search-open
-        class="glass-pill flex min-h-10 flex-1 items-center justify-between rounded-full px-4 font-mono text-xs text-ink-muted"
+        class="flex min-h-10 flex-1 cursor-pointer items-center justify-between rounded-lg border border-ink/[0.12] bg-paper-elevated px-3.5 font-mono text-xs text-ink-muted dark:border-white/[0.14] dark:bg-paper-soft"
       >
         <span>{de ? "Docs durchsuchen…" : "Search docs…"}</span>
         <kbd class="rounded border border-ink/15 px-1.5 py-0.5 text-[10px] dark:border-white/15">⌘K</kbd>
       </button>
     </div>
 
-    <div class="grid gap-8 lg:grid-cols-[248px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)_215px] xl:gap-10">
+    <div class="grid gap-8 lg:grid-cols-[252px_minmax(0,1fr)] xl:grid-cols-[252px_minmax(0,1fr)_220px] xl:gap-12">
       <!-- LEFT SIDEBAR -->
       <aside
         data-docs-sidebar
-        class="hidden lg:sticky lg:top-20 lg:block lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pr-2"
+        class="hidden lg:sticky lg:top-20 lg:block lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:border-r lg:border-ink/[0.08] lg:pr-5 dark:lg:border-white/[0.09]"
         aria-label="Documentation Navigation"
       >
         <button
           type="button"
           data-docs-search-open
-          class="mb-6 hidden w-full cursor-pointer items-center justify-between rounded-xl border border-ink/[0.1] bg-paper-soft px-3.5 py-2 font-mono text-xs text-ink-muted transition-colors hover:border-river-deep hover:text-ink dark:border-white/[0.12] lg:flex"
+          class="mb-6 hidden w-full cursor-pointer items-center justify-between rounded-lg border border-ink/[0.11] bg-paper-elevated px-3 py-2 font-mono text-xs text-ink-muted transition-colors hover:border-river-deep hover:text-ink dark:border-white/[0.12] dark:bg-paper-soft lg:flex"
         >
-          <span>{de ? "Suchen…" : "Search…"}</span>
+          <span>{de ? "Abschnitte suchen…" : "Search sections…"}</span>
           <kbd class="rounded border border-ink/15 px-1.5 py-0.5 text-[10px] dark:border-white/15">⌘K</kbd>
         </button>
 
@@ -142,10 +150,10 @@ const jsonLd = {
                             href={docHref(lang, item.data.slugKey)}
                             aria-current={active ? "page" : undefined}
                             class:list={[
-                              "block rounded-lg px-2.5 py-1.5 text-[0.87rem] transition-colors",
+                              "block rounded-md border-l-2 px-2.5 py-1.5 text-[0.86rem] transition-colors",
                               active
-                                ? "bg-river/12 font-semibold text-river-deep dark:bg-white/10 dark:text-[#96dce4]"
-                                : "text-ink-muted hover:bg-ink/[0.03] hover:text-ink dark:hover:bg-white/[0.04]",
+                                ? "border-river-deep bg-river/10 font-semibold text-river-deep dark:bg-white/[0.06] dark:text-[#8ac4f0]"
+                                : "border-transparent text-ink-muted hover:bg-ink/[0.03] hover:text-ink dark:hover:bg-white/[0.04]",
                             ]}
                           >
                             {item.data.title}
@@ -159,12 +167,12 @@ const jsonLd = {
             ))
           }
 
-          <div class="grid gap-1 border-t border-ink/[0.08] pt-4 font-mono text-xs dark:border-white/[0.1]">
-            <a href={llmsPath} class="block rounded-lg px-2.5 py-1 text-ink-muted transition-colors hover:text-ink">
+          <div class="grid gap-1 border-t border-ink/[0.08] pt-4 font-mono text-xs dark:border-white/[0.09]">
+            <a href={llmsPath} class="block rounded-md px-2.5 py-1 text-ink-muted transition-colors hover:text-ink">
               llms.txt ↗
             </a>
-            <a href={de ? "/de/trust/" : "/trust/"} class="block rounded-lg px-2.5 py-1 text-river-deep transition-opacity hover:opacity-80">
-              Trust Center →
+            <a href={de ? "/de/trust/" : "/trust/"} class="block rounded-md px-2.5 py-1 text-river-deep transition-opacity hover:opacity-80">
+              Trust Center
             </a>
           </div>
         </nav>
@@ -172,7 +180,7 @@ const jsonLd = {
 
       <!-- CENTER CONTENT -->
       <article class="min-w-0">
-        <header class="mb-7 border-b border-ink/[0.08] pb-6 dark:border-white/[0.1]">
+        <header class="mb-8 border-b border-ink/[0.09] pb-6 dark:border-white/[0.1]">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-ink-muted">
               <a href={docsHome} class="transition-colors hover:text-ink">Docs</a>
@@ -186,37 +194,37 @@ const jsonLd = {
                 data-copy-page-md={mdPath}
                 data-label-default={de ? "Markdown kopieren" : "Copy Markdown"}
                 data-label-done={de ? "Kopiert ✓" : "Copied ✓"}
-                class="cursor-pointer rounded-full border border-ink/[0.12] bg-paper-soft px-2.5 py-1 text-ink-soft transition-colors hover:border-river-deep hover:text-ink dark:border-white/[0.14]"
+                class="cursor-pointer rounded-md border border-ink/[0.12] bg-paper-elevated px-2.5 py-1 text-ink-soft transition-colors hover:border-river-deep hover:text-ink dark:border-white/[0.14] dark:bg-paper-soft"
               >
                 {de ? "Markdown kopieren" : "Copy Markdown"}
               </button>
               <a
                 href={mdPath}
-                class="rounded-full border border-ink/[0.12] bg-paper-soft px-2.5 py-1 text-ink-muted transition-colors hover:border-river-deep hover:text-ink dark:border-white/[0.14]"
+                class="rounded-md border border-ink/[0.12] bg-paper-elevated px-2.5 py-1 text-ink-muted transition-colors hover:border-river-deep hover:text-ink dark:border-white/[0.14] dark:bg-paper-soft"
               >
                 .md
               </a>
               <a
                 href={llmsPath}
-                class="rounded-full border border-ink/[0.12] bg-paper-soft px-2.5 py-1 text-river-deep transition-colors hover:border-river-deep dark:border-white/[0.14]"
+                class="rounded-md border border-ink/[0.12] bg-paper-elevated px-2.5 py-1 text-river-deep transition-colors hover:border-river-deep dark:border-white/[0.14] dark:bg-paper-soft"
               >
                 llms.txt
               </a>
             </div>
           </div>
 
-          <h1 class="mt-3 mb-0 font-serif text-[clamp(2rem,4vw,3rem)] font-normal leading-[1.08] tracking-[-0.028em] text-ink">
+          <h1 class="mt-3.5 mb-0 font-serif text-[clamp(2rem,3.8vw,2.95rem)] font-normal leading-[1.08] tracking-[-0.026em] text-ink">
             {title}
           </h1>
-          <p class="mt-3 mb-0 text-base leading-relaxed text-ink-muted">{description}</p>
+          <p class="mt-3 mb-0 max-w-[68ch] text-[0.98rem] leading-relaxed text-ink-muted">{description}</p>
 
-          <!-- POINT YOUR AI AGENT HERE: COMPACT TOP STRIP ON EVERY PAGE -->
-          <div class="mt-5 flex flex-col gap-2.5 rounded-2xl border border-ink/[0.1] bg-[#0e1415] px-4 py-3 text-white dark:border-white/[0.14] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <!-- QUIET EDITORIAL AGENT BAR -->
+          <div class="mt-5 flex flex-col gap-2.5 rounded-xl border border-ink/[0.11] bg-paper-soft/85 px-4 py-3 dark:border-white/[0.12] dark:bg-paper-soft sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <div class="min-w-0">
-              <div class="font-mono text-[10.5px] font-semibold text-[#72cf9e]">
+              <div class="font-mono text-[11px] font-semibold text-river-deep">
                 {de ? "Agent direkt auf diese Seite ansetzen" : "Point your coding agent here"}
               </div>
-              <p class="mt-0.5 mb-0 truncate font-mono text-xs text-white/80" title={resolvedAgentPrompt}>
+              <p class="mt-0.5 mb-0 truncate font-mono text-xs text-ink-muted" title={resolvedAgentPrompt}>
                 {resolvedAgentPrompt}
               </p>
             </div>
@@ -225,7 +233,7 @@ const jsonLd = {
               data-copy-agent-prompt={resolvedAgentPrompt}
               data-label-default={de ? "Prompt kopieren" : "Copy prompt"}
               data-label-done={de ? "Kopiert ✓" : "Copied ✓"}
-              class="shrink-0 cursor-pointer rounded-full bg-[#72cf9e] px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#090b0b] transition-opacity hover:opacity-90"
+              class="shrink-0 cursor-pointer rounded-lg border border-river-deep/30 bg-river-deep px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#f6f8fb] transition-opacity hover:opacity-90 dark:border-[#8ac4f0]/40 dark:bg-[#8ac4f0] dark:text-[#080c12]"
             >
               {de ? "Prompt kopieren" : "Copy prompt"}
             </button>
@@ -241,8 +249,31 @@ const jsonLd = {
           <slot />
         </div>
 
+        {
+          nextSteps && nextSteps.length > 0 && (
+            <section class="mt-12 border-t border-ink/[0.09] pt-7 dark:border-white/[0.1]">
+              <h2 class="m-0 font-serif text-xl font-normal tracking-[-0.02em] text-ink">
+                {de ? "Sinnvolle nächste Schritte" : "Recommended next steps"}
+              </h2>
+              <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                {nextSteps.map((step) => (
+                  <a
+                    href={docHref(lang, step.slug)}
+                    class="group rounded-xl border border-ink/[0.1] bg-paper-elevated px-4 py-3.5 transition-colors hover:border-river-deep dark:border-white/[0.11] dark:bg-paper-soft"
+                  >
+                    <div class="text-sm font-semibold text-ink group-hover:text-river-deep">
+                      {step.title}
+                    </div>
+                    <p class="mt-1 mb-0 text-xs leading-relaxed text-ink-muted">{step.reason}</p>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
         <!-- FOOTER NAV & SOURCE LINK -->
-        <div class="mt-12 border-t border-ink/[0.08] pt-6 dark:border-white/[0.1]">
+        <div class="mt-10 border-t border-ink/[0.09] pt-6 dark:border-white/[0.1]">
           <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
             <a
               href={githubUrl}
@@ -258,7 +289,7 @@ const jsonLd = {
                 llms-full.txt
               </a>
               <a href={de ? "/de/trust/" : "/trust/"} class="text-river-deep transition-opacity hover:opacity-80">
-                Trust Center →
+                Trust Center
               </a>
             </div>
           </div>
@@ -269,9 +300,9 @@ const jsonLd = {
                 {prev ? (
                   <a
                     href={docHref(lang, prev.data.slugKey)}
-                    class="rounded-2xl border border-ink/[0.08] bg-paper-soft/80 p-4 transition-colors hover:border-river-deep dark:border-white/[0.12]"
+                    class="rounded-xl border border-ink/[0.09] bg-paper-elevated px-4 py-3.5 transition-colors hover:border-river-deep dark:border-white/[0.11] dark:bg-paper-soft"
                   >
-                    <div class="font-mono text-[10.5px] uppercase tracking-wider text-ink-faint">
+                    <div class="font-mono text-[11px] text-ink-faint">
                       ← {de ? "Zurück" : "Previous"}
                     </div>
                     <div class="mt-1 text-sm font-semibold text-ink">{prev.data.title}</div>
@@ -282,9 +313,9 @@ const jsonLd = {
                 {next && (
                   <a
                     href={docHref(lang, next.data.slugKey)}
-                    class="rounded-2xl border border-ink/[0.08] bg-paper-soft/80 p-4 text-right transition-colors hover:border-river-deep dark:border-white/[0.12]"
+                    class="rounded-xl border border-ink/[0.09] bg-paper-elevated px-4 py-3.5 text-right transition-colors hover:border-river-deep dark:border-white/[0.11] dark:bg-paper-soft"
                   >
-                    <div class="font-mono text-[10.5px] uppercase tracking-wider text-ink-faint">
+                    <div class="font-mono text-[11px] text-ink-faint">
                       {de ? "Weiter" : "Next"} →
                     </div>
                     <div class="mt-1 text-sm font-semibold text-ink">{next.data.title}</div>
@@ -304,7 +335,7 @@ const jsonLd = {
               <div class="text-xs font-semibold text-ink-faint">
                 {de ? "Auf dieser Seite" : "On this page"}
               </div>
-              <ul class="mt-2.5 mb-0 grid list-none gap-1.5 border-l border-ink/[0.08] p-0 pl-3 dark:border-white/[0.1]">
+              <ul class="mt-2.5 mb-0 grid list-none gap-1.5 border-l border-ink/[0.09] p-0 pl-3 dark:border-white/[0.1]">
                 {
                   tocHeadings.map((h) => (
                     <li>
@@ -340,8 +371,46 @@ const jsonLd = {
       const hidden = sidebar.classList.toggle("hidden");
       mobToggle.setAttribute("aria-expanded", String(!hidden));
       if (!hidden) {
-        sidebar.classList.add("mb-6", "rounded-2xl", "border", "border-ink/[0.08]", "bg-paper-soft", "p-4", "dark:border-white/[0.12]");
+        sidebar.classList.add("mb-6", "rounded-xl", "border", "border-ink/[0.1]", "bg-paper-elevated", "p-4", "dark:border-white/[0.12]", "dark:bg-paper-soft");
       }
+    });
+
+    // Accessible Docs Tabs (with optional cross-page sync via data-tab-sync)
+    const activateTab = (container: Element, targetKey: string) => {
+      const buttons = [...container.querySelectorAll<HTMLButtonElement>("[data-tab-key]")];
+      const panels = [...container.querySelectorAll<HTMLElement>("[data-tab-panel]")];
+      buttons.forEach((btn) => {
+        const active = btn.dataset.tabKey === targetKey;
+        btn.setAttribute("aria-selected", String(active));
+        btn.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.tabPanel !== targetKey;
+      });
+    };
+
+    document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((group) => {
+      const syncKey = group.dataset.tabSync;
+      const buttons = [...group.querySelectorAll<HTMLButtonElement>("[data-tab-key]")];
+      buttons.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.tabKey;
+          if (!key) return;
+          activateTab(group, key);
+          if (syncKey) {
+            document.querySelectorAll<HTMLElement>(`[data-tabs][data-tab-sync="${syncKey}"]`).forEach((other) => {
+              if (other !== group) activateTab(other, key);
+            });
+          }
+        });
+        btn.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          const nextIdx = (idx + (e.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length;
+          buttons[nextIdx]?.click();
+          buttons[nextIdx]?.focus();
+        });
+      });
     });
 
     // Localized Copy buttons on all code blocks
@@ -398,23 +467,25 @@ const jsonLd = {
 
     // Active TOC highlight
     const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
-    if (tocLinks.length) {
-      const headingEls = tocLinks
-        .map((a) => document.getElementById(a.dataset.tocLink || ""))
-        .filter((el): el is HTMLElement => Boolean(el));
-      const observer = new IntersectionObserver(
+    const headingEls = tocLinks
+      .map((link) => document.getElementById(link.dataset.tocLink || ""))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (headingEls.length > 0 && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
         (entries) => {
           const visible = entries.find((e) => e.isIntersecting);
           if (!visible) return;
-          tocLinks.forEach((a) => {
-            const match = a.dataset.tocLink === visible.target.id;
-            a.classList.toggle("text-river-deep", match);
-            a.classList.toggle("font-semibold", match);
+          const id = visible.target.id;
+          tocLinks.forEach((link) => {
+            const active = link.dataset.tocLink === id;
+            link.classList.toggle("font-semibold", active);
+            link.classList.toggle("text-river-deep", active);
           });
         },
-        { rootMargin: "-80px 0px -70% 0px" },
+        { rootMargin: "-90px 0px -65% 0px", threshold: 0 },
       );
-      headingEls.forEach((el) => observer.observe(el));
+      headingEls.forEach((el) => io.observe(el));
     }
   </script>
 </Layout>

@@ -454,7 +454,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         {
           tag: "08 · Operations",
           title: "OpenBao, Releases, Backups & Inbox",
-          body: "OpenBao-encrypted Environments, Argo/Helm release hooks, verified 5-component backups, Learning proposals, and unified Inbox.",
+          body: "OpenBao-encrypted Environments, immutable Releases, Kubernetes-native backups, OpenCode Repo Audits, and unified Inbox.",
         },
       ],
     },
@@ -870,7 +870,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         {
           tag: "08 · Betrieb",
           title: "OpenBao, Releases, Backups & Inbox",
-          body: "OpenBao-verschlüsselte Environments, Argo/Helm-Release-Hooks, geprüfte 5-Komponenten-Backups, Learning-Vorschläge und zentrale Inbox.",
+          body: "OpenBao-verschlüsselte Environments, unveränderliche Releases, Kubernetes-native Backups, OpenCode Repo-Audits und zentrale Inbox.",
         },
       ],
     },

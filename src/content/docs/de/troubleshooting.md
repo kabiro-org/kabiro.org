@@ -1,61 +1,65 @@
 ---
-title: "Troubleshooting & FAQ"
-description: "Schnelle Lösungen für die häufigsten Probleme bei Kubernetes, Substrate SPIFFE, ACME DNS-01, Remote-SSH, Repo-Übernahme und Pulumi."
+title: "Fehlerbehebung (Runbook)"
+description: "Symptom -> Ursache -> Lösung Runbook für Substrate microVM/SPIFFE, Traefik ACME DNS-01 TLS, Remote-SSH (:2222), .kabiro/*-Verträge und Workspaces."
 section: "operations"
 sectionOrder: 4
-order: 3
+order: 2
 lang: "de"
 slugKey: "troubleshooting"
 githubPath: "deploy/helm/kabiro/README.md"
+agentPrompt: "Lies https://kabiro.org/de/docs/troubleshooting.md und diagnostiziere das Problem, das ich gerade in meinem Kabiro-Kubernetes-Cluster oder Workspace sehe."
+nextSteps:
+  - slug: "helm-production"
+    title: "Helm-Chart & Substrate (microVM)"
+    reason: "Cluster-Voraussetzungen und Helm-Values gegenchecken."
+  - slug: "repo-contracts"
+    title: "Repository-Verträge (.kabiro/*)"
+    reason: "Exakte Zod-Feldregeln für .kabiro/*-Manifeste nachschlagen."
 ---
 
-Konkrete Lösungen für die häufigsten Hürden bei Installation und Betrieb.
+Jeder Eintrag folgt der Struktur **Symptom → Ursache → Lösung** für schnelle Incident-Analyse.
 
-## 1. AKS / Kubernetes meldet fehlendes `PodCertificateRequest` oder `ClusterTrustBundle`
+## 1. Readiness schlägt fehl oder Substrate Router weist mTLS ab
 
-**Symptom:** `helm install` oder `helm test` scheitert wegen unbekannter Ressourcen `PodCertificateRequest` oder `ClusterTrustBundle`.
+- **Symptom:** `/health/ready` schlägt fehl oder Workspace-Start protokolliert `router rejected identity` / `x509`-Fehler.
+- **Ursache:** Dem Kabiro-Namespace fehlt das Label `ate.dev/api-access=true`, der Cluster unterstützt `PodCertificateRequest` / `ClusterTrustBundle` nicht (AKS `< 1.37`), oder `atenet-router` kennt Kabiros exakte SPIFFE-Identität nicht.
+- **Lösung:**
+  1. Namespace-Label prüfen: `kubectl get ns kabiro --show-labels` (muss `ate.dev/api-access=true` enthalten).
+  2. Ausschließlich `spiffe://cluster.local/ns/<namespace>/sa/<service-account>` auf `atenet-router` zulassen.
+  3. Sicherstellen, dass `/run/kabiro/substrate-control/credential-bundle.pem` als gesamtes Read-Only-Volume gemountet wird (niemals `subPath`-Kopie, da sonst kubelet-Rotation bricht).
 
-**Lösung:**
-- Nutzen Sie auf **Azure AKS** mindestens **Kubernetes >= 1.37**, wo beide APIs standardmäßig aktiv sind.
-- Aktivieren Sie auf selbst betriebenen Clustern (`1.35` / `1.36`) die APIs und Feature-Gates für `PodCertificateRequest` und `ClusterTrustBundle` auf `kube-apiserver` und `kubelet`.
+## 2. `ateworker-microvm` Pods stürzen auf Kind oder Non-KVM-Nodes ab
 
-## 2. Substrate-Router lehnt Kabiro-Verbindung ab (SPIFFE-mTLS-Fehler)
+- **Symptom:** Substrate-Worker-Pods melden `/dev/kvm: no such file or directory`.
+- **Ursache:** Der Node-Pool stellt keine Hardware-KVM-Virtualisierung bereit.
+- **Lösung:** In Produktions-Clouds KVM-fähige VM-SKUs wählen (z. B. Azure `Standard_D8ds_v5` / `D16ds_v5` mit lokalem NVMe unter `/var/lib/ate/snapshots`). Auf lokalem Kind oder Non-KVM-Clustern auf das gepinnte `ateworker-gvisor`-Image mit `sandboxClasses: [{ name: "gvisor" }]` wechseln.
 
-**Symptom:** Workspace-Erstellung schlägt mit TLS-Handshake- oder SPIFFE-Autorisierungsfehler von `wss://atenet-router.ate-system.svc` fehl.
+## 3. Let's Encrypt ACME DNS-01 Wildcard-Zertifikat wird nicht ausgestellt
 
-**Lösung:**
-1. Prüfen Sie, ob `atenet-router` exakt die SPIFFE-ID des Kabiro-Pods erlaubt: `spiffe://cluster.local/ns/<namespace>/sa/<service-account>`.
-2. Stellen Sie sicher, dass das projizierte Zertifikats-Volume unter `/run/kabiro/substrate-control/` als ganzes Read-Only-Volume gemountet wird (niemals per `subPath`, da dies die automatische Rotation unterbricht).
+- **Symptom:** HTTPS liefert das Standard-Traefik-Zertifikat auf `<domain>` oder `*.runtime.<domain>`.
+- **Ursache:** Fehlende DNS-Provider-Zugangsdaten in `tls.acme.credentialsSecret`, verzögerte DNS-Propagierung oder fehlender Wildcard-Eintrag.
+- **Lösung:**
+  1. Edge-Logs prüfen: `kubectl -n kabiro logs deploy/kabiro-edge --tail=120`.
+  2. Prüfen, dass `<domain>`, `git.<domain>` und `*.runtime.<domain>` auf `kubectl -n kabiro get svc kabiro-edge` zeigen.
+  3. Sicherstellen, dass der DNS-Token Schreibrechte auf der exakten Zone hat (`azuredns`, `cloudflare`, `hetzner`, `route53` usw.).
 
-## 3. Let's-Encrypt-DNS-01-Zertifikat bleibt ausstehend
+## 4. Remote-SSH (`:2222`) meldet `Permission denied (publickey)`
 
-**Symptom:** `https://<domain>` oder `*.runtime.<domain>` liefert nach `helm install` mit `tls.mode: acme` ein Fallback-Zertifikat aus.
+- **Symptom:** `ssh -p 2222 ws-<uuid>@<domain>` bricht sofort mit `Permission denied` ab.
+- **Ursache:** SSH-Public-Key nicht in Kabiro hinterlegt, falsches `User`-Format oder fehlendes `IdentitiesOnly yes` (SSH-Agent verbraucht alle Versuche).
+- **Lösung:**
+  1. Public Key unter **Konto → Sicherheitseinstellungen** eintragen.
+  2. Prüfen, dass `User` exakt dem Muster `ws-<workspace-uuid>` aus **Lokale IDE verbinden** oder MCP `workspace({ action: "ssh" })` entspricht.
+  3. `IdentitiesOnly yes` und explizite `IdentityFile` in `~/.ssh/config` setzen.
 
-**Lösung:**
-- Prüfen Sie `kubectl -n kabiro logs deploy/kabiro-edge` auf DNS-01-Solver-Meldungen (`credentialsSecret`-Rechte oder DNS-Propagierung).
-- Verifizieren Sie, dass alle drei Einträge (`<domain>`, `git.<domain>`, `*.runtime.<domain>`) auf `kubectl -n kabiro get svc kabiro-edge` zeigen.
+## 5. `.kabiro/agents.json` oder `.kabiro/actor-template.json` besteht Validierung nicht
 
-## 4. Remote-SSH meldet `Permission denied` oder falschen Benutzer
+- **Symptom:** Agents Studio meldet einen Vertragsfehler oder Workspace-Admission blockiert den Start.
+- **Ursache:** Pfad-Traversal (`..`), Inhaltspfade auf `.kabiro/` oder `.git/`, fehlender `@sha256`-Image-Digest oder unbekannte `app`-ID in `.kabiro/agents.json` gegenüber `.kabiro/system.json`.
+- **Lösung:** Über Factory MCP `setup({ action: "validate", files: [...] })` ausführen, um exakte Zod-Feldfehler zu erhalten, und gegen [Repository-Verträge](/de/docs/repo-contracts/) abgleichen.
 
-**Symptom:** `ssh -p 2222 ...` bricht mit `Permission denied (publickey)` ab.
+## 6. Workspace OOM-Abbruch oder blockierter Egress bei Paket-Installation
 
-**Lösung:**
-1. Prüfen Sie unter **Einstellungen → Sicherheit** in Kabiro, ob Ihr Public-Key (Ed25519, RSA, ECDSA oder FIDO-SK) hinterlegt ist.
-2. Nutzen Sie exakt das Benutzer-Format **`ws-<workspace-uuid>`** (nicht die Ticket-Referenz wie `kbr-142`). Kopieren Sie die Konfiguration aus **Connect Local IDE** oder MCP `workspace({ action: "ssh", workspaceID })`.
-3. Prüfen Sie, ob TCP-Port `2222` in Firewall bzw. Cloud-LoadBalancer-Security-Group geöffnet ist.
-
-## 5. `.kabiro/actor-template.json` scheitert bei der Validierung
-
-**Symptom:** Der Repo-Import lehnt `.kabiro/actor-template.json` wegen Env-Interpolation oder Schema-Fehlern ab.
-
-**Lösung:**
-- Entfernen Sie jede `${VAR}`- oder `$(cmd)`-Shell-Interpolation aus `containers[].env`: ActorTemplate-Werte müssen strikte Literale sein. Hinterlegen Sie dynamische oder sensible Werte in **Project Environments (OpenBao)**.
-- Stellen Sie sicher, dass alle drei Pflichtdateien existieren (`.kabiro/actor-template.json`, `.kabiro/system.json`, `.forgejo/workflows/kabiro-verification.yml`) und prüfen Sie sie vorab mit MCP `setup({ action: "validate", files })`.
-
-## 6. Pulumi Apply wechselt in den Status `uncertain`
-
-**Symptom:** Ein Deployment im **System Studio** wurde während des Apply unterbrochen und steht auf `uncertain`.
-
-**Lösung:**
-- Kabiro rät bewusst niemals Erfolg und führt kein blindes Auto-Rollback aus.
-- Klicken Sie auf **Refresh / Plan** (oder rufen Sie MCP `deploy({ action: "reconcile", promotionID })` auf), um den Live-Cloud-Zustand gegen den verschlüsselten Garage-S3-State abzugleichen, den verbleibenden Diff zu prüfen und sauber neu auszuführen.
+- **Symptom:** Build-Befehle beenden sich mit Exit-Code `137` (OOM) oder können eine private Registry / Paketquelle nicht erreichen.
+- **Ursache:** Standard-RAM-Reservierung (`3072 MiB`) wurde überschritten oder der Ziel-Host fehlt in der Projekt-Egress-Allowlist.
+- **Lösung:** Kabiros automatisches OOM-Step-Up nutzen (oder Standard-Actor-RAM in den Installationseinstellungen anheben) und benötigte Paket-Registries explizit in der **Egress-Allowlist** des Projekts freigeben.

@@ -1,59 +1,64 @@
 ---
 title: "Overview & Architecture"
-description: "System architecture, Software Factory boundary, why Substrate runs as a separate cluster operator, and the 6 Kabiro apps."
-section: "getting-started"
+description: "System architecture, Software Factory and GitOps boundary, why Substrate runs separately with microVMs, and the 6 Kabiro apps."
+section: "start"
 sectionOrder: 1
 order: 1
 lang: "en"
 slugKey: "overview"
 githubPath: "README.md"
 agentPrompt: "Read https://kabiro.org/llms.txt for the full Kabiro docs index, then help me evaluate, deploy, or connect to Kabiro."
+nextSteps:
+  - slug: "quickstart"
+    title: "Quickstart (Local & Cluster)"
+    reason: "Reach a running cluster and verified /health/ready endpoint in minutes."
+  - slug: "import-repo"
+    title: "Adopt an Existing Repo"
+    reason: "Add the 3 declarative repository files without changing application logic."
 ---
 
-Kabiro is a self-hosted, **requirements-first open-source software factory** (Apache-2.0, zero telemetry) for Kubernetes (`linux/arm64` and `linux/amd64`). Teams plan requirements, delegate implementation to coding agents inside isolated sandboxes, verify exact Git commits, build their own AI agents, and deploy safely into their own clouds.
+Kabiro is a self-hosted, **requirements-first open-source software factory** (Apache-2.0, zero telemetry) for Kubernetes (`linux/arm64` and `linux/amd64`). Teams author requirements, delegate coding inside isolated microVM sandboxes, verify exact Git commits, test framework-agnostic AI agents, and hand off clean GitOps pull requests to their own production clouds.
 
 <figure>
-  <img src="/diagrams/kabiro-architecture-en.svg" alt="Kabiro System Architecture: Users and Local IDEs, Kabiro Helm Chart, Separate Substrate gVisor Runtime Pool, and Customer Production Cloud" loading="eager" />
-  <figcaption>Kabiro bundles its Control Plane, Traefik v3 Edge, PostgreSQL, Forgejo, OpenBao, Garage S3, Voice, and Pulumi Runner in one Helm chart, while Substrate v1.0.1 runs separately on dedicated gVisor worker nodes.</figcaption>
+  <img src="/diagrams/kabiro-architecture-en.svg" alt="Kabiro System Architecture: Clients and Local IDEs, Namespace-Scoped Kabiro Helm Chart, Separate Substrate v1.0.1 microVM Operator Pool, and Customer GitOps and Production Cloud" loading="eager" />
+  <figcaption>Kabiro bundles its Control Plane, Traefik v3 Edge, Shared Stateless IDE, PostgreSQL 19, Forgejo, OpenBao, Garage S3, and Offline Voice in one Helm chart. Substrate v1.0.1 runs separately on dedicated microVM (or fallback gVisor) worker nodes.</figcaption>
 </figure>
 
-## Why Substrate Is a Separate Cluster Operator
+## The Software Factory & GitOps Boundary
 
-Substrate (`ate-system`) is intentionally **not** bundled inside the Kabiro Helm chart, for the same reason `cert-manager` or `kata-containers` are installed separately at cluster level:
+<div class="docs-callout" data-tone="boundary">
+  <div class="docs-callout-title">HARD ARCHITECTURAL BOUNDARY</div>
+  <p>Kabiro never executes production cloud applies, never holds production cloud credentials, never hosts a cloud deploy OIDC issuer, and never serves customer production traffic.</p>
+</div>
 
-1. **Zero Cluster-RBAC for Kabiro:** Substrate manages cluster-wide CRDs, node taints, and gVisor (`runsc`) worker runtimes. Keeping it separate lets the Kabiro Helm chart run **strictly namespace-scoped with zero cluster-wide RBAC, zero CRDs, and non-root read-only containers**.
-2. **Independent Lifecycles:** Platform teams install and upgrade Substrate once per cluster on dedicated worker nodes, while Kabiro releases upgrade independently without disrupting worker pools.
+- **Kabiro owns:** planning, requirements approval, Wiki, isolated Substrate Workspaces, autonomous coding agents, exact-commit verification, Focus Review Video QA, framework-agnostic Agents Studio, immutable Release artifacts, and GitOps IaC/CI handover PRs.
+- **Your cloud and CI own:** production infrastructure applies (Terraform, OpenTofu, ArgoCD, Flux, GitHub Actions, GitLab CI), production secrets, custom production domains, and 24/7 SLAs.
 
-## The Software Factory Boundary
+If Kabiro is stopped, upgraded, or restarted, every deployed production application and AI agent continues running undisturbed inside your own cloud.
 
-Kabiro draws one strict line between **building software** and **hosting production**:
+## Why Substrate Runs as a Separate Cluster Operator
 
-- **Kabiro owns:** planning, specifications, Wiki, isolated coding Workspaces, autonomous agents, exact-commit verification, independent QA review, Agents Studio, immutable release artifacts, and reviewable IaC deployment plans.
-- **Kabiro never owns:** customer production traffic, 24/7 production SLAs, custom production domains, or high-volume APM log lakes.
+Substrate (`ate-system`) is intentionally installed outside the Kabiro Helm chart, for the same reason `cert-manager` or `kata-containers` live at cluster level:
 
-> If Kabiro is stopped, upgraded, or restarted, every deployed production application and AI agent keeps running undisturbed inside your own cloud or cluster.
+1. **Zero Cluster-RBAC for Kabiro:** Substrate manages cluster-wide CRDs, node taints, and KVM `microvm` (or `gvisor`) worker pools. Keeping it separate allows the Kabiro Helm chart to run **strictly namespace-scoped with zero cluster-wide RBAC, zero CRDs, and non-root read-only containers**.
+2. **Independent Lifecycles:** Platform teams install and upgrade Substrate once per cluster on dedicated runtime worker nodes, while Kabiro releases upgrade independently without touching worker pools.
 
-## Components at a Glance
+## Core Components at a Glance
 
 | Component | Role |
 | :--- | :--- |
-| **Kabiro App** (`apps/kabiro`) | Web UI (Solid 2 + TanStack Start), authenticated server functions, PostgreSQL `LISTEN/NOTIFY` live sync, Orchestrator, Agents Studio, and System Studio. |
-| **Traefik v3 Edge** | Namespace-scoped reverse proxy (zero cluster RBAC) handling HTTPS, automatic Let's Encrypt DNS-01 wildcard TLS, and native TCP SSH on port `2222`. |
-| **PostgreSQL + Forgejo** | Transactional relational store (`packages/db`) and internal Git authority with optional external mirrors. External managed PostgreSQL is supported. |
-| **OpenBao + Garage S3** | Purpose-split encrypted secrets vault (write-only after save) and object storage for attachments, artifacts, and encrypted Pulumi state. External S3 is supported. |
-| **Substrate & Runtime Connector** | Isolated gVisor/microVM *Actors* with durable `MEMORY` / `ROOTFS` pause & resume, plus a lightweight Go connector bridging files, terminals, Yjs, and pure-Go SSH over SPIFFE mTLS. |
+| **Kabiro Control Plane** (`apps/kabiro`) | Solid 2 + TanStack Start web app, authenticated server functions, SSE live sync, Orchestrator, framework-agnostic Agents Studio, and GitOps System Studio. |
+| **Traefik v3 Edge** | Namespace-scoped reverse proxy (zero cluster RBAC) handling HTTPS (`443`), automatic Let's Encrypt DNS-01 wildcard TLS, and native TCP SSH on port `2222`. |
+| **Shared Stateless IDE** | Shared browser Theia IDE Deployment (never per-user K8s pods). App build failures never block source inspection or terminal access. |
+| **PostgreSQL 19 + Forgejo** | Lean, zero-trigger Drizzle + PostgreSQL 19 relational store (`packages/db`) and internal Git authority with optional external mirrors. Managed PostgreSQL is supported. |
+| **OpenBao + Garage S3 + Voice** | Purpose-split write-only secrets vault, S3 object storage for attachments and immutable Releases (external S3 supported), and cluster-local offline Speech-to-Text. |
+| **Substrate v1.0.1 & Connectors** | Isolated `microvm` (recommended on KVM + NVMe) or `gvisor` *Actors* with durable `MEMORY`/`ROOTFS` suspend & resume, plus lightweight Go connectors over SPIFFE mTLS. |
 
 ## The Six Top-Level Workspace Apps
 
-<figure>
-  <img src="/screens/board-light.jpg" alt="Kabiro project board with Epics, Tickets, and Orchestrator" class="dark:hidden" loading="lazy" />
-  <img src="/screens/board-dark.jpg" alt="Kabiro project board in dark mode" class="hidden dark:block" loading="lazy" />
-  <figcaption>Kabiro Project Board: manage Epics, Tickets, requirements approvals, and the Orchestrator assistant in one surface.</figcaption>
-</figure>
-
-1. **Home:** Kanban board, Epics, Tickets, requirements approval, and the Orchestrator assistant.
-2. **Agents:** Native Mastra Agents Studio with prompt history, evals, live test chat, and a horizontal branching workflow canvas.
-3. **System:** Unified 2D architecture topology canvas, Releases, OTLP Signals/Incidents, and Direct Cloud Connect Deploy Targets.
-4. **Wiki:** Self-updating project documentation and scoped Skills.
-5. **IDE:** Browser Theia IDE, integrated terminal, Remote Desktop VNC, and Yjs collaboration.
-6. **Preview:** Live running application preview (`*.runtime.<domain>`) with anchored multi-user App QA comments.
+1. **Home:** Kanban board, Epics, Tickets, manual-first requirements approval, and the Orchestrator assistant.
+2. **Agents:** Framework-agnostic, repo-first Agents Studio (`.kabiro/agents.json`) with live chat, eval suites, suggestion PRs, and OTel trace replay.
+3. **System:** Observed 2D topology canvas (repo services, datastores, agents, MCPs, OTLP signals), immutable Releases, and GitOps IaC/CI handover.
+4. **Wiki:** Self-updating project documentation, scoped Skills, and OpenCode Learning Repo Audits.
+5. **IDE:** Shared stateless browser Theia IDE, integrated terminal, and Yjs real-time collaboration.
+6. **Preview:** Live running application preview (`*.runtime.<domain>`) with Focus Review Video and blocking multi-user App QA threads.

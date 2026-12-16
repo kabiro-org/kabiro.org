@@ -1,57 +1,54 @@
 ---
-title: "Natives Remote-SSH-Gateway (:2222)"
-description: "VS Code, Cursor, Zed oder Neovim direkt per OpenSSH und 1-Klick-IDE-Deep-Links mit isolierten Substrate-Workspaces verbinden."
-section: "remote-dev"
+title: "Natives Remote-SSH (:2222)"
+description: "Jeden isolierten Substrate-Workspace direkt in VS Code, Cursor, Zed oder OpenSSH über Traefik TCP-Port 2222 ohne lokale Repo-Kopie öffnen."
+section: "reference"
 sectionOrder: 3
-order: 2
+order: 3
 lang: "de"
 slugKey: "remote-ssh"
-githubPath: "packages/domain/src/workspace.ts"
+githubPath: "services/runtime-connector/"
+agentPrompt: "Lies https://kabiro.org/de/docs/remote-ssh.md, rufe über Kabiro MCP workspace({ action: 'ssh', workspaceID }) auf und richte meinen ~/.ssh/config-Eintrag für Remote-SSH ein."
+nextSteps:
+  - slug: "factory-mcp"
+    title: "Factory MCP (10 Tools) & Auth"
+    reason: "Aktuelle SSH-Koordinaten direkt über den Coding-Agenten abrufen."
+  - slug: "troubleshooting"
+    title: "Fehlerbehebung (Runbook)"
+    reason: "Typische Public-Key- oder Port-2222-Fehler schnell lösen."
 ---
 
-Kabiro bietet ein natives TCP-**Remote-SSH-Gateway** auf Port `2222`, damit Entwickler jeden autorisierten Substrate-Workspace direkt in **VS Code**, **Cursor**, **Zed** oder **Neovim** öffnen können, ganz ohne proprietären CLI-Wrapper.
+Kabiro bringt ein natives TCP-SSH-Gateway auf Port `2222` mit (automatisch über den integrierten Traefik-v3-Edge-LoadBalancer bereitgestellt, ohne proprietäre CLI).
 
-## Sicherheitsarchitektur
+## Sicherheitsmerkmale
 
-- **Kein `sshd` in Projekt-Images:** Verbindungen authentifizieren am Kabiro-SSH-Gateway und tunneln in einen eingebetteten Pure-Go-SSH-Server im `runtime-connector`. Projekt-Container öffnen keinen lauschenden TCP-SSH-Port.
-- **Ausschließlich Public-Key-Auth:** Hinterlegen Sie Ihren **Ed25519**-, **RSA**-, **ECDSA**- oder Hardware-**FIDO-SK**-Public-Key unter **Einstellungen → Sicherheit**. Passwörter und geteilte Schlüssel werden nicht akzeptiert.
-- **Integriertes Traefik-TCP-Passthrough:** Kabiros Helm-Chart routet TCP-Port `2222` automatisch über den eingebauten Traefik-v3-Edge-LoadBalancer neben HTTP/HTTPS (`80`/`443`).
-- **Loopback-only Port-Forwarding & Auto-Wake:** Eine SSH-Verbindung weckt pausierte Workspace-Rechenleistung automatisch auf, ohne KI-Inferenz zu starten.
+- **Eingebetteter Pure-Go-SSH-Server in `runtime-connector`:** Projekt-Container-Images benötigen **kein `sshd`** und öffnen **keinen einzigen lauschenden TCP-Port** in der Sandbox.
+- **Nur Public-Key-Authentifizierung:** Hinterlegen Sie Ihren Ed25519-/RSA-SSH-Public-Key unter **Sicherheitseinstellungen** in Kabiro. Passwort-Login ist deaktiviert.
+- **Automatisches Aufwecken bei Verbindung:** Eine SSH-Verbindung weckt pausierte Substrate-microVM-/gVisor-Actors automatisch auf, ohne KI-Inferenz auszulösen.
+- **Striktes Loopback-Forwarding:** Port-Forwarding bindet ausschließlich an Loopback; Quellcode und OpenBao-Secrets verlassen niemals den Cluster.
 
 ## Einrichtung in 3 Schritten
 
-1. Öffnen Sie **Einstellungen → Sicherheit** in Kabiro und registrieren Sie Ihren OpenSSH-Public-Key (z. B. `~/.ssh/id_ed25519.pub`).
-2. Öffnen Sie einen Workspace in Kabiro und klicken Sie auf **Connect Local IDE** (oder rufen Sie MCP `workspace({ action: "ssh", workspaceID })` auf), um Ihre exakten Zugangsdaten zu erhalten:
-   - **Host-Alias:** `kabiro-<erste-12-hex-zeichen-der-workspace-uuid>`
-   - **Benutzername:** `ws-<workspace-uuid>`
-   - **Standard-Projektordner:** `/var/lib/kabiro/source/project`
-3. Fügen Sie den generierten Block in `~/.ssh/config` ein:
+1. **SSH-Public-Key hinterlegen** unter **Konto → Sicherheitseinstellungen** in Kabiro.
+2. **Generierten SSH-Block kopieren** aus dem Workspace-Dialog **Lokale IDE verbinden** (oder über MCP `workspace({ action: "ssh", workspaceID })`).
+3. **In `~/.ssh/config` eintragen** und den Host in VS Code Remote-SSH, Cursor, Zed oder im Terminal öffnen:
 
-```text
-# kabiro-managed-start:kabiro-a1b2c3d4e5f6
-Host kabiro-a1b2c3d4e5f6
+<div class="docs-code-file">
+  <div class="docs-code-file-bar"><span>~/.ssh/config</span><span>OpenSSH</span></div>
+  <pre><code>Host kabiro-ws-4c8f
   HostName factory.example.com
-  User ws-a1b2c3d4-e5f6-4789-9abc-def012345678
   Port 2222
-  ServerAliveInterval 15
-  ServerAliveCountMax 3
-# kabiro-managed-end:kabiro-a1b2c3d4e5f6
-```
+  User ws-4c8f91d0-7e2b-4a31-9c12-8b3d1e5f7012
+  IdentityFile ~/.ssh/id_ed25519
+  IdentitiesOnly yes
+  ServerAliveInterval 30</code></pre>
+</div>
 
-Verbindung per Terminal:
+Das `User`-Format `ws-<workspace-uuid>` routet Ihre Session nach Prüfung von Public Key und Projektmitgliedschaft direkt in den autorisierten Substrate Actor dieses Workspaces.
+
+## Direkt aus dem Terminal öffnen
 
 ```sh
-ssh -p 2222 ws-a1b2c3d4-e5f6-4789-9abc-def012345678@factory.example.com
-# oder über den Host-Alias:
-ssh kabiro-a1b2c3d4e5f6
+ssh kabiro-ws-4c8f
+# Oder direkt in VS Code / Cursor öffnen:
+code --remote ssh-remote+kabiro-ws-4c8f /workspace
 ```
-
-## 1-Klick-Deep-Links für lokale IDEs
-
-Der Dialog **Connect Local IDE** erzeugt zusätzlich native Deep-Links, die `/var/lib/kabiro/source/project` direkt in Ihrem Editor öffnen:
-
-| Editor | Deep-Link-Format |
-| :--- | :--- |
-| **VS Code** | `vscode://vscode-remote/ssh-remote+ws-<workspace-uuid>@<host>:2222/var/lib/kabiro/source/project` |
-| **Cursor** | `cursor://vscode-remote/ssh-remote+ws-<workspace-uuid>@<host>:2222/var/lib/kabiro/source/project` |
-| **Zed** | `zed://ssh/ws-<workspace-uuid>@<host>:2222/var/lib/kabiro/source/project` |

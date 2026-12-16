@@ -6,16 +6,16 @@ export type DocSectionKey = DocEntry["data"]["section"];
 
 export const DOC_SECTION_LABELS: Record<Locale, Record<DocSectionKey, string>> = {
   en: {
-    "getting-started": "Getting Started",
-    product: "Product & Studios",
-    "remote-dev": "Local IDEs & Agents",
-    operations: "Self-Hosting & Security",
+    start: "Start Here",
+    guides: "Product Guides",
+    reference: "Reference",
+    operations: "Operations",
   },
   de: {
-    "getting-started": "Erste Schritte",
-    product: "Produkt & Studios",
-    "remote-dev": "Lokale IDEs & Agenten",
-    operations: "Self-Hosting & Sicherheit",
+    start: "Einstieg",
+    guides: "Produkt-Leitfäden",
+    reference: "Referenz",
+    operations: "Betrieb",
   },
 };
 

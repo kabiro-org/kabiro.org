@@ -1,37 +1,65 @@
 ---
-title: "Workspaces, Browser IDE & Yjs"
-description: "Isolated Substrate Workspaces with durable MEMORY/ROOTFS suspend, Browser Theia IDE, Remote Desktop VNC, and Yjs collaboration."
-section: "product"
+title: "Workspaces, Shared IDE & Yjs"
+description: "Substrate microVM Workspaces (with gVisor fallback), userfaultfd warm resume, shared stateless Developer IDE, egress allowlists, and Yjs collaboration."
+section: "guides"
 sectionOrder: 2
 order: 2
 lang: "en"
 slugKey: "workspaces-and-ide"
 githubPath: "deploy/substrate/README.md"
+agentPrompt: "Read https://kabiro.org/docs/workspaces-and-ide.md and help me configure Substrate microVM Workspaces, egress allowlists, and Shared IDE settings."
+nextSteps:
+  - slug: "remote-ssh"
+    title: "Native Remote-SSH (:2222)"
+    reason: "Connect local VS Code, Cursor, or Zed directly into any Workspace."
+  - slug: "helm-production"
+    title: "Helm Chart & Substrate (microVM)"
+    reason: "Configure KVM microVM worker pools and local NVMe snapshot storage."
 ---
 
-Every Ticket and personal coding session runs inside a native **Substrate Actor** on dedicated gVisor (`runsc`) or Cloud Hypervisor microVM worker nodes.
+Every Ticket and personal coding session runs inside a native **Substrate Actor** on dedicated runtime worker nodes, backed by a **shared stateless Developer IDE** Deployment.
 
 <figure>
-  <img src="/screens/ide-light.jpg" alt="Kabiro isolated Kubernetes Workspace with Browser Theia IDE, terminal, and running services" class="dark:hidden" loading="lazy" />
+  <img src="/screens/ide-light.jpg" alt="Kabiro isolated Kubernetes Workspace with shared Browser Theia IDE, terminal, and running services" class="dark:hidden" loading="lazy" />
   <img src="/screens/ide-dark.jpg" alt="Kabiro Browser Theia IDE workspace in dark mode" class="hidden dark:block" loading="lazy" />
-  <figcaption>Isolated Workspace: Browser Theia IDE, upgraded terminal, live services, and durable Pause/Resume inside a gVisor Actor.</figcaption>
+  <figcaption>Isolated Workspace: shared Browser Theia IDE, integrated terminal, live services, and durable Pause/Resume inside a Substrate Actor.</figcaption>
 </figure>
 
-## Durable Suspend & Resume
+## microVM (Recommended) vs. gVisor Runtime
 
-After first Source admission, the native Actor stays the canonical owner of your Workspace files:
+<div class="docs-tabs" data-tabs data-tab-sync="runtime">
+  <div class="docs-tabs-bar" role="tablist" aria-label="Substrate runtime class">
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="microvm" aria-selected="true">microVM (Production Recommended)</button>
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="gvisor" aria-selected="false">gVisor (Local Kind / Non-KVM)</button>
+  </div>
+  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="microvm">
+    <p>Run vanilla <code>ateworker-microvm</code> on KVM-enabled Linux nodes with local NVMe mounted at <code>/var/lib/ate/snapshots</code> (for example Azure AKS <code>Standard_D8ds_v5</code> / <code>D16ds_v5</code>):</p>
+    <ul>
+      <li><strong><code>userfaultfd</code> demand-paged memory restore:</strong> ~1-3 s warm resume even on multi-GB monorepos.</li>
+      <li><strong><code>virtio-fs</code> rootfs:</strong> 3-5x faster package installs and Git I/O compared to userspace filesystem shims.</li>
+      <li><strong>Hardware virtualization boundary:</strong> Dedicated kernel per sandbox, zero custom worker image build required.</li>
+    </ul>
+  </div>
+  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="gvisor" hidden>
+    <p>Run vanilla <code>ateworker-gvisor</code> whenever nodes lack <code>/dev/kvm</code> (such as local Kind clusters or nested VMs without KVM exposure). Uses the exact same Kabiro connector, SPIFFE mTLS, and snapshot contract.</p>
+  </div>
+</div>
 
-1. **Pause (Durable Suspend):** Calls synchronous `SuspendActor` and verifies `durableSnapshot.state=COMPLETED` with `MEMORY` fidelity (falling back cleanly to `ROOTFS` cold snapshots). Idle Workspaces consume zero compute while keeping all canonical files intact.
-2. **Resume (Instant Wake):** Restores the original Actor without copying source files or starting AI inference. Accessing files, running terminal commands, or attaching over SSH/MCP wakes paused compute automatically.
-3. **Self-Healing & Compute Tiers:** Workspaces support configurable compute tiers, DB-backed **OOM auto-step-up**, and automatic idle-pause recovery.
+## Fast Project Forking & Durable Suspend / Resume
 
-## Browser Theia IDE, Terminal & Remote Desktop VNC
+After first Source admission, the native Actor remains the canonical owner of Workspace files:
 
-- Open the **Browser Theia IDE** directly from the top dock (`IDE`) with an integrated terminal and live service controls.
-- Inspect graphical applications or browser test sessions inside the built-in **Remote Desktop VNC** view.
-- **App health never gates source access:** Even if the app fails to compile or start, the IDE, terminal, and file tree remain fully interactive.
+- **Shared Project Atespace & `SourceTag` Forking:** Projects share a content-addressed Atespace (`proj-<id>`) and base tags (`CreateTag` / `SourceTag`) so new Ticket Workspaces and Warm Main Previews boot rapidly (~100 ms `app_ready`) instead of cloning and installing from scratch.
+- **Pause (Durable Suspend):** Calls `SuspendActor` (`DURABILITY_MODE_ASYNCHRONOUS` for fast pauses and auto idle-preempt, `DURABILITY_MODE_SYNCHRONOUS` when publishing a shared project base tag) with `MEMORY` fidelity preferred and clean `ROOTFS` fallback.
+- **Resume Without Inference:** Restores the original Actor without copying source files or starting AI inference. Opening files, running commands, or connecting over SSH/MCP wakes paused compute automatically.
 
-## Yjs Collaboration & Explicit Writer Ownership
+## Shared Stateless Developer IDE
 
-- Personal Workspaces are **private by default** and can be shared explicitly for observation or collaborative editing via **Yjs** real-time buffer sync.
-- Ticket Workspaces enforce deterministic writer ownership so human developers and coding agents never clobber edits. Use the UI controls or MCP `workspace({ action: "takeOver", workspaceID })` and `workspace({ action: "release", workspaceID })` to hand off active editing cleanly.
+- The browser **Theia IDE** runs as a **shared stateless Kubernetes Deployment** rather than spawning per-user IDE pods, cutting cluster RAM and startup latency dramatically.
+- **App health never gates Source:** Even if the application fails to compile or crashes on boot, the IDE, file tree, Git panel, and terminal remain fully interactive.
+
+## Isolation, Egress Allowlist & Self-Healing
+
+- **Per-Project Egress Allowlist:** Restrict outbound network destinations per project while keeping default-deny egress enforced by Substrate.
+- **OOM Auto-Step-Up:** Automatically detects out-of-memory kills and steps up Actor compute reservations cleanly.
+- **Yjs Collaboration & Writer Ownership:** Personal Workspaces are private by default and can be shared explicitly for observation or collaborative editing via Yjs. Ticket Workspaces enforce explicit writer ownership so human developers and coding agents never clobber edits (`workspace({ action: "takeOver" })` / `workspace({ action: "release" })`).

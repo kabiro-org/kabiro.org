@@ -7,13 +7,23 @@ const docs = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    section: z.enum(["getting-started", "product", "remote-dev", "operations"]),
-    sectionOrder: z.number().int(),
-    order: z.number().int(),
+    section: z.enum(["start", "guides", "reference", "operations"]),
+    sectionOrder: z.number(),
+    order: z.number(),
     lang: z.enum(["en", "de"]),
     slugKey: z.string(),
     githubPath: z.string().optional(),
     agentPrompt: z.string().optional(),
+    docKind: z.enum(["overview", "tutorial", "guide", "reference", "runbook"]).optional(),
+    nextSteps: z
+      .array(
+        z.object({
+          slug: z.string(),
+          title: z.string(),
+          reason: z.string(),
+        }),
+      )
+      .optional(),
   }),
 });
 

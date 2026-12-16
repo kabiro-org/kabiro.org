@@ -23,6 +23,7 @@ const { Content, headings } = await render(entry);
   next={entries[idx + 1]}
   githubPath={entry.data.githubPath}
   agentPrompt={entry.data.agentPrompt}
+  nextSteps={entry.data.nextSteps}
 >
   <Content />
 </DocsLayout>

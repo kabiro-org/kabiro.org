@@ -15,10 +15,10 @@ const pilotHref = de
   : "mailto:hello@kabiro.org?subject=Kabiro%20Pilot%20%2F%20Architecture%20Briefing";
 
 const wallpapers = [
-  { key: "seaport-at-sunrise", src: "/art/seaport-at-sunrise.jpg", title: "Seaport at Sunrise", credit: "Claude Lorrain, 1674" },
-  { key: "grand-canal-venice", src: "/art/grand-canal-venice.jpg", title: "Grand Canal, Venice", credit: "Canaletto, c. 1730" },
-  { key: "the-harvesters", src: "/art/the-harvesters.jpg", title: "The Harvesters", credit: "Pieter Bruegel, 1565" },
   { key: "gulf-of-marseille", src: "/art/gulf-of-marseille.jpg", title: "Gulf of Marseille", credit: "Paul Cézanne, c. 1885" },
+  { key: "keelmen-by-moonlight", src: "/art/keelmen-by-moonlight.jpg", title: "Keelmen Heaving in Coals", credit: "J. M. W. Turner, 1835" },
+  { key: "grand-canal-venice", src: "/art/grand-canal-venice.jpg", title: "Grand Canal, Venice", credit: "Canaletto, c. 1730" },
+  { key: "seaport-at-sunrise", src: "/art/seaport-at-sunrise.jpg", title: "Seaport at Sunrise", credit: "Claude Lorrain, 1674" },
 ];
 
 // Compact 20x4 = 80 sandbox cells for ate.dev-style dynamic Substrate matrix
@@ -35,7 +35,7 @@ const organicStrands = Array.from({ length: 48 }, (_, i) => {
   const c3y = Math.max(4, Math.min(192, (y0 + yEnd) / 2 - waveA * 0.6));
   const c4y = Math.max(4, Math.min(192, yEnd + waveB * 0.35));
   const d = `M 0 ${y0.toFixed(1)} C 52 ${c1y.toFixed(1)}, 98 ${c2y.toFixed(1)}, 148 ${c3y.toFixed(1)} C 192 ${c4y.toFixed(1)}, 222 ${yEnd.toFixed(1)}, 250 ${yEnd.toFixed(1)}`;
-  const color = i % 2 === 0 ? "#96dce4" : "#72cf9e";
+  const color = i % 2 === 0 ? "#8ac4f0" : "#58c996";
   const hasPulse = i % 2 === 0 || i % 3 === 0;
   const dur = (1.5 + (i % 7) * 0.24).toFixed(2) + "s";
   const delay = ((i * 0.29) % 2.4).toFixed(2) + "s";
@@ -172,8 +172,8 @@ const c = de
       ],
       bentoLead: "Gebaut für echte Zusammenarbeit",
       bentoMuted: "zwischen Team und KI.",
-      b1Title: "Isolierte Sandboxes. Parallel statt nacheinander.",
-      b1Sub: "Auf Substrate startet jede Aufgabe in ihrer eigenen gVisor- oder microVM-Sandbox, wacht in Millisekunden auf und pausiert ohne Rechenkosten.",
+      b1Title: "Isolierte microVMs. Parallel statt nacheinander.",
+      b1Sub: "Auf Substrate startet jede Aufgabe in einer eigenen microVM (empfohlen, userfaultfd ~1-3s Resume & virtio-fs) oder gVisor-Sandbox und pausiert ohne Rechenkosten.",
       b1GridTitle: "SANDBOXES",
       b1Running: "aktiv",
       b1Resuming: "starten",
@@ -191,82 +191,140 @@ const c = de
       b2AiLabel: "KI-AGENT",
       b2Reviewing: "PRÜFUNG",
       b2Verified: "VERIFIZIERT",
-      b3Title: "Wissen, das mit jedem Release wächst.",
-      b3Sub: "Signale aus Code, Reviews und Betrieb fließen gebündelt ein und erweitern automatisch euren Wiki- und Skill-Baum.",
+      b3Title: "Wissen & Guardrails, die mitwachsen.",
+      b3Sub: "OpenCode Repo-Audits, Reviews und Signale fließen gebündelt ein, erweitern Wiki & Skills und erzeugen gebündelte Guardrail-Tickets.",
       b3TreeFiles: [
         { folder: false, name: "adress-regeln.md", tag: "aktualisiert" },
         { folder: false, name: "audit-policy.md", tag: "verifiziert" },
         { folder: false, name: "plz-validierung.md", tag: "neu" },
         { folder: false, name: "skills/form-qa.md", tag: "gelernt" },
       ],
-      b4Title: "Agents Studio & Workflow-Canvas.",
-      b4Sub: "Baut eigene Mastra-Agenten und verzweigte Workflows mit Prompt-Historie, Evals, interaktiven suspend()-Freigaben und OTel-Replay.",
-      b4BadgeRun: "WORKFLOW LÄUFT",
-      b4BadgeGate: "FREIGABE-GATE · SUSPEND()",
-      b4BadgeDone: "FREIGEGEBEN · RESUMED",
-      b4GateNode: "Freigabe-Gate",
-      b4ApprovePill: "✓ Freigeben",
-      b4Trace: "210 ms · 8 Steps · Mastra · OTel Replay",
-      b5Title: "System Studio & Direct Cloud Connect.",
-      b5Sub: "Apps, Datenbanken und Agenten auf einem 2D-Topologie-Canvas: Brownfield-Observed oder Pulumi-TypeScript-Plan per OIDC.",
-      b5States: ["OBSERVED · LIVE OTEL", "PULUMI PLAN · +1 ~2", "FREIGABE · PROD", "APPLIED · HEALTHY"],
-      b5Boundary: "Läuft in Ihrer Cloud · nie bei Kabiro",
+      b4Title: "Agents Studio. Framework-unabhängig.",
+      b4Sub: "Testet, evaluiert und bearbeitet beliebige Agenten (AI SDK, LangGraph, Python, Go) über .kabiro/agents.json mit HTTP/CLI-Adaptern, Suggestion-PRs und OTel-Replay.",
+      b4BadgeRun: "LIVE TEST · HTTP / CLI",
+      b4BadgeGate: "EVALS.JSON · MULTI-TURN",
+      b4BadgeDone: "PR BEREIT · OTEL OK",
+      b4GateNode: "Eval-Suite",
+      b4ApprovePill: "✓ 12/12 Pass",
+      b4Trace: "Repo-first · .kabiro/agents.json · OTel Replay",
+      b5Title: "System Studio & GitOps-Übergabe.",
+      b5Sub: "Beobachtete 2D-Topologie aus Repo, Releases und OTLP-Signalen. Produktiv-IaC & CI werden als Git-PR übergeben, mit null Cloud-Credentials in Kabiro.",
+      b5States: ["OBSERVED · LIVE OTEL", "GITOPS PR · IAC / CI", "RELEASE · SIGNIERT", "IHR CI · HEALTHY"],
+      b5Boundary: "0 Prod-Credentials in Kabiro · Ihr GitOps rollt aus",
       b6Title: "Eigene IDE. Eigene lokale Agenten. Null lokale Secrets.",
-      b6Sub: "Verbindet VS Code, Cursor, Zed, OpenCode, Claude Code oder Codex per nativem SSH (:2222) oder 11-Tool-MCP (OAuth 2.1 PKCE) direkt mit isolierten Sandboxes.",
+      b6Sub: "Verbindet VS Code, Cursor, Zed, OpenCode, Claude Code oder Codex per nativem SSH (:2222) oder 10-Tool-MCP (OAuth 2.1 PKCE) direkt mit isolierten microVMs.",
       b6TabMcp: "MCP · OAuth 2.1",
       b6TabSsh: "Remote-SSH · :2222",
       b6Copy: "Kopieren",
       b6Copied: "Kopiert ✓",
-      b6TunnelMcp: "OAuth 2.1 PKCE · 11 Factory Tools",
+      b6TunnelMcp: "OAuth 2.1 PKCE · 10 Factory Tools",
       b6TunnelSsh: "Ed25519 Key · Traefik TCP :2222",
-      b6SandboxTitle: "SUBSTRATE SANDBOX · KBR-142",
+      b6SandboxTitle: "SUBSTRATE ACTOR · KBR-142",
       b6SandboxPills: ["0 Secrets lokal", "Kein sshd", "Yjs Live-Sync", "Auto-Wake"],
-      studioEyebrow: "Agents Studio & OpenTelemetry",
-      studioTitle: "Eigene KI-Agenten & Workflows direkt im Projekt bauen.",
+      studioTitle: "Die echte Oberfläche im Großformat.",
       studioIntro:
-        "Neben Coding-Agenten bietet Kabiro ein integriertes Agents Studio auf Apache-2.0-Basis (@mastra/core), mit visuellem Workflow-Canvas, Live-Suspend/Resume, Prompt-Diffs, Evals und schlankem OTel-Tracing.",
-      studioScreens: [
+        "Wechseln Sie zwischen den Arbeitsflächen und klicken Sie auf die nummerierten Fokus-Pins, um zentrale Architektur-Details direkt in der Oberfläche hervorzuheben.",
+      showcaseZoomLabel: "Vollbild öffnen",
+      showcaseCloseLabel: "Schließen",
+      showcaseViews: [
         {
-          tag: "Workflow-Canvas",
-          title: "Verzweigte TypeScript-Workflows mit Live-Testlauf",
-          caption:
-            "Branches, parallele Pfade, Human-Approval-Gates (suspend/resume) und Ausführung eigener TypeScript-Steps direkt im aktiven Projekt-Workspace.",
-          light: "/screens/agents-workflow-light.jpg",
-          dark: "/screens/agents-workflow-dark.jpg",
-          alt: "Kabiro Agents Studio horizontaler Workflow-Canvas mit Verzweigungen und Live-Testlauf",
+          id: "review",
+          tab: "Focus Review & QA",
+          tag: "Exact-Commit Verification · Focus Review Video",
+          title: "CI am exakten Commit, Read-Only Auto-Review & Focus Video",
+          summary: "Prüfen Sie verifizierte Checks, automatische Focus Review Videos mit YUV420-Pixel-Diff-Cues und blockierende Live-Preview-Kommentare vor dem Publish.",
+          light: "/screens/review-light.jpg",
+          dark: "/screens/review-dark.jpg",
+          alt: "Kabiro Review-Ansicht mit grünen Checks und Live-Preview",
+          pins: [
+            { x: 27, y: 53, title: "Exact-Commit Checks", detail: "Bindet kabiro-verification.yml und Read-Only Auto-Review (0 Shell, 0 Secrets) an exakt diesen Git-SHA." },
+            { x: 27, y: 74, title: "Live-Preview & Focus Review Video", detail: "Automatisches QA-Video mit virtuellem Kamera-Director plus interaktive Preview unter *.runtime.<domain>." },
+            { x: 27, y: 23, title: "Blockierende Threads & Publish", detail: "Offene Kommentare sperren die Freigabe, bis der Agent nachbessert und alle Checks erneut grün sind." },
+          ],
         },
         {
-          tag: "Agents Studio & OTel",
-          title: "Gemeinsamer Agenten-Editor, A/B-Diffs & OTLP-Traces",
-          caption:
-            "Instruktionen, Wissen, Skills, MCP-Tools und Regression-Evals im selben Repo wie Ihr Code, inklusive PII-bereinigter OpenTelemetry-Spuren (/v1/traces).",
+          id: "board",
+          tab: "Projekt-Board",
+          tag: "Home · Epics, Tickets & Orchestrator",
+          title: "Aufgaben, Prioritäten & Orchestrator auf einer ruhigen Fläche",
+          summary: "Manuelle Pflege ohne ungefragte KI-Kosten: Tickets, Abhängigkeiten und Aufmerksamkeits-Signale bleiben jederzeit übersichtlich für Fachbereich und Entwicklung.",
+          light: "/screens/board-light.jpg",
+          dark: "/screens/board-dark.jpg",
+          alt: "Kabiro Projekt-Board mit Epics, Tickets und Orchestrator",
+          pins: [
+            { x: 37, y: 4, title: "Top-Dock Navigation", detail: "Direkter Wechsel zwischen Home, Agents, System, Wiki, geteilter IDE und Live-Preview." },
+            { x: 88, y: 18, title: "Strukturierte Ticket-Spalten", detail: "Jedes Ticket trägt exakten Status, Freigabe-Gate und aktive Verifikations-Signale." },
+            { x: 71, y: 95, title: "Kontextbezogener Orchestrator", detail: "Arbeitet nur auf explizite Aufforderung und übergibt Architektur- sowie GitOps-Änderungen sauber ins Repo." },
+          ],
+        },
+        {
+          id: "agents",
+          tab: "Agents Workbench",
+          tag: "Framework-unabhängig · .kabiro/agents.json",
+          title: "Repo-first Agents Studio mit Live-Test-Chat & Evals",
+          summary: "Instruktionen, Wissen, Fähigkeiten und nicht-destruktive evals.json direkt gegen Ihr Git-Repository prüfen. Entwickler schreiben in den wachen Personal Workspace, Fachbereich öffnet Suggestion-PRs.",
           light: "/screens/agents-studio-light.jpg",
           dark: "/screens/agents-studio-dark.jpg",
-          alt: "Kabiro Agents Studio Agenten-Editor mit Live-Chat-Playground und Tests",
+          alt: "Kabiro Agents Studio Agenten-Editor und Live-Test-Chat",
+          pins: [
+            { x: 5, y: 18, title: "Repo-Synchroner Katalog", detail: "Liest alle Agenten, Sub-Agenten und Workflows direkt aus .kabiro/agents.json ohne proprietäres SDK." },
+            { x: 54, y: 31, title: "Instruktionen & Wissen aus Git", detail: "Klare Versionierung im Repository; Fachbereich-Änderungen werden automatisch als prüfbare Suggestion-PRs erstellt." },
+            { x: 92, y: 20, title: "Live-Test-Chat & Eval-Runner", detail: "Spricht HTTP/SSE, Voice-WS oder CLI-Adapter direkt im isolierten Workspace an und wertet Multi-Turn-Evals aus." },
+          ],
+        },
+        {
+          id: "spec",
+          tab: "Anforderungen & Spec",
+          tag: "Requirements-First · Pinned Revision",
+          title: "Freigabe am exakten Konzept vor jedem Agenten-Start",
+          summary: "Kein Blindflug durch autonome Agenten: Öffnen und Speichern startet null Inferenz. Erst ein expliziter Klick auf Implement pinnt die exakte Revisions-ID.",
+          light: "/screens/spec-light.jpg",
+          dark: "/screens/spec-dark.jpg",
+          alt: "Kabiro Spezifikation und Akzeptanzkriterien vor der Freigabe",
+          pins: [
+            { x: 26, y: 32, title: "Prüfbare Akzeptanzkriterien", detail: "Jedes Kriterium dient später dem Read-Only Auto-Reviewer als verbindliche Prüf-Grundlage." },
+            { x: 74, y: 50, title: "Optionales KI-Interview", detail: "Schärft offene Randfälle im Dialog und ergänzt das Dokument live, ohne Code zu berühren." },
+            { x: 74, y: 22, title: "Expliziter Freigabe-Gate", detail: "Implement startet erst nach bewusster Bestätigung und bindet den Coding-Lauf an diese Revision." },
+          ],
+        },
+        {
+          id: "ide",
+          tab: "Shared IDE & Services",
+          tag: "Stateless Theia Deployment · microVM Actor",
+          title: "Geteilte Browser-IDE auf isolierten Substrate-Workspaces",
+          summary: "Die Browser-IDE läuft als geteiltes, zustandsloses Deployment statt teurer Per-User-Pods. Selbst bei Build-Fehlern bleiben Quellcode, Git und Terminal voll bedienbar.",
+          light: "/screens/ide-light.jpg",
+          dark: "/screens/ide-dark.jpg",
+          alt: "Kabiro isolierter Workspace mit Browser Theia IDE und Services",
+          pins: [
+            { x: 5, y: 36, title: "Direkter Actor-Dateibaum", detail: "Nach erster Admission bleibt der Substrate-Actor alleiniger Source-Besitzer mit ~1-3s microVM Warm-Resume." },
+            { x: 92, y: 36, title: "Yjs Live-Kollaboration & Schreibhoheit", detail: "Mensch und Agent überschreiben sich nie gegenseitig dank explizitem Take-Over und Release." },
+            { x: 92, y: 80, title: "Integriertes Terminal & Services", detail: "Live-Logs, Health-Checks (~100 ms app_ready) und automatisches Idle-Preempt ohne Rechenkosten." },
+          ],
         },
       ],
-      studioHighlights: [
-        [
-          "1-Klick-Publish als Pull Request",
-          "Jede Agenten-Änderung generiert sauberen TypeScript-Code im Projekt-Repo und durchläuft dieselbe Prüfung & Freigabe wie Produktcode.",
-        ],
-        [
-          "A/B-Vergleich & Eval-Gate vor Delivery",
-          "Vergleichen Sie Entwürfe direkt gegen main, wandeln Sie Produktions-Traces in Regressionstests um und prüfen Sie Evals direkt im Ticket.",
-        ],
-        [
-          "Schlankes OTLP-Tracing ohne APM-Ballast",
-          "Standard-OTLP/HTTP-JSON mit automatischer PII-Schwärzung meldet Agenten-Regressionen zurück ins Triage, ganz ohne Daten-Silo.",
-        ],
+      studioDeepCards: [
+        {
+          tag: "VERTRAG · .KABIRO/AGENTS.JSON",
+          title: "Ein Vertrag für jedes Agenten-Framework",
+          body: "HTTP/SSE-Endpunkte, Voice-WebSockets oder CLI-Kommandos (Python, Go, TypeScript) werden über ein striktes 64-KiB-Zod-Schema angebunden. Keine Lock-in-Bibliothek, kein Pfad-Traversal, 100 % Git-basiert.",
+          snippet: `"runtime": { "kind": "http", "app": "web", "chatPath": "/api/agents/triage/chat" }`,
+        },
+        {
+          tag: "QUALITÄT · FOCUS VIDEO & LEARNING AUDITS",
+          title: "Focus Review Video & OpenCode Repo-Audits",
+          body: "Der Xvnc-Recorder erkennt sichtbare UI-Änderungen per YUV420-Pixel-Diff für fokussierte QA-Videos. Parallel führt die OpenCode-Learning-Engine Clean-Context-Repo-Audits durch und bündelt bis zu 12 Guardrails in ein Ticket.",
+          snippet: `Repo Audit (every 10 merges) → Guardrail Ticket Blueprint (1..12 proposals)`,
+        },
       ],
       ownEyebrow: "Souveränes Self-Hosting",
       ownTitle: "Gebaut für regulierte Unternehmen. 100 % Apache-2.0.",
       ownBody:
-        "Betreiben Sie Kabiro als eigenständiges Helm-Chart im eigenen Kubernetes-Cluster, inklusive Traefik v3 Edge, DNS-01-TLS, SSH-Gateway und voller Datenhoheit.",
+        "Betreiben Sie Kabiro als namespace-gescopetes Helm-Chart im eigenen Kubernetes-Cluster (0 Cluster-RBAC, 0 CRDs), mit Traefik v3 Edge, DNS-01-TLS, SSH-Gateway und harter GitOps-Grenze.",
       pillars: [
-        ["Eigener Cluster, null Telemetrie", "gVisor- & Cloud-Hypervisor-Isolation, OpenBao-Secrets, integriertes Traefik v3 Edge mit DNS-01-TLS und eigene EU-Cloud- oder On-Prem-Modelle."],
-        ["Identität & Bestands-IT", "Eingebaute Accounts oder optionales OIDC/SCIM (Keycloak, Okta, Entra ID), 4 Rollen, Bestands-Repos, OAuth-2.1-MCP, Remote-SSH (:2222) und Direct Cloud Connect."],
-        ["100 % Apache-2.0 Open Source", "Vollständig auditierbarer Quellcode, Monatsbudgets mit Abschlussreserve, 5-Komponenten-Backups, Cosign-Signaturen & SBOM."],
+        ["microVM-Isolation, null Telemetrie", "Empfohlenes Substrate microVM (userfaultfd & virtio-fs, Fallback gVisor), Per-Project Egress Allowlist, OpenBao-Secrets und eigene EU-Cloud- oder On-Prem-Modelle."],
+        ["Identität, GitOps & Bestands-IT", "Eingebaute Konten oder optionales OIDC/SCIM (Keycloak, Okta, Entra ID), 4 Rollen, 10-Tool-MCP, Remote-SSH (:2222) und 0 Produktiv-Cloud-Credentials in Kabiro."],
+        ["100 % Apache-2.0 & schlanker Betrieb", "PostgreSQL 19 (0 Trigger), geteilte stateless IDE, Kubernetes-native Backups, Cosign-Signaturen, SBOM und Trivy-CRITICAL-freie Container-Images."],
       ],
       enterpriseDeepLink: "Trust Center öffnen",
       docsDeepLink: "Zur Dokumentation",
@@ -275,7 +333,7 @@ const c = de
         "Starten Sie ein kompaktes Architektur-Briefing oder prüfen Sie den gesamten Apache-2.0-Quellcode direkt auf GitHub.",
       pilotCta: "Pilot anfragen",
       githubCta: "Auf GitHub prüfen",
-      finaleCredit: "Canaletto, Eingang zum Canal Grande, Venedig (um 1730) · Public Domain",
+      finaleCredit: "Paul Cézanne, Der Golf von Marseille von L’Estaque aus gesehen (um 1885) · Public Domain",
     }
   : {
       eyebrow: "Open-source software factory for regulated enterprises",
@@ -406,8 +464,8 @@ const c = de
       ],
       bentoLead: "Built for real collaboration",
       bentoMuted: "between teams and AI.",
-      b1Title: "Isolated sandboxes. Parallel, not sequential.",
-      b1Sub: "Built on Substrate, every task runs in its own gVisor or microVM sandbox, resumes in milliseconds, and suspends idle compute cleanly.",
+      b1Title: "Isolated microVMs. Parallel, not sequential.",
+      b1Sub: "Built on Substrate, every task runs in its own microVM (recommended, userfaultfd ~1-3s resume & virtio-fs) or gVisor sandbox and suspends idle compute cleanly.",
       b1GridTitle: "SANDBOXES",
       b1Running: "running",
       b1Resuming: "resuming",
@@ -425,82 +483,140 @@ const c = de
       b2AiLabel: "AI AGENT",
       b2Reviewing: "VERIFYING",
       b2Verified: "VERIFIED",
-      b3Title: "Knowledge that compounds with every release.",
-      b3Sub: "Signals from code, reviews, and operations stream in continuously and expand your living Wiki and Skills file tree.",
+      b3Title: "Knowledge & guardrails that compound.",
+      b3Sub: "OpenCode Repo Audits, reviews, and signals expand your living Wiki and Skills tree and bundle recurring findings into Guardrail Tickets.",
       b3TreeFiles: [
         { folder: false, name: "address-rules.md", tag: "updated" },
         { folder: false, name: "audit-policy.md", tag: "verified" },
         { folder: false, name: "postal-check.md", tag: "new" },
         { folder: false, name: "skills/form-qa.md", tag: "learned" },
       ],
-      b4Title: "Agents Studio & Workflow Canvas.",
-      b4Sub: "Author Mastra agents and branching workflows with prompt history, evals, interactive suspend() approvals, and OTel replay.",
-      b4BadgeRun: "WORKFLOW RUNNING",
-      b4BadgeGate: "APPROVAL GATE · SUSPEND()",
-      b4BadgeDone: "APPROVED · RESUMED",
-      b4GateNode: "Approval Gate",
-      b4ApprovePill: "✓ Approve",
-      b4Trace: "210 ms · 8 steps · Mastra · OTel Replay",
-      b5Title: "System Studio & Direct Cloud Connect.",
-      b5Sub: "Apps, datastores, and AI agents on one 2D topology canvas: zero-credential brownfield discovery or OIDC-federated Pulumi plans.",
-      b5States: ["OBSERVED · LIVE OTEL", "PULUMI PLAN · +1 ~2", "APPROVAL · PROD", "APPLIED · HEALTHY"],
-      b5Boundary: "Runs in your cloud · never hosted by Kabiro",
+      b4Title: "Agents Studio. Framework-agnostic.",
+      b4Sub: "Test, evaluate, and edit any AI agent (AI SDK, LangGraph, Python, Go) via .kabiro/agents.json with HTTP/CLI adapters, suggestion PRs, and OTel replay.",
+      b4BadgeRun: "LIVE TEST · HTTP / CLI",
+      b4BadgeGate: "EVALS.JSON · MULTI-TURN",
+      b4BadgeDone: "PR READY · OTEL OK",
+      b4GateNode: "Eval Suite",
+      b4ApprovePill: "✓ 12/12 Pass",
+      b4Trace: "Repo-first · .kabiro/agents.json · OTel Replay",
+      b5Title: "System Studio & GitOps Handover.",
+      b5Sub: "Observed 2D topology from Git, Releases, and OTLP signals. Production IaC & CI hand off as reviewable Git PRs with zero cloud credentials in Kabiro.",
+      b5States: ["OBSERVED · LIVE OTEL", "GITOPS PR · IAC / CI", "RELEASE · SIGNED", "YOUR CI · HEALTHY"],
+      b5Boundary: "0 prod credentials in Kabiro · your GitOps deploys",
       b6Title: "Your own IDE. Your local agents. Zero local secrets.",
-      b6Sub: "Connect VS Code, Cursor, Zed, OpenCode, Claude Code, or Codex over native Remote-SSH (:2222) or 11-tool Factory MCP (OAuth 2.1 PKCE).",
+      b6Sub: "Connect VS Code, Cursor, Zed, OpenCode, Claude Code, or Codex over native Remote-SSH (:2222) or 10-tool Factory MCP (OAuth 2.1 PKCE) straight into isolated microVMs.",
       b6TabMcp: "MCP · OAuth 2.1",
       b6TabSsh: "Remote-SSH · :2222",
       b6Copy: "Copy",
       b6Copied: "Copied ✓",
-      b6TunnelMcp: "OAuth 2.1 PKCE · 11 Factory Tools",
+      b6TunnelMcp: "OAuth 2.1 PKCE · 10 Factory Tools",
       b6TunnelSsh: "Ed25519 Key · Traefik TCP :2222",
-      b6SandboxTitle: "SUBSTRATE SANDBOX · KBR-142",
+      b6SandboxTitle: "SUBSTRATE ACTOR · KBR-142",
       b6SandboxPills: ["0 local secrets", "No sshd", "Yjs live sync", "Auto-wake"],
-      studioEyebrow: "Agents Studio & OpenTelemetry",
-      studioTitle: "Build and verify your own AI agents inside the factory.",
+      studioTitle: "Inspect the real workspace at full scale.",
       studioIntro:
-        "Beyond coding agents, Kabiro ships a native Apache-2.0 Agents Studio (@mastra/core), complete with a branching workflow canvas, live suspend/resume, A/B prompt diffs, evals, and bounded OTel tracing.",
-      studioScreens: [
+        "Switch between core views and click the numbered spotlight pins to highlight how each layer works inside Kabiro.",
+      showcaseZoomLabel: "Full-screen view",
+      showcaseCloseLabel: "Close",
+      showcaseViews: [
         {
-          tag: "Workflow Canvas",
-          title: "Branching TypeScript workflows with live execution",
-          caption:
-            "Inspect conditional branches, parallel lanes, human approval gates (suspend/resume), and run custom TypeScript steps directly inside the awake project Workspace.",
-          light: "/screens/agents-workflow-light.jpg",
-          dark: "/screens/agents-workflow-dark.jpg",
-          alt: "Kabiro Agents Studio horizontal workflow canvas with branching paths and live test runner",
+          id: "review",
+          tab: "Focus Review & QA",
+          tag: "Exact-Commit Verification · Focus Review Video",
+          title: "Exact-commit CI, Read-Only Auto-Review & Focus Video",
+          summary: "Inspect passing verification checks, automated Focus Review Videos with YUV420 pixel-diff cues, and blocking multi-user Live Preview comments before publishing.",
+          light: "/screens/review-light.jpg",
+          dark: "/screens/review-dark.jpg",
+          alt: "Kabiro review screen with passed CI checks and live preview",
+          pins: [
+            { x: 27, y: 53, title: "Exact-Commit Checks", detail: "Binds kabiro-verification.yml and Read-Only Auto-Review (0 shell, 0 secrets) to the immutable Git SHA." },
+            { x: 27, y: 74, title: "Live Preview & Focus Review Video", detail: "Automated QA video with virtual camera director alongside interactive *.runtime.<domain> preview." },
+            { x: 27, y: 23, title: "Blocking Threads & Publish", detail: "Open review threads block publishing until resolved and verification passes again on the new commit." },
+          ],
         },
         {
-          tag: "Agents Studio & OTel",
-          title: "Shared agent editor, A/B prompt diffs & OTLP traces",
-          caption:
-            "Keep instructions, grounded knowledge, Skills, MCP tools, and regression evals in the same repo as your app, backed by PII-redacted OpenTelemetry traces (/v1/traces).",
+          id: "board",
+          tab: "Project Board",
+          tag: "Home · Epics, Tickets & Orchestrator",
+          title: "Epics, priorities & Orchestrator on one calm surface",
+          summary: "Manual-first authoring with zero unsolicited AI inference: Tickets, dependencies, and attention signals stay legible across product and engineering.",
+          light: "/screens/board-light.jpg",
+          dark: "/screens/board-dark.jpg",
+          alt: "Kabiro project board with Epics, Tickets, and Orchestrator",
+          pins: [
+            { x: 37, y: 4, title: "Top-Dock Navigation", detail: "Switch cleanly between Home, Agents, System, Wiki, shared stateless IDE, and Live Preview." },
+            { x: 88, y: 18, title: "Structured Ticket Columns", detail: "Every card surfaces live approval state, verification checks, and review threads at a glance." },
+            { x: 71, y: 95, title: "Scoped Orchestrator", detail: "Runs only when asked and hands off agent, workflow, and GitOps IaC edits cleanly into Git." },
+          ],
+        },
+        {
+          id: "agents",
+          tab: "Agents Workbench",
+          tag: "Framework-Agnostic · .kabiro/agents.json",
+          title: "Repo-first Agents Studio with live test chat & evals",
+          summary: "Test instructions, knowledge directories, and non-destructive evals.json directly against your Git repository. Developers write to their awake Personal Workspace while Contributors open clean suggestion PRs.",
           light: "/screens/agents-studio-light.jpg",
           dark: "/screens/agents-studio-dark.jpg",
-          alt: "Kabiro Agents Studio agent document editor and live playground",
+          alt: "Kabiro Agents Studio document editor and live test chat",
+          pins: [
+            { x: 5, y: 18, title: "Repo-Backed Catalog", detail: "Discovers all agents, sub-agents, and workflows directly from .kabiro/agents.json with zero framework lock-in." },
+            { x: 54, y: 31, title: "Git-Native Instructions & Knowledge", detail: "Versioned in your repo; Contributor improvements open non-destructive suggestion PRs automatically." },
+            { x: 92, y: 20, title: "Live Test Chat & Eval Runner", detail: "Calls HTTP/SSE, Voice WS, or CLI adapters inside the isolated Workspace and scores multi-turn evals." },
+          ],
+        },
+        {
+          id: "spec",
+          tab: "Requirements & Spec",
+          tag: "Requirements-First · Pinned Revision",
+          title: "Approve the exact specification before any agent runs",
+          summary: "No runaway autonomous coding: opening or saving a Ticket never triggers inference. Clicking Implement pins and approves the exact saved revision.",
+          light: "/screens/spec-light.jpg",
+          dark: "/screens/spec-dark.jpg",
+          alt: "Kabiro specification and acceptance criteria awaiting approval",
+          pins: [
+            { x: 26, y: 32, title: "Verifiable Acceptance Criteria", detail: "Feeds directly into the Read-Only Auto-Reviewer as the binding contract for every candidate commit." },
+            { x: 74, y: 50, title: "Optional AI Interview", detail: "Clarifies edge cases side by side while updating the living spec without touching code." },
+            { x: 74, y: 22, title: "Explicit Approval Gate", detail: "Implement provisions compute only after explicit human sign-off on this exact revision." },
+          ],
+        },
+        {
+          id: "ide",
+          tab: "Shared IDE & Services",
+          tag: "Stateless Theia Deployment · microVM Actor",
+          title: "Shared browser IDE backed by isolated Substrate microVMs",
+          summary: "The browser IDE runs as a shared stateless Kubernetes Deployment rather than per-user pods. Even when an app fails to compile, Source and Terminal stay interactive.",
+          light: "/screens/ide-light.jpg",
+          dark: "/screens/ide-dark.jpg",
+          alt: "Kabiro isolated Workspace with shared Browser Theia IDE and services",
+          pins: [
+            { x: 5, y: 36, title: "Actor-Owned Source Tree", detail: "After first admission, the native Substrate Actor owns canonical files with ~1-3s microVM warm resume." },
+            { x: 92, y: 36, title: "Yjs Live Sync & Writer Ownership", detail: "Deterministic takeOver/release prevents humans and coding agents from ever clobbering edits." },
+            { x: 92, y: 80, title: "Integrated Terminal & Services", detail: "Live service logs, ~100 ms app_ready health checks, and automatic idle-preempt with zero idle compute." },
+          ],
         },
       ],
-      studioHighlights: [
-        [
-          "One-click Publish to Pull Request",
-          "Every studio edit writes clean TypeScript into your repository and passes through the exact same review and verification gates as application code.",
-        ],
-        [
-          "Compare vs. main & Delivery eval gates",
-          "Diff draft prompts side by side against main, promote real traces into regression evals in one click, and surface eval results directly in Ticket Checks.",
-        ],
-        [
-          "Bounded OTLP tracing without APM bloat",
-          "Standard OTLP/HTTP JSON intake with automatic PII redaction routes failing or low-rated production agent traces straight back into Triage.",
-        ],
+      studioDeepCards: [
+        {
+          tag: "CONTRACT · .KABIRO/AGENTS.JSON",
+          title: "One contract for any agent framework",
+          body: "Bind HTTP/SSE endpoints, Voice WebSockets, or CLI commands (Python, Go, TypeScript) through a strict 64 KiB Zod schema. Zero vendor SDK lock-in, zero path traversal, 100% Git-backed.",
+          snippet: `"runtime": { "kind": "http", "app": "web", "chatPath": "/api/agents/triage/chat" }`,
+        },
+        {
+          tag: "QUALITY · FOCUS VIDEO & LEARNING AUDITS",
+          title: "Focus Review Video & OpenCode Repo Audits",
+          body: "The Xvnc recorder detects real visual UI changes via YUV420 pixel diffs for focused QA playback. Meanwhile, the OpenCode Learning engine runs clean-context Repo Audits and bundles up to 12 guardrails into one Ticket.",
+          snippet: `Repo Audit (every 10 merges) → Guardrail Ticket Blueprint (1..12 proposals)`,
+        },
       ],
       ownEyebrow: "Sovereign Self-Hosting",
       ownTitle: "Built for regulated enterprises. 100% Apache-2.0.",
       ownBody:
-        "Deploy Kabiro as a single self-contained Helm appliance on your Kubernetes cluster, complete with built-in Traefik v3 edge, DNS-01 wildcard TLS, and TCP SSH.",
+        "Deploy Kabiro as a namespace-scoped Helm chart on your Kubernetes cluster (0 cluster RBAC, 0 CRDs) with built-in Traefik v3 edge, DNS-01 TLS, TCP SSH, and a strict GitOps boundary.",
       pillars: [
-        ["Your cluster, zero telemetry", "gVisor & Cloud Hypervisor isolation, OpenBao secrets, built-in Traefik v3 edge with DNS-01 TLS, and EU cloud or on-prem models."],
-        ["Identity & brownfield IT", "Built-in accounts or optional OIDC/SCIM (Keycloak, Okta, Entra ID), 4 roles, existing repos, OAuth 2.1 MCP, Remote-SSH (:2222), and Direct Cloud Connect."],
-        ["100% Apache-2.0 open source", "Fully auditable source code, monthly budgets with completion reserve, 5-component verified backups, Cosign signatures & SBOM."],
+        ["microVM isolation, zero telemetry", "Recommended Substrate microVM (userfaultfd & virtio-fs, gVisor fallback), per-project egress allowlists, OpenBao secrets, and EU cloud or on-prem models."],
+        ["Identity, GitOps & brownfield IT", "Built-in accounts or optional OIDC/SCIM (Keycloak, Okta, Entra ID), 4 roles, 10-tool MCP, Remote-SSH (:2222), and zero production cloud credentials in Kabiro."],
+        ["100% Apache-2.0 & lean operations", "PostgreSQL 19 (0 triggers), shared stateless IDE, Kubernetes-native backups, Cosign signatures, SBOM, and Trivy CRITICAL clean container builds."],
       ],
       enterpriseDeepLink: "Open Trust Center",
       docsDeepLink: "Read the Docs",
@@ -509,7 +625,7 @@ const c = de
         "Start a concise architecture briefing or audit the complete Apache-2.0 codebase directly on GitHub.",
       pilotCta: "Request pilot",
       githubCta: "Audit on GitHub",
-      finaleCredit: "Canaletto, Entrance to the Grand Canal, Venice (c. 1730) · Public Domain",
+      finaleCredit: "Paul Cézanne, The Gulf of Marseille Seen from L’Estaque (c. 1885) · Public Domain",
     };
 
 const quadrantArcs = [
@@ -786,21 +902,21 @@ const quadrantArcs = [
                       <span class="font-mono text-[14.5px] font-semibold text-ink">‹/› {c.ideFile}</span>
                       <div class="flex items-center gap-3">
                         <span data-ide-line-counter class="font-mono text-[12.5px] text-ink-muted">0 Zeilen</span>
-                        <span data-fast-timer class="rounded-full bg-[#101617] px-4 py-1 font-mono text-[15px] font-bold tracking-tight text-[#96dce4]">00:00</span>
+                        <span data-fast-timer class="rounded-full bg-[#101617] px-4 py-1 font-mono text-[15px] font-bold tracking-tight text-[#8ac4f0]">00:00</span>
                       </div>
                     </div>
 
                     <div class="grid flex-1 grid-cols-[190px_1fr] overflow-hidden bg-[#0c1112] text-[#dde4df]">
                       <div class="border-r border-white/10 p-4 font-mono text-[12.5px] text-white/55">
                         <div class="mb-2 text-[10.5px] uppercase tracking-wider text-white/35">src/address</div>
-                        <div class="rounded-lg bg-white/10 px-2.5 py-1.5 font-semibold text-[#96dce4]">service.ts</div>
+                        <div class="rounded-lg bg-white/10 px-2.5 py-1.5 font-semibold text-[#8ac4f0]">service.ts</div>
                         <div class="mt-1 px-2.5 py-1.5">validate.ts</div>
                         <div class="mt-1 px-2.5 py-1.5">audit-log.ts</div>
                         <div class="mt-1 px-2.5 py-1.5">portal-ui.tsx</div>
                         <div class="mt-1 px-2.5 py-1.5">service.test.ts</div>
                         <div class="mt-5 border-t border-white/10 pt-3 text-[11px] text-white/40">
-                          <div class="text-[#96dce4]">● Agent 1 · API</div>
-                          <div class="mt-1 text-[#72cf9e]">● Agent 2 · Audit</div>
+                          <div class="text-[#8ac4f0]">● Agent 1 · API</div>
+                          <div class="mt-1 text-[#58c996]">● Agent 2 · Audit</div>
                           <div class="mt-1 text-[#c4b5fd]">● Agent 3 · UI</div>
                           <div class="mt-1 text-[#f5c27b]">● Agent 4 · Tests</div>
                         </div>
@@ -1227,13 +1343,13 @@ const quadrantArcs = [
 
         <div
           data-actor-grid
-          class="mx-4 mb-4 flex flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] px-5 py-4 text-white dark:border-white/[0.12] sm:mx-9 sm:mb-7 sm:px-6 sm:py-5"
+          class="mx-4 mb-4 flex flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] px-5 py-4 text-white dark:border-white/[0.12] sm:mx-9 sm:mb-7 sm:px-6 sm:py-5"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-white/60">
             <span class="tracking-wider text-white/80">{c.b1GridTitle} · 80</span>
             <div class="flex flex-wrap items-center gap-3">
-              <span class="text-[#72cf9e]"><span data-stat-running>6</span> {c.b1Running}</span>
-              <span class="text-[#96dce4]"><span data-stat-resuming>2</span> {c.b1Resuming}</span>
+              <span class="text-[#58c996]"><span data-stat-running>6</span> {c.b1Running}</span>
+              <span class="text-[#8ac4f0]"><span data-stat-resuming>2</span> {c.b1Resuming}</span>
               <span class="text-white/55">{c.b1ZeroSecrets}</span>
             </div>
           </div>
@@ -1252,11 +1368,11 @@ const quadrantArcs = [
 
           <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3 font-mono text-[10.5px] text-white/55">
             <div class="flex flex-wrap items-center gap-4">
-              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] bg-[#72cf9e]"></span>{c.b1Running}</span>
-              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] border border-[#96dce4]"></span>{c.b1Resuming}</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] bg-[#58c996]"></span>{c.b1Running}</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] border border-[#8ac4f0]"></span>{c.b1Resuming}</span>
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] bg-white/15"></span>{c.b1Suspended}</span>
             </div>
-            <span class="text-[#96dce4]">gVisor · Cloud Hypervisor</span>
+            <span class="text-[#8ac4f0]">microVM (KVM) · gVisor</span>
           </div>
         </div>
       </article>
@@ -1275,16 +1391,16 @@ const quadrantArcs = [
           data-roles={JSON.stringify(c.b2RolesCycle)}
           data-reviewing={c.b2Reviewing}
           data-verified={c.b2Verified}
-          class="relative mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
+          class="relative mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
         >
           <!-- Monospace Telemetry Header (Matches Bento 1 & Bento 3 DNA) -->
           <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
             <span class="tracking-wider text-white/75">PIPELINE · KBR-142</span>
             <span
               data-line-telemetry
-              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#96dce4] transition-colors duration-200"
+              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#8ac4f0] transition-colors duration-200"
             >
-              <span data-line-dot class="h-1.5 w-1.5 rounded-full bg-[#96dce4]"></span>
+              <span data-line-dot class="h-1.5 w-1.5 rounded-full bg-[#8ac4f0]"></span>
               <span data-line-telemetry-text>{c.b2AiLabel} · {c.b2AiStages[0]}</span>
             </span>
           </div>
@@ -1295,19 +1411,19 @@ const quadrantArcs = [
                 <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="0.8" />
               </pattern>
               <linearGradient id="beltFade" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#0e1415" stop-opacity="1" />
-                <stop offset="10%" stop-color="#0e1415" stop-opacity="0" />
-                <stop offset="90%" stop-color="#0e1415" stop-opacity="0" />
-                <stop offset="100%" stop-color="#0e1415" stop-opacity="1" />
+                <stop offset="0%" stop-color="#0a1018" stop-opacity="1" />
+                <stop offset="10%" stop-color="#0a1018" stop-opacity="0" />
+                <stop offset="90%" stop-color="#0a1018" stop-opacity="0" />
+                <stop offset="100%" stop-color="#0a1018" stop-opacity="1" />
               </linearGradient>
               <linearGradient id="kukaBeamGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#96dce4" stop-opacity="0.52" />
-                <stop offset="100%" stop-color="#72cf9e" stop-opacity="0.06" />
+                <stop offset="0%" stop-color="#8ac4f0" stop-opacity="0.52" />
+                <stop offset="100%" stop-color="#58c996" stop-opacity="0.06" />
               </linearGradient>
               <linearGradient id="gateScanGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#96dce4" stop-opacity="0" />
-                <stop offset="50%" stop-color="#96dce4" stop-opacity="0.95" />
-                <stop offset="100%" stop-color="#96dce4" stop-opacity="0" />
+                <stop offset="0%" stop-color="#8ac4f0" stop-opacity="0" />
+                <stop offset="50%" stop-color="#8ac4f0" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#8ac4f0" stop-opacity="0" />
               </linearGradient>
             </defs>
 
@@ -1327,7 +1443,7 @@ const quadrantArcs = [
               y1="153"
               x2="440"
               y2="153"
-              stroke="rgba(150,220,228,0.38)"
+              stroke="rgba(138,196,240,0.38)"
               stroke-width="1.6"
               stroke-dasharray="4 14"
             />
@@ -1356,44 +1472,44 @@ const quadrantArcs = [
 
                               {/* Sliding Linear Gantry Carriage */}
                               <g data-kuka-carriage transform="translate(0, 0)">
-                                <rect x="-22" y="-5" width="44" height="10" rx="2.5" fill="#172427" stroke="#96dce4" stroke-opacity="0.58" stroke-width="1.1" />
-                                <rect x="-15" y="-2" width="6" height="4" rx="1" fill="rgba(150,220,228,0.35)" />
-                                <rect x="9" y="-2" width="6" height="4" rx="1" fill="rgba(150,220,228,0.35)" />
-                                <rect x="-9" y="5" width="18" height="6" rx="1.5" fill="#121d1f" stroke="rgba(150,220,228,0.45)" stroke-width="1" />
+                                <rect x="-22" y="-5" width="44" height="10" rx="2.5" fill="#172427" stroke="#8ac4f0" stroke-opacity="0.58" stroke-width="1.1" />
+                                <rect x="-15" y="-2" width="6" height="4" rx="1" fill="rgba(138,196,240,0.35)" />
+                                <rect x="9" y="-2" width="6" height="4" rx="1" fill="rgba(138,196,240,0.35)" />
+                                <rect x="-9" y="5" width="18" height="6" rx="1.5" fill="#121d1f" stroke="rgba(138,196,240,0.45)" stroke-width="1" />
 
                                 {/* Joint 1: Shoulder Pivot + Tapered Industrial Upper Arm */}
                                 <g data-kuka-upper transform="translate(0, 11) rotate(-42)">
-                                  <polygon points="-6.5,0 6.5,0 4.8,44 -4.8,44" fill="#152326" stroke="#96dce4" stroke-width="1.25" stroke-linejoin="round" />
-                                  <line x1="0" y1="9" x2="0" y2="35" stroke="rgba(150,220,228,0.3)" stroke-width="1.2" />
-                                  <circle cx="0" cy="0" r="7" fill="#121d1f" stroke="#96dce4" stroke-width="1.35" />
-                                  <circle cx="0" cy="0" r="2.4" fill="#96dce4" />
+                                  <polygon points="-6.5,0 6.5,0 4.8,44 -4.8,44" fill="#152326" stroke="#8ac4f0" stroke-width="1.25" stroke-linejoin="round" />
+                                  <line x1="0" y1="9" x2="0" y2="35" stroke="rgba(138,196,240,0.3)" stroke-width="1.2" />
+                                  <circle cx="0" cy="0" r="7" fill="#121d1f" stroke="#8ac4f0" stroke-width="1.35" />
+                                  <circle cx="0" cy="0" r="2.4" fill="#8ac4f0" />
 
                                   {/* Joint 2: Elbow Servo + Tapered Forearm */}
                                   <g data-kuka-forearm transform="translate(0, 44) rotate(94)">
-                                    <path d="M -5.8 6 Q -9.5 19 -4.5 32" fill="none" stroke="rgba(150,220,228,0.32)" stroke-width="1" />
-                                    <polygon points="-4.6,0 4.6,0 3.2,38 -3.2,38" fill="#152326" stroke="#96dce4" stroke-width="1.2" stroke-linejoin="round" />
-                                    <line x1="0" y1="8" x2="0" y2="30" stroke="rgba(150,220,228,0.28)" stroke-width="1" />
-                                    <circle cx="0" cy="0" r="5.6" fill="#121d1f" stroke="#96dce4" stroke-width="1.35" />
-                                    <circle cx="0" cy="0" r="1.9" fill="#96dce4" />
+                                    <path d="M -5.8 6 Q -9.5 19 -4.5 32" fill="none" stroke="rgba(138,196,240,0.32)" stroke-width="1" />
+                                    <polygon points="-4.6,0 4.6,0 3.2,38 -3.2,38" fill="#152326" stroke="#8ac4f0" stroke-width="1.2" stroke-linejoin="round" />
+                                    <line x1="0" y1="8" x2="0" y2="30" stroke="rgba(138,196,240,0.28)" stroke-width="1" />
+                                    <circle cx="0" cy="0" r="5.6" fill="#121d1f" stroke="#8ac4f0" stroke-width="1.35" />
+                                    <circle cx="0" cy="0" r="1.9" fill="#8ac4f0" />
 
                                     {/* Joint 3: Wrist & Vertical Precision Head */}
                                     <g data-kuka-wrist transform="translate(0, 38) rotate(-52)">
-                                      <circle cx="0" cy="0" r="3.6" fill="#121d1f" stroke="#96dce4" stroke-width="1.15" />
-                                      <rect x="-6.5" y="2" width="13" height="7.5" rx="1.6" fill="#1a2c30" stroke="#96dce4" stroke-width="1.15" />
-                                      <path d="M -3.5 9.5 L -2.6 13.5 M 3.5 9.5 L 2.6 13.5" stroke="#96dce4" stroke-width="1.25" stroke-linecap="round" />
+                                      <circle cx="0" cy="0" r="3.6" fill="#121d1f" stroke="#8ac4f0" stroke-width="1.15" />
+                                      <rect x="-6.5" y="2" width="13" height="7.5" rx="1.6" fill="#1a2c30" stroke="#8ac4f0" stroke-width="1.15" />
+                                      <path d="M -3.5 9.5 L -2.6 13.5 M 3.5 9.5 L 2.6 13.5" stroke="#8ac4f0" stroke-width="1.25" stroke-linecap="round" />
 
                                       {/* Technical Laser / Build Beam (Visible strictly while engaged over stopped packet) */}
                                       <g data-kuka-beam opacity="0">
                                         <polygon points="-2,13 2,13 9,30 -9,30" fill="url(#kukaBeamGrad)" />
-                                        <line x1="0" y1="13" x2="0" y2="30" stroke="#72cf9e" stroke-width="1.5" />
-                                        <circle cx="0" cy="29" r="2.6" fill="#72cf9e" />
+                                        <line x1="0" y1="13" x2="0" y2="30" stroke="#58c996" stroke-width="1.5" />
+                                        <circle cx="0" cy="29" r="2.6" fill="#58c996" />
                                       </g>
                                     </g>
                                   </g>
                                 </g>
                               </g>
 
-                              <text x="0" y="160" text-anchor="middle" fill="rgba(150,220,228,0.68)" font-size="8.5" font-family="ui-monospace, monospace" letter-spacing="0.06em">
+                              <text x="0" y="160" text-anchor="middle" fill="rgba(138,196,240,0.68)" font-size="8.5" font-family="ui-monospace, monospace" letter-spacing="0.06em">
                                 {c.b2AiLabel} · {aiStage}
                               </text>
                             </g>
@@ -1410,8 +1526,8 @@ const quadrantArcs = [
 
                               {/* Movable Physical Interlock Barrier at Bay Exit (Blocks packet until Human Verification!) */}
                               <g data-gate-barrier transform="translate(0, 0)">
-                                <rect x="42" y="92" width="4" height="39" rx="1.8" fill="#96dce4" />
-                                <circle cx="44" cy="96" r="2.2" fill="#0e1415" />
+                                <rect x="42" y="92" width="4" height="39" rx="1.8" fill="#8ac4f0" />
+                                <circle cx="44" cy="96" r="2.2" fill="#0a1018" />
                               </g>
 
                               {/* Crisp Horizontal Verification Scan Beam inside Bay */}
@@ -1431,7 +1547,7 @@ const quadrantArcs = [
                               />
 
                               {/* Header: Minimal Human Silhouette + Role + Gate Index */}
-                              <rect x="-71" y="18" width="18" height="18" rx="4.5" fill="rgba(150,220,228,0.12)" stroke="rgba(150,220,228,0.32)" stroke-width="0.9" />
+                              <rect x="-71" y="18" width="18" height="18" rx="4.5" fill="rgba(138,196,240,0.12)" stroke="rgba(138,196,240,0.32)" stroke-width="0.9" />
                               <circle cx="-62" cy="24.2" r="2.6" fill="none" stroke="#f7f8f6" stroke-width="1.25" />
                               <path d="M -66.8 32.5 A 4.8 4.8 0 0 1 -57.2 32.5" fill="none" stroke="#f7f8f6" stroke-width="1.25" stroke-linecap="round" />
 
@@ -1459,13 +1575,13 @@ const quadrantArcs = [
                               </g>
 
                               {/* Sign-Off Status Bar */}
-                              <rect data-gate-pill-bg x="-71" y="64" width="142" height="14" rx="3.5" fill="rgba(150,220,228,0.12)" />
+                              <rect data-gate-pill-bg x="-71" y="64" width="142" height="14" rx="3.5" fill="rgba(138,196,240,0.12)" />
                               <text
                                 data-gate-pill-text
                                 x="0"
                                 y="73.6"
                                 text-anchor="middle"
-                                fill="#96dce4"
+                                fill="#8ac4f0"
                                 font-size="8"
                                 font-weight="700"
                                 font-family="ui-monospace, monospace"
@@ -1489,11 +1605,11 @@ const quadrantArcs = [
 
             <!-- CAMERA-CENTERED </> CODE PACKET (Halts cleanly under KUKA Arm AND inside Human Interlock Bay!) -->
             <g transform="translate(186, 114)">
-              <rect data-packet-frame x="0" y="0" width="68" height="30" rx="6" fill="#111d1f" stroke="#96dce4" stroke-width="1.5" />
+              <rect data-packet-frame x="0" y="0" width="68" height="30" rx="6" fill="#111d1f" stroke="#8ac4f0" stroke-width="1.5" />
               <text x="34" y="18" text-anchor="middle" fill="#e6f4f5" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">&lt;/&gt;</text>
               {/* Internal precision progress track */}
               <rect x="8" y="23.5" width="52" height="2.4" rx="1.2" fill="rgba(255,255,255,0.09)" />
-              <rect data-packet-bar x="8" y="23.5" width="18" height="2.4" rx="1.2" fill="#96dce4" />
+              <rect data-packet-bar x="8" y="23.5" width="18" height="2.4" rx="1.2" fill="#8ac4f0" />
             </g>
 
             <rect x="0" y="0" width="440" height="190" fill="url(#beltFade)" pointer-events="none" />
@@ -1510,7 +1626,7 @@ const quadrantArcs = [
 
         <div
           data-wiki-tree-root
-          class="mx-4 mb-4 grid min-h-[250px] grid-cols-[1.06fr_0.94fr] items-center gap-3 overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] p-4 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:p-5"
+          class="mx-4 mb-4 grid min-h-[250px] grid-cols-[1.06fr_0.94fr] items-center gap-3 overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] p-4 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:p-5"
         >
           <!-- Left: 48 Fine Woven Organic Horizontal Fiber Strands (Luminous Textile / Gewebe!) -->
           <svg viewBox="0 0 250 198" class="h-full w-full" aria-hidden="true">
@@ -1537,7 +1653,7 @@ const quadrantArcs = [
           <div class="rounded-xl border border-white/12 bg-white/[0.035] p-3 font-mono text-[10.5px]">
             <!-- Folder: docs/ -->
             <div class="flex items-center gap-1.5 text-white/85">
-              <svg class="h-3.5 w-3.5 shrink-0 text-[#96dce4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg class="h-3.5 w-3.5 shrink-0 text-[#8ac4f0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
               </svg>
               <span class="font-semibold">docs/</span>
@@ -1567,7 +1683,7 @@ const quadrantArcs = [
 
             <!-- Folder: skills/ -->
             <div class="mt-2.5 flex items-center gap-1.5 text-white/85">
-              <svg class="h-3.5 w-3.5 shrink-0 text-[#72cf9e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg class="h-3.5 w-3.5 shrink-0 text-[#58c996]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
               </svg>
               <span class="font-semibold">skills/</span>
@@ -1605,15 +1721,15 @@ const quadrantArcs = [
           data-run={c.b4BadgeRun}
           data-gate={c.b4BadgeGate}
           data-done={c.b4BadgeDone}
-          class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
+          class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
         >
           <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
-            <span class="tracking-wider text-white/75">AGENTS STUDIO · TRIAGE</span>
+            <span class="tracking-wider text-white/75">.KABIRO/AGENTS.JSON</span>
             <span
               data-wf-status
-              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#96dce4]"
+              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#8ac4f0]"
             >
-              <span data-wf-dot class="h-1.5 w-1.5 rounded-full bg-[#96dce4]"></span>
+              <span data-wf-dot class="h-1.5 w-1.5 rounded-full bg-[#8ac4f0]"></span>
               <span data-wf-status-text>{c.b4BadgeRun}</span>
             </span>
           </div>
@@ -1626,7 +1742,7 @@ const quadrantArcs = [
             </defs>
             <rect x="0" y="0" width="440" height="166" fill="url(#wfGrid)" />
 
-            <!-- Branching Workflow Connectors -->
+            <!-- Framework-Agnostic Adapter & Eval Connectors -->
             <g fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.4">
               <path data-wf-edge="0" d="M 78 82 L 106 82" />
               <path data-wf-edge="1" d="M 184 82 C 198 82 198 46 212 46" />
@@ -1635,51 +1751,51 @@ const quadrantArcs = [
               <path data-wf-edge="4" d="M 314 118 C 330 118 330 82 346 82" />
             </g>
 
-            <!-- Node 0: Trigger -->
+            <!-- Node 0: Git Repo Contract -->
             <g data-wf-node="0" transform="translate(10, 62)">
-              <rect width="68" height="40" rx="8" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <text x="10" y="16" fill="rgba(150,220,228,0.7)" font-size="7.5" font-family="ui-monospace, monospace">TRIGGER</text>
-              <text x="10" y="30" fill="#f7f8f6" font-size="9" font-weight="600" font-family="ui-monospace, monospace">Ticket</text>
+              <rect width="68" height="40" rx="8" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="10" y="16" fill="rgba(138,196,240,0.78)" font-size="7.2" font-family="ui-monospace, monospace">GIT REPO</text>
+              <text x="10" y="30" fill="#f1f5f9" font-size="8.6" font-weight="600" font-family="ui-monospace, monospace">agents.json</text>
             </g>
 
-            <!-- Node 1: Classifier Agent -->
+            <!-- Node 1: Runtime Adapter -->
             <g data-wf-node="1" transform="translate(106, 62)">
-              <rect width="78" height="40" rx="8" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <circle cx="14" cy="14" r="3.2" fill="#96dce4" />
-              <text x="22" y="16.5" fill="rgba(150,220,228,0.75)" font-size="7.5" font-family="ui-monospace, monospace">AGENT</text>
-              <text x="10" y="30.5" fill="#f7f8f6" font-size="9" font-weight="600" font-family="ui-monospace, monospace">Classify</text>
+              <rect width="78" height="40" rx="8" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <circle cx="14" cy="14" r="3.2" fill="#8ac4f0" />
+              <text x="22" y="16.5" fill="rgba(138,196,240,0.8)" font-size="7.2" font-family="ui-monospace, monospace">ADAPTER</text>
+              <text x="10" y="30.5" fill="#f1f5f9" font-size="8.6" font-weight="600" font-family="ui-monospace, monospace">HTTP · CLI</text>
             </g>
 
-            <!-- Node 2 (Top Branch): Suspend() Human Approval Gate -->
+            <!-- Node 2 (Top Branch): Eval Suite -->
             <g data-wf-node="2" transform="translate(212, 16)">
-              <rect data-wf-gate-box width="102" height="58" rx="9" fill="#131d1f" stroke="rgba(150,220,228,0.45)" stroke-width="1.3" />
-              <text x="10" y="15" fill="#96dce4" font-size="7.3" font-weight="600" font-family="ui-monospace, monospace">SUSPEND() GATE</text>
-              <text x="10" y="29" fill="#f7f8f6" font-size="8.8" font-weight="600" font-family="ui-monospace, monospace">{c.b4GateNode}</text>
-              <rect data-wf-approve-bg x="10" y="36" width="82" height="15" rx="4" fill="rgba(114,207,158,0.16)" />
-              <text data-wf-approve-txt x="51" y="46.2" text-anchor="middle" fill="#72cf9e" font-size="7.8" font-weight="700" font-family="ui-monospace, monospace">
+              <rect data-wf-gate-box width="102" height="58" rx="9" fill="#111b28" stroke="rgba(138,196,240,0.45)" stroke-width="1.3" />
+              <text x="10" y="15" fill="#8ac4f0" font-size="7.3" font-weight="600" font-family="ui-monospace, monospace">EVALS.JSON</text>
+              <text x="10" y="29" fill="#f1f5f9" font-size="8.8" font-weight="600" font-family="ui-monospace, monospace">{c.b4GateNode}</text>
+              <rect data-wf-approve-bg x="10" y="36" width="82" height="15" rx="4" fill="rgba(88,201,150,0.16)" />
+              <text data-wf-approve-txt x="51" y="46.2" text-anchor="middle" fill="#58c996" font-size="7.8" font-weight="700" font-family="ui-monospace, monospace">
                 {c.b4ApprovePill}
               </text>
             </g>
 
-            <!-- Node 3 (Bottom Branch): Policy & Order Lookup -->
+            <!-- Node 3 (Bottom Branch): OTel Replay -->
             <g data-wf-node="3" transform="translate(212, 96)">
-              <rect width="102" height="44" rx="8" fill="#131d1f" stroke="rgba(255,255,255,0.14)" stroke-width="1.15" />
-              <circle cx="14" cy="14" r="3" fill="#c4b5fd" />
-              <text x="22" y="16.5" fill="rgba(196,181,253,0.8)" font-size="7.5" font-family="ui-monospace, monospace">TOOL · EVAL</text>
-              <text x="10" y="32" fill="#f7f8f6" font-size="8.8" font-weight="600" font-family="ui-monospace, monospace">Policy Check</text>
+              <rect width="102" height="44" rx="8" fill="#111b28" stroke="rgba(255,255,255,0.14)" stroke-width="1.15" />
+              <circle cx="14" cy="14" r="3" fill="#8ac4f0" />
+              <text x="22" y="16.5" fill="rgba(138,196,240,0.85)" font-size="7.3" font-family="ui-monospace, monospace">GEN_AI.*</text>
+              <text x="10" y="32" fill="#f1f5f9" font-size="8.8" font-weight="600" font-family="ui-monospace, monospace">OTel Replay</text>
             </g>
 
-            <!-- Node 4: Resolved Output -->
+            <!-- Node 4: Git PR / Live Workspace -->
             <g data-wf-node="4" transform="translate(346, 62)">
-              <rect width="84" height="40" rx="8" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <text x="10" y="16" fill="rgba(114,207,158,0.75)" font-size="7.5" font-family="ui-monospace, monospace">OUTPUT</text>
-              <text x="10" y="30" fill="#f7f8f6" font-size="9" font-weight="600" font-family="ui-monospace, monospace">Resolved</text>
+              <rect width="84" height="40" rx="8" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="10" y="16" fill="rgba(88,201,150,0.82)" font-size="7.3" font-family="ui-monospace, monospace">GIT SYNC</text>
+              <text x="10" y="30" fill="#f1f5f9" font-size="8.6" font-weight="600" font-family="ui-monospace, monospace">PR / Ready</text>
             </g>
           </svg>
 
           <div class="flex items-center justify-between gap-2 border-t border-white/10 pt-2.5 font-mono text-[10px] text-white/55">
             <span>{c.b4Trace}</span>
-            <span class="text-[#72cf9e]">Apache-2.0</span>
+            <span class="text-[#58c996]">Zero Lock-In</span>
           </div>
         </div>
       </article>
@@ -1694,15 +1810,15 @@ const quadrantArcs = [
         <div
           data-system-canvas-root
           data-states={JSON.stringify(c.b5States)}
-          class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
+          class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
         >
           <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
-            <span class="tracking-wider text-white/75">SYSTEM · PRODUCTION</span>
+            <span class="tracking-wider text-white/75">SYSTEM · GITOPS TOPOLOGY</span>
             <span
               data-sys-status
-              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#96dce4]"
+              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#8ac4f0]"
             >
-              <span data-sys-dot class="h-1.5 w-1.5 rounded-full bg-[#96dce4]"></span>
+              <span data-sys-dot class="h-1.5 w-1.5 rounded-full bg-[#8ac4f0]"></span>
               <span data-sys-status-text>{c.b5States[0]}</span>
             </span>
           </div>
@@ -1716,7 +1832,7 @@ const quadrantArcs = [
             <rect x="0" y="0" width="440" height="166" fill="url(#sysGrid)" />
 
             <!-- Topology Edges -->
-            <g fill="none" stroke="rgba(150,220,228,0.28)" stroke-width="1.3">
+            <g fill="none" stroke="rgba(138,196,240,0.28)" stroke-width="1.3">
               <path d="M 142 54 L 182 54" />
               <path d="M 142 54 C 162 54 162 118 182 118" />
               <path d="M 300 54 C 318 54 318 86 334 86" />
@@ -1727,64 +1843,64 @@ const quadrantArcs = [
               data-sys-otel-line
               d="M 380 112 C 380 150 76 150 76 82"
               fill="none"
-              stroke="#72cf9e"
-              stroke-opacity="0.45"
+              stroke="#58c996"
+              stroke-opacity="0.48"
               stroke-width="1.2"
               stroke-dasharray="4 5"
             />
 
             <!-- Node: Web Portal -->
             <g transform="translate(18, 28)">
-              <rect data-sys-node="0" width="124" height="52" rx="9" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <text x="11" y="18" fill="rgba(150,220,228,0.75)" font-size="7.5" font-family="ui-monospace, monospace">APP · CONTAINER</text>
-              <text x="11" y="34" fill="#f7f8f6" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">Web Portal</text>
+              <rect data-sys-node="0" width="124" height="52" rx="9" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="11" y="18" fill="rgba(138,196,240,0.78)" font-size="7.5" font-family="ui-monospace, monospace">APP · CONTAINER</text>
+              <text x="11" y="34" fill="#f1f5f9" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">Web Portal</text>
               <text x="11" y="45.5" fill="rgba(255,255,255,0.45)" font-size="7.5" font-family="ui-monospace, monospace">v1.8.4 · 14 ms</text>
               <g data-sys-diff="0" opacity="0">
-                <rect x="92" y="8" width="24" height="14" rx="4" fill="#96dce4" />
-                <text x="104" y="17.8" text-anchor="middle" fill="#090b0b" font-size="8" font-weight="700" font-family="ui-monospace, monospace">~1</text>
+                <rect x="92" y="8" width="24" height="14" rx="4" fill="#8ac4f0" />
+                <text x="104" y="17.8" text-anchor="middle" fill="#080c12" font-size="8" font-weight="700" font-family="ui-monospace, monospace">PR</text>
               </g>
             </g>
 
             <!-- Node: PostgreSQL -->
             <g transform="translate(182, 28)">
-              <rect data-sys-node="1" width="118" height="52" rx="9" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <text x="11" y="18" fill="rgba(150,220,228,0.75)" font-size="7.5" font-family="ui-monospace, monospace">DATASTORE</text>
-              <text x="11" y="34" fill="#f7f8f6" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">PostgreSQL</text>
+              <rect data-sys-node="1" width="118" height="52" rx="9" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="11" y="18" fill="rgba(138,196,240,0.78)" font-size="7.5" font-family="ui-monospace, monospace">DATASTORE</text>
+              <text x="11" y="34" fill="#f1f5f9" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">PostgreSQL 19</text>
               <text x="11" y="45.5" fill="rgba(255,255,255,0.45)" font-size="7.5" font-family="ui-monospace, monospace">eu-central · HA</text>
               <g data-sys-diff="1" opacity="0">
-                <rect x="86" y="8" width="24" height="14" rx="4" fill="#72cf9e" />
-                <text x="98" y="17.8" text-anchor="middle" fill="#090b0b" font-size="8" font-weight="700" font-family="ui-monospace, monospace">✓</text>
+                <rect x="86" y="8" width="24" height="14" rx="4" fill="#58c996" />
+                <text x="98" y="17.8" text-anchor="middle" fill="#080c12" font-size="8" font-weight="700" font-family="ui-monospace, monospace">✓</text>
               </g>
             </g>
 
-            <!-- Node: Support Agent -->
+            <!-- Node: Repo Agent -->
             <g transform="translate(182, 92)">
-              <rect data-sys-node="2" width="118" height="52" rx="9" fill="#131d1f" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <text x="11" y="18" fill="rgba(196,181,253,0.8)" font-size="7.5" font-family="ui-monospace, monospace">MASTRA AGENT</text>
-              <text x="11" y="34" fill="#f7f8f6" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">Triage Agent</text>
+              <rect data-sys-node="2" width="118" height="52" rx="9" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="11" y="18" fill="rgba(138,196,240,0.85)" font-size="7.5" font-family="ui-monospace, monospace">REPO AGENT</text>
+              <text x="11" y="34" fill="#f1f5f9" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">Triage Agent</text>
               <text x="11" y="45.5" fill="rgba(255,255,255,0.45)" font-size="7.5" font-family="ui-monospace, monospace">gen_ai.* traces</text>
               <g data-sys-diff="2" opacity="0">
-                <rect x="86" y="8" width="24" height="14" rx="4" fill="#72cf9e" />
-                <text x="98" y="17.8" text-anchor="middle" fill="#090b0b" font-size="8" font-weight="700" font-family="ui-monospace, monospace">+1</text>
+                <rect x="86" y="8" width="24" height="14" rx="4" fill="#58c996" />
+                <text x="98" y="17.8" text-anchor="middle" fill="#080c12" font-size="8" font-weight="700" font-family="ui-monospace, monospace">REL</text>
               </g>
             </g>
 
             <!-- Node: OTel Signals -->
             <g transform="translate(334, 60)">
-              <rect data-sys-node="3" width="90" height="52" rx="9" fill="#131d1f" stroke="rgba(114,207,158,0.42)" stroke-width="1.2" />
-              <text x="10" y="18" fill="#72cf9e" font-size="7.5" font-family="ui-monospace, monospace">OTLP / JSON</text>
-              <text x="10" y="34" fill="#f7f8f6" font-size="9.2" font-weight="600" font-family="ui-monospace, monospace">Signals</text>
-              <text x="10" y="45.5" fill="rgba(114,207,158,0.8)" font-size="7.5" font-family="ui-monospace, monospace">0 incidents</text>
+              <rect data-sys-node="3" width="90" height="52" rx="9" fill="#111b28" stroke="rgba(88,201,150,0.45)" stroke-width="1.2" />
+              <text x="10" y="18" fill="#58c996" font-size="7.5" font-family="ui-monospace, monospace">OTLP / JSON</text>
+              <text x="10" y="34" fill="#f1f5f9" font-size="9.2" font-weight="600" font-family="ui-monospace, monospace">Signals</text>
+              <text x="10" y="45.5" fill="rgba(88,201,150,0.85)" font-size="7.5" font-family="ui-monospace, monospace">0 incidents</text>
             </g>
 
-            <text x="220" y="156" text-anchor="middle" fill="rgba(114,207,158,0.68)" font-size="7.6" font-family="ui-monospace, monospace" letter-spacing="0.04em">
-              KABIRO_OTEL_ENDPOINT · {c.b5Boundary.toUpperCase()}
+            <text x="220" y="156" text-anchor="middle" fill="rgba(88,201,150,0.75)" font-size="7.6" font-family="ui-monospace, monospace" letter-spacing="0.04em">
+              {c.b5Boundary.toUpperCase()}
             </text>
           </svg>
 
           <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 font-mono text-[9.5px] text-white/55">
-            <span>AWS · Azure · GCP OIDC</span>
-            <span class="text-[#96dce4]">Pulumi TS · Cloudflare · Hetzner · K8s</span>
+            <span>ArgoCD · Flux · GitHub Actions · GitLab CI</span>
+            <span class="text-[#8ac4f0]">Terraform · OpenTofu · Helm</span>
           </div>
         </div>
       </article>
@@ -1802,7 +1918,7 @@ const quadrantArcs = [
           data-copied-label={c.b6Copied}
           data-tunnel-mcp={c.b6TunnelMcp}
           data-tunnel-ssh={c.b6TunnelSsh}
-          class="mx-4 mb-4 flex flex-col gap-4 overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0e1415] px-5 py-4 text-white dark:border-white/[0.12] sm:mx-9 sm:mb-7 sm:px-6 sm:py-5"
+          class="mx-4 mb-4 flex flex-col gap-4 overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] px-5 py-4 text-white dark:border-white/[0.12] sm:mx-9 sm:mb-7 sm:px-6 sm:py-5"
         >
           <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px]">
             <span class="tracking-wider text-white/80">REMOTE DEV · MCP &amp; SSH GATEWAY</span>
@@ -1811,7 +1927,7 @@ const quadrantArcs = [
                 type="button"
                 data-remote-tab="mcp"
                 aria-pressed="true"
-                class="cursor-pointer rounded-full bg-[#96dce4] px-3 py-1 font-semibold text-[#090b0b] transition-colors"
+                class="cursor-pointer rounded-full bg-[#8ac4f0] px-3 py-1 font-semibold text-[#090b0b] transition-colors"
               >
                 {c.b6TabMcp}
               </button>
@@ -1833,13 +1949,13 @@ const quadrantArcs = [
                 <span class="rounded bg-white/[0.07] px-2 py-0.5">VS Code</span>
                 <span class="rounded bg-white/[0.07] px-2 py-0.5">Cursor</span>
                 <span class="rounded bg-white/[0.07] px-2 py-0.5">Zed</span>
-                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#96dce4]">OpenCode</span>
-                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#96dce4]">Claude Code</span>
-                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#96dce4]">Codex</span>
+                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#8ac4f0]">OpenCode</span>
+                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#8ac4f0]">Claude Code</span>
+                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#8ac4f0]">Codex</span>
               </div>
 
               <div class="mt-3 flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#090d0e] px-3 py-2.5 font-mono text-[11.5px]">
-                <code data-remote-cmd class="truncate text-[#96dce4]">opencode mcp add kabiro --url https://factory.example.com/api/mcp</code>
+                <code data-remote-cmd class="truncate text-[#8ac4f0]">opencode mcp add kabiro --url https://factory.example.com/api/mcp</code>
                 <button
                   type="button"
                   data-remote-copy
@@ -1853,34 +1969,34 @@ const quadrantArcs = [
             <!-- Center: Encrypted Conduit -->
             <div class="flex flex-col items-center justify-center gap-1.5 px-1 text-center font-mono">
               <svg viewBox="0 0 180 34" class="h-8 w-full max-w-[190px]" aria-hidden="true">
-                <line x1="6" y1="17" x2="174" y2="17" stroke="rgba(150,220,228,0.22)" stroke-width="2" />
+                <line x1="6" y1="17" x2="174" y2="17" stroke="rgba(138,196,240,0.22)" stroke-width="2" />
                 <line
                   x1="6"
                   y1="17"
                   x2="174"
                   y2="17"
-                  stroke="#72cf9e"
+                  stroke="#58c996"
                   stroke-width="2"
                   stroke-dasharray="10 18"
                   class="remote-tunnel-flow"
                 />
-                <circle cx="90" cy="17" r="9" fill="#111d1f" stroke="#72cf9e" stroke-width="1.4" />
-                <path d="M 86.5 17 L 89 19.5 L 94 14.5" fill="none" stroke="#72cf9e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="90" cy="17" r="9" fill="#111d1f" stroke="#58c996" stroke-width="1.4" />
+                <path d="M 86.5 17 L 89 19.5 L 94 14.5" fill="none" stroke="#58c996" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span data-remote-tunnel-label class="text-[10px] text-[#72cf9e]">{c.b6TunnelMcp}</span>
+              <span data-remote-tunnel-label class="text-[10px] text-[#58c996]">{c.b6TunnelMcp}</span>
             </div>
 
             <!-- Right: Isolated Substrate Sandbox -->
-            <div class="rounded-xl border border-[#72cf9e]/30 bg-[#111c1e] p-3.5 font-mono">
+            <div class="rounded-xl border border-[#58c996]/30 bg-[#101c26] p-3.5 font-mono">
               <div class="flex items-center justify-between text-[10.5px]">
                 <span class="font-semibold text-white/90">{c.b6SandboxTitle}</span>
-                <span class="rounded bg-[#72cf9e]/18 px-1.5 py-0.5 text-[9.5px] font-bold text-[#72cf9e]">gVisor</span>
+                <span class="rounded bg-[#58c996]/18 px-1.5 py-0.5 text-[9.5px] font-bold text-[#58c996]">microVM</span>
               </div>
               <div class="mt-2.5 grid grid-cols-2 gap-1.5 text-[10px] text-white/75">
                 {
                   c.b6SandboxPills.map((pill) => (
                     <div class="flex items-center gap-1.5 rounded bg-white/[0.04] px-2 py-1">
-                      <span class="text-[#72cf9e]">✓</span>
+                      <span class="text-[#58c996]">✓</span>
                       <span class="truncate">{pill}</span>
                     </div>
                   ))
@@ -1894,66 +2010,197 @@ const quadrantArcs = [
   </div>
 </section>
 
-<!-- ACT 4.5: NATIVE AGENTS STUDIO & BOUNDED OPENTELEMETRY -->
-<section id="agents-studio" class="scroll-mt-20 border-t border-ink/[0.08] py-16 dark:border-white/[0.1] sm:py-24">
-  <div class="mx-auto max-w-[1100px] px-4 sm:px-6">
-    <div class="max-w-[700px]">
-      <h2 class="m-0 font-serif text-[clamp(1.9rem,3.8vw,3.15rem)] font-normal leading-[1.07] tracking-[-0.026em] text-ink">
-        {c.studioTitle}
-      </h2>
-      <p class="mt-3 mb-0 text-base leading-relaxed text-ink-muted">{c.studioIntro}</p>
+<!-- ACT 4.5: FULL-WIDTH INTERACTIVE PRODUCT SHOWCASE WITH SPOTLIGHT PINS & LIGHTBOX -->
+<section id="agents-studio" class="scroll-mt-20 border-t border-ink/[0.09] py-16 dark:border-white/[0.1] sm:py-24" data-showcase-root>
+  <div class="mx-auto max-w-[1260px] px-4 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-[700px]">
+        <h2 class="m-0 font-serif text-[clamp(1.95rem,3.8vw,3.15rem)] font-normal leading-[1.06] tracking-[-0.026em] text-ink">
+          {c.studioTitle}
+        </h2>
+        <p class="mt-3 mb-0 text-base leading-relaxed text-ink-muted">{c.studioIntro}</p>
+      </div>
+
+      <!-- View Switcher Tabs -->
+      <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Product views">
+        {
+          c.showcaseViews.map((view, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-showcase-tab={idx}
+              aria-selected={idx === 0 ? "true" : "false"}
+              class:list={[
+                "cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors",
+                idx === 0
+                  ? "border-river-deep bg-river-deep text-[#f6f8fb] dark:border-[#8ac4f0] dark:bg-[#8ac4f0] dark:text-[#080c12]"
+                  : "border-ink/[0.12] bg-paper-elevated text-ink-muted hover:border-river-deep hover:text-ink dark:border-white/[0.12] dark:bg-paper-soft",
+              ]}
+            >
+              {view.tab}
+            </button>
+          ))
+        }
+      </div>
     </div>
 
-    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+    <!-- LARGE FULL-WIDTH INTERACTIVE STAGE (2x larger than previous side-by-side cards!) -->
+    <div class="mt-8 overflow-hidden rounded-[22px] border border-ink/[0.12] bg-paper-elevated dark:border-white/[0.13] dark:bg-paper-soft">
       {
-        c.studioScreens.map((screen) => (
-          <figure class="bento-surface m-0 flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft">
-            <div class="px-6 pt-6 pb-4 sm:px-7 sm:pt-7">
-              <span class="font-mono text-[10.5px] uppercase tracking-[0.09em] text-river">{screen.tag}</span>
-              <h3 class="mt-1.5 mb-0 text-lg font-semibold tracking-tight text-ink sm:text-xl">{screen.title}</h3>
-              <p class="mt-1.5 mb-0 text-sm leading-relaxed text-ink-muted">{screen.caption}</p>
+        c.showcaseViews.map((view, idx) => (
+          <div data-showcase-panel={idx} hidden={idx !== 0}>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.08] px-5 py-4 dark:border-white/[0.1] sm:px-7">
+              <div>
+                <div class="font-mono text-[11px] font-semibold text-river-deep">{view.tag}</div>
+                <h3 class="mt-1 mb-0 text-lg font-semibold tracking-tight text-ink sm:text-xl">{view.title}</h3>
+              </div>
+              <button
+                type="button"
+                data-showcase-zoom={idx}
+                class="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-ink/[0.12] bg-paper-soft px-3 py-1.5 font-mono text-xs font-medium text-ink transition-colors hover:border-river-deep dark:border-white/[0.14] dark:bg-[#0b1119]"
+              >
+                <span>⤢</span>
+                <span>{c.showcaseZoomLabel}</span>
+              </button>
             </div>
-            <div class="mx-4 mb-4 overflow-hidden rounded-[18px] border border-ink/[0.08] bg-paper shadow-sm dark:border-white/[0.12] sm:mx-6 sm:mb-6">
+
+            <!-- Full-Width Crisp Screenshot + Interactive Numbered Spotlight Pins -->
+            <div class="relative bg-[#0a1018]">
               <img
-                src={screen.light}
-                alt={screen.alt}
+                src={view.light}
+                alt={view.alt}
                 width="1440"
                 height="900"
-                loading="lazy"
+                loading={idx === 0 ? "eager" : "lazy"}
                 decoding="async"
                 class="block h-auto w-full dark:hidden"
               />
               <img
-                src={screen.dark}
-                alt={screen.alt}
+                src={view.dark}
+                alt={view.alt}
                 width="1440"
                 height="900"
-                loading="lazy"
+                loading={idx === 0 ? "eager" : "lazy"}
                 decoding="async"
                 class="hidden h-auto w-full dark:block"
               />
+
+              <!-- Interactive Numbered Focus Pins overlaid on key UI regions -->
+              <div class="pointer-events-none absolute inset-0">
+                {
+                  view.pins.map((pin, pIdx) => (
+                    <button
+                      type="button"
+                      data-pin-btn={`${idx}-${pIdx}`}
+                      data-pin-panel={idx}
+                      data-pin-idx={pIdx}
+                      aria-pressed={pIdx === 0 ? "true" : "false"}
+                      aria-label={`${pIdx + 1}: ${pin.title}`}
+                      style={`left: ${pin.x}%; top: ${pin.y}%;`}
+                      class:list={[
+                        "pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 grid h-8 w-8 cursor-pointer place-items-center rounded-full border-2 font-mono text-xs font-bold shadow-lg transition-transform hover:scale-110",
+                        pIdx === 0
+                          ? "border-white bg-[#234766] text-white ring-4 ring-[#8ac4f0]/45"
+                          : "border-white/90 bg-[#0a1018]/90 text-[#8ac4f0]",
+                      ]}
+                    >
+                      {pIdx + 1}
+                    </button>
+                  ))
+                }
+              </div>
             </div>
-          </figure>
+
+            <!-- Highlighted Feature Callouts Strip (Click Pin or Card to Highlight) -->
+            <div class="grid border-t border-ink/[0.09] dark:border-white/[0.1] md:grid-cols-3">
+              {
+                view.pins.map((pin, pIdx) => (
+                  <button
+                    type="button"
+                    data-pin-card={`${idx}-${pIdx}`}
+                    data-pin-panel={idx}
+                    data-pin-idx={pIdx}
+                    aria-pressed={pIdx === 0 ? "true" : "false"}
+                    class:list={[
+                      "cursor-pointer p-4 text-left transition-colors sm:px-6 sm:py-5",
+                      pIdx > 0 && "border-t border-ink/[0.08] dark:border-white/[0.09] md:border-t-0 md:border-l",
+                      pIdx === 0
+                        ? "bg-river/10 dark:bg-[#8ac4f0]/[0.08]"
+                        : "hover:bg-ink/[0.025] dark:hover:bg-white/[0.03]",
+                    ]}
+                  >
+                    <div class="flex items-center gap-2">
+                      <span
+                        data-pin-badge
+                        class:list={[
+                          "inline-grid h-5 w-5 shrink-0 place-items-center rounded-full font-mono text-[10.5px] font-bold",
+                          pIdx === 0
+                            ? "bg-river-deep text-[#f6f8fb] dark:bg-[#8ac4f0] dark:text-[#080c12]"
+                            : "bg-ink/[0.08] text-ink-muted dark:bg-white/[0.1]",
+                        ]}
+                      >
+                        {pIdx + 1}
+                      </span>
+                      <span class="text-sm font-semibold text-ink">{pin.title}</span>
+                    </div>
+                    <p class="mt-1.5 mb-0 text-xs leading-relaxed text-ink-muted">{pin.detail}</p>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
         ))
       }
     </div>
 
-    <div class="mt-9 grid gap-8 border-t border-ink/[0.08] pt-8 dark:border-white/[0.1] sm:grid-cols-3">
+    <!-- 2-Card Companion Engineering Bento: .kabiro/agents.json & Focus Review Video / Learning Audits -->
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
       {
-        c.studioHighlights.map(([title, body]) => (
-          <div>
-            <h3 class="m-0 text-base font-semibold text-ink">{title}</h3>
-            <p class="mt-1.5 mb-0 text-sm leading-relaxed text-ink-muted">{body}</p>
+        c.studioDeepCards.map((card) => (
+          <div class="flex flex-col justify-between rounded-[18px] border border-ink/[0.1] bg-paper-elevated p-6 dark:border-white/[0.11] dark:bg-paper-soft">
+            <div>
+              <div class="font-mono text-[11px] font-semibold text-river-deep">{card.tag}</div>
+              <h3 class="mt-1.5 mb-0 text-lg font-semibold tracking-tight text-ink">{card.title}</h3>
+              <p class="mt-2 mb-0 text-sm leading-relaxed text-ink-muted">{card.body}</p>
+            </div>
+            <div class="mt-4 overflow-x-auto rounded-lg border border-ink/[0.1] bg-[#0a1018] px-3.5 py-2.5 font-mono text-[11.5px] text-[#8ac4f0] dark:border-white/[0.12]">
+              <code>{card.snippet}</code>
+            </div>
           </div>
         ))
       }
     </div>
   </div>
+
+  <!-- Full-Screen Lightbox Dialog for 1:1 Inspection -->
+  <div
+    data-showcase-lightbox
+    hidden
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-[110] flex items-center justify-center bg-[#060a10]/90 p-4 backdrop-blur-xs sm:p-8"
+  >
+    <div class="relative flex max-h-[92vh] w-full max-w-[1440px] flex-col overflow-hidden rounded-[18px] border border-white/15 bg-[#0a1018] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-4 py-3 text-white">
+        <span data-lightbox-title class="font-mono text-xs text-[#8ac4f0]"></span>
+        <button
+          type="button"
+          data-lightbox-close
+          class="cursor-pointer rounded-md border border-white/15 px-3 py-1 font-mono text-xs text-white/85 hover:bg-white/10"
+        >
+          {c.showcaseCloseLabel} · ESC
+        </button>
+      </div>
+      <div class="overflow-auto p-2 sm:p-4">
+        <img data-lightbox-img src="" alt="" class="mx-auto block h-auto max-h-[82vh] w-auto max-w-full rounded-lg" />
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ACT 5: SOVEREIGN SELF-HOSTING + CANALETTO FINALE -->
-<section id="architecture" class="scroll-mt-20 border-t border-ink/[0.08] dark:border-white/[0.1]">
-  <div class="mx-auto max-w-[1100px] px-4 py-16 sm:px-6 sm:py-22">
+<!-- ACT 5: SOVEREIGN SELF-HOSTING + GULF OF MARSEILLE FINALE -->
+<section id="architecture" class="scroll-mt-20 border-t border-ink/[0.09] dark:border-white/[0.1]">
+  <div class="mx-auto max-w-[1140px] px-4 py-16 sm:px-6 sm:py-22">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div class="max-w-[680px]">
         <h2 class="m-0 font-serif text-[clamp(1.9rem,3.8vw,3.1rem)] font-normal leading-[1.07] tracking-[-0.026em] text-ink">
@@ -1964,20 +2211,20 @@ const quadrantArcs = [
       <div class="flex flex-wrap items-center gap-2.5">
         <a
           href={docsHref}
-          class="glass-pill inline-flex min-h-10 items-center rounded-full px-5 text-xs font-semibold text-ink"
+          class="inline-flex min-h-10 items-center rounded-full border border-ink/[0.14] bg-paper-elevated px-5 text-xs font-semibold text-ink transition-colors hover:border-river-deep dark:border-white/[0.14] dark:bg-paper-soft"
         >
           {c.docsDeepLink}
         </a>
         <a
           href={trustHref}
-          class="glass-pill inline-flex min-h-10 items-center rounded-full px-5 text-xs font-semibold text-ink"
+          class="inline-flex min-h-10 items-center rounded-full border border-ink/[0.14] bg-paper-elevated px-5 text-xs font-semibold text-ink transition-colors hover:border-river-deep dark:border-white/[0.14] dark:bg-paper-soft"
         >
-          {c.enterpriseDeepLink}&nbsp;→
+          {c.enterpriseDeepLink}
         </a>
       </div>
     </div>
 
-    <div class="mt-9 grid gap-8 border-t border-ink/[0.08] pt-8 dark:border-white/[0.1] sm:grid-cols-3">
+    <div class="mt-9 grid gap-8 border-t border-ink/[0.09] pt-8 dark:border-white/[0.1] sm:grid-cols-3">
       {
         c.pillars.map(([title, body]) => (
           <div>
@@ -1990,8 +2237,8 @@ const quadrantArcs = [
   </div>
 
   <div
-    class="relative flex min-h-[450px] flex-col items-center justify-center overflow-hidden border-y border-ink/[0.08] bg-cover bg-[center_52%] px-4 py-16 text-center dark:border-white/[0.1] sm:min-h-[520px] sm:px-6"
-    style="background-image: url('/art/grand-canal-venice.jpg');"
+    class="relative flex min-h-[450px] flex-col items-center justify-center overflow-hidden border-y border-ink/[0.09] bg-cover bg-[center_50%] px-4 py-16 text-center dark:border-white/[0.1] sm:min-h-[520px] sm:px-6"
+    style="background-image: url('/art/gulf-of-marseille.jpg');"
   >
     <div class="pointer-events-none absolute inset-0 bg-black/10 dark:bg-[#090b0b]/55"></div>
     <div class="factory-glass-strong relative z-10 mx-auto max-w-[660px] rounded-[28px] px-6 py-10 sm:px-12 sm:py-12">
@@ -2058,42 +2305,42 @@ const quadrantArcs = [
 
   // Multi-agent insertions spliced IN BETWEEN existing functions (interleaved across all 4 sections!)
   const INSERTIONS: Array<[string, string, string, string]> = [
-    ["validate", "Agent 1", "#96dce4", '  const parsed = AddressUpdateSchema.safeParse(raw);'],
-    ["audit", "Agent 2", "#72cf9e", '  const checked = await validatePostalInput(raw);'],
+    ["validate", "Agent 1", "#8ac4f0", '  const parsed = AddressUpdateSchema.safeParse(raw);'],
+    ["audit", "Agent 2", "#58c996", '  const checked = await validatePostalInput(raw);'],
     ["ui", "Agent 3", "#c4b5fd", '  const [receipt, setReceipt] = createSignal(props.receipt);'],
     ["tests", "Agent 4", "#f5c27b", '  it("rejects 4-digit postal codes inline", async () => {'],
-    ["validate", "Agent 1", "#96dce4", '  if (!parsed.success) {'],
-    ["validate", "Agent 1", "#96dce4", '    return { ok: false as const, errors: parsed.error.flatten().fieldErrors };'],
-    ["validate", "Agent 1", "#96dce4", '  }'],
-    ["audit", "Agent 2", "#72cf9e", '  if (!checked.ok) throw new ValidationError("INVALID_ADDRESS", checked.errors);'],
-    ["audit", "Agent 2", "#72cf9e", '  const current = await tx.members.findUniqueOrThrow({ where: { id: checked.data.memberId } });'],
+    ["validate", "Agent 1", "#8ac4f0", '  if (!parsed.success) {'],
+    ["validate", "Agent 1", "#8ac4f0", '    return { ok: false as const, errors: parsed.error.flatten().fieldErrors };'],
+    ["validate", "Agent 1", "#8ac4f0", '  }'],
+    ["audit", "Agent 2", "#58c996", '  if (!checked.ok) throw new ValidationError("INVALID_ADDRESS", checked.errors);'],
+    ["audit", "Agent 2", "#58c996", '  const current = await tx.members.findUniqueOrThrow({ where: { id: checked.data.memberId } });'],
     ["ui", "Agent 3", "#c4b5fd", '  const downloadPdf = () => renderReceiptPdf(receipt().auditId);'],
     ["tests", "Agent 4", "#f5c27b", '    const res = await validatePostalInput({ memberId: "402918", postalCode: "8033", street: "Main 1" });'],
     ["tests", "Agent 4", "#f5c27b", '    expect(res.ok).toBe(false);'],
     ["tests", "Agent 4", "#f5c27b", '  });'],
-    ["validate", "Agent 1", "#96dce4", '  const ref = await lookupPostalCode(parsed.data.postalCode);'],
-    ["validate", "Agent 1", "#96dce4", '  if (!ref || ref.deprecated) {'],
-    ["validate", "Agent 1", "#96dce4", '    return { ok: false as const, errors: { postalCode: ["Unknown postal code"] } };'],
-    ["validate", "Agent 1", "#96dce4", '  }'],
-    ["validate", "Agent 1", "#96dce4", '  return { ok: true as const, data: parsed.data, reference: ref };'],
-    ["audit", "Agent 2", "#72cf9e", '  const street = normalizeStreet(checked.data.street);'],
-    ["audit", "Agent 2", "#72cf9e", '  const previous = `${current.postalCode} ${current.city}, ${current.street}`;'],
-    ["audit", "Agent 2", "#72cf9e", '  const next = `${checked.data.postalCode} ${checked.reference.city}, ${street}`;'],
+    ["validate", "Agent 1", "#8ac4f0", '  const ref = await lookupPostalCode(parsed.data.postalCode);'],
+    ["validate", "Agent 1", "#8ac4f0", '  if (!ref || ref.deprecated) {'],
+    ["validate", "Agent 1", "#8ac4f0", '    return { ok: false as const, errors: { postalCode: ["Unknown postal code"] } };'],
+    ["validate", "Agent 1", "#8ac4f0", '  }'],
+    ["validate", "Agent 1", "#8ac4f0", '  return { ok: true as const, data: parsed.data, reference: ref };'],
+    ["audit", "Agent 2", "#58c996", '  const street = normalizeStreet(checked.data.street);'],
+    ["audit", "Agent 2", "#58c996", '  const previous = `${current.postalCode} ${current.city}, ${current.street}`;'],
+    ["audit", "Agent 2", "#58c996", '  const next = `${checked.data.postalCode} ${checked.reference.city}, ${street}`;'],
     ["audit", "L. Klein", "#ffffff", '  // Preserve contract & billing columns untouched per KBR-142 spec'],
-    ["audit", "Agent 2", "#72cf9e", '  await tx.members.update({'],
-    ["audit", "Agent 2", "#72cf9e", '    where: { id: current.id },'],
-    ["audit", "Agent 2", "#72cf9e", '    data: { postalCode: checked.data.postalCode, city: checked.reference.city, street },'],
-    ["audit", "Agent 2", "#72cf9e", '  });'],
-    ["audit", "Agent 2", "#72cf9e", '  const digestSha256 = hashPayload({ memberId: current.id, previous, next });'],
-    ["audit", "Agent 2", "#72cf9e", '  const audit = await appendImmutableAudit(tx, {'],
-    ["audit", "Agent 2", "#72cf9e", '    entity: "member.address",'],
-    ["audit", "Agent 2", "#72cf9e", '    memberId: current.id,'],
-    ["audit", "Agent 2", "#72cf9e", '    before: previous,'],
-    ["audit", "Agent 2", "#72cf9e", '    after: next,'],
-    ["audit", "Agent 2", "#72cf9e", '    digestSha256,'],
-    ["audit", "Agent 2", "#72cf9e", '    status: "VERIFIED",'],
-    ["audit", "Agent 2", "#72cf9e", '  });'],
-    ["audit", "Agent 2", "#72cf9e", '  return { auditId: audit.id, previous, next, digestSha256 };'],
+    ["audit", "Agent 2", "#58c996", '  await tx.members.update({'],
+    ["audit", "Agent 2", "#58c996", '    where: { id: current.id },'],
+    ["audit", "Agent 2", "#58c996", '    data: { postalCode: checked.data.postalCode, city: checked.reference.city, street },'],
+    ["audit", "Agent 2", "#58c996", '  });'],
+    ["audit", "Agent 2", "#58c996", '  const digestSha256 = hashPayload({ memberId: current.id, previous, next });'],
+    ["audit", "Agent 2", "#58c996", '  const audit = await appendImmutableAudit(tx, {'],
+    ["audit", "Agent 2", "#58c996", '    entity: "member.address",'],
+    ["audit", "Agent 2", "#58c996", '    memberId: current.id,'],
+    ["audit", "Agent 2", "#58c996", '    before: previous,'],
+    ["audit", "Agent 2", "#58c996", '    after: next,'],
+    ["audit", "Agent 2", "#58c996", '    digestSha256,'],
+    ["audit", "Agent 2", "#58c996", '    status: "VERIFIED",'],
+    ["audit", "Agent 2", "#58c996", '  });'],
+    ["audit", "Agent 2", "#58c996", '  return { auditId: audit.id, previous, next, digestSha256 };'],
     ["ui", "Agent 3", "#c4b5fd", '  return ('],
     ["ui", "Agent 3", "#c4b5fd", '    <main className="space-y-6 bg-slate-50 p-8">'],
     ["ui", "Agent 3", "#c4b5fd", '      <section role="status" className="flex items-center justify-between rounded-2xl bg-emerald-50 p-5">'],
@@ -2120,7 +2367,7 @@ const quadrantArcs = [
     ["tests", "Agent 4", "#f5c27b", '    expect(html).toContain("Download PDF");'],
     ["tests", "Agent 4", "#f5c27b", '    expect(html).toContain("Verified");'],
     ["tests", "Agent 4", "#f5c27b", '  });'],
-    ["tests", "Agent 2", "#72cf9e", '  // ✓ 24/24 tests passing · typecheck 0 errors · ready for Live Preview'],
+    ["tests", "Agent 2", "#58c996", '  // ✓ 24/24 tests passing · typecheck 0 errors · ready for Live Preview'],
   ];
 
   // Clean single-pass TypeScript syntax highlighter preserving exact indentation (white-space: pre)
@@ -2130,8 +2377,8 @@ const quadrantArcs = [
     return esc.replace(
       /("[^"]*"|`[^`]*`)|\b(import|from|export|const|async|function|return|if|await|throw|new|as|true|false)\b|\b(AddressUpdateSchema|ValidationError|DbTx|PortalProps|StatusHeading|Button|AuditHistoryTable|PortalAddressPage)\b|\b(\d+)\b/g,
       (m, str, kw, typ, num) => {
-        if (str) return `<span style="color:#72cf9e;">${str}</span>`;
-        if (kw) return `<span style="color:#96dce4;font-weight:600;">${kw}</span>`;
+        if (str) return `<span style="color:#58c996;">${str}</span>`;
+        if (kw) return `<span style="color:#8ac4f0;font-weight:600;">${kw}</span>`;
         if (typ) return `<span style="color:#c4b5fd;">${typ}</span>`;
         if (num) return `<span style="color:#f5c27b;">${num}</span>`;
         return m;
@@ -2628,11 +2875,11 @@ const quadrantArcs = [
       if (!el) return;
       el.dataset.state = state;
       if (state === "running-green") {
-        el.className = "actor-cell aspect-square rounded-[5px] border border-[#72cf9e] bg-[#72cf9e] shadow-[0_0_16px_rgba(114,207,158,0.55)] scale-105 transition-all duration-300";
+        el.className = "actor-cell aspect-square rounded-[5px] border border-[#58c996] bg-[#58c996] shadow-[0_0_16px_rgba(88,201,150,0.55)] scale-105 transition-all duration-300";
       } else if (state === "running-river") {
-        el.className = "actor-cell aspect-square rounded-[5px] border border-[#96dce4] bg-[#96dce4] shadow-[0_0_16px_rgba(150,220,228,0.55)] scale-105 transition-all duration-300";
+        el.className = "actor-cell aspect-square rounded-[5px] border border-[#8ac4f0] bg-[#8ac4f0] shadow-[0_0_16px_rgba(138,196,240,0.55)] scale-105 transition-all duration-300";
       } else if (state === "resuming") {
-        el.className = "actor-cell aspect-square rounded-[5px] border-2 border-[#96dce4] bg-[#96dce4]/18 scale-105 transition-all duration-300";
+        el.className = "actor-cell aspect-square rounded-[5px] border-2 border-[#8ac4f0] bg-[#8ac4f0]/18 scale-105 transition-all duration-300";
       } else {
         el.className = "actor-cell aspect-square rounded-[5px] border border-white/[0.08] bg-white/[0.03] transition-all duration-300";
       }
@@ -2742,19 +2989,19 @@ const quadrantArcs = [
           g.querySelector<SVGGElement>('[data-gate-chk="1"]'),
         ];
 
-        if (card) card.setAttribute("stroke", verified ? "#72cf9e" : "rgba(255,255,255,0.16)");
+        if (card) card.setAttribute("stroke", verified ? "#58c996" : "rgba(255,255,255,0.16)");
         if (barrier) {
           barrier.setAttribute("transform", `translate(0, ${(-barrierLift * 30).toFixed(1)})`);
           barrier.setAttribute("opacity", (1 - barrierLift * 0.72).toFixed(2));
         }
-        if (barrierRect) barrierRect.setAttribute("fill", verified ? "#72cf9e" : "#96dce4");
+        if (barrierRect) barrierRect.setAttribute("fill", verified ? "#58c996" : "#8ac4f0");
         if (scan) {
           scan.setAttribute("y", scanY.toFixed(1));
           scan.setAttribute("opacity", scanOpacity.toFixed(2));
         }
-        if (pillBg) pillBg.setAttribute("fill", verified ? "#72cf9e" : "rgba(150,220,228,0.12)");
+        if (pillBg) pillBg.setAttribute("fill", verified ? "#58c996" : "rgba(138,196,240,0.12)");
         if (pillText) {
-          pillText.setAttribute("fill", verified ? "#090b0b" : "#96dce4");
+          pillText.setAttribute("fill", verified ? "#090b0b" : "#8ac4f0");
           pillText.textContent = verified ? `✓ ${verifiedText}` : reviewingText;
         }
         [check0, check1].forEach((done, ci) => {
@@ -2763,11 +3010,11 @@ const quadrantArcs = [
           const r = cg.querySelector<SVGRectElement>("rect");
           const t = cg.querySelector<SVGTextElement>("text");
           if (r) {
-            r.setAttribute("fill", done ? "rgba(114,207,158,0.16)" : "rgba(255,255,255,0.045)");
-            r.setAttribute("stroke", done ? "rgba(114,207,158,0.45)" : "rgba(255,255,255,0.08)");
+            r.setAttribute("fill", done ? "rgba(88,201,150,0.16)" : "rgba(255,255,255,0.045)");
+            r.setAttribute("stroke", done ? "rgba(88,201,150,0.45)" : "rgba(255,255,255,0.08)");
           }
           if (t) {
-            t.setAttribute("fill", done ? "#72cf9e" : "rgba(255,255,255,0.48)");
+            t.setAttribute("fill", done ? "#58c996" : "rgba(255,255,255,0.48)");
             const raw = t.textContent || "";
             const label = raw.replace(/^[✓·]\s*/, "");
             t.textContent = `${done ? "✓" : "·"} ${label}`;
@@ -2778,10 +3025,10 @@ const quadrantArcs = [
 
     const setTelemetry = (text: string, color: "cyan" | "green" | "slate") => {
       if (statusText) statusText.textContent = text;
-      const hex = color === "green" ? "#72cf9e" : color === "cyan" ? "#96dce4" : "#e2e8f0";
+      const hex = color === "green" ? "#58c996" : color === "cyan" ? "#8ac4f0" : "#e2e8f0";
       if (statusWrap) {
         statusWrap.style.color = hex;
-        statusWrap.style.backgroundColor = color === "green" ? "rgba(114,207,158,0.14)" : "rgba(255,255,255,0.06)";
+        statusWrap.style.backgroundColor = color === "green" ? "rgba(88,201,150,0.14)" : "rgba(255,255,255,0.06)";
       }
       if (statusDot) statusDot.style.backgroundColor = hex;
     };
@@ -2848,10 +3095,10 @@ const quadrantArcs = [
         }
 
         applyKukaPose(kukaGroups[pairIdx], carriage, shoulder, elbow, beam);
-        if (packetFrame) packetFrame.setAttribute("stroke", "#96dce4");
+        if (packetFrame) packetFrame.setAttribute("stroke", "#8ac4f0");
         if (packetBar) {
           packetBar.setAttribute("width", barW.toFixed(1));
-          packetBar.setAttribute("fill", "#96dce4");
+          packetBar.setAttribute("fill", "#8ac4f0");
         }
         setTelemetry(`${aiLabel} · ${aiStages[pairIdx] || "BUILD"}`, "cyan");
       } else {
@@ -2875,10 +3122,10 @@ const quadrantArcs = [
           scanActive ? 0.92 : 0,
         );
 
-        if (packetFrame) packetFrame.setAttribute("stroke", verified ? "#72cf9e" : "#96dce4");
+        if (packetFrame) packetFrame.setAttribute("stroke", verified ? "#58c996" : "#8ac4f0");
         if (packetBar) {
           packetBar.setAttribute("width", verified ? "52" : (20 + Math.min(1, gateU / 0.64) * 32).toFixed(1));
-          packetBar.setAttribute("fill", verified ? "#72cf9e" : "#96dce4");
+          packetBar.setAttribute("fill", verified ? "#58c996" : "#8ac4f0");
         }
         const roleUpper = (roles[pairIdx] || "GATE").toUpperCase();
         if (verified) {
@@ -2920,12 +3167,12 @@ const quadrantArcs = [
     const highlightFile = (idx: number) => {
       rows.forEach((row, i) => {
         const active = i === idx;
-        row.classList.toggle("bg-[#72cf9e]/14", active);
-        row.classList.toggle("border-[#72cf9e]/45", active);
+        row.classList.toggle("bg-[#58c996]/14", active);
+        row.classList.toggle("border-[#58c996]/45", active);
         row.classList.toggle("text-white", active);
         const tag = row.querySelector<HTMLElement>("[data-tree-tag]");
         if (tag) {
-          tag.classList.toggle("bg-[#72cf9e]", active);
+          tag.classList.toggle("bg-[#58c996]", active);
           tag.classList.toggle("text-[#090b0b]", active);
           tag.classList.toggle("font-bold", active);
         }
@@ -2962,39 +3209,39 @@ const quadrantArcs = [
       });
 
       if (phase === 0) {
-        wfNodes[0]?.setAttribute("stroke", "#96dce4");
-        wfNodes[1]?.setAttribute("stroke", "#96dce4");
-        wfEdges[0]?.setAttribute("stroke", "#96dce4");
-        if (approveBg) approveBg.setAttribute("fill", "rgba(150,220,228,0.12)");
-        if (approveTxt) approveTxt.setAttribute("fill", "#96dce4");
+        wfNodes[0]?.setAttribute("stroke", "#8ac4f0");
+        wfNodes[1]?.setAttribute("stroke", "#8ac4f0");
+        wfEdges[0]?.setAttribute("stroke", "#8ac4f0");
+        if (approveBg) approveBg.setAttribute("fill", "rgba(138,196,240,0.12)");
+        if (approveTxt) approveTxt.setAttribute("fill", "#8ac4f0");
         if (wfText) wfText.textContent = runTxt;
-        if (wfStatus) wfStatus.style.color = "#96dce4";
-        if (wfDot) wfDot.style.backgroundColor = "#96dce4";
+        if (wfStatus) wfStatus.style.color = "#8ac4f0";
+        if (wfDot) wfDot.style.backgroundColor = "#8ac4f0";
       } else if (phase === 1) {
-        wfNodes[1]?.setAttribute("stroke", "#96dce4");
-        wfNodes[2]?.setAttribute("stroke", "#96dce4");
+        wfNodes[1]?.setAttribute("stroke", "#8ac4f0");
+        wfNodes[2]?.setAttribute("stroke", "#8ac4f0");
         wfNodes[3]?.setAttribute("stroke", "#c4b5fd");
-        wfEdges[0]?.setAttribute("stroke", "#96dce4");
-        wfEdges[1]?.setAttribute("stroke", "#96dce4");
+        wfEdges[0]?.setAttribute("stroke", "#8ac4f0");
+        wfEdges[1]?.setAttribute("stroke", "#8ac4f0");
         wfEdges[2]?.setAttribute("stroke", "#c4b5fd");
-        if (approveBg) approveBg.setAttribute("fill", "rgba(150,220,228,0.18)");
+        if (approveBg) approveBg.setAttribute("fill", "rgba(138,196,240,0.18)");
         if (approveTxt) approveTxt.setAttribute("fill", "#ffffff");
         if (wfText) wfText.textContent = gateTxt;
         if (wfStatus) wfStatus.style.color = "#e2e8f0";
         if (wfDot) wfDot.style.backgroundColor = "#e2e8f0";
       } else {
-        wfNodes[2]?.setAttribute("stroke", "#72cf9e");
-        wfNodes[3]?.setAttribute("stroke", "#72cf9e");
-        wfNodes[4]?.setAttribute("stroke", "#72cf9e");
-        wfEdges[1]?.setAttribute("stroke", "#72cf9e");
-        wfEdges[2]?.setAttribute("stroke", "#72cf9e");
-        wfEdges[3]?.setAttribute("stroke", "#72cf9e");
-        wfEdges[4]?.setAttribute("stroke", "#72cf9e");
-        if (approveBg) approveBg.setAttribute("fill", "#72cf9e");
+        wfNodes[2]?.setAttribute("stroke", "#58c996");
+        wfNodes[3]?.setAttribute("stroke", "#58c996");
+        wfNodes[4]?.setAttribute("stroke", "#58c996");
+        wfEdges[1]?.setAttribute("stroke", "#58c996");
+        wfEdges[2]?.setAttribute("stroke", "#58c996");
+        wfEdges[3]?.setAttribute("stroke", "#58c996");
+        wfEdges[4]?.setAttribute("stroke", "#58c996");
+        if (approveBg) approveBg.setAttribute("fill", "#58c996");
         if (approveTxt) approveTxt.setAttribute("fill", "#090b0b");
         if (wfText) wfText.textContent = doneTxt;
-        if (wfStatus) wfStatus.style.color = "#72cf9e";
-        if (wfDot) wfDot.style.backgroundColor = "#72cf9e";
+        if (wfStatus) wfStatus.style.color = "#58c996";
+        if (wfDot) wfDot.style.backgroundColor = "#58c996";
       }
     };
 
@@ -3008,7 +3255,7 @@ const quadrantArcs = [
     }
   }
 
-  // Bento Graphic 5: System Studio 2D Topology + Pulumi Plan Diff Cycle
+  // Bento Graphic 5: System Studio 2D Topology + GitOps Handover Cycle
   const sysRoot = document.querySelector<HTMLElement>("[data-system-canvas-root]");
   if (sysRoot) {
     const states: string[] = JSON.parse(sysRoot.dataset.states || "[]");
@@ -3024,11 +3271,11 @@ const quadrantArcs = [
       diffs.forEach((d) => {
         if (d) d.setAttribute("opacity", showDiffs || isApplied ? "1" : "0");
       });
-      nodes[0]?.setAttribute("stroke", isApplied ? "#72cf9e" : showDiffs ? "#96dce4" : "rgba(255,255,255,0.16)");
-      nodes[1]?.setAttribute("stroke", isApplied ? "#72cf9e" : "rgba(255,255,255,0.16)");
-      nodes[2]?.setAttribute("stroke", isApplied ? "#72cf9e" : showDiffs ? "#72cf9e" : "rgba(255,255,255,0.16)");
+      nodes[0]?.setAttribute("stroke", isApplied ? "#58c996" : showDiffs ? "#8ac4f0" : "rgba(255,255,255,0.16)");
+      nodes[1]?.setAttribute("stroke", isApplied ? "#58c996" : "rgba(255,255,255,0.16)");
+      nodes[2]?.setAttribute("stroke", isApplied ? "#58c996" : showDiffs ? "#58c996" : "rgba(255,255,255,0.16)");
       if (sysText) sysText.textContent = states[phase] || "";
-      const color = isApplied ? "#72cf9e" : phase === 2 ? "#e2e8f0" : "#96dce4";
+      const color = isApplied ? "#58c996" : phase === 2 ? "#e2e8f0" : "#8ac4f0";
       if (sysStatus) sysStatus.style.color = color;
       if (sysDot) sysDot.style.backgroundColor = color;
     };
@@ -3056,7 +3303,7 @@ const quadrantArcs = [
     const tunnelSsh = remoteRoot.dataset.tunnelSsh || "";
     const cmds: Record<string, string> = {
       mcp: "opencode mcp add kabiro --url https://factory.example.com/api/mcp",
-      ssh: "ssh kbr-142@factory.example.com -p 2222",
+      ssh: "ssh -p 2222 ws-4c8f91d0-7e2b-4a31-9c12-8b3d1e5f7012@factory.example.com",
     };
 
     tabs.forEach((btn) => {
@@ -3065,8 +3312,8 @@ const quadrantArcs = [
         tabs.forEach((b) => {
           const active = b === btn;
           b.setAttribute("aria-pressed", String(active));
-          b.classList.toggle("bg-[#96dce4]", active);
-          b.classList.toggle("text-[#090b0b]", active);
+          b.classList.toggle("bg-[#8ac4f0]", active);
+          b.classList.toggle("text-[#080c12]", active);
           b.classList.toggle("text-white/65", !active);
         });
         if (cmdEl) cmdEl.textContent = cmds[mode] || cmds.mcp;
@@ -3083,6 +3330,97 @@ const quadrantArcs = [
       window.setTimeout(() => {
         copyBtn.textContent = copyLabel;
       }, 1600);
+    });
+  }
+
+  // Act 4.5: Full-Width Product Showcase (View Switcher + Spotlight Pins + Lightbox)
+  const showcaseRoot = document.querySelector<HTMLElement>("[data-showcase-root]");
+  if (showcaseRoot) {
+    const scTabs = [...showcaseRoot.querySelectorAll<HTMLButtonElement>("[data-showcase-tab]")];
+    const scPanels = [...showcaseRoot.querySelectorAll<HTMLElement>("[data-showcase-panel]")];
+    const TAB_ON = ["border-river-deep", "bg-river-deep", "text-[#f6f8fb]", "dark:border-[#8ac4f0]", "dark:bg-[#8ac4f0]", "dark:text-[#080c12]"];
+    const TAB_OFF = ["border-ink/[0.12]", "bg-paper-elevated", "text-ink-muted", "hover:border-river-deep", "hover:text-ink", "dark:border-white/[0.12]", "dark:bg-paper-soft"];
+
+    scTabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.showcaseTab || 0);
+        scTabs.forEach((t, i) => {
+          const active = i === idx;
+          t.setAttribute("aria-selected", String(active));
+          t.classList.remove(...(active ? TAB_OFF : TAB_ON));
+          t.classList.add(...(active ? TAB_ON : TAB_OFF));
+        });
+        scPanels.forEach((panel, i) => {
+          panel.hidden = i !== idx;
+        });
+      });
+    });
+
+    const selectPin = (panelIdx: number, pinIdx: number) => {
+      const panel = scPanels[panelIdx];
+      if (!panel) return;
+      panel.querySelectorAll<HTMLButtonElement>("[data-pin-btn]").forEach((p) => {
+        const active = Number(p.dataset.pinIdx) === pinIdx;
+        p.setAttribute("aria-pressed", String(active));
+        p.classList.toggle("bg-[#234766]", active);
+        p.classList.toggle("text-white", active);
+        p.classList.toggle("ring-4", active);
+        p.classList.toggle("ring-[#8ac4f0]/45", active);
+        p.classList.toggle("bg-[#0a1018]/90", !active);
+        p.classList.toggle("text-[#8ac4f0]", !active);
+      });
+      panel.querySelectorAll<HTMLButtonElement>("[data-pin-card]").forEach((card) => {
+        const active = Number(card.dataset.pinIdx) === pinIdx;
+        card.setAttribute("aria-pressed", String(active));
+        card.classList.toggle("bg-river/10", active);
+        card.classList.toggle("dark:bg-[#8ac4f0]/[0.08]", active);
+        const badge = card.querySelector<HTMLElement>("[data-pin-badge]");
+        if (badge) {
+          badge.classList.toggle("bg-river-deep", active);
+          badge.classList.toggle("text-[#f6f8fb]", active);
+          badge.classList.toggle("dark:bg-[#8ac4f0]", active);
+          badge.classList.toggle("dark:text-[#080c12]", active);
+          badge.classList.toggle("bg-ink/[0.08]", !active);
+          badge.classList.toggle("text-ink-muted", !active);
+          badge.classList.toggle("dark:bg-white/[0.1]", !active);
+        }
+      });
+    };
+
+    showcaseRoot.querySelectorAll<HTMLButtonElement>("[data-pin-btn], [data-pin-card]").forEach((el) => {
+      el.addEventListener("click", () => {
+        selectPin(Number(el.dataset.pinPanel || 0), Number(el.dataset.pinIdx || 0));
+      });
+    });
+
+    const lightbox = showcaseRoot.querySelector<HTMLElement>("[data-showcase-lightbox]");
+    const lbImg = lightbox?.querySelector<HTMLImageElement>("[data-lightbox-img]");
+    const lbTitle = lightbox?.querySelector<HTMLElement>("[data-lightbox-title]");
+    const closeLb = () => {
+      if (lightbox) lightbox.hidden = true;
+    };
+
+    showcaseRoot.querySelectorAll<HTMLButtonElement>("[data-showcase-zoom]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panel = scPanels[Number(btn.dataset.showcaseZoom || 0)];
+        if (!panel || !lightbox || !lbImg) return;
+        const isDark = document.documentElement.classList.contains("dark");
+        const imgs = [...panel.querySelectorAll<HTMLImageElement>("img")];
+        const target = isDark ? imgs[1] || imgs[0] : imgs[0];
+        if (!target) return;
+        lbImg.src = target.src;
+        lbImg.alt = target.alt;
+        if (lbTitle) lbTitle.textContent = panel.querySelector("h3")?.textContent || target.alt;
+        lightbox.hidden = false;
+      });
+    });
+
+    lightbox?.querySelector("[data-lightbox-close]")?.addEventListener("click", closeLb);
+    lightbox?.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLb();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox && !lightbox.hidden) closeLb();
     });
   }
 

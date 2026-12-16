@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lines: string[] = [
     "# Kabiro",
     "",
-    "> Kabiro is a self-hosted, requirements-first open-source software factory (Apache-2.0, zero telemetry) for Kubernetes. It pairs isolated Substrate gVisor Workspaces with autonomous coding agents, exact-commit verification, Agents Studio, System Studio (Pulumi TypeScript + short-lived OIDC), external Factory MCP (11 tools over OAuth 2.1 PKCE), and native Remote-SSH (:2222).",
+    "> Kabiro is a self-hosted, requirements-first open-source software factory (Apache-2.0, zero telemetry) for Kubernetes. It pairs isolated Substrate microVM Workspaces (recommended in production; gVisor fallback on non-KVM/Kind) and a shared stateless Developer IDE with autonomous coding agents, exact-commit verification, Focus Review Video, framework-agnostic Agents Studio (.kabiro/agents.json), GitOps-first System Studio (zero production cloud credentials), external Factory MCP (10 tools over OAuth 2.1 PKCE), and native Remote-SSH (:2222).",
     "",
     `- Full single-file documentation corpus: ${base}/llms-full.txt`,
     `- Trust Center (Architecture, 4-Role Matrix, Security Controls): ${base}/trust/`,

@@ -1,61 +1,97 @@
 ---
-title: "Agents Studio & Workflow-Canvas"
-description: "Mastra-KI-Agenten und verzweigte Workflows mit Prompt-Historie, Evals, interaktiven suspend()-Freigaben und OTel-Replay bauen."
-section: "product"
+title: "Agents Studio (Framework-unabhängig)"
+description: "Repo-first Test-, Eval-, Observe- und Content-Workbench für beliebige KI-Agenten-Frameworks über .kabiro/agents.json."
+section: "guides"
 sectionOrder: 2
 order: 3
 lang: "de"
 slugKey: "agents-studio"
-githubPath: "apps/kabiro/src/agents/studio/agents-workspace.tsx"
+githubPath: "packages/domain/src/agents-contract.ts"
+agentPrompt: "Lies https://kabiro.org/de/docs/agents-studio.md und https://kabiro.org/de/docs/repo-contracts.md und erstelle danach .kabiro/agents.json und evals.json für die KI-Agenten in meinem Repository."
+nextSteps:
+  - slug: "repo-contracts"
+    title: "Repository-Verträge (.kabiro/*)"
+    reason: "Das vollständige Zod-Schema für .kabiro/agents.json und evals.json prüfen."
+  - slug: "system-studio"
+    title: "System Studio & GitOps-Übergabe"
+    reason: "Produktive gen_ai.*-Traces beobachten und Agenten in der Topologie abbilden."
 ---
 
-**Agents Studio** (`Agents` im Top-Dock) ist die native Apache-2.0-Workbench (`@mastra/core`), mit der Teams produktive KI-Agenten und verzweigte Workflows direkt im Projekt-Repository entwerfen, prüfen und ausliefern.
+**Agents Studio** (`Agents` im Top-Dock) ist eine **framework-unabhängige, repo-first Workbench** zum Testen, Evaluieren, Beobachten und Bearbeiten von KI-Agenten direkt gegen Ihr Git-Repository.
+
+<div class="docs-callout" data-tone="boundary">
+  <div class="docs-callout-title">KEIN FRAMEWORK-LOCK-IN</div>
+  <p>Kabiro zwingt kein proprietäres Agenten-SDK auf. Entwickeln Sie Agenten mit Vercel AI SDK, LangGraph, CrewAI, PydanticAI, reinem Python, Go oder TypeScript und binden Sie sie über eine einzige <code>.kabiro/agents.json</code>-Datei an.</p>
+</div>
 
 <figure>
-  <img src="/screens/agents-workflow-light.jpg" alt="Kabiro Agents Studio horizontaler Workflow-Canvas mit Verzweigungen und Freigabe-Gate" class="dark:hidden" loading="lazy" />
-  <img src="/screens/agents-workflow-dark.jpg" alt="Kabiro Agents Studio horizontaler Workflow-Canvas im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>Horizontaler Workflow-Canvas: Bedingungen, parallele Pfade und interaktive suspend()-Freigabe-Gates im Live-Testlauf prüfen.</figcaption>
+  <img src="/screens/agents-studio-light.jpg" alt="Kabiro Agents Studio zweispaltiger Agenten-Editor und Live-Test-Chat" class="dark:hidden" loading="lazy" />
+  <img src="/screens/agents-studio-dark.jpg" alt="Kabiro Agents Studio im Dunkelmodus" class="hidden dark:block" loading="lazy" />
+  <figcaption>Repo-first Workbench: Instruktionen, Fähigkeiten, Eval-Suites und Live-Test-Chat direkt aus Ihrem Git-Repository.</figcaption>
 </figure>
 
-## Zweispaltiger Agent-Editor & Evals
+## Git als einzige Quelle der Wahrheit
 
-<figure>
-  <img src="/screens/agents-studio-light.jpg" alt="Kabiro Agents Studio zweispaltiger Agent-Editor mit Live-Test-Chat" class="dark:hidden" loading="lazy" />
-  <img src="/screens/agents-studio-dark.jpg" alt="Kabiro Agents Studio Agent-Editor im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>Agent-Editor: System-Instruktionen mit Snapshot-Historie, Wissen, Skills, MCP-Tools und Live-Test-Chat nebeneinander.</figcaption>
-</figure>
+Ihr Repository ist die alleinige Wahrheitsquelle für Prompts, Wissensordner und Eval-Definitionen:
 
-- **Prompt-Historie & A/B-Vergleich:** Versionieren Sie System-Instruktionen als Snapshots (`v1`, `v2`, ...) und vergleichen Sie Entwürfe direkt gegen `main`.
-- **Wissen, Tools & Skills:** Binden Sie Wissensdokumente, gegliederte Skills, freigegebene MCP-Tools oder eigene TypeScript-Tools an.
-- **Evals & Delivery-Gates:** Erzeugen Sie Eval-Suites aus Prompts oder echten Produktions-Traces, führen Sie Regressionstests aus und zeigen Sie Bestehensquoten direkt in den Ticket-Checks an.
-- **1-Klick-Repo-Sync:** Synchronisieren Sie vorhandene Mastra-Dateien aus Git (`agents({ action: "syncRepo" })`) oder veröffentlichen Sie Änderungen als sauberen Pull Request (`agents({ action: "publishToRepo" })`).
+- **Entwicklung (wacher Personal Workspace):** Änderungen an Instruktionen, Wissensdateien oder `evals.json` schreiben direkt in Ihren wachen Personal Workspace für sofortiges Live-Testen.
+- **Fachbereich oder pausierter Workspace:** Änderungen öffnen automatisch saubere, nicht-destruktive **Suggestion-Pull-Requests**, sodass Fachexperten Prompts und Wissen ohne Shell oder IDE verbessern können.
+- **Kein konkurrierendes Inline-KI-Feld:** Architekturelle Änderungen an Agenten-Code oder Tools werden über einen kontextbezogenen `StudioFocusChip` sauber an Kabiros Orchestrator übergeben.
 
-## Horizontaler Workflow-Canvas & `suspend()`-Gates
+## Runtime-Adapter (`http` oder `command`)
 
-Workflows liegen als normales TypeScript im Repository (z. B. `src/mastra/workflows/triage.ts`). Jeder Schritt kann über `suspend()` pausieren, bis ein Mensch freigibt oder ablehnt:
+Binden Sie beliebige Agenten-Laufzeiten in `.kabiro/agents.json` ein (Zod-validiert, 64-KiB-Limit):
 
-```ts
-import { createStep, createWorkflow } from "@mastra/core/workflows";
-import { z } from "zod";
-
-const billingApproval = createStep({
-  id: "billing-approval",
-  inputSchema: z.object({ ticketId: z.string(), refundEur: z.number() }),
-  resumeSchema: z.object({ approved: z.boolean(), reviewerNote: z.string().optional() }),
-  outputSchema: z.object({ status: z.enum(["approved", "rejected"]) }),
-  execute: async ({ inputData, resumeData, suspend }) => {
-    if (!resumeData) {
-      return await suspend({
-        reason: `Erstattung über €${inputData.refundEur} erfordert Freigabe`,
-      });
+<div class="docs-tabs" data-tabs data-tab-sync="agent-adapter">
+  <div class="docs-tabs-bar" role="tablist" aria-label="Agent Runtime-Adapter">
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="http" aria-selected="true">HTTP / SSE + Voice WS</button>
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="cli" aria-selected="false">CLI-Command-Adapter</button>
+  </div>
+  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="http">
+    <p>Leitet den Studio-Live-Chat und optionale Echtzeit-Voice-WebSockets direkt an einen in <code>.kabiro/system.json</code> deklarierten Service weiter:</p>
+    <pre><code>{
+  "version": 1,
+  "agents": [
+    {
+      "id": "schaden-triage",
+      "name": "Schaden-Triage-Agent",
+      "instructionsPath": "agents/triage/instructions.md",
+      "knowledgeDir": "agents/triage/knowledge",
+      "evalsPath": "agents/triage/evals.json",
+      "runtime": {
+        "kind": "http",
+        "app": "web",
+        "chatPath": "/api/agents/schaden-triage/chat",
+        "voiceWsPath": "/api/agents/schaden-triage/voice",
+        "authHeaderEnv": "AGENT_INTERNAL_TOKEN"
+      }
     }
-    return { status: resumeData.approved ? "approved" : "rejected" };
-  },
-});
-```
+  ]
+}</code></pre>
+  </div>
+  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="cli" hidden>
+    <p>Ruft beliebige Python-, Go-, Rust- oder TypeScript-CLI-Agenten direkt im isolierten Workspace auf:</p>
+    <pre><code>{
+  "version": 1,
+  "agents": [
+    {
+      "id": "policy-checker",
+      "name": "Policy Checker",
+      "instructionsPath": "agents/policy/prompt.md",
+      "evalsPath": "agents/policy/evals.json",
+      "runtime": {
+        "kind": "command",
+        "command": ["uv", "run", "python", "-m", "agents.policy_cli"]
+      },
+      "evalCommand": ["uv", "run", "pytest", "tests/evals/test_policy.py"]
+    }
+  ]
+}</code></pre>
+  </div>
+</div>
 
-Im Live-Testlauf im Agents Studio pausiert der Workflow exakt bei `billing-approval`, sodass ein Prüfer Payloads kontrollieren, eine Notiz ergänzen und **Reject** oder **Approve & resume** wählen kann.
+## Nicht-destruktive Evals & Produktions-OTel-Replay
 
-## Produktions-OTel-Trace-Replay
-
-Produktive Agenten senden Standard-OpenTelemetry-`gen_ai.*`-Traces an `KABIRO_OTEL_ENDPOINT` (`/v1/traces` mit automatischer PII-Schwärzung). Fehlerhafte oder schlecht bewertete Spuren fließen zurück ins **Agents Studio**, wo Teams sie offline abspielen und mit einem Klick in dauerhafte Regression-Evals verwandeln.
+- **Strukturiertes `evals.json`-Patching:** Testfälle ergänzen oder entfernen, ohne eigene Zusatzfelder zu überschreiben. Unterstützt Multi-Turn-`followUps`, deterministische Checks und eigene `evalCommand`-Runner.
+- **3-Tab-Studio-Navigation:** Klare Trennung zwischen **Agents**, **Tools & Flows** (visuelle Topologie deklarierter Workflows und Sub-Agenten) sowie **Tests & Traces**.
+- **Begrenztes OTel-Replay:** Produktive Agenten senden Standard-OpenTelemetry-`gen_ai.*`-Traces mit automatischer PII-Schwärzung an `/v1/traces`. Fehlerhafte oder schlecht bewertete Traces lassen sich offline wiederholen und mit einem Klick als dauerhafte Regressions-Evals sichern.
