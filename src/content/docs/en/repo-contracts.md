@@ -32,7 +32,7 @@ Project-authored subset of Substrate's `ActorTemplate` format (`packages/runtime
 | `snapshotConfig` | No | Optional `{ preferredFidelity: "SNAPSHOT_FIDELITY_MEMORY" \| "SNAPSHOT_FIDELITY_ROOTFS", goldenSnapshotMode? }`. |
 
 <div class="docs-callout">
-  <div class="docs-callout-title">PERFORMANCE BEST PRACTICE</div>
+  <div class="docs-callout-title">Pre-bake dependencies for fast cold boots</div>
   <p>Pre-bake locked project dependencies into your <code>work</code> image (or mount shared toolchains via read-only OCI <code>volumes[].image.reference</code>), never run uncached <code>npm ci</code> on cold boot, and point bundler caches (such as Vite <code>cacheDir</code>) at <code>/tmp</code> rather than <code>durableDir</code>.</p>
 </div>
 

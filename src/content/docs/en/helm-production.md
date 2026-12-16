@@ -20,7 +20,7 @@ nextSteps:
 Kabiro ships as one self-contained, provider-agnostic Helm chart supporting **Azure AKS**, **AWS EKS**, **Google GKE**, **Hetzner**, and **bare-metal Kubernetes** on `linux/arm64` and `linux/amd64`.
 
 <div class="docs-callout">
-  <div class="docs-callout-title">WHY SUBSTRATE RUNS SEPARATELY</div>
+  <div class="docs-callout-title">Why Substrate runs separately</div>
   <p>Substrate v1.0.1 is a cluster-wide sandbox operator installed once per cluster on dedicated runtime worker nodes. Keeping it outside Kabiro's Helm chart allows Kabiro itself to run strictly namespace-scoped with <strong>zero cluster-wide RBAC and zero CRDs</strong>.</p>
 </div>
 

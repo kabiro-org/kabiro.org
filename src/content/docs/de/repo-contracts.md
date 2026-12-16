@@ -32,7 +32,7 @@ Projekt-Subset von Substrates `ActorTemplate`-Format (`packages/runtime-kubernet
 | `snapshotConfig` | Nein | Optional `{ preferredFidelity: "SNAPSHOT_FIDELITY_MEMORY" \| "SNAPSHOT_FIDELITY_ROOTFS", goldenSnapshotMode? }`. |
 
 <div class="docs-callout">
-  <div class="docs-callout-title">PERFORMANCE BEST PRACTICE</div>
+  <div class="docs-callout-title">Abhängigkeiten für schnelle Kaltstarts vorbacken</div>
   <p>Backen Sie gelockte Projekt-Abhängigkeiten im <code>work</code>-Image vor (oder mounten Sie Toolchains per Read-Only-OCI-Volume <code>volumes[].image.reference</code>), führen Sie beim Kaltstart kein uncached <code>npm ci</code> aus und legen Sie Bundler-Caches (wie Vite <code>cacheDir</code>) unter <code>/tmp</code> statt in <code>durableDir</code> ab.</p>
 </div>
 

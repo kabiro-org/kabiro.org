@@ -25,17 +25,17 @@ Local coding agents are fast for one developer on a laptop, yet break down when 
 
 <div class="docs-goal-grid">
   <a href="/docs/quickstart/" class="docs-goal-card">
-    <span class="docs-goal-kicker">DEPLOY</span>
+    <span class="docs-goal-kicker">Deploy</span>
     <span class="docs-goal-title">First Cluster Install</span>
     <span class="docs-goal-desc">Install Substrate, deploy Kabiro via Helm, sign in, and run your first Ticket.</span>
   </a>
   <a href="/docs/import-repo/" class="docs-goal-card">
-    <span class="docs-goal-kicker">WALKTHROUGH</span>
+    <span class="docs-goal-kicker">Walkthrough</span>
     <span class="docs-goal-title">Adopt an Existing Repo</span>
     <span class="docs-goal-desc">Build a pre-baked work image, add 3 files, and push-mirror to GitHub or GitLab.</span>
   </a>
   <a href="/docs/factory-mcp/" class="docs-goal-card">
-    <span class="docs-goal-kicker">LOCAL TOOLS</span>
+    <span class="docs-goal-kicker">Local Tools</span>
     <span class="docs-goal-title">Connect Local IDE &amp; Agents</span>
     <span class="docs-goal-desc">Use OpenCode, Claude Code, Cursor, or VS Code over 10-tool MCP and SSH :2222.</span>
   </a>
@@ -53,20 +53,92 @@ Before diving into configuration files, every workflow in Kabiro maps onto five 
 
 ## System Architecture
 
-<figure>
-  <img src="/diagrams/kabiro-architecture-en.svg" alt="Kabiro 4-Zone System Architecture: Clients, Namespace-Scoped Kabiro Helm Chart, Separate Substrate v1.0.1 microVM Operator, and Customer GitOps Cloud" loading="eager" />
-  <figcaption>Kabiro bundles its Control Plane, Traefik v3 Edge, Shared Stateless IDE, PostgreSQL 19, Forgejo, OpenBao, Garage S3, and Offline Voice into one namespace-scoped chart. Substrate v1.0.1 runs separately on dedicated microVM (or fallback gVisor) worker nodes.</figcaption>
-</figure>
+<div class="arch-diagram" role="region" aria-label="Kabiro System Architecture">
+  <div class="arch-layer">
+    <div class="arch-layer-head">
+      <span class="arch-layer-title">1. Team &amp; Local Tools</span>
+      <span class="arch-layer-meta">Built-in accounts or optional OIDC &amp; SCIM</span>
+    </div>
+    <div class="arch-grid-3">
+      <div class="arch-node">
+        <div class="arch-node-name">Kabiro Web Desktop</div>
+        <div class="arch-node-sub">6 integrated apps, zero local repos</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-name">Local Coding Agents</div>
+        <div class="arch-node-sub">10-tool Factory MCP over OAuth PKCE</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-name">Local IDE Remote-SSH</div>
+        <div class="arch-node-sub">VS Code, Cursor, or Zed on TCP :2222</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arch-connector">↓ HTTPS :443 &amp; TCP SSH :2222</div>
+
+  <div class="arch-layer">
+    <div class="arch-layer-head">
+      <span class="arch-layer-title">2. Kabiro Helm Chart</span>
+      <span class="arch-layer-meta">Strictly namespace-scoped, 0 cluster RBAC, 0 CRDs</span>
+    </div>
+    <div class="arch-grid-4">
+      <div class="arch-node">
+        <div class="arch-node-name">Traefik v3 Edge</div>
+        <div class="arch-node-sub">Single LoadBalancer, ACME DNS-01 TLS, SSH</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-name">Control Plane &amp; IDE</div>
+        <div class="arch-node-sub">Solid 2 + TanStack, Shared Stateless IDE</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-name">PostgreSQL 19 &amp; Forgejo</div>
+        <div class="arch-node-sub">0 PG triggers, internal Git + push mirrors</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-name">OpenBao, S3 &amp; Voice</div>
+        <div class="arch-node-sub">Write-only secrets, Releases, offline STT</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arch-connector">↓ SPIFFE mTLS (left) &nbsp;·&nbsp; GitOps PR / OTLP (right) ↓</div>
+
+  <div class="arch-grid-2">
+    <div class="arch-layer">
+      <div class="arch-layer-head">
+        <span class="arch-layer-title">3. Substrate v1.0.1 Pool</span>
+        <span class="arch-layer-meta">Separate cluster operator</span>
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-name">microVM recommended (fallback: gVisor)</div>
+        <div class="arch-node-sub">KVM + NVMe warm resume (~1-3 s), virtio-fs, per-project egress allowlist, blind read-only review</div>
+      </div>
+    </div>
+    <div class="arch-layer" data-boundary="dashed">
+      <div class="arch-layer-head">
+        <span class="arch-layer-title">4. Your CI &amp; Production Cloud</span>
+        <span class="arch-layer-meta">0 prod credentials in Kabiro</span>
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-name">GitOps &amp; Production Apps</div>
+        <div class="arch-node-sub">ArgoCD, Flux, Terraform, GitHub Actions; bounded PII-redacted OTLP traces back to Kabiro</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arch-footnote">Stopping or upgrading Kabiro never interrupts your deployed production apps or AI agents.</div>
+</div>
 
 ## Two Hard Boundaries & Honest Trade-Offs
 
-<div class="docs-callout" data-tone="boundary">
-  <div class="docs-callout-title">1. SOFTWARE FACTORY &amp; GITOPS BOUNDARY</div>
+<div class="docs-callout">
+  <div class="docs-callout-title">Software Factory &amp; GitOps boundary</div>
   <p>Kabiro never runs production cloud applies, never stores production cloud credentials, and never serves customer production traffic. If you stop, upgrade, or wipe Kabiro, every deployed production app and AI agent continues running untouched in your own cloud.</p>
 </div>
 
 <div class="docs-callout">
-  <div class="docs-callout-title">2. WHY SUBSTRATE RUNS AS A SEPARATE OPERATOR</div>
+  <div class="docs-callout-title">Why Substrate runs as a separate operator</div>
   <p>Sandbox runtimes require cluster-wide CRDs, node taints, and KVM virtualization, just like <code>cert-manager</code> or <code>kata-containers</code>. Keeping Substrate in <code>ate-system</code> allows Kabiro's own Helm chart to run strictly namespace-scoped with <strong>zero cluster-wide RBAC and zero CRDs</strong>.</p>
 </div>
 

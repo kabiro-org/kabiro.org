@@ -19,8 +19,8 @@ nextSteps:
 
 **System Studio** (`System` in the top dock) gives engineering teams a single live view of **observed architecture topology**, **immutable Releases**, **bounded OTLP signals**, and **GitOps handover**, without ever holding production cloud credentials inside Kabiro.
 
-<div class="docs-callout" data-tone="boundary">
-  <div class="docs-callout-title">ZERO PRODUCTION CREDENTIALS IN KABIRO</div>
+<div class="docs-callout">
+  <div class="docs-callout-title">Zero production credentials in Kabiro</div>
   <p>Kabiro never executes production cloud applies, never stores AWS/Azure/GCP deploy keys, and never hosts a cloud deploy OIDC issuer. Production rollouts run strictly inside your own CI/CD or GitOps controller (ArgoCD, Flux, GitHub Actions, GitLab CI, Terraform, OpenTofu).</p>
 </div>
 

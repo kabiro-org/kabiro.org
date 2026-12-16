@@ -19,12 +19,6 @@ nextSteps:
 
 **Agents Studio** (`Agents` im Top-Dock) ist eine **framework-unabhängige, Git-basierte Workbench** zum Testen, Bewerten und Pflegen der eigenen KI-Agenten Ihres Teams. Bleiben Sie bei jedem SDK oder jeder Sprache Ihrer Wahl (Vercel AI SDK, LangGraph, CrewAI, PydanticAI, reines Python, Go oder TypeScript) und binden Sie Agenten über `.kabiro/agents.json` an.
 
-<figure>
-  <img src="/screens/agents-studio-light.jpg" alt="Kabiro Agents Studio zweispaltiger Agenten-Editor und Live-Test-Chat" class="dark:hidden" loading="lazy" />
-  <img src="/screens/agents-studio-dark.jpg" alt="Kabiro Agents Studio im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>Prompts, Wissensdateien und Evals direkt gegen Git bearbeiten, inklusive Live-Test-Chat und Trace-Inspektion.</figcaption>
-</figure>
-
 ## Wie Bearbeiten über Rollen hinweg funktioniert
 
 Git ist die alleinige Wahrheitsquelle für Prompts, Wissensordner und Eval-Dateien:

@@ -19,8 +19,8 @@ nextSteps:
 
 **System Studio** (`System` im Top-Dock) gibt Teams eine zentrale Live-Ansicht über **beobachtete Architektur-Topologie**, **unveränderliche Releases**, **begrenzte OTLP-Signale** und **GitOps-Übergabe**, ohne jemals Produktions-Cloud-Credentials in Kabiro zu speichern.
 
-<div class="docs-callout" data-tone="boundary">
-  <div class="docs-callout-title">NULL PRODUKTIONS-CREDENTIALS IN KABIRO</div>
+<div class="docs-callout">
+  <div class="docs-callout-title">Null Produktions-Credentials in Kabiro</div>
   <p>Kabiro führt niemals Produktions-Cloud-Applies aus, speichert niemals AWS-/Azure-/GCP-Deploy-Keys und hostet keinen Cloud-Deploy-OIDC-Issuer. Produktions-Rollouts laufen strikt in Ihrem eigenen CI/CD- oder GitOps-Controller (ArgoCD, Flux, GitHub Actions, GitLab CI, Terraform, OpenTofu).</p>
 </div>
 

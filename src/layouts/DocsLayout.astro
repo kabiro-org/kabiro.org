@@ -95,7 +95,7 @@ const jsonLd = {
   markdownAlternatePath={mdPath}
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-[1320px] px-4 pt-6 pb-20 sm:px-6 lg:pt-10">
+  <div class="mx-auto max-w-[1360px] px-4 pt-6 pb-20 sm:px-6 lg:pt-10">
     <!-- Mobile Sidebar & Search Bar -->
     <div class="mb-6 flex items-center gap-2 lg:hidden">
       <button
@@ -117,7 +117,7 @@ const jsonLd = {
       </button>
     </div>
 
-    <div class="grid gap-8 lg:grid-cols-[252px_minmax(0,1fr)] xl:grid-cols-[252px_minmax(0,1fr)_220px] xl:gap-12">
+    <div class="grid gap-8 lg:grid-cols-[236px_minmax(0,1fr)] xl:grid-cols-[236px_minmax(0,1fr)_200px] xl:gap-12">
       <!-- LEFT SIDEBAR -->
       <aside
         data-docs-sidebar
@@ -150,10 +150,10 @@ const jsonLd = {
                             href={docHref(lang, item.data.slugKey)}
                             aria-current={active ? "page" : undefined}
                             class:list={[
-                              "block rounded-md border-l-2 px-2.5 py-1.5 text-[0.86rem] transition-colors",
+                              "block rounded-lg px-2.5 py-1.5 text-[0.86rem] transition-colors",
                               active
-                                ? "border-river-deep bg-river/10 font-semibold text-river-deep dark:bg-white/[0.06] dark:text-[#8ac4f0]"
-                                : "border-transparent text-ink-muted hover:bg-ink/[0.03] hover:text-ink dark:hover:bg-white/[0.04]",
+                                ? "bg-ink/[0.065] font-semibold text-ink dark:bg-white/[0.09] dark:text-ink"
+                                : "text-ink-muted hover:bg-ink/[0.03] hover:text-ink dark:hover:bg-white/[0.04]",
                             ]}
                           >
                             {item.data.title}
@@ -195,7 +195,7 @@ const jsonLd = {
                 data-label-default={de ? "Agent-Prompt kopieren" : "Copy Agent Prompt"}
                 data-label-done={de ? "Prompt kopiert ✓" : "Prompt copied ✓"}
                 title={resolvedAgentPrompt}
-                class="cursor-pointer rounded-md border border-river-deep/30 bg-river/10 px-2.5 py-1 font-semibold text-river-deep transition-colors hover:border-river-deep dark:border-[#94ccf5]/35 dark:bg-[#94ccf5]/12 dark:text-[#bce0fb]"
+                class="cursor-pointer rounded-md border border-ink/[0.14] bg-paper-soft px-2.5 py-1 font-medium text-ink transition-colors hover:border-river-deep dark:border-white/[0.16] dark:bg-white/[0.06] dark:text-ink"
               >
                 {de ? "Agent-Prompt kopieren" : "Copy Agent Prompt"}
               </button>
@@ -351,6 +351,31 @@ const jsonLd = {
 
   <DocsSearchModal lang={lang} />
 
+  <!-- Click-to-Zoom Lightbox for any Docs Screenshot -->
+  <div
+    data-docs-lightbox
+    hidden
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-[110] flex items-center justify-center bg-black/82 p-4 backdrop-blur-xs sm:p-8"
+  >
+    <div class="relative flex max-h-[94vh] w-full max-w-[1440px] flex-col overflow-hidden rounded-2xl border border-white/14 bg-[#121515] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-4 py-3 text-white">
+        <span data-docs-lb-caption class="truncate text-xs text-white/75"></span>
+        <button
+          type="button"
+          data-docs-lb-close
+          class="cursor-pointer rounded-md border border-white/15 px-3 py-1 font-mono text-xs text-white/85 hover:bg-white/10"
+        >
+          {de ? "Schließen · ESC" : "Close · ESC"}
+        </button>
+      </div>
+      <div class="overflow-auto p-2 sm:p-4">
+        <img data-docs-lb-img src="" alt="" class="mx-auto block h-auto max-h-[84vh] w-auto max-w-full rounded-lg" />
+      </div>
+    </div>
+  </div>
+
   <script>
     // Mobile sidebar toggle
     const mobToggle = document.querySelector<HTMLButtonElement>("[data-docs-mobile-toggle]");
@@ -457,6 +482,32 @@ const jsonLd = {
           mdBtn.textContent = mdBtn.dataset.labelDefault || "Copy Markdown";
         }, 1800);
       } catch {}
+    });
+
+    // Click-to-zoom lightbox on any Docs figure screenshot
+    const docsLb = document.querySelector<HTMLElement>("[data-docs-lightbox]");
+    const docsLbImg = docsLb?.querySelector<HTMLImageElement>("[data-docs-lb-img]");
+    const docsLbCaption = docsLb?.querySelector<HTMLElement>("[data-docs-lb-caption]");
+    const closeDocsLb = () => {
+      if (docsLb) docsLb.hidden = true;
+    };
+    proseEl?.querySelectorAll<HTMLImageElement>("figure img").forEach((img) => {
+      img.addEventListener("click", () => {
+        if (!docsLb || !docsLbImg) return;
+        docsLbImg.src = img.src;
+        docsLbImg.alt = img.alt;
+        if (docsLbCaption) {
+          docsLbCaption.textContent = img.closest("figure")?.querySelector("figcaption")?.textContent || img.alt;
+        }
+        docsLb.hidden = false;
+      });
+    });
+    docsLb?.querySelector("[data-docs-lb-close]")?.addEventListener("click", closeDocsLb);
+    docsLb?.addEventListener("click", (e) => {
+      if (e.target === docsLb) closeDocsLb();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && docsLb && !docsLb.hidden) closeDocsLb();
     });
 
     // Active TOC highlight

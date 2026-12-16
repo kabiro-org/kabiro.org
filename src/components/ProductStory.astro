@@ -15,10 +15,10 @@ const pilotHref = de
   : "mailto:hello@kabiro.org?subject=Kabiro%20Pilot%20%2F%20Architecture%20Briefing";
 
 const wallpapers = [
+  { key: "seaport-at-sunrise", src: "/art/seaport-at-sunrise.jpg", title: "Seaport at Sunrise", credit: "Claude Lorrain, 1674" },
+  { key: "grand-canal-venice", src: "/art/grand-canal-venice.jpg", title: "Grand Canal, Venice", credit: "Canaletto, c. 1730" },
   { key: "gulf-of-marseille", src: "/art/gulf-of-marseille.jpg", title: "Gulf of Marseille", credit: "Paul Cézanne, c. 1885" },
   { key: "keelmen-by-moonlight", src: "/art/keelmen-by-moonlight.jpg", title: "Keelmen Heaving in Coals", credit: "J. M. W. Turner, 1835" },
-  { key: "grand-canal-venice", src: "/art/grand-canal-venice.jpg", title: "Grand Canal, Venice", credit: "Canaletto, c. 1730" },
-  { key: "seaport-at-sunrise", src: "/art/seaport-at-sunrise.jpg", title: "Seaport at Sunrise", credit: "Claude Lorrain, 1674" },
 ];
 
 // Compact 20x4 = 80 sandbox cells for ate.dev-style dynamic Substrate matrix
@@ -35,7 +35,7 @@ const organicStrands = Array.from({ length: 48 }, (_, i) => {
   const c3y = Math.max(4, Math.min(192, (y0 + yEnd) / 2 - waveA * 0.6));
   const c4y = Math.max(4, Math.min(192, yEnd + waveB * 0.35));
   const d = `M 0 ${y0.toFixed(1)} C 52 ${c1y.toFixed(1)}, 98 ${c2y.toFixed(1)}, 148 ${c3y.toFixed(1)} C 192 ${c4y.toFixed(1)}, 222 ${yEnd.toFixed(1)}, 250 ${yEnd.toFixed(1)}`;
-  const color = i % 2 === 0 ? "#8ac4f0" : "#58c996";
+  const color = i % 2 === 0 ? "#c3d5d7" : "#78aa90";
   const hasPulse = i % 2 === 0 || i % 3 === 0;
   const dur = (1.5 + (i % 7) * 0.24).toFixed(2) + "s";
   const delay = ((i * 0.29) % 2.4).toFixed(2) + "s";
@@ -333,7 +333,7 @@ const c = de
         "Starten Sie ein kompaktes Architektur-Briefing oder prüfen Sie den gesamten Apache-2.0-Quellcode direkt auf GitHub.",
       pilotCta: "Pilot anfragen",
       githubCta: "Auf GitHub prüfen",
-      finaleCredit: "Paul Cézanne, Der Golf von Marseille von L’Estaque aus gesehen (um 1885) · Public Domain",
+      finaleCredit: "Canaletto, Eingang zum Canal Grande, Venedig (um 1730) · Public Domain",
     }
   : {
       eyebrow: "Open-source software factory for regulated enterprises",
@@ -625,7 +625,7 @@ const c = de
         "Start a concise architecture briefing or audit the complete Apache-2.0 codebase directly on GitHub.",
       pilotCta: "Request pilot",
       githubCta: "Audit on GitHub",
-      finaleCredit: "Paul Cézanne, The Gulf of Marseille Seen from L’Estaque (c. 1885) · Public Domain",
+      finaleCredit: "Canaletto, Entrance to the Grand Canal, Venice (c. 1730) · Public Domain",
     };
 
 const quadrantArcs = [
@@ -902,21 +902,21 @@ const quadrantArcs = [
                       <span class="font-mono text-[14.5px] font-semibold text-ink">‹/› {c.ideFile}</span>
                       <div class="flex items-center gap-3">
                         <span data-ide-line-counter class="font-mono text-[12.5px] text-ink-muted">0 Zeilen</span>
-                        <span data-fast-timer class="rounded-full bg-[#101617] px-4 py-1 font-mono text-[15px] font-bold tracking-tight text-[#8ac4f0]">00:00</span>
+                        <span data-fast-timer class="rounded-full bg-[#101617] px-4 py-1 font-mono text-[15px] font-bold tracking-tight text-[#c3d5d7]">00:00</span>
                       </div>
                     </div>
 
                     <div class="grid flex-1 grid-cols-[190px_1fr] overflow-hidden bg-[#0c1112] text-[#dde4df]">
                       <div class="border-r border-white/10 p-4 font-mono text-[12.5px] text-white/55">
                         <div class="mb-2 text-[10.5px] uppercase tracking-wider text-white/35">src/address</div>
-                        <div class="rounded-lg bg-white/10 px-2.5 py-1.5 font-semibold text-[#8ac4f0]">service.ts</div>
+                        <div class="rounded-lg bg-white/10 px-2.5 py-1.5 font-semibold text-[#c3d5d7]">service.ts</div>
                         <div class="mt-1 px-2.5 py-1.5">validate.ts</div>
                         <div class="mt-1 px-2.5 py-1.5">audit-log.ts</div>
                         <div class="mt-1 px-2.5 py-1.5">portal-ui.tsx</div>
                         <div class="mt-1 px-2.5 py-1.5">service.test.ts</div>
                         <div class="mt-5 border-t border-white/10 pt-3 text-[11px] text-white/40">
-                          <div class="text-[#8ac4f0]">● Agent 1 · API</div>
-                          <div class="mt-1 text-[#58c996]">● Agent 2 · Audit</div>
+                          <div class="text-[#c3d5d7]">● Agent 1 · API</div>
+                          <div class="mt-1 text-[#78aa90]">● Agent 2 · Audit</div>
                           <div class="mt-1 text-[#c4b5fd]">● Agent 3 · UI</div>
                           <div class="mt-1 text-[#f5c27b]">● Agent 4 · Tests</div>
                         </div>
@@ -1343,13 +1343,13 @@ const quadrantArcs = [
 
         <div
           data-actor-grid
-          class="mx-4 mb-4 flex flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] px-5 py-4 text-white dark:border-white/[0.12] sm:mx-9 sm:mb-7 sm:px-6 sm:py-5"
+          class="mx-4 mb-4 flex flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#121515] px-5 py-4 text-white dark:border-white/[0.12] sm:mx-9 sm:mb-7 sm:px-6 sm:py-5"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-white/60">
             <span class="tracking-wider text-white/80">{c.b1GridTitle} · 80</span>
             <div class="flex flex-wrap items-center gap-3">
-              <span class="text-[#58c996]"><span data-stat-running>6</span> {c.b1Running}</span>
-              <span class="text-[#8ac4f0]"><span data-stat-resuming>2</span> {c.b1Resuming}</span>
+              <span class="text-[#78aa90]"><span data-stat-running>6</span> {c.b1Running}</span>
+              <span class="text-[#c3d5d7]"><span data-stat-resuming>2</span> {c.b1Resuming}</span>
               <span class="text-white/55">{c.b1ZeroSecrets}</span>
             </div>
           </div>
@@ -1368,11 +1368,11 @@ const quadrantArcs = [
 
           <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3 font-mono text-[10.5px] text-white/55">
             <div class="flex flex-wrap items-center gap-4">
-              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] bg-[#58c996]"></span>{c.b1Running}</span>
-              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] border border-[#8ac4f0]"></span>{c.b1Resuming}</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] bg-[#78aa90]"></span>{c.b1Running}</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] border border-[#c3d5d7]"></span>{c.b1Resuming}</span>
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-[3px] bg-white/15"></span>{c.b1Suspended}</span>
             </div>
-            <span class="text-[#8ac4f0]">microVM (KVM) · gVisor</span>
+            <span class="text-[#c3d5d7]">microVM (KVM) · gVisor</span>
           </div>
         </div>
       </article>
@@ -1391,16 +1391,16 @@ const quadrantArcs = [
           data-roles={JSON.stringify(c.b2RolesCycle)}
           data-reviewing={c.b2Reviewing}
           data-verified={c.b2Verified}
-          class="relative mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
+          class="relative mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#121515] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
         >
           <!-- Monospace Telemetry Header (Matches Bento 1 & Bento 3 DNA) -->
           <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
             <span class="tracking-wider text-white/75">PIPELINE · KBR-142</span>
             <span
               data-line-telemetry
-              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#8ac4f0] transition-colors duration-200"
+              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#c3d5d7] transition-colors duration-200"
             >
-              <span data-line-dot class="h-1.5 w-1.5 rounded-full bg-[#8ac4f0]"></span>
+              <span data-line-dot class="h-1.5 w-1.5 rounded-full bg-[#c3d5d7]"></span>
               <span data-line-telemetry-text>{c.b2AiLabel} · {c.b2AiStages[0]}</span>
             </span>
           </div>
@@ -1411,19 +1411,19 @@ const quadrantArcs = [
                 <path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="0.8" />
               </pattern>
               <linearGradient id="beltFade" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#0a1018" stop-opacity="1" />
-                <stop offset="10%" stop-color="#0a1018" stop-opacity="0" />
-                <stop offset="90%" stop-color="#0a1018" stop-opacity="0" />
-                <stop offset="100%" stop-color="#0a1018" stop-opacity="1" />
+                <stop offset="0%" stop-color="#121515" stop-opacity="1" />
+                <stop offset="10%" stop-color="#121515" stop-opacity="0" />
+                <stop offset="90%" stop-color="#121515" stop-opacity="0" />
+                <stop offset="100%" stop-color="#121515" stop-opacity="1" />
               </linearGradient>
               <linearGradient id="kukaBeamGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#8ac4f0" stop-opacity="0.52" />
-                <stop offset="100%" stop-color="#58c996" stop-opacity="0.06" />
+                <stop offset="0%" stop-color="#c3d5d7" stop-opacity="0.52" />
+                <stop offset="100%" stop-color="#78aa90" stop-opacity="0.06" />
               </linearGradient>
               <linearGradient id="gateScanGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#8ac4f0" stop-opacity="0" />
-                <stop offset="50%" stop-color="#8ac4f0" stop-opacity="0.95" />
-                <stop offset="100%" stop-color="#8ac4f0" stop-opacity="0" />
+                <stop offset="0%" stop-color="#c3d5d7" stop-opacity="0" />
+                <stop offset="50%" stop-color="#c3d5d7" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#c3d5d7" stop-opacity="0" />
               </linearGradient>
             </defs>
 
@@ -1443,7 +1443,7 @@ const quadrantArcs = [
               y1="153"
               x2="440"
               y2="153"
-              stroke="rgba(138,196,240,0.38)"
+              stroke="rgba(195,213,215,0.38)"
               stroke-width="1.6"
               stroke-dasharray="4 14"
             />
@@ -1472,44 +1472,44 @@ const quadrantArcs = [
 
                               {/* Sliding Linear Gantry Carriage */}
                               <g data-kuka-carriage transform="translate(0, 0)">
-                                <rect x="-22" y="-5" width="44" height="10" rx="2.5" fill="#172427" stroke="#8ac4f0" stroke-opacity="0.58" stroke-width="1.1" />
-                                <rect x="-15" y="-2" width="6" height="4" rx="1" fill="rgba(138,196,240,0.35)" />
-                                <rect x="9" y="-2" width="6" height="4" rx="1" fill="rgba(138,196,240,0.35)" />
-                                <rect x="-9" y="5" width="18" height="6" rx="1.5" fill="#121d1f" stroke="rgba(138,196,240,0.45)" stroke-width="1" />
+                                <rect x="-22" y="-5" width="44" height="10" rx="2.5" fill="#172427" stroke="#c3d5d7" stroke-opacity="0.58" stroke-width="1.1" />
+                                <rect x="-15" y="-2" width="6" height="4" rx="1" fill="rgba(195,213,215,0.35)" />
+                                <rect x="9" y="-2" width="6" height="4" rx="1" fill="rgba(195,213,215,0.35)" />
+                                <rect x="-9" y="5" width="18" height="6" rx="1.5" fill="#121d1f" stroke="rgba(195,213,215,0.45)" stroke-width="1" />
 
                                 {/* Joint 1: Shoulder Pivot + Tapered Industrial Upper Arm */}
                                 <g data-kuka-upper transform="translate(0, 11) rotate(-42)">
-                                  <polygon points="-6.5,0 6.5,0 4.8,44 -4.8,44" fill="#152326" stroke="#8ac4f0" stroke-width="1.25" stroke-linejoin="round" />
-                                  <line x1="0" y1="9" x2="0" y2="35" stroke="rgba(138,196,240,0.3)" stroke-width="1.2" />
-                                  <circle cx="0" cy="0" r="7" fill="#121d1f" stroke="#8ac4f0" stroke-width="1.35" />
-                                  <circle cx="0" cy="0" r="2.4" fill="#8ac4f0" />
+                                  <polygon points="-6.5,0 6.5,0 4.8,44 -4.8,44" fill="#152326" stroke="#c3d5d7" stroke-width="1.25" stroke-linejoin="round" />
+                                  <line x1="0" y1="9" x2="0" y2="35" stroke="rgba(195,213,215,0.3)" stroke-width="1.2" />
+                                  <circle cx="0" cy="0" r="7" fill="#121d1f" stroke="#c3d5d7" stroke-width="1.35" />
+                                  <circle cx="0" cy="0" r="2.4" fill="#c3d5d7" />
 
                                   {/* Joint 2: Elbow Servo + Tapered Forearm */}
                                   <g data-kuka-forearm transform="translate(0, 44) rotate(94)">
-                                    <path d="M -5.8 6 Q -9.5 19 -4.5 32" fill="none" stroke="rgba(138,196,240,0.32)" stroke-width="1" />
-                                    <polygon points="-4.6,0 4.6,0 3.2,38 -3.2,38" fill="#152326" stroke="#8ac4f0" stroke-width="1.2" stroke-linejoin="round" />
-                                    <line x1="0" y1="8" x2="0" y2="30" stroke="rgba(138,196,240,0.28)" stroke-width="1" />
-                                    <circle cx="0" cy="0" r="5.6" fill="#121d1f" stroke="#8ac4f0" stroke-width="1.35" />
-                                    <circle cx="0" cy="0" r="1.9" fill="#8ac4f0" />
+                                    <path d="M -5.8 6 Q -9.5 19 -4.5 32" fill="none" stroke="rgba(195,213,215,0.32)" stroke-width="1" />
+                                    <polygon points="-4.6,0 4.6,0 3.2,38 -3.2,38" fill="#152326" stroke="#c3d5d7" stroke-width="1.2" stroke-linejoin="round" />
+                                    <line x1="0" y1="8" x2="0" y2="30" stroke="rgba(195,213,215,0.28)" stroke-width="1" />
+                                    <circle cx="0" cy="0" r="5.6" fill="#121d1f" stroke="#c3d5d7" stroke-width="1.35" />
+                                    <circle cx="0" cy="0" r="1.9" fill="#c3d5d7" />
 
                                     {/* Joint 3: Wrist & Vertical Precision Head */}
                                     <g data-kuka-wrist transform="translate(0, 38) rotate(-52)">
-                                      <circle cx="0" cy="0" r="3.6" fill="#121d1f" stroke="#8ac4f0" stroke-width="1.15" />
-                                      <rect x="-6.5" y="2" width="13" height="7.5" rx="1.6" fill="#1a2c30" stroke="#8ac4f0" stroke-width="1.15" />
-                                      <path d="M -3.5 9.5 L -2.6 13.5 M 3.5 9.5 L 2.6 13.5" stroke="#8ac4f0" stroke-width="1.25" stroke-linecap="round" />
+                                      <circle cx="0" cy="0" r="3.6" fill="#121d1f" stroke="#c3d5d7" stroke-width="1.15" />
+                                      <rect x="-6.5" y="2" width="13" height="7.5" rx="1.6" fill="#1a2c30" stroke="#c3d5d7" stroke-width="1.15" />
+                                      <path d="M -3.5 9.5 L -2.6 13.5 M 3.5 9.5 L 2.6 13.5" stroke="#c3d5d7" stroke-width="1.25" stroke-linecap="round" />
 
                                       {/* Technical Laser / Build Beam (Visible strictly while engaged over stopped packet) */}
                                       <g data-kuka-beam opacity="0">
                                         <polygon points="-2,13 2,13 9,30 -9,30" fill="url(#kukaBeamGrad)" />
-                                        <line x1="0" y1="13" x2="0" y2="30" stroke="#58c996" stroke-width="1.5" />
-                                        <circle cx="0" cy="29" r="2.6" fill="#58c996" />
+                                        <line x1="0" y1="13" x2="0" y2="30" stroke="#78aa90" stroke-width="1.5" />
+                                        <circle cx="0" cy="29" r="2.6" fill="#78aa90" />
                                       </g>
                                     </g>
                                   </g>
                                 </g>
                               </g>
 
-                              <text x="0" y="160" text-anchor="middle" fill="rgba(138,196,240,0.68)" font-size="8.5" font-family="ui-monospace, monospace" letter-spacing="0.06em">
+                              <text x="0" y="160" text-anchor="middle" fill="rgba(195,213,215,0.68)" font-size="8.5" font-family="ui-monospace, monospace" letter-spacing="0.06em">
                                 {c.b2AiLabel} · {aiStage}
                               </text>
                             </g>
@@ -1526,8 +1526,8 @@ const quadrantArcs = [
 
                               {/* Movable Physical Interlock Barrier at Bay Exit (Blocks packet until Human Verification!) */}
                               <g data-gate-barrier transform="translate(0, 0)">
-                                <rect x="42" y="92" width="4" height="39" rx="1.8" fill="#8ac4f0" />
-                                <circle cx="44" cy="96" r="2.2" fill="#0a1018" />
+                                <rect x="42" y="92" width="4" height="39" rx="1.8" fill="#c3d5d7" />
+                                <circle cx="44" cy="96" r="2.2" fill="#121515" />
                               </g>
 
                               {/* Crisp Horizontal Verification Scan Beam inside Bay */}
@@ -1547,7 +1547,7 @@ const quadrantArcs = [
                               />
 
                               {/* Header: Minimal Human Silhouette + Role + Gate Index */}
-                              <rect x="-71" y="18" width="18" height="18" rx="4.5" fill="rgba(138,196,240,0.12)" stroke="rgba(138,196,240,0.32)" stroke-width="0.9" />
+                              <rect x="-71" y="18" width="18" height="18" rx="4.5" fill="rgba(195,213,215,0.12)" stroke="rgba(195,213,215,0.32)" stroke-width="0.9" />
                               <circle cx="-62" cy="24.2" r="2.6" fill="none" stroke="#f7f8f6" stroke-width="1.25" />
                               <path d="M -66.8 32.5 A 4.8 4.8 0 0 1 -57.2 32.5" fill="none" stroke="#f7f8f6" stroke-width="1.25" stroke-linecap="round" />
 
@@ -1575,13 +1575,13 @@ const quadrantArcs = [
                               </g>
 
                               {/* Sign-Off Status Bar */}
-                              <rect data-gate-pill-bg x="-71" y="64" width="142" height="14" rx="3.5" fill="rgba(138,196,240,0.12)" />
+                              <rect data-gate-pill-bg x="-71" y="64" width="142" height="14" rx="3.5" fill="rgba(195,213,215,0.12)" />
                               <text
                                 data-gate-pill-text
                                 x="0"
                                 y="73.6"
                                 text-anchor="middle"
-                                fill="#8ac4f0"
+                                fill="#c3d5d7"
                                 font-size="8"
                                 font-weight="700"
                                 font-family="ui-monospace, monospace"
@@ -1605,11 +1605,11 @@ const quadrantArcs = [
 
             <!-- CAMERA-CENTERED </> CODE PACKET (Halts cleanly under KUKA Arm AND inside Human Interlock Bay!) -->
             <g transform="translate(186, 114)">
-              <rect data-packet-frame x="0" y="0" width="68" height="30" rx="6" fill="#111d1f" stroke="#8ac4f0" stroke-width="1.5" />
+              <rect data-packet-frame x="0" y="0" width="68" height="30" rx="6" fill="#111d1f" stroke="#c3d5d7" stroke-width="1.5" />
               <text x="34" y="18" text-anchor="middle" fill="#e6f4f5" font-size="11.5" font-weight="700" font-family="ui-monospace, monospace">&lt;/&gt;</text>
               {/* Internal precision progress track */}
               <rect x="8" y="23.5" width="52" height="2.4" rx="1.2" fill="rgba(255,255,255,0.09)" />
-              <rect data-packet-bar x="8" y="23.5" width="18" height="2.4" rx="1.2" fill="#8ac4f0" />
+              <rect data-packet-bar x="8" y="23.5" width="18" height="2.4" rx="1.2" fill="#c3d5d7" />
             </g>
 
             <rect x="0" y="0" width="440" height="190" fill="url(#beltFade)" pointer-events="none" />
@@ -1626,7 +1626,7 @@ const quadrantArcs = [
 
         <div
           data-wiki-tree-root
-          class="mx-4 mb-4 grid min-h-[250px] grid-cols-[1.06fr_0.94fr] items-center gap-3 overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] p-4 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:p-5"
+          class="mx-4 mb-4 grid min-h-[250px] grid-cols-[1.06fr_0.94fr] items-center gap-3 overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#121515] p-4 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:p-5"
         >
           <!-- Left: 48 Fine Woven Organic Horizontal Fiber Strands (Luminous Textile / Gewebe!) -->
           <svg viewBox="0 0 250 198" class="h-full w-full" aria-hidden="true">
@@ -1653,7 +1653,7 @@ const quadrantArcs = [
           <div class="rounded-xl border border-white/12 bg-white/[0.035] p-3 font-mono text-[10.5px]">
             <!-- Folder: docs/ -->
             <div class="flex items-center gap-1.5 text-white/85">
-              <svg class="h-3.5 w-3.5 shrink-0 text-[#8ac4f0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg class="h-3.5 w-3.5 shrink-0 text-[#c3d5d7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
               </svg>
               <span class="font-semibold">docs/</span>
@@ -1683,7 +1683,7 @@ const quadrantArcs = [
 
             <!-- Folder: skills/ -->
             <div class="mt-2.5 flex items-center gap-1.5 text-white/85">
-              <svg class="h-3.5 w-3.5 shrink-0 text-[#58c996]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg class="h-3.5 w-3.5 shrink-0 text-[#78aa90]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
               </svg>
               <span class="font-semibold">skills/</span>
@@ -1721,15 +1721,15 @@ const quadrantArcs = [
           data-run={c.b4BadgeRun}
           data-gate={c.b4BadgeGate}
           data-done={c.b4BadgeDone}
-          class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
+          class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#121515] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
         >
           <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
             <span class="tracking-wider text-white/75">.KABIRO/AGENTS.JSON</span>
             <span
               data-wf-status
-              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#8ac4f0]"
+              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#c3d5d7]"
             >
-              <span data-wf-dot class="h-1.5 w-1.5 rounded-full bg-[#8ac4f0]"></span>
+              <span data-wf-dot class="h-1.5 w-1.5 rounded-full bg-[#c3d5d7]"></span>
               <span data-wf-status-text>{c.b4BadgeRun}</span>
             </span>
           </div>
@@ -1753,49 +1753,49 @@ const quadrantArcs = [
 
             <!-- Node 0: Git Repo Contract -->
             <g data-wf-node="0" transform="translate(10, 62)">
-              <rect width="68" height="40" rx="8" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <text x="10" y="16" fill="rgba(138,196,240,0.78)" font-size="7.2" font-family="ui-monospace, monospace">GIT REPO</text>
+              <rect width="68" height="40" rx="8" fill="#181c1c" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="10" y="16" fill="rgba(195,213,215,0.78)" font-size="7.2" font-family="ui-monospace, monospace">GIT REPO</text>
               <text x="10" y="30" fill="#f1f5f9" font-size="8.6" font-weight="600" font-family="ui-monospace, monospace">agents.json</text>
             </g>
 
             <!-- Node 1: Runtime Adapter -->
             <g data-wf-node="1" transform="translate(106, 62)">
-              <rect width="78" height="40" rx="8" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <circle cx="14" cy="14" r="3.2" fill="#8ac4f0" />
-              <text x="22" y="16.5" fill="rgba(138,196,240,0.8)" font-size="7.2" font-family="ui-monospace, monospace">ADAPTER</text>
+              <rect width="78" height="40" rx="8" fill="#181c1c" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <circle cx="14" cy="14" r="3.2" fill="#c3d5d7" />
+              <text x="22" y="16.5" fill="rgba(195,213,215,0.8)" font-size="7.2" font-family="ui-monospace, monospace">ADAPTER</text>
               <text x="10" y="30.5" fill="#f1f5f9" font-size="8.6" font-weight="600" font-family="ui-monospace, monospace">HTTP · CLI</text>
             </g>
 
             <!-- Node 2 (Top Branch): Eval Suite -->
             <g data-wf-node="2" transform="translate(212, 16)">
-              <rect data-wf-gate-box width="102" height="58" rx="9" fill="#111b28" stroke="rgba(138,196,240,0.45)" stroke-width="1.3" />
-              <text x="10" y="15" fill="#8ac4f0" font-size="7.3" font-weight="600" font-family="ui-monospace, monospace">EVALS.JSON</text>
+              <rect data-wf-gate-box width="102" height="58" rx="9" fill="#181c1c" stroke="rgba(195,213,215,0.45)" stroke-width="1.3" />
+              <text x="10" y="15" fill="#c3d5d7" font-size="7.3" font-weight="600" font-family="ui-monospace, monospace">EVALS.JSON</text>
               <text x="10" y="29" fill="#f1f5f9" font-size="8.8" font-weight="600" font-family="ui-monospace, monospace">{c.b4GateNode}</text>
-              <rect data-wf-approve-bg x="10" y="36" width="82" height="15" rx="4" fill="rgba(88,201,150,0.16)" />
-              <text data-wf-approve-txt x="51" y="46.2" text-anchor="middle" fill="#58c996" font-size="7.8" font-weight="700" font-family="ui-monospace, monospace">
+              <rect data-wf-approve-bg x="10" y="36" width="82" height="15" rx="4" fill="rgba(120,170,144,0.16)" />
+              <text data-wf-approve-txt x="51" y="46.2" text-anchor="middle" fill="#78aa90" font-size="7.8" font-weight="700" font-family="ui-monospace, monospace">
                 {c.b4ApprovePill}
               </text>
             </g>
 
             <!-- Node 3 (Bottom Branch): OTel Replay -->
             <g data-wf-node="3" transform="translate(212, 96)">
-              <rect width="102" height="44" rx="8" fill="#111b28" stroke="rgba(255,255,255,0.14)" stroke-width="1.15" />
-              <circle cx="14" cy="14" r="3" fill="#8ac4f0" />
-              <text x="22" y="16.5" fill="rgba(138,196,240,0.85)" font-size="7.3" font-family="ui-monospace, monospace">GEN_AI.*</text>
+              <rect width="102" height="44" rx="8" fill="#181c1c" stroke="rgba(255,255,255,0.14)" stroke-width="1.15" />
+              <circle cx="14" cy="14" r="3" fill="#c3d5d7" />
+              <text x="22" y="16.5" fill="rgba(195,213,215,0.85)" font-size="7.3" font-family="ui-monospace, monospace">GEN_AI.*</text>
               <text x="10" y="32" fill="#f1f5f9" font-size="8.8" font-weight="600" font-family="ui-monospace, monospace">OTel Replay</text>
             </g>
 
             <!-- Node 4: Git PR / Live Workspace -->
             <g data-wf-node="4" transform="translate(346, 62)">
-              <rect width="84" height="40" rx="8" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <text x="10" y="16" fill="rgba(88,201,150,0.82)" font-size="7.3" font-family="ui-monospace, monospace">GIT SYNC</text>
+              <rect width="84" height="40" rx="8" fill="#181c1c" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="10" y="16" fill="rgba(120,170,144,0.82)" font-size="7.3" font-family="ui-monospace, monospace">GIT SYNC</text>
               <text x="10" y="30" fill="#f1f5f9" font-size="8.6" font-weight="600" font-family="ui-monospace, monospace">PR / Ready</text>
             </g>
           </svg>
 
           <div class="flex items-center justify-between gap-2 border-t border-white/10 pt-2.5 font-mono text-[10px] text-white/55">
             <span>{c.b4Trace}</span>
-            <span class="text-[#58c996]">Zero Lock-In</span>
+            <span class="text-[#78aa90]">Zero Lock-In</span>
           </div>
         </div>
       </article>
@@ -1810,15 +1810,15 @@ const quadrantArcs = [
         <div
           data-system-canvas-root
           data-states={JSON.stringify(c.b5States)}
-          class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
+          class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#121515] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
         >
           <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
             <span class="tracking-wider text-white/75">SYSTEM · GITOPS TOPOLOGY</span>
             <span
               data-sys-status
-              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#8ac4f0]"
+              class="inline-flex items-center gap-1.5 rounded bg-white/[0.06] px-2 py-0.5 text-[9.5px] font-semibold tracking-wider text-[#c3d5d7]"
             >
-              <span data-sys-dot class="h-1.5 w-1.5 rounded-full bg-[#8ac4f0]"></span>
+              <span data-sys-dot class="h-1.5 w-1.5 rounded-full bg-[#c3d5d7]"></span>
               <span data-sys-status-text>{c.b5States[0]}</span>
             </span>
           </div>
@@ -1832,7 +1832,7 @@ const quadrantArcs = [
             <rect x="0" y="0" width="440" height="166" fill="url(#sysGrid)" />
 
             <!-- Topology Edges -->
-            <g fill="none" stroke="rgba(138,196,240,0.28)" stroke-width="1.3">
+            <g fill="none" stroke="rgba(195,213,215,0.28)" stroke-width="1.3">
               <path d="M 142 54 L 182 54" />
               <path d="M 142 54 C 162 54 162 118 182 118" />
               <path d="M 300 54 C 318 54 318 86 334 86" />
@@ -1843,7 +1843,7 @@ const quadrantArcs = [
               data-sys-otel-line
               d="M 380 112 C 380 150 76 150 76 82"
               fill="none"
-              stroke="#58c996"
+              stroke="#78aa90"
               stroke-opacity="0.48"
               stroke-width="1.2"
               stroke-dasharray="4 5"
@@ -1851,56 +1851,56 @@ const quadrantArcs = [
 
             <!-- Node: Web Portal -->
             <g transform="translate(18, 28)">
-              <rect data-sys-node="0" width="124" height="52" rx="9" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <text x="11" y="18" fill="rgba(138,196,240,0.78)" font-size="7.5" font-family="ui-monospace, monospace">APP · CONTAINER</text>
+              <rect data-sys-node="0" width="124" height="52" rx="9" fill="#181c1c" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="11" y="18" fill="rgba(195,213,215,0.78)" font-size="7.5" font-family="ui-monospace, monospace">APP · CONTAINER</text>
               <text x="11" y="34" fill="#f1f5f9" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">Web Portal</text>
               <text x="11" y="45.5" fill="rgba(255,255,255,0.45)" font-size="7.5" font-family="ui-monospace, monospace">v1.8.4 · 14 ms</text>
               <g data-sys-diff="0" opacity="0">
-                <rect x="92" y="8" width="24" height="14" rx="4" fill="#8ac4f0" />
+                <rect x="92" y="8" width="24" height="14" rx="4" fill="#c3d5d7" />
                 <text x="104" y="17.8" text-anchor="middle" fill="#080c12" font-size="8" font-weight="700" font-family="ui-monospace, monospace">PR</text>
               </g>
             </g>
 
             <!-- Node: PostgreSQL -->
             <g transform="translate(182, 28)">
-              <rect data-sys-node="1" width="118" height="52" rx="9" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <text x="11" y="18" fill="rgba(138,196,240,0.78)" font-size="7.5" font-family="ui-monospace, monospace">DATASTORE</text>
+              <rect data-sys-node="1" width="118" height="52" rx="9" fill="#181c1c" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="11" y="18" fill="rgba(195,213,215,0.78)" font-size="7.5" font-family="ui-monospace, monospace">DATASTORE</text>
               <text x="11" y="34" fill="#f1f5f9" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">PostgreSQL 19</text>
               <text x="11" y="45.5" fill="rgba(255,255,255,0.45)" font-size="7.5" font-family="ui-monospace, monospace">eu-central · HA</text>
               <g data-sys-diff="1" opacity="0">
-                <rect x="86" y="8" width="24" height="14" rx="4" fill="#58c996" />
+                <rect x="86" y="8" width="24" height="14" rx="4" fill="#78aa90" />
                 <text x="98" y="17.8" text-anchor="middle" fill="#080c12" font-size="8" font-weight="700" font-family="ui-monospace, monospace">✓</text>
               </g>
             </g>
 
             <!-- Node: Repo Agent -->
             <g transform="translate(182, 92)">
-              <rect data-sys-node="2" width="118" height="52" rx="9" fill="#111b28" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
-              <text x="11" y="18" fill="rgba(138,196,240,0.85)" font-size="7.5" font-family="ui-monospace, monospace">REPO AGENT</text>
+              <rect data-sys-node="2" width="118" height="52" rx="9" fill="#181c1c" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+              <text x="11" y="18" fill="rgba(195,213,215,0.85)" font-size="7.5" font-family="ui-monospace, monospace">REPO AGENT</text>
               <text x="11" y="34" fill="#f1f5f9" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">Triage Agent</text>
               <text x="11" y="45.5" fill="rgba(255,255,255,0.45)" font-size="7.5" font-family="ui-monospace, monospace">gen_ai.* traces</text>
               <g data-sys-diff="2" opacity="0">
-                <rect x="86" y="8" width="24" height="14" rx="4" fill="#58c996" />
+                <rect x="86" y="8" width="24" height="14" rx="4" fill="#78aa90" />
                 <text x="98" y="17.8" text-anchor="middle" fill="#080c12" font-size="8" font-weight="700" font-family="ui-monospace, monospace">REL</text>
               </g>
             </g>
 
             <!-- Node: OTel Signals -->
             <g transform="translate(334, 60)">
-              <rect data-sys-node="3" width="90" height="52" rx="9" fill="#111b28" stroke="rgba(88,201,150,0.45)" stroke-width="1.2" />
-              <text x="10" y="18" fill="#58c996" font-size="7.5" font-family="ui-monospace, monospace">OTLP / JSON</text>
+              <rect data-sys-node="3" width="90" height="52" rx="9" fill="#181c1c" stroke="rgba(120,170,144,0.45)" stroke-width="1.2" />
+              <text x="10" y="18" fill="#78aa90" font-size="7.5" font-family="ui-monospace, monospace">OTLP / JSON</text>
               <text x="10" y="34" fill="#f1f5f9" font-size="9.2" font-weight="600" font-family="ui-monospace, monospace">Signals</text>
-              <text x="10" y="45.5" fill="rgba(88,201,150,0.85)" font-size="7.5" font-family="ui-monospace, monospace">0 incidents</text>
+              <text x="10" y="45.5" fill="rgba(120,170,144,0.85)" font-size="7.5" font-family="ui-monospace, monospace">0 incidents</text>
             </g>
 
-            <text x="220" y="156" text-anchor="middle" fill="rgba(88,201,150,0.75)" font-size="7.6" font-family="ui-monospace, monospace" letter-spacing="0.04em">
+            <text x="220" y="156" text-anchor="middle" fill="rgba(120,170,144,0.75)" font-size="7.6" font-family="ui-monospace, monospace" letter-spacing="0.04em">
               {c.b5Boundary.toUpperCase()}
             </text>
           </svg>
 
           <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 font-mono text-[9.5px] text-white/55">
             <span>ArgoCD · Flux · GitHub Actions · GitLab CI</span>
-            <span class="text-[#8ac4f0]">Terraform · OpenTofu · Helm</span>
+            <span class="text-[#c3d5d7]">Terraform · OpenTofu · Helm</span>
           </div>
         </div>
       </article>
@@ -1918,7 +1918,7 @@ const quadrantArcs = [
           data-copied-label={c.b6Copied}
           data-tunnel-mcp={c.b6TunnelMcp}
           data-tunnel-ssh={c.b6TunnelSsh}
-          class="mx-4 mb-4 flex flex-col gap-4 overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#0a1018] px-5 py-4 text-white dark:border-white/[0.12] sm:mx-9 sm:mb-7 sm:px-6 sm:py-5"
+          class="mx-4 mb-4 flex flex-col gap-4 overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#121515] px-5 py-4 text-white dark:border-white/[0.12] sm:mx-9 sm:mb-7 sm:px-6 sm:py-5"
         >
           <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px]">
             <span class="tracking-wider text-white/80">REMOTE DEV · MCP &amp; SSH GATEWAY</span>
@@ -1927,7 +1927,7 @@ const quadrantArcs = [
                 type="button"
                 data-remote-tab="mcp"
                 aria-pressed="true"
-                class="cursor-pointer rounded-full bg-[#8ac4f0] px-3 py-1 font-semibold text-[#090b0b] transition-colors"
+                class="cursor-pointer rounded-full bg-[#c3d5d7] px-3 py-1 font-semibold text-[#090b0b] transition-colors"
               >
                 {c.b6TabMcp}
               </button>
@@ -1949,13 +1949,13 @@ const quadrantArcs = [
                 <span class="rounded bg-white/[0.07] px-2 py-0.5">VS Code</span>
                 <span class="rounded bg-white/[0.07] px-2 py-0.5">Cursor</span>
                 <span class="rounded bg-white/[0.07] px-2 py-0.5">Zed</span>
-                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#8ac4f0]">OpenCode</span>
-                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#8ac4f0]">Claude Code</span>
-                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#8ac4f0]">Codex</span>
+                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#c3d5d7]">OpenCode</span>
+                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#c3d5d7]">Claude Code</span>
+                <span class="rounded bg-white/[0.07] px-2 py-0.5 text-[#c3d5d7]">Codex</span>
               </div>
 
               <div class="mt-3 flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#090d0e] px-3 py-2.5 font-mono text-[11.5px]">
-                <code data-remote-cmd class="truncate text-[#8ac4f0]">opencode mcp add kabiro --url https://factory.example.com/api/mcp</code>
+                <code data-remote-cmd class="truncate text-[#c3d5d7]">opencode mcp add kabiro --url https://factory.example.com/api/mcp</code>
                 <button
                   type="button"
                   data-remote-copy
@@ -1969,34 +1969,34 @@ const quadrantArcs = [
             <!-- Center: Encrypted Conduit -->
             <div class="flex flex-col items-center justify-center gap-1.5 px-1 text-center font-mono">
               <svg viewBox="0 0 180 34" class="h-8 w-full max-w-[190px]" aria-hidden="true">
-                <line x1="6" y1="17" x2="174" y2="17" stroke="rgba(138,196,240,0.22)" stroke-width="2" />
+                <line x1="6" y1="17" x2="174" y2="17" stroke="rgba(195,213,215,0.22)" stroke-width="2" />
                 <line
                   x1="6"
                   y1="17"
                   x2="174"
                   y2="17"
-                  stroke="#58c996"
+                  stroke="#78aa90"
                   stroke-width="2"
                   stroke-dasharray="10 18"
                   class="remote-tunnel-flow"
                 />
-                <circle cx="90" cy="17" r="9" fill="#111d1f" stroke="#58c996" stroke-width="1.4" />
-                <path d="M 86.5 17 L 89 19.5 L 94 14.5" fill="none" stroke="#58c996" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="90" cy="17" r="9" fill="#111d1f" stroke="#78aa90" stroke-width="1.4" />
+                <path d="M 86.5 17 L 89 19.5 L 94 14.5" fill="none" stroke="#78aa90" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span data-remote-tunnel-label class="text-[10px] text-[#58c996]">{c.b6TunnelMcp}</span>
+              <span data-remote-tunnel-label class="text-[10px] text-[#78aa90]">{c.b6TunnelMcp}</span>
             </div>
 
             <!-- Right: Isolated Substrate Sandbox -->
-            <div class="rounded-xl border border-[#58c996]/30 bg-[#101c26] p-3.5 font-mono">
+            <div class="rounded-xl border border-[#78aa90]/30 bg-[#181c1c] p-3.5 font-mono">
               <div class="flex items-center justify-between text-[10.5px]">
                 <span class="font-semibold text-white/90">{c.b6SandboxTitle}</span>
-                <span class="rounded bg-[#58c996]/18 px-1.5 py-0.5 text-[9.5px] font-bold text-[#58c996]">microVM</span>
+                <span class="rounded bg-[#78aa90]/18 px-1.5 py-0.5 text-[9.5px] font-bold text-[#78aa90]">microVM</span>
               </div>
               <div class="mt-2.5 grid grid-cols-2 gap-1.5 text-[10px] text-white/75">
                 {
                   c.b6SandboxPills.map((pill) => (
                     <div class="flex items-center gap-1.5 rounded bg-white/[0.04] px-2 py-1">
-                      <span class="text-[#58c996]">✓</span>
+                      <span class="text-[#78aa90]">✓</span>
                       <span class="truncate">{pill}</span>
                     </div>
                   ))
@@ -2010,195 +2010,7 @@ const quadrantArcs = [
   </div>
 </section>
 
-<!-- ACT 4.5: FULL-WIDTH INTERACTIVE PRODUCT SHOWCASE WITH SPOTLIGHT PINS & LIGHTBOX -->
-<section id="agents-studio" class="scroll-mt-20 border-t border-ink/[0.09] py-16 dark:border-white/[0.1] sm:py-24" data-showcase-root>
-  <div class="mx-auto max-w-[1260px] px-4 sm:px-6">
-    <div class="flex flex-wrap items-end justify-between gap-6">
-      <div class="max-w-[700px]">
-        <h2 class="m-0 font-serif text-[clamp(1.95rem,3.8vw,3.15rem)] font-normal leading-[1.06] tracking-[-0.026em] text-ink">
-          {c.studioTitle}
-        </h2>
-        <p class="mt-3 mb-0 text-base leading-relaxed text-ink-muted">{c.studioIntro}</p>
-      </div>
-
-      <!-- View Switcher Tabs -->
-      <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Product views">
-        {
-          c.showcaseViews.map((view, idx) => (
-            <button
-              type="button"
-              role="tab"
-              data-showcase-tab={idx}
-              aria-selected={idx === 0 ? "true" : "false"}
-              class:list={[
-                "cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors",
-                idx === 0
-                  ? "border-river-deep bg-river-deep text-[#f6f8fb] dark:border-[#8ac4f0] dark:bg-[#8ac4f0] dark:text-[#080c12]"
-                  : "border-ink/[0.12] bg-paper-elevated text-ink-muted hover:border-river-deep hover:text-ink dark:border-white/[0.12] dark:bg-paper-soft",
-              ]}
-            >
-              {view.tab}
-            </button>
-          ))
-        }
-      </div>
-    </div>
-
-    <!-- LARGE FULL-WIDTH INTERACTIVE STAGE (2x larger than previous side-by-side cards!) -->
-    <div class="mt-8 overflow-hidden rounded-[22px] border border-ink/[0.12] bg-paper-elevated dark:border-white/[0.13] dark:bg-paper-soft">
-      {
-        c.showcaseViews.map((view, idx) => (
-          <div data-showcase-panel={idx} hidden={idx !== 0}>
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/[0.08] px-5 py-4 dark:border-white/[0.1] sm:px-7">
-              <div>
-                <div class="font-mono text-[11px] font-semibold text-river-deep">{view.tag}</div>
-                <h3 class="mt-1 mb-0 text-lg font-semibold tracking-tight text-ink sm:text-xl">{view.title}</h3>
-              </div>
-              <button
-                type="button"
-                data-showcase-zoom={idx}
-                class="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-ink/[0.12] bg-paper-soft px-3 py-1.5 font-mono text-xs font-medium text-ink transition-colors hover:border-river-deep dark:border-white/[0.14] dark:bg-[#0b1119]"
-              >
-                <span>⤢</span>
-                <span>{c.showcaseZoomLabel}</span>
-              </button>
-            </div>
-
-            <!-- Full-Width Crisp Screenshot + Interactive Numbered Spotlight Pins -->
-            <div class="relative bg-[#0a1018]">
-              <img
-                src={view.light}
-                alt={view.alt}
-                width="1440"
-                height="900"
-                loading={idx === 0 ? "eager" : "lazy"}
-                decoding="async"
-                class="block h-auto w-full dark:hidden"
-              />
-              <img
-                src={view.dark}
-                alt={view.alt}
-                width="1440"
-                height="900"
-                loading={idx === 0 ? "eager" : "lazy"}
-                decoding="async"
-                class="hidden h-auto w-full dark:block"
-              />
-
-              <!-- Interactive Numbered Focus Pins overlaid on key UI regions -->
-              <div class="pointer-events-none absolute inset-0">
-                {
-                  view.pins.map((pin, pIdx) => (
-                    <button
-                      type="button"
-                      data-pin-btn={`${idx}-${pIdx}`}
-                      data-pin-panel={idx}
-                      data-pin-idx={pIdx}
-                      aria-pressed={pIdx === 0 ? "true" : "false"}
-                      aria-label={`${pIdx + 1}: ${pin.title}`}
-                      style={`left: ${pin.x}%; top: ${pin.y}%;`}
-                      class:list={[
-                        "pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 grid h-8 w-8 cursor-pointer place-items-center rounded-full border-2 font-mono text-xs font-bold shadow-lg transition-transform hover:scale-110",
-                        pIdx === 0
-                          ? "border-white bg-[#234766] text-white ring-4 ring-[#8ac4f0]/45"
-                          : "border-white/90 bg-[#0a1018]/90 text-[#8ac4f0]",
-                      ]}
-                    >
-                      {pIdx + 1}
-                    </button>
-                  ))
-                }
-              </div>
-            </div>
-
-            <!-- Highlighted Feature Callouts Strip (Click Pin or Card to Highlight) -->
-            <div class="grid border-t border-ink/[0.09] dark:border-white/[0.1] md:grid-cols-3">
-              {
-                view.pins.map((pin, pIdx) => (
-                  <button
-                    type="button"
-                    data-pin-card={`${idx}-${pIdx}`}
-                    data-pin-panel={idx}
-                    data-pin-idx={pIdx}
-                    aria-pressed={pIdx === 0 ? "true" : "false"}
-                    class:list={[
-                      "cursor-pointer p-4 text-left transition-colors sm:px-6 sm:py-5",
-                      pIdx > 0 && "border-t border-ink/[0.08] dark:border-white/[0.09] md:border-t-0 md:border-l",
-                      pIdx === 0
-                        ? "bg-river/10 dark:bg-[#8ac4f0]/[0.08]"
-                        : "hover:bg-ink/[0.025] dark:hover:bg-white/[0.03]",
-                    ]}
-                  >
-                    <div class="flex items-center gap-2">
-                      <span
-                        data-pin-badge
-                        class:list={[
-                          "inline-grid h-5 w-5 shrink-0 place-items-center rounded-full font-mono text-[10.5px] font-bold",
-                          pIdx === 0
-                            ? "bg-river-deep text-[#f6f8fb] dark:bg-[#8ac4f0] dark:text-[#080c12]"
-                            : "bg-ink/[0.08] text-ink-muted dark:bg-white/[0.1]",
-                        ]}
-                      >
-                        {pIdx + 1}
-                      </span>
-                      <span class="text-sm font-semibold text-ink">{pin.title}</span>
-                    </div>
-                    <p class="mt-1.5 mb-0 text-xs leading-relaxed text-ink-muted">{pin.detail}</p>
-                  </button>
-                ))
-              }
-            </div>
-          </div>
-        ))
-      }
-    </div>
-
-    <!-- 2-Card Companion Engineering Bento: .kabiro/agents.json & Focus Review Video / Learning Audits -->
-    <div class="mt-6 grid gap-5 md:grid-cols-2">
-      {
-        c.studioDeepCards.map((card) => (
-          <div class="flex flex-col justify-between rounded-[18px] border border-ink/[0.1] bg-paper-elevated p-6 dark:border-white/[0.11] dark:bg-paper-soft">
-            <div>
-              <div class="font-mono text-[11px] font-semibold text-river-deep">{card.tag}</div>
-              <h3 class="mt-1.5 mb-0 text-lg font-semibold tracking-tight text-ink">{card.title}</h3>
-              <p class="mt-2 mb-0 text-sm leading-relaxed text-ink-muted">{card.body}</p>
-            </div>
-            <div class="mt-4 overflow-x-auto rounded-lg border border-ink/[0.1] bg-[#0a1018] px-3.5 py-2.5 font-mono text-[11.5px] text-[#8ac4f0] dark:border-white/[0.12]">
-              <code>{card.snippet}</code>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-  </div>
-
-  <!-- Full-Screen Lightbox Dialog for 1:1 Inspection -->
-  <div
-    data-showcase-lightbox
-    hidden
-    role="dialog"
-    aria-modal="true"
-    class="fixed inset-0 z-[110] flex items-center justify-center bg-[#060a10]/90 p-4 backdrop-blur-xs sm:p-8"
-  >
-    <div class="relative flex max-h-[92vh] w-full max-w-[1440px] flex-col overflow-hidden rounded-[18px] border border-white/15 bg-[#0a1018] shadow-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 px-4 py-3 text-white">
-        <span data-lightbox-title class="font-mono text-xs text-[#8ac4f0]"></span>
-        <button
-          type="button"
-          data-lightbox-close
-          class="cursor-pointer rounded-md border border-white/15 px-3 py-1 font-mono text-xs text-white/85 hover:bg-white/10"
-        >
-          {c.showcaseCloseLabel} · ESC
-        </button>
-      </div>
-      <div class="overflow-auto p-2 sm:p-4">
-        <img data-lightbox-img src="" alt="" class="mx-auto block h-auto max-h-[82vh] w-auto max-w-full rounded-lg" />
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ACT 5: SOVEREIGN SELF-HOSTING + GULF OF MARSEILLE FINALE -->
+<!-- ACT 5: SOVEREIGN SELF-HOSTING + CANALETTO FINALE -->
 <section id="architecture" class="scroll-mt-20 border-t border-ink/[0.09] dark:border-white/[0.1]">
   <div class="mx-auto max-w-[1140px] px-4 py-16 sm:px-6 sm:py-22">
     <div class="flex flex-wrap items-end justify-between gap-4">
@@ -2237,8 +2049,8 @@ const quadrantArcs = [
   </div>
 
   <div
-    class="relative flex min-h-[450px] flex-col items-center justify-center overflow-hidden border-y border-ink/[0.09] bg-cover bg-[center_50%] px-4 py-16 text-center dark:border-white/[0.1] sm:min-h-[520px] sm:px-6"
-    style="background-image: url('/art/gulf-of-marseille.jpg');"
+    class="relative flex min-h-[450px] flex-col items-center justify-center overflow-hidden border-y border-ink/[0.09] bg-cover bg-[center_52%] px-4 py-16 text-center dark:border-white/[0.1] sm:min-h-[520px] sm:px-6"
+    style="background-image: url('/art/grand-canal-venice.jpg');"
   >
     <div class="pointer-events-none absolute inset-0 bg-black/10 dark:bg-[#090b0b]/55"></div>
     <div class="factory-glass-strong relative z-10 mx-auto max-w-[660px] rounded-[28px] px-6 py-10 sm:px-12 sm:py-12">
@@ -2305,42 +2117,42 @@ const quadrantArcs = [
 
   // Multi-agent insertions spliced IN BETWEEN existing functions (interleaved across all 4 sections!)
   const INSERTIONS: Array<[string, string, string, string]> = [
-    ["validate", "Agent 1", "#8ac4f0", '  const parsed = AddressUpdateSchema.safeParse(raw);'],
-    ["audit", "Agent 2", "#58c996", '  const checked = await validatePostalInput(raw);'],
+    ["validate", "Agent 1", "#c3d5d7", '  const parsed = AddressUpdateSchema.safeParse(raw);'],
+    ["audit", "Agent 2", "#78aa90", '  const checked = await validatePostalInput(raw);'],
     ["ui", "Agent 3", "#c4b5fd", '  const [receipt, setReceipt] = createSignal(props.receipt);'],
     ["tests", "Agent 4", "#f5c27b", '  it("rejects 4-digit postal codes inline", async () => {'],
-    ["validate", "Agent 1", "#8ac4f0", '  if (!parsed.success) {'],
-    ["validate", "Agent 1", "#8ac4f0", '    return { ok: false as const, errors: parsed.error.flatten().fieldErrors };'],
-    ["validate", "Agent 1", "#8ac4f0", '  }'],
-    ["audit", "Agent 2", "#58c996", '  if (!checked.ok) throw new ValidationError("INVALID_ADDRESS", checked.errors);'],
-    ["audit", "Agent 2", "#58c996", '  const current = await tx.members.findUniqueOrThrow({ where: { id: checked.data.memberId } });'],
+    ["validate", "Agent 1", "#c3d5d7", '  if (!parsed.success) {'],
+    ["validate", "Agent 1", "#c3d5d7", '    return { ok: false as const, errors: parsed.error.flatten().fieldErrors };'],
+    ["validate", "Agent 1", "#c3d5d7", '  }'],
+    ["audit", "Agent 2", "#78aa90", '  if (!checked.ok) throw new ValidationError("INVALID_ADDRESS", checked.errors);'],
+    ["audit", "Agent 2", "#78aa90", '  const current = await tx.members.findUniqueOrThrow({ where: { id: checked.data.memberId } });'],
     ["ui", "Agent 3", "#c4b5fd", '  const downloadPdf = () => renderReceiptPdf(receipt().auditId);'],
     ["tests", "Agent 4", "#f5c27b", '    const res = await validatePostalInput({ memberId: "402918", postalCode: "8033", street: "Main 1" });'],
     ["tests", "Agent 4", "#f5c27b", '    expect(res.ok).toBe(false);'],
     ["tests", "Agent 4", "#f5c27b", '  });'],
-    ["validate", "Agent 1", "#8ac4f0", '  const ref = await lookupPostalCode(parsed.data.postalCode);'],
-    ["validate", "Agent 1", "#8ac4f0", '  if (!ref || ref.deprecated) {'],
-    ["validate", "Agent 1", "#8ac4f0", '    return { ok: false as const, errors: { postalCode: ["Unknown postal code"] } };'],
-    ["validate", "Agent 1", "#8ac4f0", '  }'],
-    ["validate", "Agent 1", "#8ac4f0", '  return { ok: true as const, data: parsed.data, reference: ref };'],
-    ["audit", "Agent 2", "#58c996", '  const street = normalizeStreet(checked.data.street);'],
-    ["audit", "Agent 2", "#58c996", '  const previous = `${current.postalCode} ${current.city}, ${current.street}`;'],
-    ["audit", "Agent 2", "#58c996", '  const next = `${checked.data.postalCode} ${checked.reference.city}, ${street}`;'],
+    ["validate", "Agent 1", "#c3d5d7", '  const ref = await lookupPostalCode(parsed.data.postalCode);'],
+    ["validate", "Agent 1", "#c3d5d7", '  if (!ref || ref.deprecated) {'],
+    ["validate", "Agent 1", "#c3d5d7", '    return { ok: false as const, errors: { postalCode: ["Unknown postal code"] } };'],
+    ["validate", "Agent 1", "#c3d5d7", '  }'],
+    ["validate", "Agent 1", "#c3d5d7", '  return { ok: true as const, data: parsed.data, reference: ref };'],
+    ["audit", "Agent 2", "#78aa90", '  const street = normalizeStreet(checked.data.street);'],
+    ["audit", "Agent 2", "#78aa90", '  const previous = `${current.postalCode} ${current.city}, ${current.street}`;'],
+    ["audit", "Agent 2", "#78aa90", '  const next = `${checked.data.postalCode} ${checked.reference.city}, ${street}`;'],
     ["audit", "L. Klein", "#ffffff", '  // Preserve contract & billing columns untouched per KBR-142 spec'],
-    ["audit", "Agent 2", "#58c996", '  await tx.members.update({'],
-    ["audit", "Agent 2", "#58c996", '    where: { id: current.id },'],
-    ["audit", "Agent 2", "#58c996", '    data: { postalCode: checked.data.postalCode, city: checked.reference.city, street },'],
-    ["audit", "Agent 2", "#58c996", '  });'],
-    ["audit", "Agent 2", "#58c996", '  const digestSha256 = hashPayload({ memberId: current.id, previous, next });'],
-    ["audit", "Agent 2", "#58c996", '  const audit = await appendImmutableAudit(tx, {'],
-    ["audit", "Agent 2", "#58c996", '    entity: "member.address",'],
-    ["audit", "Agent 2", "#58c996", '    memberId: current.id,'],
-    ["audit", "Agent 2", "#58c996", '    before: previous,'],
-    ["audit", "Agent 2", "#58c996", '    after: next,'],
-    ["audit", "Agent 2", "#58c996", '    digestSha256,'],
-    ["audit", "Agent 2", "#58c996", '    status: "VERIFIED",'],
-    ["audit", "Agent 2", "#58c996", '  });'],
-    ["audit", "Agent 2", "#58c996", '  return { auditId: audit.id, previous, next, digestSha256 };'],
+    ["audit", "Agent 2", "#78aa90", '  await tx.members.update({'],
+    ["audit", "Agent 2", "#78aa90", '    where: { id: current.id },'],
+    ["audit", "Agent 2", "#78aa90", '    data: { postalCode: checked.data.postalCode, city: checked.reference.city, street },'],
+    ["audit", "Agent 2", "#78aa90", '  });'],
+    ["audit", "Agent 2", "#78aa90", '  const digestSha256 = hashPayload({ memberId: current.id, previous, next });'],
+    ["audit", "Agent 2", "#78aa90", '  const audit = await appendImmutableAudit(tx, {'],
+    ["audit", "Agent 2", "#78aa90", '    entity: "member.address",'],
+    ["audit", "Agent 2", "#78aa90", '    memberId: current.id,'],
+    ["audit", "Agent 2", "#78aa90", '    before: previous,'],
+    ["audit", "Agent 2", "#78aa90", '    after: next,'],
+    ["audit", "Agent 2", "#78aa90", '    digestSha256,'],
+    ["audit", "Agent 2", "#78aa90", '    status: "VERIFIED",'],
+    ["audit", "Agent 2", "#78aa90", '  });'],
+    ["audit", "Agent 2", "#78aa90", '  return { auditId: audit.id, previous, next, digestSha256 };'],
     ["ui", "Agent 3", "#c4b5fd", '  return ('],
     ["ui", "Agent 3", "#c4b5fd", '    <main className="space-y-6 bg-slate-50 p-8">'],
     ["ui", "Agent 3", "#c4b5fd", '      <section role="status" className="flex items-center justify-between rounded-2xl bg-emerald-50 p-5">'],
@@ -2367,7 +2179,7 @@ const quadrantArcs = [
     ["tests", "Agent 4", "#f5c27b", '    expect(html).toContain("Download PDF");'],
     ["tests", "Agent 4", "#f5c27b", '    expect(html).toContain("Verified");'],
     ["tests", "Agent 4", "#f5c27b", '  });'],
-    ["tests", "Agent 2", "#58c996", '  // ✓ 24/24 tests passing · typecheck 0 errors · ready for Live Preview'],
+    ["tests", "Agent 2", "#78aa90", '  // ✓ 24/24 tests passing · typecheck 0 errors · ready for Live Preview'],
   ];
 
   // Clean single-pass TypeScript syntax highlighter preserving exact indentation (white-space: pre)
@@ -2377,8 +2189,8 @@ const quadrantArcs = [
     return esc.replace(
       /("[^"]*"|`[^`]*`)|\b(import|from|export|const|async|function|return|if|await|throw|new|as|true|false)\b|\b(AddressUpdateSchema|ValidationError|DbTx|PortalProps|StatusHeading|Button|AuditHistoryTable|PortalAddressPage)\b|\b(\d+)\b/g,
       (m, str, kw, typ, num) => {
-        if (str) return `<span style="color:#58c996;">${str}</span>`;
-        if (kw) return `<span style="color:#8ac4f0;font-weight:600;">${kw}</span>`;
+        if (str) return `<span style="color:#78aa90;">${str}</span>`;
+        if (kw) return `<span style="color:#c3d5d7;font-weight:600;">${kw}</span>`;
         if (typ) return `<span style="color:#c4b5fd;">${typ}</span>`;
         if (num) return `<span style="color:#f5c27b;">${num}</span>`;
         return m;
@@ -2875,11 +2687,11 @@ const quadrantArcs = [
       if (!el) return;
       el.dataset.state = state;
       if (state === "running-green") {
-        el.className = "actor-cell aspect-square rounded-[5px] border border-[#58c996] bg-[#58c996] shadow-[0_0_16px_rgba(88,201,150,0.55)] scale-105 transition-all duration-300";
+        el.className = "actor-cell aspect-square rounded-[5px] border border-[#78aa90] bg-[#78aa90] shadow-[0_0_16px_rgba(120,170,144,0.55)] scale-105 transition-all duration-300";
       } else if (state === "running-river") {
-        el.className = "actor-cell aspect-square rounded-[5px] border border-[#8ac4f0] bg-[#8ac4f0] shadow-[0_0_16px_rgba(138,196,240,0.55)] scale-105 transition-all duration-300";
+        el.className = "actor-cell aspect-square rounded-[5px] border border-[#c3d5d7] bg-[#c3d5d7] shadow-[0_0_16px_rgba(195,213,215,0.55)] scale-105 transition-all duration-300";
       } else if (state === "resuming") {
-        el.className = "actor-cell aspect-square rounded-[5px] border-2 border-[#8ac4f0] bg-[#8ac4f0]/18 scale-105 transition-all duration-300";
+        el.className = "actor-cell aspect-square rounded-[5px] border-2 border-[#c3d5d7] bg-[#c3d5d7]/18 scale-105 transition-all duration-300";
       } else {
         el.className = "actor-cell aspect-square rounded-[5px] border border-white/[0.08] bg-white/[0.03] transition-all duration-300";
       }
@@ -2989,19 +2801,19 @@ const quadrantArcs = [
           g.querySelector<SVGGElement>('[data-gate-chk="1"]'),
         ];
 
-        if (card) card.setAttribute("stroke", verified ? "#58c996" : "rgba(255,255,255,0.16)");
+        if (card) card.setAttribute("stroke", verified ? "#78aa90" : "rgba(255,255,255,0.16)");
         if (barrier) {
           barrier.setAttribute("transform", `translate(0, ${(-barrierLift * 30).toFixed(1)})`);
           barrier.setAttribute("opacity", (1 - barrierLift * 0.72).toFixed(2));
         }
-        if (barrierRect) barrierRect.setAttribute("fill", verified ? "#58c996" : "#8ac4f0");
+        if (barrierRect) barrierRect.setAttribute("fill", verified ? "#78aa90" : "#c3d5d7");
         if (scan) {
           scan.setAttribute("y", scanY.toFixed(1));
           scan.setAttribute("opacity", scanOpacity.toFixed(2));
         }
-        if (pillBg) pillBg.setAttribute("fill", verified ? "#58c996" : "rgba(138,196,240,0.12)");
+        if (pillBg) pillBg.setAttribute("fill", verified ? "#78aa90" : "rgba(195,213,215,0.12)");
         if (pillText) {
-          pillText.setAttribute("fill", verified ? "#090b0b" : "#8ac4f0");
+          pillText.setAttribute("fill", verified ? "#090b0b" : "#c3d5d7");
           pillText.textContent = verified ? `✓ ${verifiedText}` : reviewingText;
         }
         [check0, check1].forEach((done, ci) => {
@@ -3010,11 +2822,11 @@ const quadrantArcs = [
           const r = cg.querySelector<SVGRectElement>("rect");
           const t = cg.querySelector<SVGTextElement>("text");
           if (r) {
-            r.setAttribute("fill", done ? "rgba(88,201,150,0.16)" : "rgba(255,255,255,0.045)");
-            r.setAttribute("stroke", done ? "rgba(88,201,150,0.45)" : "rgba(255,255,255,0.08)");
+            r.setAttribute("fill", done ? "rgba(120,170,144,0.16)" : "rgba(255,255,255,0.045)");
+            r.setAttribute("stroke", done ? "rgba(120,170,144,0.45)" : "rgba(255,255,255,0.08)");
           }
           if (t) {
-            t.setAttribute("fill", done ? "#58c996" : "rgba(255,255,255,0.48)");
+            t.setAttribute("fill", done ? "#78aa90" : "rgba(255,255,255,0.48)");
             const raw = t.textContent || "";
             const label = raw.replace(/^[✓·]\s*/, "");
             t.textContent = `${done ? "✓" : "·"} ${label}`;
@@ -3025,10 +2837,10 @@ const quadrantArcs = [
 
     const setTelemetry = (text: string, color: "cyan" | "green" | "slate") => {
       if (statusText) statusText.textContent = text;
-      const hex = color === "green" ? "#58c996" : color === "cyan" ? "#8ac4f0" : "#e2e8f0";
+      const hex = color === "green" ? "#78aa90" : color === "cyan" ? "#c3d5d7" : "#e2e8f0";
       if (statusWrap) {
         statusWrap.style.color = hex;
-        statusWrap.style.backgroundColor = color === "green" ? "rgba(88,201,150,0.14)" : "rgba(255,255,255,0.06)";
+        statusWrap.style.backgroundColor = color === "green" ? "rgba(120,170,144,0.14)" : "rgba(255,255,255,0.06)";
       }
       if (statusDot) statusDot.style.backgroundColor = hex;
     };
@@ -3095,10 +2907,10 @@ const quadrantArcs = [
         }
 
         applyKukaPose(kukaGroups[pairIdx], carriage, shoulder, elbow, beam);
-        if (packetFrame) packetFrame.setAttribute("stroke", "#8ac4f0");
+        if (packetFrame) packetFrame.setAttribute("stroke", "#c3d5d7");
         if (packetBar) {
           packetBar.setAttribute("width", barW.toFixed(1));
-          packetBar.setAttribute("fill", "#8ac4f0");
+          packetBar.setAttribute("fill", "#c3d5d7");
         }
         setTelemetry(`${aiLabel} · ${aiStages[pairIdx] || "BUILD"}`, "cyan");
       } else {
@@ -3122,10 +2934,10 @@ const quadrantArcs = [
           scanActive ? 0.92 : 0,
         );
 
-        if (packetFrame) packetFrame.setAttribute("stroke", verified ? "#58c996" : "#8ac4f0");
+        if (packetFrame) packetFrame.setAttribute("stroke", verified ? "#78aa90" : "#c3d5d7");
         if (packetBar) {
           packetBar.setAttribute("width", verified ? "52" : (20 + Math.min(1, gateU / 0.64) * 32).toFixed(1));
-          packetBar.setAttribute("fill", verified ? "#58c996" : "#8ac4f0");
+          packetBar.setAttribute("fill", verified ? "#78aa90" : "#c3d5d7");
         }
         const roleUpper = (roles[pairIdx] || "GATE").toUpperCase();
         if (verified) {
@@ -3167,12 +2979,12 @@ const quadrantArcs = [
     const highlightFile = (idx: number) => {
       rows.forEach((row, i) => {
         const active = i === idx;
-        row.classList.toggle("bg-[#58c996]/14", active);
-        row.classList.toggle("border-[#58c996]/45", active);
+        row.classList.toggle("bg-[#78aa90]/14", active);
+        row.classList.toggle("border-[#78aa90]/45", active);
         row.classList.toggle("text-white", active);
         const tag = row.querySelector<HTMLElement>("[data-tree-tag]");
         if (tag) {
-          tag.classList.toggle("bg-[#58c996]", active);
+          tag.classList.toggle("bg-[#78aa90]", active);
           tag.classList.toggle("text-[#090b0b]", active);
           tag.classList.toggle("font-bold", active);
         }
@@ -3209,39 +3021,39 @@ const quadrantArcs = [
       });
 
       if (phase === 0) {
-        wfNodes[0]?.setAttribute("stroke", "#8ac4f0");
-        wfNodes[1]?.setAttribute("stroke", "#8ac4f0");
-        wfEdges[0]?.setAttribute("stroke", "#8ac4f0");
-        if (approveBg) approveBg.setAttribute("fill", "rgba(138,196,240,0.12)");
-        if (approveTxt) approveTxt.setAttribute("fill", "#8ac4f0");
+        wfNodes[0]?.setAttribute("stroke", "#c3d5d7");
+        wfNodes[1]?.setAttribute("stroke", "#c3d5d7");
+        wfEdges[0]?.setAttribute("stroke", "#c3d5d7");
+        if (approveBg) approveBg.setAttribute("fill", "rgba(195,213,215,0.12)");
+        if (approveTxt) approveTxt.setAttribute("fill", "#c3d5d7");
         if (wfText) wfText.textContent = runTxt;
-        if (wfStatus) wfStatus.style.color = "#8ac4f0";
-        if (wfDot) wfDot.style.backgroundColor = "#8ac4f0";
+        if (wfStatus) wfStatus.style.color = "#c3d5d7";
+        if (wfDot) wfDot.style.backgroundColor = "#c3d5d7";
       } else if (phase === 1) {
-        wfNodes[1]?.setAttribute("stroke", "#8ac4f0");
-        wfNodes[2]?.setAttribute("stroke", "#8ac4f0");
+        wfNodes[1]?.setAttribute("stroke", "#c3d5d7");
+        wfNodes[2]?.setAttribute("stroke", "#c3d5d7");
         wfNodes[3]?.setAttribute("stroke", "#c4b5fd");
-        wfEdges[0]?.setAttribute("stroke", "#8ac4f0");
-        wfEdges[1]?.setAttribute("stroke", "#8ac4f0");
+        wfEdges[0]?.setAttribute("stroke", "#c3d5d7");
+        wfEdges[1]?.setAttribute("stroke", "#c3d5d7");
         wfEdges[2]?.setAttribute("stroke", "#c4b5fd");
-        if (approveBg) approveBg.setAttribute("fill", "rgba(138,196,240,0.18)");
+        if (approveBg) approveBg.setAttribute("fill", "rgba(195,213,215,0.18)");
         if (approveTxt) approveTxt.setAttribute("fill", "#ffffff");
         if (wfText) wfText.textContent = gateTxt;
         if (wfStatus) wfStatus.style.color = "#e2e8f0";
         if (wfDot) wfDot.style.backgroundColor = "#e2e8f0";
       } else {
-        wfNodes[2]?.setAttribute("stroke", "#58c996");
-        wfNodes[3]?.setAttribute("stroke", "#58c996");
-        wfNodes[4]?.setAttribute("stroke", "#58c996");
-        wfEdges[1]?.setAttribute("stroke", "#58c996");
-        wfEdges[2]?.setAttribute("stroke", "#58c996");
-        wfEdges[3]?.setAttribute("stroke", "#58c996");
-        wfEdges[4]?.setAttribute("stroke", "#58c996");
-        if (approveBg) approveBg.setAttribute("fill", "#58c996");
+        wfNodes[2]?.setAttribute("stroke", "#78aa90");
+        wfNodes[3]?.setAttribute("stroke", "#78aa90");
+        wfNodes[4]?.setAttribute("stroke", "#78aa90");
+        wfEdges[1]?.setAttribute("stroke", "#78aa90");
+        wfEdges[2]?.setAttribute("stroke", "#78aa90");
+        wfEdges[3]?.setAttribute("stroke", "#78aa90");
+        wfEdges[4]?.setAttribute("stroke", "#78aa90");
+        if (approveBg) approveBg.setAttribute("fill", "#78aa90");
         if (approveTxt) approveTxt.setAttribute("fill", "#090b0b");
         if (wfText) wfText.textContent = doneTxt;
-        if (wfStatus) wfStatus.style.color = "#58c996";
-        if (wfDot) wfDot.style.backgroundColor = "#58c996";
+        if (wfStatus) wfStatus.style.color = "#78aa90";
+        if (wfDot) wfDot.style.backgroundColor = "#78aa90";
       }
     };
 
@@ -3271,11 +3083,11 @@ const quadrantArcs = [
       diffs.forEach((d) => {
         if (d) d.setAttribute("opacity", showDiffs || isApplied ? "1" : "0");
       });
-      nodes[0]?.setAttribute("stroke", isApplied ? "#58c996" : showDiffs ? "#8ac4f0" : "rgba(255,255,255,0.16)");
-      nodes[1]?.setAttribute("stroke", isApplied ? "#58c996" : "rgba(255,255,255,0.16)");
-      nodes[2]?.setAttribute("stroke", isApplied ? "#58c996" : showDiffs ? "#58c996" : "rgba(255,255,255,0.16)");
+      nodes[0]?.setAttribute("stroke", isApplied ? "#78aa90" : showDiffs ? "#c3d5d7" : "rgba(255,255,255,0.16)");
+      nodes[1]?.setAttribute("stroke", isApplied ? "#78aa90" : "rgba(255,255,255,0.16)");
+      nodes[2]?.setAttribute("stroke", isApplied ? "#78aa90" : showDiffs ? "#78aa90" : "rgba(255,255,255,0.16)");
       if (sysText) sysText.textContent = states[phase] || "";
-      const color = isApplied ? "#58c996" : phase === 2 ? "#e2e8f0" : "#8ac4f0";
+      const color = isApplied ? "#78aa90" : phase === 2 ? "#e2e8f0" : "#c3d5d7";
       if (sysStatus) sysStatus.style.color = color;
       if (sysDot) sysDot.style.backgroundColor = color;
     };
@@ -3312,7 +3124,7 @@ const quadrantArcs = [
         tabs.forEach((b) => {
           const active = b === btn;
           b.setAttribute("aria-pressed", String(active));
-          b.classList.toggle("bg-[#8ac4f0]", active);
+          b.classList.toggle("bg-[#c3d5d7]", active);
           b.classList.toggle("text-[#080c12]", active);
           b.classList.toggle("text-white/65", !active);
         });
@@ -3338,7 +3150,7 @@ const quadrantArcs = [
   if (showcaseRoot) {
     const scTabs = [...showcaseRoot.querySelectorAll<HTMLButtonElement>("[data-showcase-tab]")];
     const scPanels = [...showcaseRoot.querySelectorAll<HTMLElement>("[data-showcase-panel]")];
-    const TAB_ON = ["border-river-deep", "bg-river-deep", "text-[#f6f8fb]", "dark:border-[#8ac4f0]", "dark:bg-[#8ac4f0]", "dark:text-[#080c12]"];
+    const TAB_ON = ["border-river-deep", "bg-river-deep", "text-[#f6f8fb]", "dark:border-[#c3d5d7]", "dark:bg-[#c3d5d7]", "dark:text-[#080c12]"];
     const TAB_OFF = ["border-ink/[0.12]", "bg-paper-elevated", "text-ink-muted", "hover:border-river-deep", "hover:text-ink", "dark:border-white/[0.12]", "dark:bg-paper-soft"];
 
     scTabs.forEach((btn) => {
@@ -3365,20 +3177,20 @@ const quadrantArcs = [
         p.classList.toggle("bg-[#234766]", active);
         p.classList.toggle("text-white", active);
         p.classList.toggle("ring-4", active);
-        p.classList.toggle("ring-[#8ac4f0]/45", active);
-        p.classList.toggle("bg-[#0a1018]/90", !active);
-        p.classList.toggle("text-[#8ac4f0]", !active);
+        p.classList.toggle("ring-[#c3d5d7]/45", active);
+        p.classList.toggle("bg-[#121515]/90", !active);
+        p.classList.toggle("text-[#c3d5d7]", !active);
       });
       panel.querySelectorAll<HTMLButtonElement>("[data-pin-card]").forEach((card) => {
         const active = Number(card.dataset.pinIdx) === pinIdx;
         card.setAttribute("aria-pressed", String(active));
         card.classList.toggle("bg-river/10", active);
-        card.classList.toggle("dark:bg-[#8ac4f0]/[0.08]", active);
+        card.classList.toggle("dark:bg-[#c3d5d7]/[0.08]", active);
         const badge = card.querySelector<HTMLElement>("[data-pin-badge]");
         if (badge) {
           badge.classList.toggle("bg-river-deep", active);
           badge.classList.toggle("text-[#f6f8fb]", active);
-          badge.classList.toggle("dark:bg-[#8ac4f0]", active);
+          badge.classList.toggle("dark:bg-[#c3d5d7]", active);
           badge.classList.toggle("dark:text-[#080c12]", active);
           badge.classList.toggle("bg-ink/[0.08]", !active);
           badge.classList.toggle("text-ink-muted", !active);
