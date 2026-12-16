@@ -177,10 +177,10 @@ const c = de
       b3Sub: "Teilt geprüfte Skills und MCP-Server über Projekte, sperrt freigegebene Modelle und begrenzt Sandboxes, CPU/RAM sowie Token-Verbrauch.",
       b3Tabs: ["Skills & MCP", "Quotas & Tokens", "Modelle"],
       b3LibRows: [
-        { name: "tdd-guardrails", kind: "Skill", scope: "System · v3", meta: "0555 RO" },
-        { name: "internal-crm-mcp", kind: "MCP", scope: "Projekt-Grant", meta: "OpenBao" },
-        { name: "security-review", kind: "Skill", scope: "System · v2", meta: "Gepinnt" },
-        { name: "jira-sync-mcp", kind: "MCP", scope: "System", meta: "Freigegeben" },
+        { name: "tdd", kind: "Skill", scope: "System · v3", meta: "0555 RO", cover: "/art/covers/tdd.webp" },
+        { name: "code-review", kind: "Skill", scope: "System · v2", meta: "Gepinnt", cover: "/art/covers/code-review.webp" },
+        { name: "sentry-mcp", kind: "MCP", scope: "Projekt-Grant", meta: "OpenBao", cover: "/art/covers/sentry.webp" },
+        { name: "datadog-mcp", kind: "MCP", scope: "System", meta: "Freigegeben", cover: "/art/covers/datadog.webp" },
       ],
       b3UsageRows: [
         { label: "Coding", tokens: "1,42 Mio. Tokens", bar: "72%" },
@@ -481,10 +481,10 @@ const c = de
       b3Sub: "Share vetted Skills and MCP servers across teams, lock approved models, and cap concurrent sandboxes, CPU/RAM, and token usage.",
       b3Tabs: ["Skills & MCP", "Quotas & Tokens", "Models"],
       b3LibRows: [
-        { name: "tdd-guardrails", kind: "Skill", scope: "System · v3", meta: "0555 RO" },
-        { name: "internal-crm-mcp", kind: "MCP", scope: "Project Grant", meta: "OpenBao" },
-        { name: "security-review", kind: "Skill", scope: "System · v2", meta: "Pinned" },
-        { name: "jira-sync-mcp", kind: "MCP", scope: "System", meta: "Approved" },
+        { name: "tdd", kind: "Skill", scope: "System · v3", meta: "0555 RO", cover: "/art/covers/tdd.webp" },
+        { name: "code-review", kind: "Skill", scope: "System · v2", meta: "Pinned", cover: "/art/covers/code-review.webp" },
+        { name: "sentry-mcp", kind: "MCP", scope: "Project Grant", meta: "OpenBao", cover: "/art/covers/sentry.webp" },
+        { name: "datadog-mcp", kind: "MCP", scope: "System", meta: "Approved", cover: "/art/covers/datadog.webp" },
       ],
       b3UsageRows: [
         { label: "Coding", tokens: "1.42M tokens", bar: "72%" },
@@ -1653,18 +1653,31 @@ const quadrantArcs = [
             </div>
           </div>
 
-          <!-- Panel 0: Shared Skill & MCP Library -->
-          <div data-gov-panel="0" class="my-3 grid gap-1.5">
+          <!-- Panel 0: Real Kabiro Skill & MCP Library Gallery (2x2 Risograph Cover Cards!) -->
+          <div data-gov-panel="0" class="my-2.5 grid grid-cols-2 gap-2.5">
             {
               c.b3LibRows.map((row) => (
-                <div class="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs">
-                  <div class="flex min-w-0 items-center gap-2">
-                    <span class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9.5px] text-[#c3d5d7]">{row.kind}</span>
-                    <span class="truncate font-mono text-[11.5px] text-white/90">{row.name}</span>
+                <div class="group overflow-hidden rounded-xl border border-white/[0.1] bg-[#181c1c]">
+                  <div class="relative h-[64px] w-full overflow-hidden">
+                    <img
+                      src={row.cover}
+                      alt=""
+                      width="320"
+                      height="180"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover object-center"
+                    />
+                    <span class="absolute top-1.5 left-1.5 rounded bg-[#0c0e0e]/80 px-1.5 py-0.5 font-mono text-[9px] font-medium text-white/90 backdrop-blur-xs">
+                      {row.kind}
+                    </span>
+                    <span class="absolute top-1.5 right-1.5 rounded bg-[#0c0e0e]/80 px-1.5 py-0.5 font-mono text-[9px] text-[#c3d5d7] backdrop-blur-xs">
+                      {row.meta}
+                    </span>
                   </div>
-                  <div class="flex shrink-0 items-center gap-2 font-mono text-[10px]">
-                    <span class="text-white/55">{row.scope}</span>
-                    <span class="rounded bg-[#78aa90]/18 px-1.5 py-0.5 text-[#78aa90]">{row.meta}</span>
+                  <div class="flex items-center justify-between gap-1.5 px-2.5 py-1.5 font-mono text-[10.5px]">
+                    <span class="truncate font-medium text-white/92">{row.name}</span>
+                    <span class="shrink-0 text-[9.5px] text-white/50">{row.scope}</span>
                   </div>
                 </div>
               ))
