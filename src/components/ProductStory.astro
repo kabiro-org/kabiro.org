@@ -24,24 +24,6 @@ const wallpapers = [
 // Compact 20x4 = 80 sandbox cells for ate.dev-style dynamic Substrate matrix
 const actorCells = Array.from({ length: 80 }, (_, i) => i);
 
-// 48 fine organically woven horizontal fiber strands (true shimmering textile / Gewebe!)
-const organicStrands = Array.from({ length: 48 }, (_, i) => {
-  const y0 = 10 + i * 3.7;
-  const waveA = Math.sin(i * 0.72) * 14 + Math.cos(i * 1.35) * 6;
-  const waveB = Math.cos(i * 0.58) * 16 - Math.sin(i * 1.1) * 5;
-  const yEnd = 22 + ((i * 7) % 156);
-  const c1y = Math.max(4, Math.min(192, y0 + waveA));
-  const c2y = Math.max(4, Math.min(192, y0 + waveB));
-  const c3y = Math.max(4, Math.min(192, (y0 + yEnd) / 2 - waveA * 0.6));
-  const c4y = Math.max(4, Math.min(192, yEnd + waveB * 0.35));
-  const d = `M 0 ${y0.toFixed(1)} C 52 ${c1y.toFixed(1)}, 98 ${c2y.toFixed(1)}, 148 ${c3y.toFixed(1)} C 192 ${c4y.toFixed(1)}, 222 ${yEnd.toFixed(1)}, 250 ${yEnd.toFixed(1)}`;
-  const color = i % 2 === 0 ? "#c3d5d7" : "#78aa90";
-  const hasPulse = i % 2 === 0 || i % 3 === 0;
-  const dur = (1.5 + (i % 7) * 0.24).toFixed(2) + "s";
-  const delay = ((i * 0.29) % 2.4).toFixed(2) + "s";
-  return { d, color, hasPulse, dur, delay, opacity: i % 3 === 0 ? "0.22" : "0.11" };
-});
-
 const c = de
   ? {
       eyebrow: "Open-Source Software Factory für regulierte Unternehmen",
@@ -191,13 +173,25 @@ const c = de
       b2AiLabel: "KI-AGENT",
       b2Reviewing: "PRÜFUNG",
       b2Verified: "VERIFIZIERT",
-      b3Title: "Wissen & Guardrails, die mitwachsen.",
-      b3Sub: "OpenCode Repo-Audits, Reviews und Signale fließen gebündelt ein, erweitern Wiki & Skills und erzeugen gebündelte Guardrail-Tickets.",
-      b3TreeFiles: [
-        { folder: false, name: "adress-regeln.md", tag: "aktualisiert" },
-        { folder: false, name: "audit-policy.md", tag: "verifiziert" },
-        { folder: false, name: "plz-validierung.md", tag: "neu" },
-        { folder: false, name: "skills/form-qa.md", tag: "gelernt" },
+      b3Title: "Skills, MCP-Bibliothek & Kostenkontrolle im Team.",
+      b3Sub: "Teilt geprüfte Skills und MCP-Server über Projekte, sperrt freigegebene Modelle und begrenzt Sandboxes, CPU/RAM sowie Token-Verbrauch.",
+      b3Tabs: ["Skills & MCP", "Quotas & Tokens", "Modelle"],
+      b3LibRows: [
+        { name: "tdd-guardrails", kind: "Skill", scope: "System · v3", meta: "0555 RO" },
+        { name: "internal-crm-mcp", kind: "MCP", scope: "Projekt-Grant", meta: "OpenBao" },
+        { name: "security-review", kind: "Skill", scope: "System · v2", meta: "Gepinnt" },
+        { name: "jira-sync-mcp", kind: "MCP", scope: "System", meta: "Freigegeben" },
+      ],
+      b3UsageRows: [
+        { label: "Coding", tokens: "1,42 Mio. Tokens", bar: "72%" },
+        { label: "Requirements & Wiki", tokens: "210 Tsd. Tokens", bar: "28%" },
+        { label: "Learning Audits", tokens: "95 Tsd. Tokens", bar: "14%" },
+      ],
+      b3QuotaChips: ["Max 5 Sandboxes", "Tier: Medium", "Egress Allowlist", "Projekte nur enger"],
+      b3ModelRows: [
+        { slot: "Installation", value: "Azure OpenAI EU · Gesperrt", locked: true },
+        { slot: "Projekt", value: "Erbt Installations-Default", locked: false },
+        { slot: "Persönlich", value: "Niemals für Hintergrund-Runs", locked: false },
       ],
       b4Title: "Agents Studio. Framework-unabhängig.",
       b4Sub: "Testet, evaluiert und bearbeitet beliebige Agenten (AI SDK, LangGraph, Python, Go) über .kabiro/agents.json mit HTTP/CLI-Adaptern, Suggestion-PRs und OTel-Replay.",
@@ -483,13 +477,25 @@ const c = de
       b2AiLabel: "AI AGENT",
       b2Reviewing: "VERIFYING",
       b2Verified: "VERIFIED",
-      b3Title: "Knowledge & guardrails that compound.",
-      b3Sub: "OpenCode Repo Audits, reviews, and signals expand your living Wiki and Skills tree and bundle recurring findings into Guardrail Tickets.",
-      b3TreeFiles: [
-        { folder: false, name: "address-rules.md", tag: "updated" },
-        { folder: false, name: "audit-policy.md", tag: "verified" },
-        { folder: false, name: "postal-check.md", tag: "new" },
-        { folder: false, name: "skills/form-qa.md", tag: "learned" },
+      b3Title: "Shared Skills, MCP Library & usage governance.",
+      b3Sub: "Share vetted Skills and MCP servers across teams, lock approved models, and cap concurrent sandboxes, CPU/RAM, and token usage.",
+      b3Tabs: ["Skills & MCP", "Quotas & Tokens", "Models"],
+      b3LibRows: [
+        { name: "tdd-guardrails", kind: "Skill", scope: "System · v3", meta: "0555 RO" },
+        { name: "internal-crm-mcp", kind: "MCP", scope: "Project Grant", meta: "OpenBao" },
+        { name: "security-review", kind: "Skill", scope: "System · v2", meta: "Pinned" },
+        { name: "jira-sync-mcp", kind: "MCP", scope: "System", meta: "Approved" },
+      ],
+      b3UsageRows: [
+        { label: "Coding", tokens: "1.42M tokens", bar: "72%" },
+        { label: "Requirements & Wiki", tokens: "210K tokens", bar: "28%" },
+        { label: "Learning Audits", tokens: "95K tokens", bar: "14%" },
+      ],
+      b3QuotaChips: ["Max 5 Sandboxes", "Tier: Medium", "Egress Allowlist", "Tighter-only override"],
+      b3ModelRows: [
+        { slot: "Installation", value: "Azure OpenAI EU · Locked", locked: true },
+        { slot: "Project", value: "Inherits installation default", locked: false },
+        { slot: "Personal", value: "Never used in background runs", locked: false },
       ],
       b4Title: "Agents Studio. Framework-agnostic.",
       b4Sub: "Test, evaluate, and edit any AI agent (AI SDK, LangGraph, Python, Go) via .kabiro/agents.json with HTTP/CLI adapters, suggestion PRs, and OTel replay.",
@@ -1617,7 +1623,7 @@ const quadrantArcs = [
         </div>
       </article>
 
-      <!-- GRAPHIC 3 (Half-width): 48 WOVEN ORGANIC TEXTILE STRANDS (GEWEBE) -> REAL DOCS / FILE TREE! -->
+      <!-- GRAPHIC 3 (Half-width): TEAM GOVERNANCE: SHARED SKILL LIBRARY, MCP LIBRARY & USAGE / COMPUTE CONTROL -->
       <article class="bento-surface flex min-w-0 flex-col justify-between overflow-hidden rounded-[26px] border border-ink/[0.08] bg-paper-soft/85 dark:border-white/[0.12] dark:bg-paper-soft">
         <div class="px-6 pt-7 pb-5 sm:px-8 sm:pt-8">
           <h3 class="m-0 text-xl font-semibold tracking-tight text-ink">{c.b3Title}</h3>
@@ -1625,86 +1631,89 @@ const quadrantArcs = [
         </div>
 
         <div
-          data-wiki-tree-root
-          class="mx-4 mb-4 grid min-h-[250px] grid-cols-[1.06fr_0.94fr] items-center gap-3 overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#121515] p-4 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:p-5"
+          data-gov-bento-root
+          class="mx-4 mb-4 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-[20px] border border-ink/[0.1] bg-[#121515] px-4 py-3.5 text-white dark:border-white/[0.12] sm:mx-7 sm:mb-7 sm:px-5 sm:py-4"
         >
-          <!-- Left: 48 Fine Woven Organic Horizontal Fiber Strands (Luminous Textile / Gewebe!) -->
-          <svg viewBox="0 0 250 198" class="h-full w-full" aria-hidden="true">
+          <!-- Interactive Scope / Governance Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+            <span class="font-mono text-[10px] tracking-wider text-white/60">GOVERNANCE</span>
+            <div class="inline-flex rounded-lg border border-white/12 bg-white/[0.04] p-0.5 text-[10.5px]">
+              {
+                c.b3Tabs.map((label, idx) => (
+                  <button
+                    type="button"
+                    data-gov-tab={idx}
+                    aria-pressed={idx === 0 ? "true" : "false"}
+                    class="cursor-pointer rounded-md px-2.5 py-1 font-medium text-white/70 transition-colors hover:text-white aria-pressed:bg-[#f1f2ef] aria-pressed:text-[#0c0e0e] aria-pressed:hover:text-[#0c0e0e]"
+                  >
+                    {label}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Panel 0: Shared Skill & MCP Library -->
+          <div data-gov-panel="0" class="my-3 grid gap-1.5">
             {
-              organicStrands.map((st) => (
-                <g fill="none">
-                  <path d={st.d} stroke={st.color} stroke-opacity={st.opacity} stroke-width="0.9" />
-                  {st.hasPulse ? (
-                    <path
-                      d={st.d}
-                      stroke={st.color}
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      class="organic-pulse"
-                      style={`animation-duration:${st.dur}; animation-delay:${st.delay};`}
-                    />
-                  ) : null}
-                </g>
+              c.b3LibRows.map((row) => (
+                <div class="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs">
+                  <div class="flex min-w-0 items-center gap-2">
+                    <span class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9.5px] text-[#c3d5d7]">{row.kind}</span>
+                    <span class="truncate font-mono text-[11.5px] text-white/90">{row.name}</span>
+                  </div>
+                  <div class="flex shrink-0 items-center gap-2 font-mono text-[10px]">
+                    <span class="text-white/55">{row.scope}</span>
+                    <span class="rounded bg-[#78aa90]/18 px-1.5 py-0.5 text-[#78aa90]">{row.meta}</span>
+                  </div>
+                </div>
               ))
             }
-          </svg>
+          </div>
 
-          <!-- Right: Unmistakable Kabiro Docs & Skills File Tree with Folder & Document Icons! -->
-          <div class="rounded-xl border border-white/12 bg-white/[0.035] p-3 font-mono text-[10.5px]">
-            <!-- Folder: docs/ -->
-            <div class="flex items-center gap-1.5 text-white/85">
-              <svg class="h-3.5 w-3.5 shrink-0 text-[#c3d5d7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
-              </svg>
-              <span class="font-semibold">docs/</span>
-            </div>
-
-            <div class="mt-1.5 ml-1.5 grid gap-1 border-l border-white/15 pl-2.5">
+          <!-- Panel 1: Monthly Usage & Compute Caps -->
+          <div data-gov-panel="1" hidden class="my-3 flex flex-col gap-3">
+            <div class="grid gap-2">
               {
-                c.b3TreeFiles.slice(0, 3).map((file, idx) => (
-                  <div
-                    data-tree-file={idx}
-                    class="tree-file-row flex items-center justify-between gap-1.5 rounded-md border border-transparent px-1.5 py-1 text-white/75 transition-all duration-300"
-                  >
-                    <span class="inline-flex min-w-0 items-center gap-1.5">
-                      <svg class="h-3 w-3 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                        <path d="M14 2v6h6" />
-                      </svg>
-                      <span class="truncate">{file.name}</span>
-                    </span>
-                    <span data-tree-tag class="shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[8.5px] text-white/55 transition-colors">
-                      {file.tag}
-                    </span>
+                c.b3UsageRows.map((u) => (
+                  <div class="grid gap-1">
+                    <div class="flex items-center justify-between text-[11px]">
+                      <span class="text-white/85">{u.label}</span>
+                      <span class="font-mono text-white/60">{u.tokens}</span>
+                    </div>
+                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                      <div class="h-full rounded-full bg-[#c3d5d7]" style={`width: ${u.bar};`}></div>
+                    </div>
                   </div>
                 ))
               }
             </div>
+            <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px]">
+              {
+                c.b3QuotaChips.map((chip) => (
+                  <span class="rounded-md border border-white/12 bg-white/[0.04] px-2 py-1 text-white/75">{chip}</span>
+                ))
+              }
+            </div>
+          </div>
 
-            <!-- Folder: skills/ -->
-            <div class="mt-2.5 flex items-center gap-1.5 text-white/85">
-              <svg class="h-3.5 w-3.5 shrink-0 text-[#78aa90]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
-              </svg>
-              <span class="font-semibold">skills/</span>
-            </div>
-            <div class="mt-1.5 ml-1.5 border-l border-white/15 pl-2.5">
-              <div
-                data-tree-file="3"
-                class="tree-file-row flex items-center justify-between gap-1.5 rounded-md border border-transparent px-1.5 py-1 text-white/75 transition-all duration-300"
-              >
-                <span class="inline-flex min-w-0 items-center gap-1.5">
-                  <svg class="h-3 w-3 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <path d="M14 2v6h6" />
-                  </svg>
-                  <span class="truncate">{c.b3TreeFiles[3].name.replace("skills/", "")}</span>
-                </span>
-                <span data-tree-tag class="shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[8.5px] text-white/55 transition-colors">
-                  {c.b3TreeFiles[3].tag}
-                </span>
-              </div>
-            </div>
+          <!-- Panel 2: Lockable 3-Tier Model Governance -->
+          <div data-gov-panel="2" hidden class="my-3 grid gap-2">
+            {
+              c.b3ModelRows.map((m) => (
+                <div class="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-xs">
+                  <span class="font-medium text-white/90">{m.slot}</span>
+                  <span class:list={["font-mono text-[10.5px]", m.locked ? "text-[#78aa90]" : "text-white/60"]}>
+                    {m.value}
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="flex items-center justify-between border-t border-white/10 pt-2.5 font-mono text-[10px] text-white/50">
+            <span>System · Project · Personal</span>
+            <span class="text-[#c3d5d7]">OpenBao + PG 19</span>
           </div>
         </div>
       </article>
@@ -2972,29 +2981,22 @@ const quadrantArcs = [
   }
 
   // Bento Graphic 3: Illuminate Docs File Tree items as Woven Textile Light Pulses arrive!
-  const treeRoot = document.querySelector<HTMLElement>("[data-wiki-tree-root]");
-  if (treeRoot && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const rows = [...treeRoot.querySelectorAll<HTMLElement>("[data-tree-file]")];
-    let activeFile = 0;
-    const highlightFile = (idx: number) => {
-      rows.forEach((row, i) => {
-        const active = i === idx;
-        row.classList.toggle("bg-[#78aa90]/14", active);
-        row.classList.toggle("border-[#78aa90]/45", active);
-        row.classList.toggle("text-white", active);
-        const tag = row.querySelector<HTMLElement>("[data-tree-tag]");
-        if (tag) {
-          tag.classList.toggle("bg-[#78aa90]", active);
-          tag.classList.toggle("text-[#090b0b]", active);
-          tag.classList.toggle("font-bold", active);
-        }
+  // Bento Graphic 3: Interactive Team Governance Switcher (Skills & MCP / Quotas & Tokens / Models)
+  const govRoot = document.querySelector<HTMLElement>("[data-gov-bento-root]");
+  if (govRoot) {
+    const gTabs = [...govRoot.querySelectorAll<HTMLButtonElement>("[data-gov-tab]")];
+    const gPanels = [...govRoot.querySelectorAll<HTMLElement>("[data-gov-panel]")];
+    gTabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.govTab || 0);
+        gTabs.forEach((t, i) => {
+          t.setAttribute("aria-pressed", String(i === idx));
+        });
+        gPanels.forEach((panel, i) => {
+          panel.hidden = i !== idx;
+        });
       });
-    };
-    highlightFile(0);
-    window.setInterval(() => {
-      activeFile = (activeFile + 1) % rows.length;
-      highlightFile(activeFile);
-    }, 1450);
+    });
   }
 
   // Bento Graphic 4: Agents Studio Horizontal Workflow Canvas with suspend() Human Approval Gate

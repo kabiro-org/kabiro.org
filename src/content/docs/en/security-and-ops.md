@@ -29,12 +29,19 @@ When centralized company sign-in is desired, Kabiro connects to **any standards-
 2. **Enable SCIM v2 Provisioning (Optional):** Generate a scoped SCIM bearer token and bind synced accounts to your provider's immutable subject claim (`sub`, or `oid` on Microsoft Entra ID).
 3. **Zero Implicit Project Roles:** Signing in or syncing directory groups never grants automatic project membership. Project Managers explicitly assign **Contributor**, **Developer**, or **Project Manager** per project while Administrators keep a protected break-glass emergency account.
 
-## Three-Tier Model Governance
+## Three-Tier Model Governance, Usage Tracking & Compute Quotas
 
-Kabiro separates LLM connections and defaults cleanly across **Installation → Project → Personal**:
+Kabiro separates model access, token visibility, and sandbox quotas cleanly across **Installation → Project → Personal**:
 
-- **Sovereign Endpoints:** Connect Azure OpenAI EU, AWS Bedrock, Anthropic, OpenAI-compatible gateways, or self-hosted vLLM with separate Planning and Coding slots and lockable installation defaults.
+- **Lockable Model Defaults:** Connect Azure OpenAI EU, AWS Bedrock, Anthropic, OpenAI-compatible gateways, or self-hosted vLLM with separate Planning and Coding slots. Administrators can lock installation defaults so regulated projects cannot route code to unapproved models.
+- **Monthly Token & Step Ledger:** Tracks `input`, `output`, `cacheRead`, and `cacheWrite` tokens plus step counts per provider, model, and purpose (`coding`, `research`, `requirements`, `wiki`, `learning`) for transparent team cost attribution.
+- **Tighter-Only Compute & Egress Policies:** Set installation-wide ceilings for concurrent sandboxes (`sandboxes`), compute tiers (`small`, `medium`, `large`), `cpuMilli`, `memoryMiB`, overcommit percentage, and `egressHosts`. Project Managers can only tighten policies below installation ceilings, never loosen them.
 - **No Personal Credential Leakage:** Background coding turns, Read-Only Auto-Review, and Learning Repo Audits never inherit personal API keys or individual user tokens.
+
+## Team Skill Library & Outbound MCP Library
+
+- **Shared Skill Library (`System · Project · Personal`):** Curate versioned Markdown skills centrally and pin approved revisions per project. Build Workspaces mount pinned skills read-only (`0555`, root-owned), while Read-Only Auto-Review stays completely isolated from Build skills.
+- **Curated Outbound MCP Library:** Administrators and Project Managers approve external MCP servers once, encrypt credentials in OpenBao, and grant access per project (`projectGrants`) instead of letting developers paste raw API keys onto laptops.
 
 ## Kubernetes-Native Backups & Restore
 

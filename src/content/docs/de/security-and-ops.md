@@ -29,12 +29,19 @@ Für zentrale Firmen-Anmeldung verbindet sich Kabiro mit **jedem standardkonform
 2. **SCIM-v2-Provisionierung (optional):** Erzeugen Sie ein SCIM-Bearer-Token und binden Sie synchronisierte Konten an den unveränderlichen Subject-Claim (`sub`, bzw. `oid` bei Microsoft Entra ID).
 3. **Null implizite Projektrollen:** Anmeldung oder Verzeichnis-Sync vergeben niemals automatisch Projektmitgliedschaften. Projektleitungen weisen **Fachbereich**, **Entwicklung** oder **Projektleitung** pro Projekt explizit zu, während die Administration ein geschütztes Notfall-Konto behält.
 
-## Dreistufige Modell-Governance
+## Dreistufige Modell-Governance, Verbrauchs-Ledger & Compute-Quotas
 
-Kabiro trennt LLM-Verbindungen und Standards sauber entlang **Installation → Projekt → Persönlich**:
+Kabiro trennt LLM-Zugänge, Token-Transparenz und Sandbox-Quotas sauber entlang **Installation → Projekt → Persönlich**:
 
-- **Souveräne Endpunkte:** Verbinden Sie Azure OpenAI EU, AWS Bedrock, Anthropic, OpenAI-kompatible Gateways oder selbst gehostetes vLLM mit getrennten Planungs- und Coding-Slots sowie sperrbaren Installations-Defaults.
+- **Sperrbare Modell-Defaults:** Verbinden Sie Azure OpenAI EU, AWS Bedrock, Anthropic, OpenAI-kompatible Gateways oder selbst gehostetes vLLM mit getrennten Planungs- und Coding-Slots. Administratoren können Installations-Defaults sperren, damit regulierte Projekte niemals auf ungenehmigte Modelle wechseln.
+- **Monatliches Token- & Step-Ledger:** Erfasst `input`-, `output`-, `cacheRead`- und `cacheWrite`-Tokens sowie Schrittzahlen pro Provider, Modell und Zweck (`coding`, `research`, `requirements`, `wiki`, `learning`) für transparente interne Kostenkontrolle.
+- **Tighter-Only Compute- & Egress-Policies:** Legen Sie clusterweite Obergrenzen für parallele Sandboxes (`sandboxes`), Compute-Tiers (`small`, `medium`, `large`), `cpuMilli`, `memoryMiB`, Overcommit-Prozent und `egressHosts` fest. Projektleitungen können Limits nur enger ziehen, niemals aufweichen.
 - **Kein Leak persönlicher Zugangsdaten:** Hintergrund-Coding, Read-Only-Auto-Review und Learning-Repo-Audits erben niemals persönliche API-Keys oder Nutzer-Tokens.
+
+## Team-Skill-Bibliothek & ausgehende MCP-Bibliothek
+
+- **Geteilte Skill-Bibliothek (`System · Projekt · Persönlich`):** Pflegen Sie versionierte Markdown-Skills zentral im Team und pinnen Sie geprüfte Revisionen pro Projekt. Build-Workspaces mounten gepinnte Skills schreibgeschützt (`0555`, root-owned), während Read-Only-Auto-Review bewusst isoliert bleibt.
+- **Kuratierte MCP-Bibliothek:** Administration und Projektleitung geben externe MCP-Server einmalig frei, verschlüsseln Zugangsdaten in OpenBao und schalten Zugriffe gezielt pro Projekt frei (`projectGrants`), statt API-Keys lokal auf Laptops zu verteilen.
 
 ## Kubernetes-native Backups & Wiederherstellung
 
