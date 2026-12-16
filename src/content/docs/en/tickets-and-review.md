@@ -20,9 +20,9 @@ nextSteps:
 Most AI coding tools optimize for generating a diff quickly and leave the hard part (figuring out whether the diff actually satisfies the business intent without breaking adjacent flows) to exhausted human reviewers. Kabiro flips that order by putting **pinned requirements before coding** and **independent verification before human review**.
 
 <figure>
-  <img src="/screens/spec-light.jpg" alt="Kabiro specification, acceptance criteria, and technical design awaiting build approval" class="dark:hidden" loading="lazy" />
-  <img src="/screens/spec-dark.jpg" alt="Kabiro specification and acceptance criteria in dark mode" class="hidden dark:block" loading="lazy" />
-  <figcaption>Manual-first requirements authoring: edit directly or run an optional AI interview before clicking Implement.</figcaption>
+  <img src="/screens/focus-spec-light.jpg" alt="Kabiro specification, acceptance criteria, and technical design awaiting build approval" class="dark:hidden" loading="lazy" />
+  <img src="/screens/focus-spec-dark.jpg" alt="Kabiro specification and acceptance criteria in dark mode" class="hidden dark:block" loading="lazy" />
+  <figcaption>Manual-first requirements authoring: edit directly or run an optional AI interview before clicking Queue build. Click to expand.</figcaption>
 </figure>
 
 ## 1. Manual-First Authoring & Pinned Spec Approval
@@ -39,9 +39,9 @@ Once the coding agent commits its changes, two automated gates run on the **exac
 2. **Blind Read-Only Auto-Reviewer:** Evaluates the diff strictly against the pinned acceptance criteria inside a locked-down review turn with **no shell access, no write permissions, no OpenBao secrets, no Build skills, and no project MCP tools**. Because it cannot inherit the coding agent's context or personal user tokens, it catches scope drift and missing edge cases objectively.
 
 <figure>
-  <img src="/screens/review-light.jpg" alt="Kabiro review screen with passed CI checks and live preview before publishing" class="dark:hidden" loading="lazy" />
-  <img src="/screens/review-dark.jpg" alt="Kabiro review screen in dark mode" class="hidden dark:block" loading="lazy" />
-  <figcaption>Exact-commit CI status, Read-Only Auto-Review findings, Focus Review Video, and Live Preview in one review surface.</figcaption>
+  <img src="/screens/focus-review-light.jpg" alt="Kabiro review screen with passed CI checks, recording, and live preview before publishing" class="dark:hidden" loading="lazy" />
+  <img src="/screens/focus-review-dark.jpg" alt="Kabiro review screen in dark mode" class="hidden dark:block" loading="lazy" />
+  <figcaption>Exact-commit CI status, Read-Only Auto-Review findings, Focus Review Video, and Live Preview in one view. Click to expand.</figcaption>
 </figure>
 
 ## 3. Focus Review Video & Blocking Live Preview QA

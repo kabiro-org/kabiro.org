@@ -19,11 +19,30 @@ nextSteps:
 
 Jedes Ticket und jede persönliche Coding-Session läuft in einem isolierten **Substrate-Workspace** auf dedizierten Runtime-Worker-Nodes, kombiniert mit einem **geteilten, zustandslosen Developer-IDE-Deployment**.
 
-<figure>
-  <img src="/screens/ide-light.jpg" alt="Kabiro isolierter Kubernetes-Workspace mit geteilter Browser-Theia-IDE, Terminal und laufenden Services" class="dark:hidden" loading="lazy" />
-  <img src="/screens/ide-dark.jpg" alt="Kabiro Browser-Theia-IDE im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>Isolierter Workspace: geteilte stateless Browser-Theia-IDE, integriertes Terminal, Live-Services und dauerhaftes Pausieren/Fortsetzen.</figcaption>
-</figure>
+<div class="arch-diagram" role="region" aria-label="Geteilte IDE und Substrate microVM Workspace">
+  <div class="arch-grid-2">
+    <div class="arch-layer">
+      <div class="arch-layer-head">
+        <span class="arch-layer-title">Geteilte stateless Developer IDE</span>
+        <span class="arch-layer-meta">Ein Deployment · 0 Per-User-Pods</span>
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span class="arch-node-name">Browser-Theia-IDE &amp; Terminal</span></div>
+        <div class="arch-node-sub">Verbindet sich per internem mTLS mit jedem autorisierten Workspace; App-Fehler blockieren niemals Code oder Git.</div>
+      </div>
+    </div>
+    <div class="arch-layer">
+      <div class="arch-layer-head">
+        <span class="arch-layer-title">Substrate microVM Sandbox</span>
+        <span class="arch-layer-meta">Eigener Kernel · KVM + NVMe</span>
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg><span class="arch-node-name">Kanonischer Source &amp; Services</span></div>
+        <div class="arch-node-sub">Verwaltet /workspace, Dev-Services, Pure-Go-SSH (:2222) und ~1-3 s Warm-Suspend/Resume.</div>
+      </div>
+    </div>
+  </div>
+</div>
 
 ## Warum microVMs? Ehrlicher Runtime-Vergleich
 

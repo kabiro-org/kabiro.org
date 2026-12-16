@@ -20,9 +20,9 @@ nextSteps:
 Die meisten KI-Coding-Tools optimieren darauf, möglichst schnell einen Diff zu erzeugen, und überlassen den schwierigen Teil (prüfen, ob der Diff wirklich die fachliche Absicht erfüllt und nichts anderes bricht) überlasteten Reviewern. Kabiro dreht diese Reihenfolge um: **gepinnte Spezifikation vor dem Coding** und **unabhängige Verifikation vor dem menschlichen Review**.
 
 <figure>
-  <img src="/screens/spec-light.jpg" alt="Kabiro Spezifikation, Akzeptanzkriterien und technisches Design vor der Freigabe" class="dark:hidden" loading="lazy" />
-  <img src="/screens/spec-dark.jpg" alt="Kabiro Spezifikation und Akzeptanzkriterien im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>Manuelles Anforderungs-Authoring: direkt pflegen oder bei Bedarf über ein strukturiertes KI-Interview schärfen, bevor Implement gestartet wird.</figcaption>
+  <img src="/screens/focus-spec-light.jpg" alt="Kabiro Spezifikation, Akzeptanzkriterien und technisches Design vor der Freigabe" class="dark:hidden" loading="lazy" />
+  <img src="/screens/focus-spec-dark.jpg" alt="Kabiro Spezifikation und Akzeptanzkriterien im Dunkelmodus" class="hidden dark:block" loading="lazy" />
+  <figcaption>Manuelles Anforderungs-Authoring: direkt pflegen oder bei Bedarf über ein KI-Interview schärfen. Zum Vergrößern klicken.</figcaption>
 </figure>
 
 ## 1. Manuelles Authoring & gepinnte Spec-Freigabe
@@ -39,9 +39,9 @@ Sobald der Coding-Agent seine Änderungen committet, laufen zwei automatische Ga
 2. **Blinder Read-Only-Auto-Reviewer:** Prüft den Diff streng gegen die gepinnten Akzeptanzkriterien in einer gesperrten Review-Umgebung mit **null Shell-Zugriff, null Schreibrechten, null OpenBao-Secrets, null Build-Skills und null Projekt-MCP-Tools**. Da er weder den Coding-Kontext noch persönliche Nutzer-Tokens erbt, deckt er Scope-Drift und vergessene Randfälle objektiv auf.
 
 <figure>
-  <img src="/screens/review-light.jpg" alt="Kabiro Review-Ansicht mit grünen CI-Checks und Live-Preview vor dem Veröffentlichen" class="dark:hidden" loading="lazy" />
-  <img src="/screens/review-dark.jpg" alt="Kabiro Review-Ansicht im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>CI-Status am exakten Commit, Read-Only Auto-Review, Focus Review Video und Live-Preview auf einer Oberfläche.</figcaption>
+  <img src="/screens/focus-review-light.jpg" alt="Kabiro Review-Ansicht mit grünen CI-Checks, Recording und Live-Preview vor dem Veröffentlichen" class="dark:hidden" loading="lazy" />
+  <img src="/screens/focus-review-dark.jpg" alt="Kabiro Review-Ansicht im Dunkelmodus" class="hidden dark:block" loading="lazy" />
+  <figcaption>CI-Status am exakten Commit, Read-Only Auto-Review, Focus Review Video und Live-Preview. Zum Vergrößern klicken.</figcaption>
 </figure>
 
 ## 3. Focus Review Video & blockierende Live-Preview-QA

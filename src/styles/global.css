@@ -553,6 +553,104 @@
   border-color: var(--brand-river-deep);
 }
 
+.docs-icon-box {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgb(20 24 23 / 10%);
+  background: var(--surface-soft);
+  color: var(--brand-river-deep);
+  margin-bottom: 0.35rem;
+}
+
+:root.dark .docs-icon-box {
+  border-color: rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 4%);
+  color: var(--brand-river-deep);
+}
+
+/* Visual 5-Step Lifecycle Flow Strip (replaces dense numbered text wall!) */
+.docs-flow-grid {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1.4rem 0 1.9rem;
+}
+
+@media (min-width: 720px) {
+  .docs-flow-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.docs-flow-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgb(20 24 23 / 10%);
+  background: var(--surface-elevated);
+}
+
+:root.dark .docs-flow-step {
+  border-color: rgb(255 255 255 / 10%);
+  background: var(--surface-soft);
+}
+
+.docs-flow-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--brand-river-deep);
+}
+
+.docs-flow-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-faint);
+}
+
+.docs-flow-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.docs-flow-desc {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* Clean Architectural Node Icon + Connector Pill */
+.arch-node-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--brand-river-deep);
+}
+
+.arch-connector-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgb(20 24 23 / 10%);
+  background: var(--surface-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
+:root.dark .arch-connector-pill {
+  border-color: rgb(255 255 255 / 10%);
+  background: var(--surface-elevated);
+}
+
 .docs-goal-kicker {
   font-size: 0.74rem;
   font-weight: 600;

@@ -19,11 +19,30 @@ nextSteps:
 
 Every Ticket and personal coding session executes inside an isolated **Substrate Workspace** on dedicated runtime worker nodes, paired with a **shared stateless Developer IDE** Deployment.
 
-<figure>
-  <img src="/screens/ide-light.jpg" alt="Kabiro isolated Kubernetes Workspace with shared Browser Theia IDE, terminal, and running services" class="dark:hidden" loading="lazy" />
-  <img src="/screens/ide-dark.jpg" alt="Kabiro Browser Theia IDE workspace in dark mode" class="hidden dark:block" loading="lazy" />
-  <figcaption>Isolated Workspace: shared stateless Browser Theia IDE, integrated terminal, live services, and durable Pause/Resume.</figcaption>
-</figure>
+<div class="arch-diagram" role="region" aria-label="Shared IDE and Substrate microVM Workspace">
+  <div class="arch-grid-2">
+    <div class="arch-layer">
+      <div class="arch-layer-head">
+        <span class="arch-layer-title">Shared Stateless Developer IDE</span>
+        <span class="arch-layer-meta">One Deployment · 0 per-user pods</span>
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span class="arch-node-name">Browser Theia IDE &amp; Terminal</span></div>
+        <div class="arch-node-sub">Connects over internal mTLS to any authorized Workspace; app crashes never block Source or Git.</div>
+      </div>
+    </div>
+    <div class="arch-layer">
+      <div class="arch-layer-head">
+        <span class="arch-layer-title">Substrate microVM Sandbox</span>
+        <span class="arch-layer-meta">Dedicated kernel · KVM + NVMe</span>
+      </div>
+      <div class="arch-node">
+        <div class="arch-node-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg><span class="arch-node-name">Canonical Source &amp; Services</span></div>
+        <div class="arch-node-sub">Owns /workspace, dev services, pure-Go SSH (:2222), and ~1-3 s warm suspend/resume.</div>
+      </div>
+    </div>
+  </div>
+</div>
 
 ## Why microVMs? Honest Runtime Comparison
 
