@@ -1,167 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" role="img" aria-label="Kabiro System Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 590" role="img" aria-label="Kabiro System Architecture">
   <defs>
     <style>
-      .bg { fill: #0a1018; }
-      .grid { stroke: rgba(138,196,240,0.06); stroke-width: 1; }
-      .zone { fill: #0f1823; stroke: rgba(138,196,240,0.24); stroke-width: 1.4; rx: 14; }
-      .zone-sub { fill: #101b27; stroke: rgba(88,201,150,0.34); stroke-width: 1.5; rx: 14; }
-      .zone-prod { fill: #0e1722; stroke: rgba(138,196,240,0.34); stroke-width: 1.4; stroke-dasharray: 6 5; rx: 14; }
-      .card { fill: #142130; stroke: rgba(255,255,255,0.11); stroke-width: 1; rx: 9; }
-      .card-hi { fill: #162738; stroke: rgba(138,196,240,0.35); stroke-width: 1.1; rx: 9; }
-      .card-ok { fill: #11241f; stroke: rgba(88,201,150,0.36); stroke-width: 1.1; rx: 9; }
-      .tag { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; font-weight: 600; fill: #8ac4f0; letter-spacing: 0.08em; }
-      .tag-ok { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; font-weight: 600; fill: #58c996; letter-spacing: 0.08em; }
-      .title { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; fill: #f1f5f9; }
-      .label { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12px; font-weight: 600; fill: #e6eff8; }
-      .sub { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; fill: #93a7bc; }
-      .arrow { stroke: #8ac4f0; stroke-width: 1.6; fill: none; }
-      .arrow-ok { stroke: #58c996; stroke-width: 1.6; fill: none; }
-      .arrow-dash { stroke: #8ac4f0; stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; }
-      .pill { fill: #142334; stroke: rgba(138,196,240,0.32); stroke-width: 1; rx: 10; }
-      .pill-ok { fill: #11241f; stroke: rgba(88,201,150,0.36); stroke-width: 1; rx: 10; }
+      .bg { fill: #0b121b; }
+      .zone { fill: #101926; stroke: rgba(148,204,245,0.28); stroke-width: 1.4; rx: 14; }
+      .zone-sub { fill: #0e1e1c; stroke: rgba(98,212,159,0.42); stroke-width: 1.6; rx: 14; }
+      .zone-prod { fill: #101926; stroke: rgba(148,204,245,0.38); stroke-width: 1.5; stroke-dasharray: 6 5; rx: 14; }
+      .chip { fill: #162334; stroke: rgba(255,255,255,0.14); stroke-width: 1; rx: 8; }
+      .chip-ok { fill: #122b24; stroke: rgba(98,212,159,0.4); stroke-width: 1; rx: 8; }
+      .kicker { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11.5px; font-weight: 600; fill: #94ccf5; letter-spacing: 0.06em; }
+      .kicker-ok { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11.5px; font-weight: 600; fill: #62d49f; letter-spacing: 0.06em; }
+      .h2 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 17px; font-weight: 600; fill: #f4f8fc; }
+      .lbl { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 13.5px; font-weight: 600; fill: #edf4fb; }
+      .txt { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11.5px; fill: #b4c8dc; }
+      .arrow { stroke: #94ccf5; stroke-width: 1.8; fill: none; }
+      .arrow-ok { stroke: #62d49f; stroke-width: 1.8; fill: none; }
+      .arrow-dash { stroke: #94ccf5; stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
     </style>
-    <marker id="ah-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="#8ac4f0"/>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#94ccf5"/>
     </marker>
-    <marker id="ah-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1 L 9 5 L 1 9 z" fill="#58c996"/>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#62d49f"/>
     </marker>
   </defs>
 
-  <rect width="1120" height="490" class="bg"/>
-  <g class="grid">
-    <path d="M0 70 H1120 M0 140 H1120 M0 210 H1120 M0 280 H1120 M0 350 H1120 M0 420 H1120"/>
-    <path d="M140 0 V490 M280 0 V490 M420 0 V490 M560 0 V490 M700 0 V490 M840 0 V490 M980 0 V490"/>
-  </g>
+  <rect width="740" height="590" class="bg"/>
 
-  <!-- Header -->
-  <text x="28" y="34" class="tag">KABIRO SYSTEM ARCHITECTURE · KUBERNETES (ARM64 &amp; AMD64) · GITOPS FACTORY BOUNDARY</text>
-  <rect x="854" y="16" width="238" height="24" class="pill-ok"/>
-  <text x="973" y="32" text-anchor="middle" class="tag-ok">0 CLUSTER RBAC · 0 PROD SECRETS</text>
+  <!-- ZONE 1: CLIENTS -->
+  <rect x="20" y="18" width="700" height="104" class="zone"/>
+  <text x="38" y="42" class="kicker">ZONE 1 · TEAM &amp; LOCAL TOOLS (BUILT-IN ACCOUNTS OR OPTIONAL OIDC / SCIM)</text>
+  <rect x="38" y="56" width="210" height="50" class="chip"/>
+  <text x="52" y="77" class="lbl">Kabiro Web Desktop</text>
+  <text x="52" y="95" class="txt">6 Apps · Zero local repos</text>
 
-  <!-- ZONE 1: USERS & LOCAL IDES -->
-  <rect x="28" y="58" width="212" height="368" class="zone"/>
-  <text x="44" y="80" class="tag">ZONE 1 · CLIENTS</text>
-  <text x="44" y="100" class="title">Team &amp; Local IDEs</text>
+  <rect x="264" y="56" width="214" height="50" class="chip"/>
+  <text x="278" y="77" class="lbl">Local Coding Agents</text>
+  <text x="278" y="95" class="txt">10-Tool MCP · OAuth PKCE</text>
 
-  <rect x="44" y="118" width="180" height="72" class="card"/>
-  <text x="56" y="140" class="label">Kabiro Web Desktop</text>
-  <text x="56" y="157" class="sub">Home · Agents · System</text>
-  <text x="56" y="173" class="sub">Wiki · Shared IDE · Preview</text>
+  <rect x="494" y="56" width="208" height="50" class="chip"/>
+  <text x="508" y="77" class="lbl">Local IDE Remote-SSH</text>
+  <text x="508" y="95" class="txt">VS Code / Cursor · :2222</text>
 
-  <rect x="44" y="204" width="180" height="86" class="card-hi"/>
-  <text x="56" y="226" class="label">Local Coding Agents</text>
-  <text x="56" y="243" class="sub">OpenCode · Claude · Cursor</text>
-  <text x="56" y="259" class="sub">10-Tool Factory MCP</text>
-  <text x="56" y="275" class="sub">OAuth 2.1 PKCE (/api/mcp)</text>
-
-  <rect x="44" y="304" width="180" height="78" class="card"/>
-  <text x="56" y="326" class="label">Local IDE Remote-SSH</text>
-  <text x="56" y="343" class="sub">VS Code · Cursor · Zed</text>
-  <text x="56" y="359" class="sub">TCP :2222 · SSH PubKey</text>
-  <text x="56" y="373" class="sub">0 local repos or secrets</text>
-
-  <text x="44" y="408" class="sub">Built-in accounts or OIDC/SCIM</text>
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 370 122 L 370 150" class="arrow" marker-end="url(#ar-b)"/>
+  <text x="384" y="141" class="txt">HTTPS :443 · TCP SSH :2222</text>
 
   <!-- ZONE 2: KABIRO HELM CHART -->
-  <rect x="282" y="58" width="322" height="368" class="zone"/>
-  <text x="298" y="80" class="tag">ZONE 2 · KABIRO HELM CHART</text>
-  <text x="298" y="100" class="title">Namespace-Scoped Control Plane</text>
+  <rect x="20" y="152" width="700" height="142" class="zone"/>
+  <text x="38" y="176" class="kicker">ZONE 2 · KABIRO HELM CHART (NAMESPACE-SCOPED · 0 CLUSTER RBAC · 0 CRDS)</text>
+  <text x="38" y="198" class="h2">Control Plane, Edge &amp; Stateful Services</text>
 
-  <rect x="298" y="118" width="290" height="58" class="card-hi"/>
-  <text x="312" y="140" class="label">Traefik v3 Edge (Single LoadBalancer)</text>
-  <text x="312" y="158" class="sub">HTTPS :443 · ACME DNS-01 TLS · TCP SSH :2222</text>
+  <rect x="38" y="212" width="156" height="66" class="chip"/>
+  <text x="50" y="234" class="lbl">Traefik v3 Edge</text>
+  <text x="50" y="251" class="txt">Single LoadBalancer</text>
+  <text x="50" y="266" class="txt">ACME DNS-01 · SSH</text>
 
-  <rect x="298" y="188" width="290" height="68" class="card"/>
-  <text x="312" y="210" class="label">Kabiro Control Plane (Solid 2 + TanStack)</text>
-  <text x="312" y="227" class="sub">Tickets · Orchestrator · Agents Workbench</text>
-  <text x="312" y="243" class="sub">System Topology · OTLP Intake · Learning</text>
+  <rect x="206" y="212" width="166" height="66" class="chip"/>
+  <text x="218" y="234" class="lbl">Kabiro App + IDE</text>
+  <text x="218" y="251" class="txt">Solid 2 + TanStack</text>
+  <text x="218" y="266" class="txt">Shared Stateless IDE</text>
 
-  <rect x="298" y="268" width="140" height="58" class="card"/>
-  <text x="310" y="290" class="label">Shared Theia IDE</text>
-  <text x="310" y="308" class="sub">Stateless Deployment</text>
+  <rect x="384" y="212" width="156" height="66" class="chip"/>
+  <text x="396" y="234" class="lbl">PG 19 + Forgejo</text>
+  <text x="396" y="251" class="txt">0 PG Triggers · Git</text>
+  <text x="396" y="266" class="txt">Managed PG optional</text>
 
-  <rect x="448" y="268" width="140" height="58" class="card"/>
-  <text x="460" y="290" class="label">PG 19 + Forgejo</text>
-  <text x="460" y="308" class="sub">0 PG Triggers · Git</text>
+  <rect x="552" y="212" width="150" height="66" class="chip"/>
+  <text x="564" y="234" class="lbl">OpenBao + S3</text>
+  <text x="564" y="251" class="txt">Write-only secrets</text>
+  <text x="564" y="266" class="txt">Releases · Offline STT</text>
 
-  <rect x="298" y="338" width="140" height="56" class="card"/>
-  <text x="310" y="360" class="label">OpenBao Vault</text>
-  <text x="310" y="378" class="sub">Write-only secrets</text>
+  <!-- Arrow 2 -> 3 & 2 <-> 4 -->
+  <path d="M 195 294 L 195 332" class="arrow-ok" marker-end="url(#ar-g)"/>
+  <text x="208" y="318" class="kicker-ok">SPIFFE mTLS</text>
 
-  <rect x="448" y="338" width="140" height="56" class="card"/>
-  <text x="460" y="360" class="label">Garage S3 + Voice</text>
-  <text x="460" y="378" class="sub">Releases · Local STT</text>
-
-  <text x="298" y="413" class="sub">Non-root · Read-only FS · Zero CRDs / ClusterRole</text>
+  <path d="M 480 294 L 480 332" class="arrow" marker-end="url(#ar-b)"/>
+  <text x="492" y="318" class="txt">GitOps PR</text>
+  <path d="M 632 332 L 632 294" class="arrow-dash" marker-end="url(#ar-b)"/>
+  <text x="644" y="318" class="txt">OTLP</text>
 
   <!-- ZONE 3: SEPARATE SUBSTRATE OPERATOR -->
-  <rect x="646" y="58" width="224" height="368" class="zone-sub"/>
-  <text x="662" y="80" class="tag-ok">ZONE 3 · SEPARATE OPERATOR</text>
-  <text x="662" y="100" class="title">Substrate v1.0.1 Pool</text>
+  <rect x="20" y="334" width="352" height="196" class="zone-sub"/>
+  <text x="38" y="358" class="kicker-ok">ZONE 3 · SEPARATE OPERATOR (ATE-SYSTEM)</text>
+  <text x="38" y="381" class="h2">Substrate v1.0.1 Runtime Pool</text>
 
-  <rect x="662" y="118" width="192" height="84" class="card-ok"/>
-  <text x="674" y="140" class="label">microVM (Recommended)</text>
-  <text x="674" y="157" class="sub">ateworker-microvm (KVM)</text>
-  <text x="674" y="173" class="sub">userfaultfd ~1-3s resume</text>
-  <text x="674" y="189" class="sub">virtio-fs · Fallback: gVisor</text>
+  <rect x="38" y="394" width="316" height="56" class="chip-ok"/>
+  <text x="52" y="416" class="lbl">microVM Recommended (KVM + NVMe)</text>
+  <text x="52" y="435" class="txt">userfaultfd ~1-3s · virtio-fs · gVisor</text>
 
-  <rect x="662" y="214" width="192" height="72" class="card"/>
-  <text x="674" y="236" class="label">Isolated Coding &amp; Preview</text>
-  <text x="674" y="253" class="sub">Shared Atespace · SourceTag</text>
-  <text x="674" y="269" class="sub">Per-Project Egress Allowlist</text>
+  <rect x="38" y="460" width="316" height="56" class="chip"/>
+  <text x="52" y="482" class="lbl">Sandboxed Coding, CI &amp; Focus Video</text>
+  <text x="52" y="501" class="txt">RO Auto-Reviewer (0 shell) · Egress Allowlist</text>
 
-  <rect x="662" y="298" width="192" height="96" class="card"/>
-  <text x="674" y="320" class="label">Verification &amp; QA Gates</text>
-  <text x="674" y="337" class="sub">RO Auto-Reviewer (0 shell)</text>
-  <text x="674" y="353" class="sub">Focus Review Video (Xvnc)</text>
-  <text x="674" y="369" class="sub">Pure-Go SSH &amp; OOM Step-Up</text>
-  <text x="674" y="385" class="sub">Zero Kabiro SA / OpenBao root</text>
+  <!-- ZONE 4: CUSTOMER GITOPS & PRODUCTION -->
+  <rect x="392" y="334" width="328" height="196" class="zone-prod"/>
+  <text x="410" y="358" class="kicker">ZONE 4 · YOUR CI &amp; PRODUCTION CLOUD</text>
+  <text x="410" y="381" class="h2">GitOps Handover Only</text>
 
-  <text x="662" y="413" class="sub">Cluster-wide operator (ate-system)</text>
+  <rect x="410" y="394" width="292" height="56" class="chip"/>
+  <text x="424" y="416" class="lbl">Your GitOps &amp; CI/CD Pipelines</text>
+  <text x="424" y="435" class="txt">ArgoCD · Flux · Actions · Terraform</text>
 
-  <!-- ZONE 4: CUSTOMER GITOPS & PRODUCTION CLOUD -->
-  <rect x="908" y="58" width="184" height="368" class="zone-prod"/>
-  <text x="922" y="80" class="tag">ZONE 4 · YOUR CLOUD</text>
-  <text x="922" y="100" class="title">GitOps &amp; Production</text>
+  <rect x="410" y="460" width="292" height="56" class="chip"/>
+  <text x="424" y="482" class="lbl">Production Apps &amp; AI Agents</text>
+  <text x="424" y="501" class="txt">0 prod cloud secrets in Kabiro</text>
 
-  <rect x="922" y="118" width="156" height="84" class="card"/>
-  <text x="934" y="140" class="label">Your CI/CD &amp; GitOps</text>
-  <text x="934" y="157" class="sub">ArgoCD · Flux · Actions</text>
-  <text x="934" y="173" class="sub">Terraform · OpenTofu</text>
-  <text x="934" y="189" class="sub">Applies run in YOUR infra</text>
-
-  <rect x="922" y="216" width="156" height="84" class="card-hi"/>
-  <text x="934" y="238" class="label">Live Apps &amp; Agents</text>
-  <text x="934" y="255" class="sub">AWS · Azure · GCP</text>
-  <text x="934" y="271" class="sub">Hetzner · Bare Metal</text>
-  <text x="934" y="287" class="sub">Zero Kabiro runtime dep.</text>
-
-  <rect x="922" y="314" width="156" height="78" class="card"/>
-  <text x="934" y="336" class="label">Bounded OTLP Return</text>
-  <text x="934" y="353" class="sub">HTTP-JSON /v1/traces</text>
-  <text x="934" y="369" class="sub">PII-redacted gen_ai.*</text>
-  <text x="934" y="383" class="sub">Signals &amp; Eval Replay</text>
-
-  <text x="922" y="413" class="sub">0 cloud creds in Kabiro</text>
-
-  <!-- ARROWS -->
-  <path d="M 240 154 L 282 154" class="arrow" marker-end="url(#ah-blue)"/>
-  <path d="M 240 247 L 282 247" class="arrow" marker-end="url(#ah-blue)"/>
-  <path d="M 240 342 L 282 342" class="arrow" marker-end="url(#ah-blue)"/>
-
-  <path d="M 604 205 L 646 205" class="arrow-ok" marker-end="url(#ah-green)"/>
-  <text x="625" y="195" text-anchor="middle" class="tag-ok">mTLS</text>
-  <text x="625" y="222" text-anchor="middle" class="sub">SPIFFE</text>
-
-  <path d="M 870 160 L 908 160" class="arrow" marker-end="url(#ah-blue)"/>
-  <text x="889" y="149" text-anchor="middle" class="sub">PR /</text>
-  <text x="889" y="176" text-anchor="middle" class="sub">Release</text>
-
-  <path d="M 908 353 L 870 353" class="arrow-dash" marker-end="url(#ah-blue)"/>
-  <text x="889" y="343" text-anchor="middle" class="sub">OTLP</text>
-
-  <!-- Footer Strip -->
-  <rect x="28" y="442" width="1064" height="32" class="pill"/>
-  <text x="560" y="462" text-anchor="middle" class="sub">SOFTWARE FACTORY &amp; GITOPS BOUNDARY: Stopping or upgrading Kabiro never interrupts your production apps or AI agents.</text>
+  <!-- Footer boundary -->
+  <rect x="20" y="544" width="700" height="30" rx="8" fill="#132131" stroke="rgba(148,204,245,0.3)" stroke-width="1"/>
+  <text x="370" y="563" text-anchor="middle" class="txt">Stopping or upgrading Kabiro never interrupts your deployed production apps or AI agents.</text>
 </svg>

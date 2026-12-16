@@ -1,6 +1,6 @@
 ---
 title: "Repository Contracts (.kabiro/*)"
-description: "Complete schema reference for .kabiro/actor-template.json, .kabiro/system.json, .kabiro/agents.json, evals.json, and kabiro-verification.yml."
+description: "Authoritative Zod schema reference for .kabiro/actor-template.json, .kabiro/system.json, .kabiro/agents.json, and kabiro-verification.yml."
 section: "reference"
 sectionOrder: 3
 order: 1
@@ -17,35 +17,43 @@ nextSteps:
     reason: "See how Agents Studio renders and tests .kabiro/agents.json."
 ---
 
-Kabiro stores project runtime, preview, verification, and agent metadata as plain, Zod-validated JSON/YAML files in your Git repository.
+Kabiro stores runtime, preview, verification, and agent metadata as strict Zod-validated JSON and YAML files in your Git repository (each manifest capped at `64 KiB`).
 
 ## 1. `.kabiro/actor-template.json`
 
-Defines the native container topology that Substrate runs for every Workspace and Preview (no nested Docker or Dev Containers).
+Project-authored subset of Substrate's `ActorTemplate` format (`packages/runtime-kubernetes/src/substrate-project-template.ts`). No nested Docker or Dev Containers.
 
-| Field | Required | Notes |
+| Field | Required | Rules & Best Practices |
 | :--- | :--- | :--- |
-| `version` | Yes | Must be `1`. |
-| `containers` | Yes | Map of container names to `{ image, workdir? }`. Images must use immutable `@sha256` digests for fail-closed registry trust. |
-| `prepare` | No | Ordered commands run inside named containers when preparing a project base tag (`SourceTag`). Best practice: pre-bake project dependencies and toolchains in the `work` image (or mount read-only OCI image volumes via `volumes[].image.reference`), keep build caches in `/tmp` rather than `durableDir`, and leave optional heavy processes lazy (`autoStart: false`). |
-| `services` | No | Long-running dev services (`{ id, container, command, port }`) exposed to Preview and `.kabiro/system.json`. |
+| `containers` | Yes | Array of 1 to 8 containers. Must include `name: "work"` mounting `source` once. Every `image` must be pinned by `@sha256` digest. |
+| `containers[].env` | No | Up to 32 literal `{ name, value }` pairs (`${...}` and `$(...)` interpolation are rejected; use Project Environments for secrets). |
+| `containers[].wakeupProbe` | No | Optional `{ httpGet: { path, port }, timeoutSeconds? }` for native service containers (not allowed on `work`). |
+| `volumes` | Yes | Array of 1 to 8 volumes. Must declare `{ name: "source", durableDir: {} }`. Also supports read-only OCI image volumes: `{ name, image: { reference } }`. |
+| `snapshotConfig` | No | Optional `{ preferredFidelity: "SNAPSHOT_FIDELITY_MEMORY" \| "SNAPSHOT_FIDELITY_ROOTFS", goldenSnapshotMode? }`. |
+
+<div class="docs-callout">
+  <div class="docs-callout-title">PERFORMANCE BEST PRACTICE</div>
+  <p>Pre-bake locked project dependencies into your <code>work</code> image (or mount shared toolchains via read-only OCI <code>volumes[].image.reference</code>), never run uncached <code>npm ci</code> on cold boot, and point bundler caches (such as Vite <code>cacheDir</code>) at <code>/tmp</code> rather than <code>durableDir</code>.</p>
+</div>
 
 ## 2. `.kabiro/system.json`
 
-Maps declared services to live preview endpoints (`*.runtime.<domain>`) and System Studio topology nodes.
+Maps previewable apps (`packages/domain/src/system-contract.ts`) to `*.runtime.<domain>` routes and System Studio topology.
 
-| Field | Required | Notes |
+| Field | Required | Rules |
 | :--- | :--- | :--- |
 | `version` | Yes | Must be `1`. |
-| `apps[].id` | Yes | Lowercase kebab-case (`^[a-z][a-z0-9-]{0,26}$`). Referenced by `.kabiro/agents.json` HTTP adapters. |
-| `apps[].name` | Yes | Display name in Preview and System Studio. |
-| `apps[].port` | Yes | Container port routed by Kabiro runtime edge. |
-| `apps[].healthPath` | No | HTTP health path (e.g. `/health`) checked for ~100 ms `app_ready` detection. |
-| `apps[].service` | Yes | Matches a service ID in `.kabiro/actor-template.json`. |
+| `primaryApp` | Yes | Must match the `id` of one declared app in `apps`. |
+| `apps[].id` | Yes | Lowercase kebab-case (`^[a-z][a-z0-9-]{0,26}$`). Reserved IDs: `agent`, `ide`, `terminal`, `verification`. |
+| `apps[].label` | Yes | Display name in Preview and System Studio (max 64 chars). |
+| `apps[].command` | Yes | Argv array (`string[]`, 1 to 32 items). Shell `-c` wrappers (`sh -c`, `bash -c`) are rejected. |
+| `apps[].port` | Yes | Unique TCP port (`1024` to `65535`). |
+| `apps[].healthPath` | Yes | Absolute path without query or fragment (e.g. `/health`) for ~100 ms `app_ready` checks. |
+| `apps[].autoStart` | No | Optional boolean (`false` keeps heavy optional processes lazy). |
 
-## 3. `.kabiro/agents.json` (Framework-Agnostic Agents Contract)
+## 3. `.kabiro/agents.json`
 
-Connects any AI agent framework or CLI into Agents Studio (strict Zod schema, 64 KiB cap). Content paths (`instructionsPath`, `knowledgeDir`, `evalsPath`) may never traverse (`..`) or target `.git/`, `.forgejo/`, or `.kabiro/`.
+Connects any AI agent framework or CLI into Agents Studio (`packages/domain/src/agents-contract.ts`). Content paths (`instructionsPath`, `knowledgeDir`, `evalsPath`) may never traverse (`..`) or target `.git/`, `.forgejo/`, or `.kabiro/`.
 
 <div class="docs-code-file">
   <div class="docs-code-file-bar"><span>.kabiro/agents.json</span><span>Zod v1 Schema</span></div>
@@ -55,7 +63,7 @@ Connects any AI agent framework or CLI into Agents Studio (strict Zod schema, 64
     {
       "id": "support-triage",
       "name": "Support Triage",
-      "description": "Classifies incoming requests and drafts policy-checked replies.",
+      "description": "Classifies requests and drafts policy replies.",
       "model": "gpt-5.2",
       "reasoningEffort": "medium",
       "instructionsPath": "agents/triage/instructions.md",
@@ -108,4 +116,4 @@ Connects any AI agent framework or CLI into Agents Studio (strict Zod schema, 64
 
 ## 4. `.forgejo/workflows/kabiro-verification.yml`
 
-Standard Forgejo Actions YAML targeting `runs-on: kabiro-verification`. Every candidate commit must pass this workflow before Review and Publishing are unlocked.
+Must trigger on `pull_request` and define exactly one job targeting `runs-on: kabiro-verification`. Steps run inside `${{ env.KABIRO_CHECKOUT_ROOT }}` against the exact pull request commit SHA.

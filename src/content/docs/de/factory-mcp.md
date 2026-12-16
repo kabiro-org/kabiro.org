@@ -1,6 +1,6 @@
 ---
 title: "Factory MCP (10 Tools) & Auth"
-description: "Lokale Coding-Agenten (OpenCode, Claude Code, Codex, Cursor) per OAuth 2.1 PKCE mit den 10 External-Factory-MCP-Tools verbinden."
+description: "Lokale Coding-Agenten (OpenCode, Claude Code, Codex, Cursor) per OAuth PKCE mit den 10 External-Factory-MCP-Tools verbinden."
 section: "reference"
 sectionOrder: 3
 order: 2
@@ -17,7 +17,7 @@ nextSteps:
     reason: "Manifeste per setup({ action: 'validate' }) gegen Live-Zod-Schemas prüfen."
 ---
 
-Kabiro bietet unter `https://<ihr-kabiro>/api/mcp` einen Remote-MCP-Server mit **OAuth 2.1 + PKCE** (`/.well-known/oauth-authorization-server`, RFC 8414). Lokale Coding-Agenten prüfen Tickets, Wiki, Verifikation, Agents Studio, System-Topologie und Workspaces ohne statische API-Keys und ohne Secrets auf dem Entwickler-Laptop.
+Kabiro bietet unter `https://<ihr-kabiro>/api/mcp` einen Remote-MCP-Server mit **User-OAuth + PKCE** (`/.well-known/oauth-authorization-server`, RFC 8414). Lokale Coding-Agenten prüfen Tickets, Wiki, Verifikation, Agents Studio, System-Topologie und Workspaces ohne statische API-Keys und ohne Secrets auf dem Entwickler-Laptop.
 
 ## Coding-Agent verbinden
 
@@ -29,11 +29,11 @@ Kabiro bietet unter `https://<ihr-kabiro>/api/mcp` einen Remote-MCP-Server mit *
   </div>
   <div class="docs-tab-panel" role="tabpanel" data-tab-panel="opencode">
     <pre><code>opencode mcp add kabiro --url https://factory.example.com/api/mcp
-# Danach im Browser über /mcps anmelden (OAuth 2.1 PKCE)</code></pre>
+# Danach im Browser über /mcps anmelden (OAuth PKCE)</code></pre>
   </div>
   <div class="docs-tab-panel" role="tabpanel" data-tab-panel="claude" hidden>
     <pre><code>claude mcp add --transport http kabiro https://factory.example.com/api/mcp
-# Beim ersten Aufruf den OAuth-2.1-PKCE-Login im Browser bestätigen</code></pre>
+# Beim ersten Aufruf den OAuth-PKCE-Login im Browser bestätigen</code></pre>
   </div>
   <div class="docs-tab-panel" role="tabpanel" data-tab-panel="cursor" hidden>
     <pre><code>{
@@ -48,20 +48,20 @@ Kabiro bietet unter `https://<ihr-kabiro>/api/mcp` einen Remote-MCP-Server mit *
 
 ## Vollständige Referenz: Die 10 External-Factory-MCP-Tools
 
-Reine Lese-Aufrufe (`projects`, `wiki`, `ticket` get/list, `delivery` get, `system`, `conversations`) **wecken niemals Sandbox-Compute und starten niemals KI-Inferenz**.
+Reine Lese-Aufrufe (`projects`, `wiki`, `ticket` list/get, `delivery` status, `system`, `conversations`) **wecken niemals Sandbox-Compute und starten niemals KI-Inferenz**.
 
-| # | Tool | Hauptaktionen | Funktion |
-| :--- | :--- | :--- | :--- |
-| 1 | `projects` | `list`, `overview` | Zugängliche Projekte auflisten oder kompletten 1-Call-Überblick (Tickets, Wiki-Index, Workspaces, Agenten, Releases, offene Incidents) laden. |
-| 2 | `wiki` | `list`, `read`, `search` | Projekt-Wiki-Seiten (Architektur, Entscheidungen, Runbooks) durchsuchen und lesen. |
-| 3 | `ticket` | `list`, `get`, `create`, `saveRequirements`, `implement` | Freigegebene Spec-Revisionen und technisches Design prüfen, Anforderungen pflegen oder Umsetzung starten. |
-| 4 | `workspace` | `list`, `open`, `start`, `pause`, `ssh`, `takeOver`, `release`, `exec`, ... | Substrate-Workspaces steuern, native SSH-Koordinaten abrufen, Schreibhoheit übergeben oder begrenzte Befehle ausführen. |
-| 5 | `delivery` | `get`, `submit` | Verifikations-Checks am exakten Commit, Read-Only-Auto-Review-Befunde, App-QA-Nachweise und PR-Status prüfen oder Workspace-Änderung einreichen. |
-| 6 | `agents` | `list`, `scaffold`, `saveInstructions`, `runEvals` | Repo-Agenten/Workflows/Runs/Evals aus `.kabiro/agents.json` prüfen, Agenten anlegen, Instruktionen aktualisieren oder Evals ausführen. |
-| 7 | `system` | `topology`, `incidents` | Beobachtete System-Studio-Topologie (Services, OTLP-Kanten, Releases, MCPs) und offene Produktions-Incidents abrufen. |
-| 8 | `releases` | `list`, `publish` | Unveränderliche Projekt-Release-Artefakte mit Commit-SHAs und Prüfsummen auflisten oder veröffentlichen. |
-| 9 | `conversations` | `list`, `read` | Zugängliche Web-Orchestrator-Threads (geteilte Ticket-Threads und eigene private Projekt-Threads) lesen, um lokal nahtlos weiterzuarbeiten. |
-| 10 | `setup` | `scan`, `validate`, `readiness` | Bestehendes Repository auf Runtimes/CI/IaC/Agenten scannen, `.kabiro/*`- & Verifikationsdateien gegen Live-Schemas validieren und Projekt-Bereitschaft prüfen. |
+| Tool | Exakte Aktionen | Aufgabe |
+| :--- | :--- | :--- |
+| `projects` | `list`, `overview` | Zugängliche Projekte auflisten oder kompletten 1-Call-Überblick (Tickets, Wiki, Workspaces, Agenten, Releases, Incidents) laden. |
+| `wiki` | `list`, `read`, `search` | Projekt-Wiki-Seiten (Architektur, Entscheidungen, Runbooks) durchsuchen und lesen. |
+| `ticket` | `list`, `get`, `create`, `saveRequirements`, `implement` | Freigegebene Spec-Revisionen prüfen, Anforderungen pflegen oder Umsetzung starten. |
+| `workspace` | `list`, `open`, `start`, `pause`, `resume`, `ssh`, `exec`, `execRead`, `execCancel` | Substrate-Workspaces steuern, native SSH-Koordinaten abrufen oder begrenzte Headless-Befehle ausführen. |
+| `delivery` | `status`, `submit` | Verifikations-Checks am exakten Commit, Read-Only-Auto-Review-Befunde und App-QA-Nachweise prüfen oder Checkout einreichen. |
+| `agents` | `list`, `scaffoldAgent`, `saveInstructions`, `runEvals` | Repo-Agenten/Workflows/Runs/Evals aus `.kabiro/agents.json` prüfen, Agenten anlegen, Instruktionen bearbeiten oder Evals starten. |
+| `system` | `topology`, `incidents` | Beobachtete System-Studio-Topologie (Services, OTLP-Kanten, Releases, MCPs) und offene Produktions-Incidents abrufen. |
+| `releases` | `list`, `publish` | Unveränderliche Projekt-Release-Artefakte mit Commit-SHAs und Prüfsummen auflisten oder veröffentlichen. |
+| `conversations` | `list`, `read` | Zugängliche Web-Orchestrator-Threads (geteilte Ticket-Threads und eigene private Projekt-Threads) lesen. |
+| `setup` | `scan`, `validate`, `readiness` | Repository scannen, `.kabiro/*`- & Verifikationsdateien gegen Live-Zod-Schemas validieren und Bereitschaft prüfen. |
 
 ## Ausgehende MCP-Governance
 

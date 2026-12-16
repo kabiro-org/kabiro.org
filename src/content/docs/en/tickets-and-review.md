@@ -10,7 +10,7 @@ githubPath: "apps/kabiro/src/coding/delivery/verification.ts"
 agentPrompt: "Read https://kabiro.org/docs/tickets-and-review.md and help me structure Ticket acceptance criteria and exact-commit verification checks for my project."
 nextSteps:
   - slug: "workspaces-and-ide"
-    title: "Workspaces, Shared IDE & Yjs"
+    title: "Workspaces & Shared IDE"
     reason: "See how approved Tickets execute inside isolated Substrate microVMs."
   - slug: "wiki-and-skills"
     title: "Wiki, Skills & Learning Audits"

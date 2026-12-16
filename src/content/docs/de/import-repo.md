@@ -1,72 +1,83 @@
 ---
 title: "Bestands-Repo übernehmen"
-description: "Jedes bestehende Repository mit 3 deklarativen Dateien und Live-Schema-Validierung per MCP setup() in Kabiro aufnehmen."
+description: "Jedes bestehende Repository mit 3 Zod-validierten deklarativen Dateien und Live-Prüfung per MCP setup() in Kabiro aufnehmen."
 section: "start"
 sectionOrder: 1
 order: 3
 lang: "de"
 slugKey: "import-repo"
 githubPath: "apps/kabiro/src/platform/setup/configuration.ts"
-agentPrompt: "Lies https://kabiro.org/de/docs/import-repo.md, rufe über Kabiro MCP setup({ action: 'scan' }) auf diesem Repo auf, erstelle .kabiro/actor-template.json, .kabiro/system.json und .forgejo/workflows/kabiro-verification.yml und validiere alle 3 per setup({ action: 'validate' })."
+agentPrompt: "Lies https://kabiro.org/de/docs/import-repo.md und https://kabiro.org/de/docs/repo-contracts.md, rufe über Kabiro MCP setup({ action: 'scan' }) auf diesem Repo auf, erstelle .kabiro/actor-template.json, .kabiro/system.json und .forgejo/workflows/kabiro-verification.yml und validiere alle 3 per setup({ action: 'validate' })."
 nextSteps:
   - slug: "repo-contracts"
     title: "Repository-Verträge (.kabiro/*)"
-    reason: "Vollständige Feld-Referenz inklusive .kabiro/agents.json."
+    reason: "Jede Zod-Feldregel, Volume-Typen und .kabiro/agents.json nachschlagen."
   - slug: "tickets-and-review"
     title: "Tickets, Verifikation & Focus Review"
-    reason: "Die erste freigegebene Spec durch exakte Commit-Verifikation laufen lassen."
+    reason: "Das erste freigegebene Ticket durch exakte Commit-Verifikation schicken."
 ---
 
-Kabiro arbeitet direkt auf bestehenden Repositories, ohne verschachteltes Docker, Dev Containers oder Eingriffe in Ihre Anwendungslogik. Für den Start genügen drei deklarative Dateien (plus eine optionale vierte Datei für KI-Agenten).
+Kabiro läuft direkt auf bestehenden Repositories ohne verschachteltes Docker, Dev Containers oder Umbau Ihrer Anwendungslogik. Für die Aufnahme genügen drei deklarative Dateien (plus eine optionale vierte Datei für KI-Agenten).
 
 ## Die drei Pflichtdateien im Repository
 
 | Datei | Aufgabe |
 | :--- | :--- |
-| `.kabiro/actor-template.json` | Definiert digest-gepinnte `@sha256`-Container-Images, Vorbereitungsbefehle und native Services für Substrate. |
-| `.kabiro/system.json` | Deklariert Preview-Apps, Ports und Health-Pfade für `*.runtime.<domain>` und die System-Studio-Topologie. |
-| `.forgejo/workflows/kabiro-verification.yml` | Führt Verifikations-Checks (`runs-on: kabiro-verification`) am exakten Commit vor Review und Publish aus. |
-| `.kabiro/agents.json` *(optional)* | Bindet framework-unabhängige KI-Agenten (HTTP/SSE, Voice WS oder CLI) und Evals in das Agents Studio ein. |
+| `.kabiro/actor-template.json` | Definiert digest-gepinnte `@sha256`-Container (`work` + optionale native Services) und Volumes (`source` durableDir oder Read-Only-OCI-Image-Volumes). |
+| `.kabiro/system.json` | Deklariert Preview-Apps, Start-Befehle, Ports und Health-Pfade für `*.runtime.<domain>` und System Studio. |
+| `.forgejo/workflows/kabiro-verification.yml` | Ein-Job-`pull_request`-Workflow (`runs-on: kabiro-verification`), der vor Review und Publish Pflicht ist. |
+| `.kabiro/agents.json` *(optional)* | Bindet framework-unabhängige KI-Agenten (HTTP/SSE, Voice WS oder CLI) und Eval-Suites in Agents Studio ein. |
 
 ## Schritt 1: Native Container definieren (`.kabiro/actor-template.json`)
 
-Verwenden Sie unveränderliche `@sha256`-Image-Digests für Fail-Closed-Lieferketten-Vertrauen:
+Jede Image-Referenz muss per `@sha256`-Digest gepinnt sein, und der `work`-Container muss das `source`-Volume exakt einmal mounten. Backen Sie gelockte Abhängigkeiten direkt in das `work`-Image vor, statt sie bei jedem Kaltstart herunterzuladen:
 
 <div class="docs-code-file">
-  <div class="docs-code-file-bar"><span>.kabiro/actor-template.json</span><span>JSON</span></div>
+  <div class="docs-code-file-bar"><span>.kabiro/actor-template.json</span><span>Zod-validiertes JSON</span></div>
   <pre><code>{
-  "version": 1,
-  "containers": {
-    "work": {
-      "image": "ghcr.io/your-org/app-dev@sha256:...",
-      "workdir": "/workspace"
+  "containers": [
+    {
+      "name": "work",
+      "image": "ghcr.io/your-org/app-work@sha256:0123...abcd",
+      "volumeMounts": [
+        { "name": "source", "mountPath": "/workspace" }
+      ]
     },
-    "postgres": {
-      "image": "ghcr.io/your-org/postgres-19@sha256:..."
+    {
+      "name": "postgres",
+      "image": "ghcr.io/your-org/postgres-19@sha256:4567...ef01",
+      "command": ["postgres", "-D", "/var/lib/postgresql/data"],
+      "volumeMounts": [
+        { "name": "pgdata", "mountPath": "/var/lib/postgresql/data" }
+      ]
     }
-  },
-  "prepare": [
-    { "container": "work", "command": ["bun", "install", "--frozen-lockfile"] }
   ],
-  "services": [
-    { "id": "web", "container": "work", "command": ["bun", "run", "dev"], "port": 3000 }
-  ]
+  "volumes": [
+    { "name": "source", "durableDir": {} },
+    { "name": "pgdata", "durableDir": {} }
+  ],
+  "snapshotConfig": {
+    "preferredFidelity": "SNAPSHOT_FIDELITY_MEMORY"
+  }
 }</code></pre>
 </div>
 
 ## Schritt 2: Preview-Apps deklarieren (`.kabiro/system.json`)
 
+Befehle sind explizite Argv-Arrays (ohne Shell-`-c`-Wrapper), und `primaryApp` muss einer deklarierten App-ID entsprechen:
+
 <div class="docs-code-file">
-  <div class="docs-code-file-bar"><span>.kabiro/system.json</span><span>JSON</span></div>
+  <div class="docs-code-file-bar"><span>.kabiro/system.json</span><span>Zod-validiertes JSON</span></div>
   <pre><code>{
   "version": 1,
+  "primaryApp": "web",
   "apps": [
     {
       "id": "web",
-      "name": "Kundenportal",
-      "port": 3000,
-      "healthPath": "/health",
-      "service": "web"
+      "label": "Web app",
+      "command": ["npm", "run", "dev"],
+      "port": 4300,
+      "healthPath": "/health"
     }
   ]
 }</code></pre>
@@ -74,25 +85,32 @@ Verwenden Sie unveränderliche `@sha256`-Image-Digests für Fail-Closed-Lieferke
 
 ## Schritt 3: Verifikation am exakten Commit (`.forgejo/workflows/kabiro-verification.yml`)
 
+Kabiro prüft, dass der Verifikations-Workflow auf `pull_request` auslöst und exakt einen Job für `runs-on: kabiro-verification` enthält:
+
 <div class="docs-code-file">
   <div class="docs-code-file-bar"><span>.forgejo/workflows/kabiro-verification.yml</span><span>YAML</span></div>
   <pre><code>name: Kabiro Verification
 on:
-  push:
+  pull_request:
+    types: [opened, reopened, synchronize]
 jobs:
   verify:
     runs-on: kabiro-verification
     steps:
-      - name: Typecheck &amp; Unit Tests
-        run: bun run check</code></pre>
+      - name: Confirm assigned commit
+        working-directory: ${{ env.KABIRO_CHECKOUT_ROOT }}
+        run: test "$(git rev-parse HEAD)" = "${{ forgejo.event.pull_request.head.sha }}"
+      - name: Run project checks
+        working-directory: ${{ env.KABIRO_CHECKOUT_ROOT }}
+        run: npm run check</code></pre>
 </div>
 
 ## Automatische Übernahme über Factory MCP
 
-Statt die Dateien von Hand zu schreiben, scannt und validiert Ihr lokaler Coding-Agent (OpenCode, Claude Code, Codex oder Cursor) direkt gegen Kabiros Live-Zod-Schemas:
+Lassen Sie Ihren lokalen Coding-Agenten (OpenCode, Claude Code, Codex oder Cursor) automatisch scannen und gegen Kabiros Live-Schemas prüfen:
 
-1. `setup({ action: "scan", paths: [...] })`: analysiert das Repository auf Runtimes, CI-Workflows, IaC, Agenten und Env-Muster.
-2. `setup({ action: "validate", files: [...] })`: validiert erstellte `.kabiro/*`-Dateien und den Verifikations-Workflow bis null Fehler verbleiben.
+1. `setup({ action: "scan", paths: [...] })`: analysiert das Repository auf Runtimes, CI, IaC, Agenten und Env-Vorlagen.
+2. `setup({ action: "validate", files: [...] })`: prüft erstellte `.kabiro/*`-Dateien und den Verifikations-Workflow bis null Fehler verbleiben.
 3. `setup({ action: "readiness", projectID })`: prüft, ob das Projekt bereit für isolierte Workspaces ist.
 
-Alle Schema-Details (inklusive `.kabiro/agents.json`) stehen in [Repository-Verträge](/de/docs/repo-contracts/).
+Alle Schema-Regeln im Detail stehen in [Repository-Verträge](/de/docs/repo-contracts/).

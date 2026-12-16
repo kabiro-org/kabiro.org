@@ -1,6 +1,6 @@
 ---
-title: "Workspaces, Shared IDE & Yjs"
-description: "Substrate-microVM-Workspaces (mit gVisor-Fallback), userfaultfd Warm-Resume, geteilte stateless Developer IDE, Egress-Allowlists und Yjs."
+title: "Workspaces & Shared IDE"
+description: "Substrate-microVM-Workspaces (mit gVisor-Fallback), userfaultfd Warm-Resume, geteilte stateless Developer IDE, Egress-Allowlists und OOM Step-Up."
 section: "guides"
 sectionOrder: 2
 order: 2
@@ -17,12 +17,12 @@ nextSteps:
     reason: "KVM-microVM-Worker-Pools und lokalen NVMe-Snapshot-Speicher konfigurieren."
 ---
 
-Jedes Ticket und jede persönliche Entwicklungs-Session läuft in einem nativen **Substrate Actor** auf dedizierten Runtime-Worker-Nodes, angebunden an ein **geteiltes, zustandsloses Developer-IDE-Deployment**.
+Jedes Ticket und jede persönliche Entwicklungs-Session läuft in einem isolierten nativen **Substrate Actor** auf dedizierten Runtime-Worker-Nodes, kombiniert mit einem **geteilten, zustandslosen Developer-IDE-Deployment**.
 
 <figure>
   <img src="/screens/ide-light.jpg" alt="Kabiro isolierter Kubernetes-Workspace mit geteilter Browser-Theia-IDE, Terminal und laufenden Services" class="dark:hidden" loading="lazy" />
   <img src="/screens/ide-dark.jpg" alt="Kabiro Browser-Theia-IDE im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>Isolierter Workspace: geteilte Browser-Theia-IDE, integriertes Terminal, Live-Services und dauerhaftes Pausieren/Fortsetzen in einem Substrate Actor.</figcaption>
+  <figcaption>Isolierter Workspace: geteilte stateless Browser-Theia-IDE, integriertes Terminal, Live-Services und dauerhaftes Pausieren/Fortsetzen in einem Substrate Actor.</figcaption>
 </figure>
 
 ## microVM (Empfohlen) vs. gVisor Runtime
@@ -62,4 +62,4 @@ Nach der ersten Source-Aufnahme bleibt der native Actor der maßgebliche Besitze
 
 - **Projektbezogene Egress-Allowlist:** Beschränkt ausgehende Ziele pro Projekt bei aktivem Default-Deny-Egress durch Substrate.
 - **OOM Auto-Step-Up:** Erkennt Out-of-Memory-Abbrüche automatisch und hebt die Actor-Ressourcen sauber an.
-- **Yjs-Kollaboration & Schreibhoheit:** Persönliche Workspaces sind standardmäßig privat und lassen sich gezielt für Yjs-Echtzeit-Kollaboration freigeben. Ticket-Workspaces sichern eindeutige Schreibhoheit zwischen Mensch und Agent (`workspace({ action: "takeOver" })` / `workspace({ action: "release" })`).
+- **Private-by-Default Personal Workspaces & klare Schreibhoheit:** Persönliche Workspaces gehören strikt der jeweiligen Person, während Ticket-Workspaces Schreibzugriffe zwischen Mensch und Agent sauber koordinieren, sodass sich Änderungen nie gegenseitig überschreiben.

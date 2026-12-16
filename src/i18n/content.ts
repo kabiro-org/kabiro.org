@@ -255,7 +255,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           badge: "gVisor + Substrate",
           title: "Developers and coding agents pair inside hardened, non-root Kubernetes Workspaces",
           caption:
-            "Native Project containers via .kabiro/actor-template.json, browser Theia IDE, live App Previews, Yjs collaboration, and durable MEMORY Suspend / Resume.",
+            "Native Project containers via .kabiro/actor-template.json, shared stateless Theia IDE, live App Previews, and durable MEMORY Suspend / Resume.",
         },
         {
           id: "delivery",
@@ -428,8 +428,8 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         },
         {
           tag: "03 · Workspaces",
-          title: "Browser Theia IDE & Yjs Collaboration",
-          body: "Zero-setup browser IDE with live App Previews, integrated Run/Git/Terminal panels, and real-time multiplayer Yjs sessions.",
+          title: "Shared Stateless Browser Theia IDE",
+          body: "Zero-setup shared browser IDE Deployment with live App Previews, integrated Run/Git/Terminal panels, and microVM warm resume.",
         },
         {
           tag: "04 · Compute",
@@ -671,7 +671,7 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
           badge: "gVisor + Substrate",
           title: "Entwickler und Coding-Agenten arbeiten in gehärteten Non-Root-Kubernetes-Workspaces",
           caption:
-            "Native Projekt-Container via .kabiro/actor-template.json, Browser-Theia-IDE, Live-Previews, Yjs-Kollaboration und dauerhaftes MEMORY Suspend / Resume.",
+            "Native Projekt-Container via .kabiro/actor-template.json, geteilte stateless Theia-IDE, Live-Previews und dauerhaftes MEMORY Suspend / Resume.",
         },
         {
           id: "delivery",
@@ -844,8 +844,8 @@ export const LANDING_CONTENT: Record<Locale, LandingContent> = {
         },
         {
           tag: "03 · Workspaces",
-          title: "Browser-Theia-IDE & Yjs-Kollaboration",
-          body: "Sofort startklare Browser-IDE mit Live-App-Previews, Run-/Git-/Terminal-Panels und Echtzeit-Yjs-Multiplayer-Sessions.",
+          title: "Geteilte stateless Browser-Theia-IDE",
+          body: "Sofort startklares geteiltes Browser-IDE-Deployment mit Live-App-Previews, Run-/Git-/Terminal-Panels und microVM Warm-Resume.",
         },
         {
           tag: "04 · Compute",

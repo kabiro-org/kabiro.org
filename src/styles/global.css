@@ -75,13 +75,13 @@
   --surface-page: #080c12;
   --surface-soft: #0f1620;
   --surface-elevated: #151f2d;
-  --text-primary: #f1f5f9;
-  --text-soft: #d5e0ec;
-  --text-muted: #93a7bc;
-  --text-faint: #6c8198;
-  --brand-river: #6fa4cf;
-  --brand-river-deep: #8ac4f0;
-  --brand-success: #58c996;
+  --text-primary: #f4f8fc;
+  --text-soft: #e3ecf5;
+  --text-muted: #adc0d4;
+  --text-faint: #879db3;
+  --brand-river: #74add9;
+  --brand-river-deep: #94ccf5;
+  --brand-success: #62d49f;
 
   --glass-bg-card: rgb(16 24 35 / 88%);
   --glass-bg-card-hover: rgb(21 31 45 / 95%);
@@ -519,16 +519,81 @@
 .docs-prose :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.84em;
-  padding: 0.14rem 0.38rem;
+  padding: 0.14rem 0.4rem;
   border-radius: 5px;
-  background: rgb(35 71 102 / 8%);
+  background: rgb(35 71 102 / 9%);
   color: var(--text-primary);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 :root.dark .docs-prose :not(pre) > code {
-  background: rgb(138 196 240 / 12%);
-  color: #a6d4f7;
+  background: rgb(148 204 245 / 14%);
+  color: #bce0fb;
+}
+
+.docs-prose h2 code,
+.docs-prose h3 code {
+  color: var(--text-primary);
+}
+
+:root.dark .docs-prose h2 code,
+:root.dark .docs-prose h3 code {
+  color: #d7ecfc;
+}
+
+/* Stripe/Cloudflare Goal Cards inside Docs Overview */
+.docs-goal-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1.9rem;
+  max-width: none;
+}
+
+@media (min-width: 640px) {
+  .docs-goal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.docs-goal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.05rem;
+  border-radius: 12px;
+  border: 1px solid rgb(15 25 35 / 12%);
+  background: var(--surface-elevated);
+  text-decoration: none !important;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+:root.dark .docs-goal-card {
+  border-color: rgb(186 216 245 / 16%);
+  background: var(--surface-soft);
+}
+
+.docs-goal-card:hover {
+  border-color: var(--brand-river-deep);
+}
+
+.docs-goal-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--brand-river-deep);
+}
+
+.docs-goal-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.docs-goal-desc {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--text-muted);
 }
 
 .docs-prose pre {
@@ -734,32 +799,53 @@
 
 .docs-prose table {
   width: 100%;
-  margin: 1.35rem 0 1.65rem;
+  margin: 1.4rem 0 1.75rem;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: 0.885rem;
   display: block;
   overflow-x: auto;
+  border-radius: 10px;
 }
 
 .docs-prose th,
 .docs-prose td {
-  padding: 0.7rem 0.85rem;
-  border-bottom: 1px solid rgb(15 25 35 / 9%);
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid rgb(15 25 35 / 11%);
   text-align: left;
   vertical-align: top;
 }
 
 :root.dark .docs-prose th,
 :root.dark .docs-prose td {
-  border-bottom-color: rgb(186 216 245 / 10%);
+  border-bottom-color: rgb(186 216 245 / 14%);
 }
 
 .docs-prose th {
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--text-soft);
   white-space: nowrap;
+  background: rgb(35 71 102 / 4.5%);
+}
+
+:root.dark .docs-prose th {
+  background: rgb(148 204 245 / 6%);
+  color: var(--text-primary);
+}
+
+/* Keep first-column identifiers crisp on one line, while long schema snippets in description columns wrap at spaces */
+.docs-prose td:first-child,
+.docs-prose td:first-child code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.docs-prose td:not(:first-child) code {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .docs-copy-btn {

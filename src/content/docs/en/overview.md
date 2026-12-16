@@ -1,6 +1,6 @@
 ---
 title: "Overview & Architecture"
-description: "System architecture, Software Factory and GitOps boundary, why Substrate runs separately with microVMs, and the 6 Kabiro apps."
+description: "How Kabiro turns approved specifications into verified code and GitOps releases inside isolated Substrate microVMs."
 section: "start"
 sectionOrder: 1
 order: 1
@@ -14,51 +14,67 @@ nextSteps:
     reason: "Reach a running cluster and verified /health/ready endpoint in minutes."
   - slug: "import-repo"
     title: "Adopt an Existing Repo"
-    reason: "Add the 3 declarative repository files without changing application logic."
+    reason: "Add the 3 Zod-validated repository files without changing app code."
 ---
 
-Kabiro is a self-hosted, **requirements-first open-source software factory** (Apache-2.0, zero telemetry) for Kubernetes (`linux/arm64` and `linux/amd64`). Teams author requirements, delegate coding inside isolated microVM sandboxes, verify exact Git commits, test framework-agnostic AI agents, and hand off clean GitOps pull requests to their own production clouds.
+Kabiro is a self-hosted, **requirements-first open-source software factory** (Apache-2.0, zero telemetry) for Kubernetes (`linux/arm64` and `linux/amd64`). Teams write and approve specifications, delegate coding inside isolated microVM sandboxes, verify exact Git commits, test framework-agnostic AI agents, and hand off clean GitOps pull requests to their own production clouds.
 
-<figure>
-  <img src="/diagrams/kabiro-architecture-en.svg" alt="Kabiro System Architecture: Clients and Local IDEs, Namespace-Scoped Kabiro Helm Chart, Separate Substrate v1.0.1 microVM Operator Pool, and Customer GitOps and Production Cloud" loading="eager" />
-  <figcaption>Kabiro bundles its Control Plane, Traefik v3 Edge, Shared Stateless IDE, PostgreSQL 19, Forgejo, OpenBao, Garage S3, and Offline Voice in one Helm chart. Substrate v1.0.1 runs separately on dedicated microVM (or fallback gVisor) worker nodes.</figcaption>
-</figure>
+## Choose Your Starting Path
 
-## The Software Factory & GitOps Boundary
-
-<div class="docs-callout" data-tone="boundary">
-  <div class="docs-callout-title">HARD ARCHITECTURAL BOUNDARY</div>
-  <p>Kabiro never executes production cloud applies, never holds production cloud credentials, never hosts a cloud deploy OIDC issuer, and never serves customer production traffic.</p>
+<div class="docs-goal-grid">
+  <a href="/docs/quickstart/" class="docs-goal-card">
+    <span class="docs-goal-kicker">DEPLOY</span>
+    <span class="docs-goal-title">Run on Kubernetes</span>
+    <span class="docs-goal-desc">Install pinned tools with mise or deploy the Helm chart with Substrate microVMs.</span>
+  </a>
+  <a href="/docs/import-repo/" class="docs-goal-card">
+    <span class="docs-goal-kicker">ONBOARD</span>
+    <span class="docs-goal-title">Adopt an Existing Repo</span>
+    <span class="docs-goal-desc">Add actor-template.json, system.json, and kabiro-verification.yml in 5 minutes.</span>
+  </a>
+  <a href="/docs/factory-mcp/" class="docs-goal-card">
+    <span class="docs-goal-kicker">CONNECT</span>
+    <span class="docs-goal-title">Use Local IDE &amp; Agents</span>
+    <span class="docs-goal-desc">Connect OpenCode, Claude Code, Cursor, or VS Code via 10-tool MCP and SSH :2222.</span>
+  </a>
 </div>
 
-- **Kabiro owns:** planning, requirements approval, Wiki, isolated Substrate Workspaces, autonomous coding agents, exact-commit verification, Focus Review Video QA, framework-agnostic Agents Studio, immutable Release artifacts, and GitOps IaC/CI handover PRs.
-- **Your cloud and CI own:** production infrastructure applies (Terraform, OpenTofu, ArgoCD, Flux, GitHub Actions, GitLab CI), production secrets, custom production domains, and 24/7 SLAs.
+## How a Change Flows End-to-End
 
-If Kabiro is stopped, upgraded, or restarted, every deployed production application and AI agent continues running undisturbed inside your own cloud.
+Every change follows one explicit lifecycle from idea to immutable release:
 
-## Why Substrate Runs as a Separate Cluster Operator
+1. **Plan & Approve (`Home`):** Product and engineering draft a Ticket manually (zero unsolicited AI runs) or sharpen acceptance criteria with an optional AI interview. Clicking **Implement** pins and approves that exact specification revision.
+2. **Build in Isolation (`Workspaces` & `IDE`):** Substrate provisions or forks a fast project microVM Actor (`SourceTag`). Coding agents implement the spec while developers inspect files or terminals in the shared stateless browser IDE or over native SSH `:2222`.
+3. **Verify the Exact Commit (`Verification` & `Focus Review`):** Forgejo runs `.forgejo/workflows/kabiro-verification.yml` on the pull request commit SHA, followed by a Read-Only Auto-Reviewer (zero shell, zero secrets) and an automated **Focus Review Video** alongside the live preview (`*.runtime.<domain>`).
+4. **Test AI Agents (`Agents`):** If the repository ships AI agents, test and score them directly from `.kabiro/agents.json` with HTTP/SSE, Voice WS, or CLI adapters and non-destructive `evals.json`.
+5. **Hand Off via GitOps (`System`):** Publish an immutable Release artifact and hand off production IaC/CI changes as reviewable pull requests to your own ArgoCD, Flux, Terraform, or CI runner.
 
-Substrate (`ate-system`) is intentionally installed outside the Kabiro Helm chart, for the same reason `cert-manager` or `kata-containers` live at cluster level:
+## System Architecture
 
-1. **Zero Cluster-RBAC for Kabiro:** Substrate manages cluster-wide CRDs, node taints, and KVM `microvm` (or `gvisor`) worker pools. Keeping it separate allows the Kabiro Helm chart to run **strictly namespace-scoped with zero cluster-wide RBAC, zero CRDs, and non-root read-only containers**.
-2. **Independent Lifecycles:** Platform teams install and upgrade Substrate once per cluster on dedicated runtime worker nodes, while Kabiro releases upgrade independently without touching worker pools.
+<figure>
+  <img src="/diagrams/kabiro-architecture-en.svg" alt="Kabiro 4-Zone System Architecture: Clients, Namespace-Scoped Kabiro Helm Chart, Separate Substrate v1.0.1 microVM Operator, and Customer GitOps Cloud" loading="eager" />
+  <figcaption>Kabiro bundles Control Plane, Traefik v3 Edge, Shared Stateless IDE, PostgreSQL 19, Forgejo, OpenBao, Garage S3, and Offline Voice in one namespace-scoped chart. Substrate v1.0.1 runs separately on dedicated microVM (or fallback gVisor) worker nodes.</figcaption>
+</figure>
 
-## Core Components at a Glance
+## Two Hard Architectural Boundaries
 
-| Component | Role |
-| :--- | :--- |
-| **Kabiro Control Plane** (`apps/kabiro`) | Solid 2 + TanStack Start web app, authenticated server functions, SSE live sync, Orchestrator, framework-agnostic Agents Studio, and GitOps System Studio. |
-| **Traefik v3 Edge** | Namespace-scoped reverse proxy (zero cluster RBAC) handling HTTPS (`443`), automatic Let's Encrypt DNS-01 wildcard TLS, and native TCP SSH on port `2222`. |
-| **Shared Stateless IDE** | Shared browser Theia IDE Deployment (never per-user K8s pods). App build failures never block source inspection or terminal access. |
-| **PostgreSQL 19 + Forgejo** | Lean, zero-trigger Drizzle + PostgreSQL 19 relational store (`packages/db`) and internal Git authority with optional external mirrors. Managed PostgreSQL is supported. |
-| **OpenBao + Garage S3 + Voice** | Purpose-split write-only secrets vault, S3 object storage for attachments and immutable Releases (external S3 supported), and cluster-local offline Speech-to-Text. |
-| **Substrate v1.0.1 & Connectors** | Isolated `microvm` (recommended on KVM + NVMe) or `gvisor` *Actors* with durable `MEMORY`/`ROOTFS` suspend & resume, plus lightweight Go connectors over SPIFFE mTLS. |
+<div class="docs-callout" data-tone="boundary">
+  <div class="docs-callout-title">1. SOFTWARE FACTORY &amp; GITOPS BOUNDARY</div>
+  <p>Kabiro never executes production cloud applies, never holds production cloud credentials, never hosts a cloud deploy OIDC issuer, and never serves customer production traffic. Stopping or upgrading Kabiro never interrupts your running production apps or AI agents.</p>
+</div>
+
+<div class="docs-callout">
+  <div class="docs-callout-title">2. WHY SUBSTRATE RUNS AS A SEPARATE OPERATOR</div>
+  <p>Substrate (<code>ate-system</code>) manages cluster-wide CRDs, node taints, and KVM <code>microvm</code> worker pools, just like <code>cert-manager</code> or <code>kata-containers</code>. Keeping it outside Kabiro's Helm chart lets Kabiro itself run strictly namespace-scoped with <strong>zero cluster-wide RBAC and zero CRDs</strong>.</p>
+</div>
 
 ## The Six Top-Level Workspace Apps
 
-1. **Home:** Kanban board, Epics, Tickets, manual-first requirements approval, and the Orchestrator assistant.
-2. **Agents:** Framework-agnostic, repo-first Agents Studio (`.kabiro/agents.json`) with live chat, eval suites, suggestion PRs, and OTel trace replay.
-3. **System:** Observed 2D topology canvas (repo services, datastores, agents, MCPs, OTLP signals), immutable Releases, and GitOps IaC/CI handover.
-4. **Wiki:** Self-updating project documentation, scoped Skills, and OpenCode Learning Repo Audits.
-5. **IDE:** Shared stateless browser Theia IDE, integrated terminal, and Yjs real-time collaboration.
-6. **Preview:** Live running application preview (`*.runtime.<domain>`) with Focus Review Video and blocking multi-user App QA threads.
+| App | What Teams Do Here |
+| :--- | :--- |
+| `Home` | Kanban board, Epics, Tickets, manual-first spec approval, and the scoped Orchestrator assistant. |
+| `Agents` | Framework-agnostic, repo-first Agents Studio (`.kabiro/agents.json`) with live chat, evals, suggestion PRs, and OTel replay. |
+| `System` | Observed 2D topology canvas (repo services, datastores, agents, MCPs, OTLP signals), Releases, and GitOps IaC/CI handover. |
+| `Wiki` | Self-updating project documentation, scoped Skills, and OpenCode Learning Repo Audits. |
+| `IDE` | Shared stateless browser Theia IDE and integrated terminal backed by the active Substrate Actor. |
+| `Preview` | Live running application preview (`*.runtime.<domain>`) with Focus Review Video and blocking App QA threads. |

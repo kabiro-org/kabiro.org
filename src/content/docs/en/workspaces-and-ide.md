@@ -1,6 +1,6 @@
 ---
-title: "Workspaces, Shared IDE & Yjs"
-description: "Substrate microVM Workspaces (with gVisor fallback), userfaultfd warm resume, shared stateless Developer IDE, egress allowlists, and Yjs collaboration."
+title: "Workspaces & Shared IDE"
+description: "Substrate microVM Workspaces (with gVisor fallback), userfaultfd warm resume, shared stateless Developer IDE, egress allowlists, and OOM step-up."
 section: "guides"
 sectionOrder: 2
 order: 2
@@ -17,12 +17,12 @@ nextSteps:
     reason: "Configure KVM microVM worker pools and local NVMe snapshot storage."
 ---
 
-Every Ticket and personal coding session runs inside a native **Substrate Actor** on dedicated runtime worker nodes, backed by a **shared stateless Developer IDE** Deployment.
+Every Ticket and personal coding session runs inside an isolated native **Substrate Actor** on dedicated runtime worker nodes, paired with a **shared stateless Developer IDE** Deployment.
 
 <figure>
   <img src="/screens/ide-light.jpg" alt="Kabiro isolated Kubernetes Workspace with shared Browser Theia IDE, terminal, and running services" class="dark:hidden" loading="lazy" />
   <img src="/screens/ide-dark.jpg" alt="Kabiro Browser Theia IDE workspace in dark mode" class="hidden dark:block" loading="lazy" />
-  <figcaption>Isolated Workspace: shared Browser Theia IDE, integrated terminal, live services, and durable Pause/Resume inside a Substrate Actor.</figcaption>
+  <figcaption>Isolated Workspace: shared stateless Browser Theia IDE, integrated terminal, live services, and durable Pause/Resume inside a Substrate Actor.</figcaption>
 </figure>
 
 ## microVM (Recommended) vs. gVisor Runtime
@@ -47,7 +47,7 @@ Every Ticket and personal coding session runs inside a native **Substrate Actor*
 
 ## Fast Project Forking & Durable Suspend / Resume
 
-After first Source admission, the native Actor remains the canonical owner of Workspace files:
+After first Source admission, the native Actor stays the canonical owner of your Workspace files:
 
 - **Shared Project Atespace & `SourceTag` Forking:** Projects share a content-addressed Atespace (`proj-<id>`) and base tags (`CreateTag` / `SourceTag`) so new Ticket Workspaces and Warm Main Previews boot rapidly (~100 ms `app_ready`) instead of cloning and installing from scratch.
 - **Pause (Durable Suspend):** Calls `SuspendActor` (`DURABILITY_MODE_ASYNCHRONOUS` for fast pauses and auto idle-preempt, `DURABILITY_MODE_SYNCHRONOUS` when publishing a shared project base tag) with `MEMORY` fidelity preferred and clean `ROOTFS` fallback.
@@ -55,11 +55,11 @@ After first Source admission, the native Actor remains the canonical owner of Wo
 
 ## Shared Stateless Developer IDE
 
-- The browser **Theia IDE** runs as a **shared stateless Kubernetes Deployment** rather than spawning per-user IDE pods, cutting cluster RAM and startup latency dramatically.
+- The browser **Theia IDE** runs as a **shared stateless Kubernetes Deployment** rather than spawning per-user IDE pods, reducing cluster RAM and startup latency dramatically.
 - **App health never gates Source:** Even if the application fails to compile or crashes on boot, the IDE, file tree, Git panel, and terminal remain fully interactive.
 
 ## Isolation, Egress Allowlist & Self-Healing
 
-- **Per-Project Egress Allowlist:** Restrict outbound network destinations per project while keeping default-deny egress enforced by Substrate.
+- **Per-Project Egress Allowlist:** Restrict outbound network destinations per project while Substrate enforces default-deny egress.
 - **OOM Auto-Step-Up:** Automatically detects out-of-memory kills and steps up Actor compute reservations cleanly.
-- **Yjs Collaboration & Writer Ownership:** Personal Workspaces are private by default and can be shared explicitly for observation or collaborative editing via Yjs. Ticket Workspaces enforce explicit writer ownership so human developers and coding agents never clobber edits (`workspace({ action: "takeOver" })` / `workspace({ action: "release" })`).
+- **Private-by-Default Personal Workspaces & Deterministic Writer Authority:** Personal Workspaces belong strictly to their owner, while Ticket Workspaces coordinate active human and coding-agent writes cleanly so edits never clobber one another.
