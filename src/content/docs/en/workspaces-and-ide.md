@@ -1,6 +1,6 @@
 ---
 title: "Workspaces & Shared IDE"
-description: "Substrate microVM Workspaces (with gVisor fallback), userfaultfd warm resume, shared stateless Developer IDE, egress allowlists, and OOM step-up."
+description: "Why Kabiro uses Substrate microVMs (with gVisor fallback), durable suspend/resume, shared stateless Developer IDE, egress allowlists, and OOM step-up."
 section: "guides"
 sectionOrder: 2
 order: 2
@@ -13,53 +13,43 @@ nextSteps:
     title: "Native Remote-SSH (:2222)"
     reason: "Connect local VS Code, Cursor, or Zed directly into any Workspace."
   - slug: "helm-production"
-    title: "Helm Chart & Substrate (microVM)"
+    title: "Helm Chart, Substrate & Git Mirrors"
     reason: "Configure KVM microVM worker pools and local NVMe snapshot storage."
 ---
 
-Every Ticket and personal coding session runs inside an isolated native **Substrate Actor** on dedicated runtime worker nodes, paired with a **shared stateless Developer IDE** Deployment.
+Every Ticket and personal coding session executes inside an isolated **Substrate Workspace** on dedicated runtime worker nodes, paired with a **shared stateless Developer IDE** Deployment.
 
 <figure>
   <img src="/screens/ide-light.jpg" alt="Kabiro isolated Kubernetes Workspace with shared Browser Theia IDE, terminal, and running services" class="dark:hidden" loading="lazy" />
   <img src="/screens/ide-dark.jpg" alt="Kabiro Browser Theia IDE workspace in dark mode" class="hidden dark:block" loading="lazy" />
-  <figcaption>Isolated Workspace: shared stateless Browser Theia IDE, integrated terminal, live services, and durable Pause/Resume inside a Substrate Actor.</figcaption>
+  <figcaption>Isolated Workspace: shared stateless Browser Theia IDE, integrated terminal, live services, and durable Pause/Resume.</figcaption>
 </figure>
 
-## microVM (Recommended) vs. gVisor Runtime
+## Why microVMs? Honest Runtime Comparison
 
-<div class="docs-tabs" data-tabs data-tab-sync="runtime">
-  <div class="docs-tabs-bar" role="tablist" aria-label="Substrate runtime class">
-    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="microvm" aria-selected="true">microVM (Production Recommended)</button>
-    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="gvisor" aria-selected="false">gVisor (Local Kind / Non-KVM)</button>
-  </div>
-  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="microvm">
-    <p>Run vanilla <code>ateworker-microvm</code> on KVM-enabled Linux nodes with local NVMe mounted at <code>/var/lib/ate/snapshots</code> (for example Azure AKS <code>Standard_D8ds_v5</code> / <code>D16ds_v5</code>):</p>
-    <ul>
-      <li><strong><code>userfaultfd</code> demand-paged memory restore:</strong> ~1-3 s warm resume even on multi-GB monorepos.</li>
-      <li><strong><code>virtio-fs</code> rootfs:</strong> 3-5x faster package installs and Git I/O compared to userspace filesystem shims.</li>
-      <li><strong>Hardware virtualization boundary:</strong> Dedicated kernel per sandbox, zero custom worker image build required.</li>
-    </ul>
-  </div>
-  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="gvisor" hidden>
-    <p>Run vanilla <code>ateworker-gvisor</code> whenever nodes lack <code>/dev/kvm</code> (such as local Kind clusters or nested VMs without KVM exposure). Uses the exact same Kabiro connector, SPIFFE mTLS, and snapshot contract.</p>
-  </div>
-</div>
+Autonomous coding agents execute arbitrary build scripts, package managers, and test suites. Standard Kubernetes Pods share the host Linux kernel, while Docker-in-Docker requires privileged containers. Kabiro runs exclusively on pinned official **Substrate v1.0.1** and supports two sandbox classes:
 
-## Fast Project Forking & Durable Suspend / Resume
+| Runtime | Isolation Boundary | Warm Resume | Filesystem & Git I/O | Best For |
+| :--- | :--- | :--- | :--- | :--- |
+| **`microvm`** *(Recommended)* | Dedicated Linux kernel per sandbox (KVM hardware virtualization) | **~1-3 s** via `userfaultfd` demand-paged memory restore | **3-5x faster** via `virtio-fs` rootfs | Production Kubernetes clusters on KVM + local NVMe nodes (e.g. AKS `Standard_D8ds_v5` / `D16ds_v5`). |
+| **`gvisor`** *(Fallback)* | Userspace kernel (`runsc`) syscall interception | Seconds (memory or rootfs snapshot) | Good for small/medium repos; slower on heavy `node_modules` | Local Kind clusters or cloud VMs without `/dev/kvm`. |
+| Standard K8s Pod / DinD *(Not used)* | Shared host kernel or privileged host daemon | Cold container restart | Fast, but high blast radius | Not supported by Kabiro by design. |
 
-After first Source admission, the native Actor stays the canonical owner of your Workspace files:
+## Fast Forking & Durable Suspend / Resume
 
-- **Shared Project Atespace & `SourceTag` Forking:** Projects share a content-addressed Atespace (`proj-<id>`) and base tags (`CreateTag` / `SourceTag`) so new Ticket Workspaces and Warm Main Previews boot rapidly (~100 ms `app_ready`) instead of cloning and installing from scratch.
-- **Pause (Durable Suspend):** Calls `SuspendActor` (`DURABILITY_MODE_ASYNCHRONOUS` for fast pauses and auto idle-preempt, `DURABILITY_MODE_SYNCHRONOUS` when publishing a shared project base tag) with `MEMORY` fidelity preferred and clean `ROOTFS` fallback.
-- **Resume Without Inference:** Restores the original Actor without copying source files or starting AI inference. Opening files, running commands, or connecting over SSH/MCP wakes paused compute automatically.
+Once a Workspace admits your repository's source tree, the sandbox remains the canonical owner of your working files:
+
+- **Shared Project Base Tags:** Projects maintain a warm project base snapshot so new Ticket Workspaces and Main Previews fork and reach `app_ready` in ~100 ms instead of re-cloning Git and reinstalling dependencies from scratch.
+- **Zero-Compute Pause (Suspend):** Idle or manually paused Workspaces suspend durably to disk (`MEMORY` snapshot preferred so running dev servers and open PTYs resume cleanly; automatic `ROOTFS` fallback restarts processes while preserving every file).
+- **Resume Without Inference:** Opening a file, running a terminal command, or attaching over SSH/MCP wakes a paused Workspace automatically, and **never** starts an unsolicited AI coding turn.
 
 ## Shared Stateless Developer IDE
 
-- The browser **Theia IDE** runs as a **shared stateless Kubernetes Deployment** rather than spawning per-user IDE pods, reducing cluster RAM and startup latency dramatically.
-- **App health never gates Source:** Even if the application fails to compile or crashes on boot, the IDE, file tree, Git panel, and terminal remain fully interactive.
+- Rather than spinning up one heavy IDE pod per user, Kabiro serves the browser **Theia IDE** from a **shared stateless Deployment** connected over internal mTLS to whichever Workspace you open.
+- **App failures never block engineering:** Even if your application fails to compile or crashes on boot, the file tree, Git view, and integrated terminal remain fully interactive.
 
-## Isolation, Egress Allowlist & Self-Healing
+## Network & Compute Guardrails
 
-- **Per-Project Egress Allowlist:** Restrict outbound network destinations per project while Substrate enforces default-deny egress.
-- **OOM Auto-Step-Up:** Automatically detects out-of-memory kills and steps up Actor compute reservations cleanly.
-- **Private-by-Default Personal Workspaces & Deterministic Writer Authority:** Personal Workspaces belong strictly to their owner, while Ticket Workspaces coordinate active human and coding-agent writes cleanly so edits never clobber one another.
+- **Per-Project Egress Allowlist:** Substrate enforces default-deny egress by default; Project Managers explicitly allow only the package registries or API hosts a project needs.
+- **Automatic OOM Step-Up:** If a heavy build or test runner exceeds the default reservation (`1500m` CPU / `3072 MiB` RAM), Kabiro detects the out-of-memory kill and steps up the sandbox compute allocation cleanly.
+- **Private Personal Workspaces & Coordinated Ticket Writes:** Personal Workspaces belong exclusively to their owner, while Ticket Workspaces coordinate active human and coding-agent writes so edits never overwrite each other.

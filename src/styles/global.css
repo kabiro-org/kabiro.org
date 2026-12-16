@@ -599,7 +599,7 @@
 .docs-prose pre {
   position: relative;
   margin: 1.2rem 0 1.55rem;
-  padding: 1rem 5.4rem 1rem 1.15rem;
+  padding: 2.35rem 1.15rem 1rem;
   border-radius: 12px;
   border: 1px solid rgb(15 25 35 / 14%);
   background: #0b121b !important;
@@ -608,6 +608,18 @@
   font-family: var(--font-mono);
   font-size: 0.825rem;
   line-height: 1.64;
+}
+
+.docs-code-file pre {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 1rem 1.15rem !important;
+}
+
+.docs-code-file-bar .docs-copy-btn {
+  position: static;
+  padding: 0.16rem 0.52rem;
 }
 
 :root.dark .docs-prose pre {
@@ -778,8 +790,7 @@
   background: var(--surface-soft);
 }
 
-.docs-prose figure img {
-  display: block;
+:where(.docs-prose figure img) {
   width: 100%;
   height: auto;
 }
@@ -834,8 +845,11 @@
   color: var(--text-primary);
 }
 
-/* Keep first-column identifiers crisp on one line, while long schema snippets in description columns wrap at spaces */
-.docs-prose td:first-child,
+/* Keep individual first-column code identifiers crisp on one line, while allowing multi-item cells to wrap between items */
+.docs-prose td:first-child {
+  white-space: normal;
+}
+
 .docs-prose td:first-child code {
   white-space: nowrap;
   overflow-wrap: normal;

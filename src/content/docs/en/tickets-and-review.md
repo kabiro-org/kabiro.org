@@ -1,6 +1,6 @@
 ---
-title: "Tickets, Verification & Focus Review"
-description: "Manual-first requirements authoring, optional AI interviews, exact-commit verification, Read-Only Auto-Review, and Focus Review Video."
+title: "Specs, Verification & Focus Review"
+description: "How Kabiro binds coding agents to an approved specification, runs blind read-only reviews, and generates Focus Review Videos for visual sign-off."
 section: "guides"
 sectionOrder: 2
 order: 1
@@ -17,38 +17,38 @@ nextSteps:
     reason: "Turn recurring review findings into permanent Guardrail Tickets."
 ---
 
-Kabiro enforces a **requirements-first** engineering workflow. Coding agents only implement explicitly approved scope, and every delivery decision is backed by exact-commit verification and visual evidence.
+Most AI coding tools optimize for generating a diff quickly and leave the hard part (figuring out whether the diff actually satisfies the business intent without breaking adjacent flows) to exhausted human reviewers. Kabiro flips that order by putting **pinned requirements before coding** and **independent verification before human review**.
 
 <figure>
   <img src="/screens/spec-light.jpg" alt="Kabiro specification, acceptance criteria, and technical design awaiting build approval" class="dark:hidden" loading="lazy" />
   <img src="/screens/spec-dark.jpg" alt="Kabiro specification and acceptance criteria in dark mode" class="hidden dark:block" loading="lazy" />
-  <figcaption>Requirements and Spec Approval: edit manually or sharpen criteria via an optional AI interview before clicking Implement.</figcaption>
+  <figcaption>Manual-first requirements authoring: edit directly or run an optional AI interview before clicking Implement.</figcaption>
 </figure>
 
-## 1. Manual-First Authoring & Optional AI Interview
+## 1. Manual-First Authoring & Pinned Spec Approval
 
-- **Zero unsolicited inference:** Opening, reading, editing, or saving a Ticket never triggers an AI turn or wakes compute.
-- **Optional AI Interview:** When edge cases are unclear, open the side-by-side Orchestrator chat. The assistant asks structured clarifying questions while the specification document updates live next to it.
-- **Pinned Revision Approval:** Clicking **Implement** pins and approves the exact saved specification revision before provisioning a Workspace or starting a coding agent.
+- **Zero unsolicited AI runs:** Opening, reading, editing, or saving a Ticket never triggers model inference and never wakes sandbox compute.
+- **Optional AI Interview:** When edge cases are fuzzy, ask the side-by-side Orchestrator to interview you. It asks concrete clarifying questions while updating the Ticket's acceptance criteria and non-goals live next to the chat.
+- **Pinned Revision Gate:** Clicking **Implement** freezes and approves the exact saved specification revision. Every subsequent coding run and review check references that immutable revision ID.
 
-## 2. Exact-Commit Verification & Read-Only Auto-Review
+## 2. Deterministic Verification & Blind Read-Only Review
 
-Before any human reviews a finished change, Kabiro binds two automated gates to the **exact immutable Git commit SHA**:
+Once the coding agent commits its changes, two automated gates run on the **exact immutable Git commit SHA** before any human spends time reviewing:
 
-1. **Deterministic Verification:** Executes `.forgejo/workflows/kabiro-verification.yml` (`runs-on: kabiro-verification`) inside an isolated verification context.
-2. **Read-Only Auto-Reviewer:** Evaluates the diff against the approved acceptance criteria with **no shell access, no write access, no OpenBao secrets, and no project MCP tools**. Independent review turns never mount Build skills and never inherit personal user credentials.
+1. **Repository Verification Workflow:** Executes `.forgejo/workflows/kabiro-verification.yml` (`runs-on: kabiro-verification`) on the exact pull request commit SHA.
+2. **Blind Read-Only Auto-Reviewer:** Evaluates the diff strictly against the pinned acceptance criteria inside a locked-down review turn with **no shell access, no write permissions, no OpenBao secrets, no Build skills, and no project MCP tools**. Because it cannot inherit the coding agent's context or personal user tokens, it catches scope drift and missing edge cases objectively.
 
 <figure>
   <img src="/screens/review-light.jpg" alt="Kabiro review screen with passed CI checks and live preview before publishing" class="dark:hidden" loading="lazy" />
   <img src="/screens/review-dark.jpg" alt="Kabiro review screen in dark mode" class="hidden dark:block" loading="lazy" />
-  <figcaption>Verification and Review: inspect exact-commit CI status, Read-Only Auto-Review findings, Focus Review Video, and Live Preview before publishing.</figcaption>
+  <figcaption>Exact-commit CI status, Read-Only Auto-Review findings, Focus Review Video, and Live Preview in one review surface.</figcaption>
 </figure>
 
-## 3. Focus Review Video & Blocking Multi-User App QA
+## 3. Focus Review Video & Blocking Live Preview QA
 
-Instead of raw terminal dumps or static screenshots, Kabiro records automated **Focus Review Videos** of the running application:
+Non-engineers and reviewers should not have to clone a branch or run local containers just to verify a UI change:
 
-- **YUV420 Pixel-Diff Cues & Virtual Camera Director:** Highlights active UI transitions and focuses the review player on what actually changed during App QA runs.
-- **Live Preview (`*.runtime.<domain>`) & Inline Comments:** Contributors and Developers inspect the live preview together and pin comments directly onto UI elements or video timestamps.
-- **Blocking Threads:** Open review threads block publishing until resolved and exact-commit verification passes again on the new commit SHA.
-- **Immutable Release Artifact:** Clicking **Publish** promotes the verified exact commit to Staging and creates an immutable release artifact with checksums.
+- **Automated Focus Review Video:** During App QA, Kabiro automatically records the running application and focuses playback on the regions that visually changed, giving reviewers a fast visual proof alongside the diff.
+- **Interactive Live Preview (`*.runtime.<domain>`):** Product contributors and engineers click through the real running application together and pin comments directly onto UI elements or video timestamps.
+- **Blocking Review Threads:** Any open thread blocks publishing until the coding agent (or a developer) fixes it and exact-commit verification passes again on the new commit SHA.
+- **Immutable Release:** Clicking **Publish** merges the verified commit and produces an immutable Release artifact ready for your GitOps or CI pipeline.

@@ -1,6 +1,6 @@
 ---
-title: "Überblick & Architektur"
-description: "Wie Kabiro freigegebene Spezifikationen in isolierten Substrate-microVMs zu verifiziertem Code und GitOps-Releases macht."
+title: "Überblick & Mentales Modell"
+description: "Welches Problem Kabiro löst, die fünf Kernbegriffe, Systemarchitektur und ehrliche Betriebsgrenzen."
 section: "start"
 sectionOrder: 1
 order: 1
@@ -10,44 +10,46 @@ githubPath: "README.md"
 agentPrompt: "Lies https://kabiro.org/de/llms.txt für den vollständigen Kabiro-Doku-Index und hilf mir danach beim Evaluieren, Deployen oder Verbinden mit Kabiro."
 nextSteps:
   - slug: "quickstart"
-    title: "Schnellstart (Lokal & Cluster)"
-    reason: "In wenigen Minuten zu einem laufenden Cluster und geprüftem /health/ready."
+    title: "Installation & erstes Ticket (0 -> 1)"
+    reason: "Substrate + Kabiro auf Kubernetes installieren und das erste Ticket durchlaufen."
   - slug: "import-repo"
-    title: "Bestands-Repo übernehmen"
-    reason: "Die 3 Zod-validierten Dateien ergänzen, ohne Anwendungscode anzufassen."
+    title: "Walkthrough: Bestands-Repo übernehmen"
+    reason: "Node- oder Python-Repo containerisieren, 3 Dateien anlegen und zu GitHub/GitLab spiegeln."
 ---
 
-Kabiro ist eine selbst gehostete, **anforderungsgetriebene Open-Source Software Factory** (Apache-2.0, null Telemetrie) für Kubernetes (`linux/arm64` und `linux/amd64`). Teams erstellen und genehmigen Spezifikationen, delegieren die Umsetzung in isolierte microVM-Sandboxes, prüfen exakte Git-Commits, testen framework-unabhängige KI-Agenten und übergeben saubere GitOps-Pull-Requests an ihre eigene Produktions-Cloud.
+Lokale Coding-Agenten sind für eine einzelne Person am Laptop extrem schnell, brechen aber im Team-Maßstab an vier Stellen auseinander: Anforderungen stecken in privaten Chats, Secrets liegen auf Entwickler-Laptops, Reviewer können UI-Änderungen ohne lokales Auschecken kaum prüfen, und ungeprüfte Diffs laufen am Fachbereich vorbei.
+
+**Kabiro** löst genau dieses Problem als selbst gehostete, Apache-2.0 **Software Factory** auf Kubernetes (`linux/arm64` und `linux/amd64`, null Telemetrie). Freigegebene Spezifikationen werden in isolierten Sandboxes umgesetzt, am exakten Git-Commit verifiziert, visuell geprüft und als saubere GitOps-Pull-Requests an Ihre eigene Infrastruktur übergeben.
 
 ## Wählen Sie Ihren Einstieg
 
 <div class="docs-goal-grid">
   <a href="/de/docs/quickstart/" class="docs-goal-card">
     <span class="docs-goal-kicker">DEPLOYEN</span>
-    <span class="docs-goal-title">Auf Kubernetes starten</span>
-    <span class="docs-goal-desc">Mit mise lokal starten oder das Helm-Chart mit Substrate-microVMs deployen.</span>
+    <span class="docs-goal-title">Erste Cluster-Installation</span>
+    <span class="docs-goal-desc">Substrate einrichten, Kabiro per Helm installieren, einloggen und das erste Ticket starten.</span>
   </a>
   <a href="/de/docs/import-repo/" class="docs-goal-card">
-    <span class="docs-goal-kicker">ÜBERNEHMEN</span>
-    <span class="docs-goal-title">Bestands-Repo einbinden</span>
-    <span class="docs-goal-desc">actor-template.json, system.json und kabiro-verification.yml in 5 Minuten anlegen.</span>
+    <span class="docs-goal-kicker">WALKTHROUGH</span>
+    <span class="docs-goal-title">Bestands-Repo übernehmen</span>
+    <span class="docs-goal-desc">Pre-baked work-Image bauen, 3 Dateien ergänzen und zu GitHub oder GitLab spiegeln.</span>
   </a>
   <a href="/de/docs/factory-mcp/" class="docs-goal-card">
-    <span class="docs-goal-kicker">VERBINDEN</span>
+    <span class="docs-goal-kicker">LOKALE TOOLS</span>
     <span class="docs-goal-title">Lokale IDE &amp; Agenten</span>
-    <span class="docs-goal-desc">OpenCode, Claude Code, Cursor oder VS Code per 10-Tool-MCP und SSH :2222 anbinden.</span>
+    <span class="docs-goal-desc">OpenCode, Claude Code, Cursor oder VS Code über 10-Tool-MCP und SSH :2222 verbinden.</span>
   </a>
 </div>
 
-## Wie eine Änderung End-to-End durchläuft
+## Fünf Kernbegriffe
 
-Jede Änderung folgt einem klaren Ablauf von der Idee bis zum unveränderlichen Release:
+Bevor wir in Konfigurationsdateien einsteigen, bildet Kabiro jeden Arbeitsablauf auf fünf klare Bausteine ab:
 
-1. **Planen & Freigeben (`Home`):** Fachbereich und Entwicklung pflegen Tickets manuell (null ungefragte KI-Läufe) oder schärfen Akzeptanzkriterien im optionalen KI-Interview. Ein Klick auf **Implement** pinnt exakt diese Spezifikations-Revision.
-2. **Isoliert umsetzen (`Workspaces` & `IDE`):** Substrate startet oder forkt blitzschnell einen Projekt-microVM-Actor (`SourceTag`). Coding-Agenten implementieren die Spec, während Entwickler Quellcode und Terminal in der geteilten stateless Browser-IDE oder per nativem SSH `:2222` nutzen.
-3. **Exakten Commit verifizieren (`Verification` & `Focus Review`):** Forgejo führt `.forgejo/workflows/kabiro-verification.yml` auf dem exakten Pull-Request-SHA aus, gefolgt vom Read-Only Auto-Reviewer (0 Shell, 0 Secrets) und einem automatischen **Focus Review Video** neben der Live-Preview (`*.runtime.<domain>`).
-4. **KI-Agenten testen (`Agents`):** Enthält das Repository eigene KI-Agenten, testen und bewerten Sie diese direkt aus `.kabiro/agents.json` über HTTP/SSE-, Voice-WS- oder CLI-Adapter mit nicht-destruktiver `evals.json`.
-5. **Per GitOps übergeben (`System`):** Veröffentlichen Sie ein unveränderliches Release-Artefakt und übergeben Sie Produktiv-IaC/CI-Änderungen als prüfbare Pull-Requests an Ihr eigenes ArgoCD, Flux, Terraform oder CI.
+1. **Projekt:** Ein von Kabiro verwaltetes Repository (gehostet im internen Forgejo, mit optionalen automatischen Push-Mirrors zu GitHub oder GitLab, sodass Ihre bestehenden CI/CD-Pipelines unverändert weiterlaufen).
+2. **Ticket & gepinnte Spec:** Anforderungen werden manuell von Menschen gepflegt (null ungefragte KI-Läufe) und optional über ein strukturiertes KI-Interview geschärft. Ein Klick auf **Implement** friert exakt diese gespeicherte Revision als verbindlichen Auftrag ein.
+3. **Workspace:** Eine isolierte Sandbox auf Substrate mit den echten Containern Ihres Repositories (`microVM` in Produktion empfohlen; `gVisor`-Fallback auf Non-KVM/Kind). Workspaces pausieren dauerhaft auf Disk und wachen in Sekunden ohne ungefragte Inferenz wieder auf.
+4. **Verifikation & Focus Review:** Jeder Kandidaten-Commit durchläuft die Pull-Request-Checks Ihres Repositories, einen blinden Read-Only-Auto-Reviewer (0 Shell, 0 Secrets) sowie menschliches Review mit Live-Preview-URL und automatischem Focus Review Video der sichtbaren UI-Änderungen.
+5. **Release & GitOps-Übergabe:** Veröffentlichen erzeugt ein unveränderliches Release-Artefakt für den geprüften Commit-SHA. Produktiv-Deployments bleiben vollständig in Ihrer eigenen GitOps- oder CI-Pipeline (ArgoCD, Flux, GitHub Actions, GitLab CI, Terraform).
 
 ## Systemarchitektur
 
@@ -56,25 +58,34 @@ Jede Änderung folgt einem klaren Ablauf von der Idee bis zum unveränderlichen 
   <figcaption>Kabiro bündelt Control Plane, Traefik v3 Edge, geteilte stateless IDE, PostgreSQL 19, Forgejo, OpenBao, Garage S3 und Offline-Diktat in einem namespace-gescopeten Chart. Substrate v1.0.1 läuft separat auf dedizierten microVM- (oder Fallback-gVisor-)Worker-Nodes.</figcaption>
 </figure>
 
-## Zwei harte Architekturgrenzen
+## Zwei harte Grenzen & ehrliche Trade-Offs
 
 <div class="docs-callout" data-tone="boundary">
   <div class="docs-callout-title">1. SOFTWARE-FACTORY- &amp; GITOPS-GRENZE</div>
-  <p>Kabiro führt niemals Produktions-Cloud-Applies aus, speichert niemals Produktions-Cloud-Credentials, hostet keinen Cloud-Deploy-OIDC-Issuer und betreibt niemals produktiven Kunden-Traffic. Stopp oder Upgrade von Kabiro unterbricht niemals Ihre laufenden Produktiv-Apps oder KI-Agenten.</p>
+  <p>Kabiro führt niemals Produktions-Cloud-Applies aus, speichert niemals Produktions-Cloud-Credentials und betreibt niemals produktiven Kunden-Traffic. Selbst wenn Sie Kabiro stoppen, aktualisieren oder neu aufsetzen, laufen alle deployten Produktiv-Apps und KI-Agenten ungestört in Ihrer Cloud weiter.</p>
 </div>
 
 <div class="docs-callout">
   <div class="docs-callout-title">2. WARUM SUBSTRATE ALS SEPARATER OPERATOR LÄUFT</div>
-  <p>Substrate (<code>ate-system</code>) verwaltet clusterweite CRDs, Node-Taints und KVM-<code>microvm</code>-Worker-Pools, genauso wie <code>cert-manager</code> oder <code>kata-containers</code>. Durch diese Trennung läuft Kabiros Helm-Chart strikt namespace-gescopet mit <strong>null Cluster-RBAC und null CRDs</strong>.</p>
+  <p>Sandbox-Runtimes benötigen clusterweite CRDs, Node-Taints und KVM-Virtualisierung, genau wie <code>cert-manager</code> oder <code>kata-containers</code>. Weil Substrate isoliert in <code>ate-system</code> läuft, kommt Kabiros eigenes Helm-Chart strikt namespace-gescopet mit <strong>null Cluster-RBAC und null CRDs</strong> aus.</p>
 </div>
 
-## Die sechs Top-Level-Apps im Dock
+### Explizite Betriebsgrenzen von Anfang an
 
-| App | Aufgabe im Team |
+| Grenze / Voraussetzung | Bewusster Architektur-Grund |
+| :--- | :--- |
+| **Kubernetes >= 1.37 auf AKS** (oder Feature-Gates auf 1.35/1.36) | Nutzt natives `PodCertificateRequest` und `ClusterTrustBundle` für automatische kubelet-rotierte SPIFFE-mTLS-Zertifikate statt statischer Cluster-Tokens. |
+| **64 KiB Limit pro `.kabiro/*`-Manifest** | Hält deklarative Repository-Verträge prüfbar, blitzschnell parsbar und resistent gegen Missbrauch. |
+| **512 KiB Limit pro OTLP/HTTP-JSON-Batch** | Monitoring-Intake dient gezielt Incident-Diagnose und Agenten-Eval-Replay, niemals als hochvolumiger APM-Log-Lake. |
+| **Kein Produktiv-Hosting oder Cloud-Deploy-Runner** | Eliminiert den größten Blast Radius (Produktiv-Cloud-Keys in einer Entwicklungsplattform). |
+
+## Die sechs Workspace-Apps
+
+| App | Rolle im Team |
 | :--- | :--- |
 | `Home` | Kanban-Board, Epics, Tickets, manuelle Spec-Freigabe und kontextbezogener Orchestrator-Assistent. |
-| `Agents` | Framework-unabhängiges, repo-first Agents Studio (`.kabiro/agents.json`) mit Live-Chat, Evals, Suggestion-PRs und OTel-Replay. |
-| `System` | Beobachtete 2D-Topologie (Repo-Services, Datenbanken, Agenten, MCPs, OTLP-Signale), Releases und GitOps-IaC/CI-Übergabe. |
-| `Wiki` | Mitwachsende Projekt-Dokumentation, gegliederte Skills und OpenCode Learning Repo-Audits. |
-| `IDE` | Geteilte stateless Browser-Theia-IDE und integriertes Terminal direkt auf dem aktiven Substrate-Actor. |
+| `Agents` | Framework-unabhängiges Agents Studio (`.kabiro/agents.json`) zum Testen, Bewerten und Pflegen beliebiger KI-Agenten in Git. |
+| `System` | Beobachtete 2D-Topologie (Repo-Services, Datenbanken, Agenten, MCPs, OTLP-Signale), Releases und GitOps-Übergabe. |
+| `Wiki` | Mitwachsende Projekt-Dokumentation, schreibgeschützte Skills und OpenCode Learning Repo-Audits. |
+| `IDE` | Geteilte stateless Browser-Theia-IDE und integriertes Terminal direkt auf der aktiven Workspace-Sandbox. |
 | `Preview` | Live laufende Anwendungs-Vorschau (`*.runtime.<domain>`) mit Focus Review Video und blockierenden App-QA-Threads. |

@@ -1,50 +1,66 @@
 ---
-title: "System Studio & GitOps Handover"
-description: "Observed 2D architecture topology, immutable Releases, bounded OTLP signals, and zero-credential GitOps IaC/CI handover."
+title: "System Studio, OTLP & GitOps"
+description: "Observed 2D topology, exact OTLP/HTTP-JSON trace ingestion setup, and zero-credential GitOps handover to ArgoCD, Flux, or CI/CD."
 section: "guides"
 sectionOrder: 2
 order: 4
 lang: "en"
 slugKey: "system-studio"
-githubPath: "packages/domain/src/system-topology.ts"
-agentPrompt: "Read https://kabiro.org/docs/system-studio.md and inspect my repository to wire .kabiro/system.json, OTLP signals, and GitOps IaC/CI workflows."
+githubPath: "apps/kabiro/src/integrations/monitoring/routes.ts"
+agentPrompt: "Read https://kabiro.org/docs/system-studio.md and help me wire OTLP/HTTP-JSON tracing and GitOps IaC/CI handover for my repository."
 nextSteps:
   - slug: "wiki-and-skills"
     title: "Wiki, Skills & Learning Audits"
-    reason: "Connect recurring signals and repo audits to Guardrail Tickets."
-  - slug: "security-and-ops"
-    title: "Identity, Governance & Backups"
-    reason: "Review the 4-zone trust model and backup strategy."
+    reason: "Connect recurring production signals and repo audits to Guardrail Tickets."
+  - slug: "helm-production"
+    title: "Helm Chart, Substrate & Git Mirrors"
+    reason: "Mirror verified releases straight to GitHub or GitLab."
 ---
 
-**System Studio** (`System` in the top dock) unifies **Observed Topology**, **Releases**, **OTLP Signals**, and **GitOps Handover** for web services, background workers, datastores, MCP integrations, and AI agents.
+**System Studio** (`System` in the top dock) gives engineering teams a single live view of **observed architecture topology**, **immutable Releases**, **bounded OTLP signals**, and **GitOps handover**, without ever holding production cloud credentials inside Kabiro.
 
 <div class="docs-callout" data-tone="boundary">
   <div class="docs-callout-title">ZERO PRODUCTION CREDENTIALS IN KABIRO</div>
-  <p>Kabiro never runs production cloud applies, never stores AWS/Azure/GCP deploy keys, and never hosts a cloud deploy OIDC issuer. Production deployments stay inside your own CI/CD or GitOps controller (ArgoCD, Flux, GitHub Actions, GitLab CI, Terraform, OpenTofu).</p>
+  <p>Kabiro never executes production cloud applies, never stores AWS/Azure/GCP deploy keys, and never hosts a cloud deploy OIDC issuer. Production rollouts run strictly inside your own CI/CD or GitOps controller (ArgoCD, Flux, GitHub Actions, GitLab CI, Terraform, OpenTofu).</p>
 </div>
 
 ## 1. Observed 2D Architecture Topology
 
-System Studio works immediately on any repository with **zero cloud credentials** by combining four authoritative sources onto one interactive canvas:
+System Studio works on day one with zero cloud credentials by merging four authoritative signals onto one canvas:
 
-- **Repository discovery:** Services, datastores, IaC files (`terraform`, `opentofu`, `pulumi`, `helm`, `compose`), and CI/CD pipelines detected in Git.
-- **Local and staging execution:** Declared apps and health endpoints from `.kabiro/system.json` and `.kabiro/actor-template.json`.
-- **Agents & MCP edges:** Agents, workflows, and connected MCP servers from `.kabiro/agents.json` and project configuration.
-- **Live OpenTelemetry signals:** Real service names, versions, environments, error rates, latency averages, and open incidents ingested via bounded OTLP/HTTP-JSON.
+- **Repository discovery:** Services, datastores, IaC files (`terraform`, `opentofu`, `pulumi`, `helm`, `compose`), and CI/CD pipelines found in Git.
+- **Local & staging contracts:** Declared preview apps and health endpoints from `.kabiro/system.json` and `.kabiro/actor-template.json`.
+- **Agents & MCP edges:** Agents, workflows, and connected MCP servers from `.kabiro/agents.json`.
+- **Live OpenTelemetry signals:** Service versions, environments, error rates, average latencies, and open incidents ingested via OTLP/HTTP-JSON.
 
-## 2. GitOps IaC & CI/CD Handover
+## 2. Exact OTLP/HTTP-JSON Ingest Contract
 
-When your team adds a new service, datastore, or queue from the System Studio component catalog:
+Create a monitoring input hook under **Project Settings → Monitoring** to generate your scoped endpoint URL:
 
-1. System Studio hands the structured context to **Kabiro's Orchestrator** (never a competing inline AI box).
-2. A coding agent updates `.kabiro/actor-template.json` / `.kabiro/system.json` for local Substrate execution **and** authors reviewable production IaC + CI/CD workflow diffs in Git.
-3. The change passes through Kabiro's normal exact-commit verification and human approval gate.
-4. Once merged or published as an **immutable Release artifact** (with commit SHA and checksums), your own GitOps pipeline or CI/CD runner deploys it into production.
+<div class="docs-code-file">
+  <div class="docs-code-file-bar"><span>Production App Environment</span><span>env</span></div>
+  <pre><code>OTEL_EXPORTER_OTLP_ENDPOINT="https://&lt;your-kabiro&gt;/hooks/inputs/&lt;hookId&gt;/&lt;credential&gt;"
+OTEL_EXPORTER_OTLP_PROTOCOL="http/json"</code></pre>
+</div>
 
-## 3. Bounded OTLP Signals & Incident Diagnosis
+Standard OpenTelemetry HTTP/JSON exporters automatically append `/v1/traces` and `POST` JSON payloads to that URL. Key ingest rules:
 
-Kabiro ingests bounded OTLP/HTTP-JSON payloads via `monitoring/` (designed for incident diagnosis and agent evals, never high-volume APM log lakes):
+- **Protocol & Limits:** `POST` with `Content-Type: application/json`, maximum **512 KiB** per OTLP batch (browser requests with an `Origin` header are rejected; ingest is server-to-server only).
+- **Automatic PII Redaction:** Prompts and completions on `gen_ai.*` spans are scrubbed before storage.
+- **Recognized Resource & Span Attributes:**
 
-- **Application incidents:** Spikes and unhandled errors surface directly on affected nodes in System Studio with structured diagnosis context and 1-click Ticket creation.
-- **GenAI traces (`gen_ai.*`):** Automatically PII-redacted and linked straight into **Agents Studio** for offline replay and regression eval generation.
+| Attribute | Where It Surfaces in Kabiro |
+| :--- | :--- |
+| `service.name`, `service.version`, `deployment.environment.name` | Maps spans onto the matching node, release version, and environment in System Studio Topology. |
+| `http.route` + error status | Aggregates incidents on the affected service node with 1-click Ticket creation. |
+| `gen_ai.agent.name`, `gen_ai.request.model`, `gen_ai.prompt.version` | Links traces to the matching agent in Agents Studio (**Tests & Traces**). |
+| `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `feedback.score` | Populates run latency, token metrics, and low-score triage filters for offline eval replay. |
+
+## 3. How GitOps Handover Works End-to-End
+
+When you add a new service, database, or queue from System Studio (or change infrastructure requirements):
+
+1. System Studio hands the structured context to **Kabiro's Orchestrator**, which spawns a coding turn in an isolated Workspace.
+2. The coding agent updates `.kabiro/actor-template.json` / `.kabiro/system.json` for local Substrate execution **and** authors reviewable IaC + CI workflow diffs in Git (for example Terraform modules, Helm values, or `.github/workflows/deploy.yml`).
+3. The diff goes through Kabiro's normal exact-commit verification, Read-Only Auto-Review, and human sign-off.
+4. Clicking **Publish** creates an immutable Release artifact and push-mirrors the verified commit/tag to GitHub or GitLab, where your existing **GitHub Actions, GitLab CI, ArgoCD, or Flux** controller applies it into production using your own cloud IAM.

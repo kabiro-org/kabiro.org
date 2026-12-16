@@ -1,6 +1,6 @@
 ---
-title: "Tickets, Verifikation & Focus Review"
-description: "Manuelles Anforderungs-Authoring, optionales KI-Interview, Verifikation am exakten Commit, Read-Only Auto-Review und Focus Review Video."
+title: "Spezifikation, Verifikation & Review"
+description: "Wie Kabiro Coding-Agenten an freigegebene Spezifikationen bindet, blinde Read-Only-Reviews fährt und Focus Review Videos zur Freigabe erstellt."
 section: "guides"
 sectionOrder: 2
 order: 1
@@ -17,38 +17,38 @@ nextSteps:
     reason: "Wiederkehrende Review-Befunde als gebündelte Guardrail-Tickets absichern."
 ---
 
-Kabiro erzwingt einen **anforderungsgetriebenen** Ablauf. Coding-Agenten setzen ausschließlich explizit freigegebenen Umfang um, und jede Auslieferung stützt sich auf Nachweise am exakten Git-Commit.
+Die meisten KI-Coding-Tools optimieren darauf, möglichst schnell einen Diff zu erzeugen, und überlassen den schwierigen Teil (prüfen, ob der Diff wirklich die fachliche Absicht erfüllt und nichts anderes bricht) überlasteten Reviewern. Kabiro dreht diese Reihenfolge um: **gepinnte Spezifikation vor dem Coding** und **unabhängige Verifikation vor dem menschlichen Review**.
 
 <figure>
   <img src="/screens/spec-light.jpg" alt="Kabiro Spezifikation, Akzeptanzkriterien und technisches Design vor der Freigabe" class="dark:hidden" loading="lazy" />
   <img src="/screens/spec-dark.jpg" alt="Kabiro Spezifikation und Akzeptanzkriterien im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>Anforderungen &amp; Spec-Freigabe: manuell pflegen oder bei Bedarf über ein strukturiertes KI-Interview schärfen, bevor Implement gestartet wird.</figcaption>
+  <figcaption>Manuelles Anforderungs-Authoring: direkt pflegen oder bei Bedarf über ein strukturiertes KI-Interview schärfen, bevor Implement gestartet wird.</figcaption>
 </figure>
 
-## 1. Manuelles Authoring & optionales KI-Interview
+## 1. Manuelles Authoring & gepinnte Spec-Freigabe
 
-- **Null ungefragte Inferenz:** Öffnen, Lesen, Bearbeiten oder Speichern eines Tickets startet niemals einen KI-Lauf und weckt keine Compute-Ressourcen.
-- **Optionales KI-Interview:** Bei offenen Randfällen startet das Team im parallelen Orchestrator-Chat ein Interview. Der Assistent stellt strukturierte Rückfragen, während das Konzept-Dokument live mitwächst.
-- **Gepinnte Revisions-Freigabe:** Ein Klick auf **Implement** pinnt und bestätigt exakt die gespeicherte Spezifikations-Revision, bevor ein Workspace gestartet wird.
+- **Null ungefragte KI-Läufe:** Öffnen, Lesen, Bearbeiten oder Speichern eines Tickets löst niemals Inferenz aus und weckt keine Sandbox-Ressourcen.
+- **Optionales KI-Interview:** Sind Randfälle unklar, bitten Sie den Orchestrator neben dem Dokument um ein Interview. Er stellt gezielte Rückfragen und schärft Akzeptanzkriterien und Non-Goals live mit.
+- **Gepinnter Freigabe-Gate:** Ein Klick auf **Implement** friert exakt die gespeicherte Spezifikations-Revision ein. Jeder folgende Coding- und Review-Lauf bezieht sich verbindlich auf diese unveränderliche Revisions-ID.
 
-## 2. Verifikation am exakten Commit & Read-Only Auto-Review
+## 2. Deterministische Verifikation & blinder Read-Only-Reviewer
 
-Bevor ein Mensch eine Änderung prüft, laufen zwei automatische Gates auf dem **exakten, unveränderlichen Git-Commit-SHA**:
+Sobald der Coding-Agent seine Änderungen committet, laufen zwei automatische Gates auf dem **exakten, unveränderlichen Git-Commit-SHA**, bevor ein Mensch Zeit ins Review investiert:
 
-1. **Deterministische Verifikation:** Führt `.forgejo/workflows/kabiro-verification.yml` (`runs-on: kabiro-verification`) in einer isolierten Umgebung aus.
-2. **Read-Only Auto-Reviewer:** Prüft den Diff gegen die freigegebenen Akzeptanzkriterien mit **null Shell-Zugriff, null Schreibrechten, null OpenBao-Secrets und null Projekt-MCP-Tools**. Review-Läufe mounten keine Build-Skills und erben niemals persönliche Nutzer-Tokens.
+1. **Repository-Verifikations-Workflow:** Führt `.forgejo/workflows/kabiro-verification.yml` (`runs-on: kabiro-verification`) exakt auf dem Pull-Request-SHA aus.
+2. **Blinder Read-Only-Auto-Reviewer:** Prüft den Diff streng gegen die gepinnten Akzeptanzkriterien in einer gesperrten Review-Umgebung mit **null Shell-Zugriff, null Schreibrechten, null OpenBao-Secrets, null Build-Skills und null Projekt-MCP-Tools**. Da er weder den Coding-Kontext noch persönliche Nutzer-Tokens erbt, deckt er Scope-Drift und vergessene Randfälle objektiv auf.
 
 <figure>
   <img src="/screens/review-light.jpg" alt="Kabiro Review-Ansicht mit grünen CI-Checks und Live-Preview vor dem Veröffentlichen" class="dark:hidden" loading="lazy" />
   <img src="/screens/review-dark.jpg" alt="Kabiro Review-Ansicht im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>Verifikation &amp; Review: CI-Status am exakten Commit, Read-Only Auto-Review, Focus Review Video und Live-Preview vor dem Publish.</figcaption>
+  <figcaption>CI-Status am exakten Commit, Read-Only Auto-Review, Focus Review Video und Live-Preview auf einer Oberfläche.</figcaption>
 </figure>
 
-## 3. Focus Review Video & blockierende Multi-User App-QA
+## 3. Focus Review Video & blockierende Live-Preview-QA
 
-Statt roher Terminal-Dumps oder starrer Screenshots zeichnet Kabiro automatische **Focus Review Videos** der laufenden Anwendung auf:
+Fachbereich und Reviewer sollten keinen Branch lokal auschecken müssen, nur um eine UI-Änderung zu prüfen:
 
-- **YUV420 Pixel-Diff-Cues & virtueller Kamera-Director:** Hebt aktive UI-Übergänge hervor und fokussiert den Review-Player gezielt auf sichtbare Änderungen aus der App-QA.
-- **Live-Preview (`*.runtime.<domain>`) & Inline-Kommentare:** Fachbereich und Entwicklung prüfen die laufende Preview gemeinsam und heften Kommentare direkt an UI-Elemente oder Video-Zeitstempel.
-- **Blockierende Threads:** Offene Review-Threads blockieren das Veröffentlichen, bis sie behoben sind und die Verifikation am neuen Commit-SHA erneut grün ist.
-- **Unveränderliches Release-Artefakt:** Ein Klick auf **Publish** übernimmt den geprüften Commit und erzeugt ein unveränderliches Release-Artefakt mit Prüfsummen.
+- **Automatisches Focus Review Video:** Während der App-QA zeichnet Kabiro die laufende Anwendung auf und fokussiert die Wiedergabe automatisch auf sichtbar veränderte UI-Bereiche, als schneller visueller Beleg direkt neben dem Diff.
+- **Interaktive Live-Preview (`*.runtime.<domain>`):** Fachbereich und Entwicklung klicken gemeinsam durch die echte laufende Anwendung und heften Kommentare direkt an UI-Elemente oder Video-Zeitstempel.
+- **Blockierende Review-Threads:** Jeder offene Thread sperrt das Veröffentlichen, bis der Agent (oder ein Entwickler) nachbessert und alle Verifikations-Checks am neuen Commit-SHA erneut grün sind.
+- **Unveränderliches Release:** Ein Klick auf **Publish** übernimmt den geprüften Commit und erzeugt ein unveränderliches Release-Artefakt für Ihre GitOps- oder CI-Pipeline.

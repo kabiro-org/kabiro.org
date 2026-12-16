@@ -1,6 +1,6 @@
 ---
 title: "Workspaces & Shared IDE"
-description: "Substrate-microVM-Workspaces (mit gVisor-Fallback), userfaultfd Warm-Resume, geteilte stateless Developer IDE, Egress-Allowlists und OOM Step-Up."
+description: "Warum Kabiro Substrate-microVMs (mit gVisor-Fallback) nutzt, dauerhaftes Suspend/Resume, geteilte stateless IDE, Egress-Allowlists und OOM Step-Up."
 section: "guides"
 sectionOrder: 2
 order: 2
@@ -13,53 +13,43 @@ nextSteps:
     title: "Natives Remote-SSH (:2222)"
     reason: "Lokales VS Code, Cursor oder Zed direkt mit jedem Workspace verbinden."
   - slug: "helm-production"
-    title: "Helm-Chart & Substrate (microVM)"
+    title: "Helm-Chart, Substrate & Git-Mirrors"
     reason: "KVM-microVM-Worker-Pools und lokalen NVMe-Snapshot-Speicher konfigurieren."
 ---
 
-Jedes Ticket und jede persönliche Entwicklungs-Session läuft in einem isolierten nativen **Substrate Actor** auf dedizierten Runtime-Worker-Nodes, kombiniert mit einem **geteilten, zustandslosen Developer-IDE-Deployment**.
+Jedes Ticket und jede persönliche Coding-Session läuft in einem isolierten **Substrate-Workspace** auf dedizierten Runtime-Worker-Nodes, kombiniert mit einem **geteilten, zustandslosen Developer-IDE-Deployment**.
 
 <figure>
   <img src="/screens/ide-light.jpg" alt="Kabiro isolierter Kubernetes-Workspace mit geteilter Browser-Theia-IDE, Terminal und laufenden Services" class="dark:hidden" loading="lazy" />
   <img src="/screens/ide-dark.jpg" alt="Kabiro Browser-Theia-IDE im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>Isolierter Workspace: geteilte stateless Browser-Theia-IDE, integriertes Terminal, Live-Services und dauerhaftes Pausieren/Fortsetzen in einem Substrate Actor.</figcaption>
+  <figcaption>Isolierter Workspace: geteilte stateless Browser-Theia-IDE, integriertes Terminal, Live-Services und dauerhaftes Pausieren/Fortsetzen.</figcaption>
 </figure>
 
-## microVM (Empfohlen) vs. gVisor Runtime
+## Warum microVMs? Ehrlicher Runtime-Vergleich
 
-<div class="docs-tabs" data-tabs data-tab-sync="runtime">
-  <div class="docs-tabs-bar" role="tablist" aria-label="Substrate Runtime-Klasse">
-    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="microvm" aria-selected="true">microVM (Empfehlung Produktion)</button>
-    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="gvisor" aria-selected="false">gVisor (Kind / Non-KVM)</button>
-  </div>
-  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="microvm">
-    <p>Vanilla-<code>ateworker-microvm</code> auf KVM-fähigen Linux-Nodes mit lokalem NVMe unter <code>/var/lib/ate/snapshots</code> (z. B. Azure AKS <code>Standard_D8ds_v5</code> / <code>D16ds_v5</code>):</p>
-    <ul>
-      <li><strong><code>userfaultfd</code> Demand-Paged Memory Restore:</strong> ~1-3 s Warm-Resume selbst bei Multi-GB-Monorepos.</li>
-      <li><strong><code>virtio-fs</code> RootFS:</strong> 3-5x schnellere Paketinstallationen und Git-I/O gegenüber Userspace-Dateisystemen.</li>
-      <li><strong>Hardware-Virtualisierungsgrenze:</strong> Eigener Kernel pro Sandbox, kein eigener Worker-Image-Build nötig.</li>
-    </ul>
-  </div>
-  <div class="docs-tab-panel" role="tabpanel" data-tab-panel="gvisor" hidden>
-    <p>Vanilla-<code>ateworker-gvisor</code> für Umgebungen ohne <code>/dev/kvm</code> (z. B. lokales Kind oder verschachtelte VMs). Nutzt exakt denselben Kabiro-Connector, SPIFFE-mTLS und denselben Snapshot-Vertrag.</p>
-  </div>
-</div>
+Autonome Coding-Agenten führen beliebige Build-Skripte, Paketmanager und Test-Suites aus. Reguläre Kubernetes-Pods teilen sich den Host-Linux-Kernel, während Docker-in-Docker privilegierte Container verlangt. Kabiro nutzt ausschließlich gepinntes offizielles **Substrate v1.0.1** mit zwei Sandbox-Klassen:
 
-## Schnelles Projekt-Forking & dauerhaftes Suspend / Resume
+| Runtime | Isolationsgrenze | Warm-Resume | Dateisystem- & Git-I/O | Ideal für |
+| :--- | :--- | :--- | :--- | :--- |
+| **`microvm`** *(Empfohlen)* | Eigener Linux-Kernel pro Sandbox (KVM Hardware-Virtualisierung) | **~1-3 s** via `userfaultfd` Demand-Paged Memory Restore | **3-5x schneller** über `virtio-fs` RootFS | Produktive Kubernetes-Cluster auf KVM- + NVMe-Nodes (z. B. AKS `Standard_D8ds_v5` / `D16ds_v5`). |
+| **`gvisor`** *(Fallback)* | Userspace-Kernel (`runsc`) Syscall-Isolation | Sekunden (Memory- oder RootFS-Snapshot) | Gut für kleine/mittlere Repos; langsamer bei großen `node_modules` | Lokales Kind oder Cloud-VMs ohne `/dev/kvm`. |
+| Regulärer K8s-Pod / DinD *(Nicht genutzt)* | Geteilter Host-Kernel oder privilegierter Host-Daemon | Kalter Container-Neustart | Schnell, aber hoher Blast Radius | Von Kabiro bewusst nicht unterstützt. |
 
-Nach der ersten Source-Aufnahme bleibt der native Actor der maßgebliche Besitzer aller Workspace-Dateien:
+## Schnelles Forking & dauerhaftes Suspend / Resume
 
-- **Geteilter Projekt-Atespace & `SourceTag`-Forking:** Projekte teilen sich einen content-adressierten Atespace (`proj-<id>`) und Basis-Tags (`CreateTag` / `SourceTag`), sodass neue Ticket-Workspaces und Warm Main Previews blitzschnell (~100 ms `app_ready`) starten statt neu zu klonen und Abhängigkeiten zu installieren.
-- **Pause (Durable Suspend):** Ruft `SuspendActor` auf (`DURABILITY_MODE_ASYNCHRONOUS` für schnelles Pausieren und automatisches Idle-Preempt, `DURABILITY_MODE_SYNCHRONOUS` beim Veröffentlichen eines geteilten Projekt-Basis-Tags) mit bevorzugter `MEMORY`-Treue und sauberem `ROOTFS`-Fallback.
-- **Resume ohne Inferenz:** Stellt den ursprünglichen Actor wieder her, ohne Dateien zu kopieren oder KI-Inferenz auszulösen. Datei-Zugriffe, Befehle oder SSH/MCP wecken pausierte Workspaces automatisch.
+Sobald ein Workspace Ihren Quellcode einmal aufgenommen hat, bleibt die Sandbox die maßgebliche Quelle für Ihre Arbeitsdateien:
+
+- **Geteilte Projekt-Basis-Tags:** Projekte pflegen einen warmen Basis-Snapshot, sodass neue Ticket-Workspaces und Main-Previews in ~100 ms `app_ready` erreichen, statt jedes Mal Git neu zu klonen und Abhängigkeiten neu zu installieren.
+- **Zero-Compute-Pause (Suspend):** Inaktive oder manuell pausierte Workspaces frieren dauerhaft auf Disk ein (`MEMORY`-Snapshot bevorzugt, damit laufende Dev-Server und PTYs nahtlos weiterlaufen; automatischer `ROOTFS`-Fallback startet Prozesse sauber neu und erhält alle Dateien).
+- **Resume ohne Inferenz:** Dateien öffnen, Terminal-Befehle starten oder per SSH/MCP verbinden weckt pausierte Workspaces automatisch auf und löst **niemals** ungefragt einen KI-Coding-Lauf aus.
 
 ## Geteilte stateless Developer IDE
 
-- Die Browser-**Theia-IDE** läuft als **geteiltes, zustandsloses Kubernetes-Deployment** statt einzelner Per-User-Pods und spart so erheblich RAM und Startzeit im Cluster.
-- **App-Zustand blockiert niemals Quellcode:** Selbst wenn die Anwendung nicht kompiliert oder beim Start abstürzt, bleiben IDE, Dateibaum, Git-Ansicht und Terminal uneingeschränkt nutzbar.
+- Statt für jede Person einen schweren eigenen IDE-Pod im Cluster zu starten, liefert Kabiro die Browser-**Theia-IDE** aus einem **geteilten, zustandslosen Deployment**, das per internem mTLS mit dem geöffneten Workspace spricht.
+- **App-Fehler blockieren niemals die Entwicklung:** Selbst wenn Ihre Anwendung nicht kompiliert oder beim Start abstürzt, bleiben Dateibaum, Git-Ansicht und Terminal voll bedienbar.
 
-## Isolation, Egress-Allowlist & Selbstheilung
+## Netzwerk- & Compute-Guardrails
 
-- **Projektbezogene Egress-Allowlist:** Beschränkt ausgehende Ziele pro Projekt bei aktivem Default-Deny-Egress durch Substrate.
-- **OOM Auto-Step-Up:** Erkennt Out-of-Memory-Abbrüche automatisch und hebt die Actor-Ressourcen sauber an.
-- **Private-by-Default Personal Workspaces & klare Schreibhoheit:** Persönliche Workspaces gehören strikt der jeweiligen Person, während Ticket-Workspaces Schreibzugriffe zwischen Mensch und Agent sauber koordinieren, sodass sich Änderungen nie gegenseitig überschreiben.
+- **Projektbezogene Egress-Allowlist:** Substrate erzwingt standardmäßig Default-Deny-Egress; Projektleitungen schalten exakt die benötigten Paket-Registries oder API-Hosts frei.
+- **Automatisches OOM-Step-Up:** Überschreitet ein Build die Standard-Reservierung (`1500m` CPU / `3072 MiB` RAM), erkennt Kabiro den Out-of-Memory-Abbruch und hebt die Compute-Zuteilung sauber an.
+- **Private Personal Workspaces & koordinierte Ticket-Writes:** Persönliche Workspaces gehören strikt der jeweiligen Person, während Ticket-Workspaces Schreibzugriffe zwischen Mensch und Agent sauber koordinieren, sodass sich Änderungen nie überschreiben.

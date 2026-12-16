@@ -1,6 +1,6 @@
 ---
-title: "Helm Chart & Substrate (microVM)"
-description: "Production deployment on AKS, EKS, GKE, Hetzner, or bare metal with recommended Substrate microVM worker pools, Traefik v3 ACME DNS-01 TLS, and RWO-safe upgrades."
+title: "Helm Chart, Substrate & Git Mirrors"
+description: "Production Kubernetes deployment with Substrate microVM WorkerPool YAML, AKS >= 1.37 checklist, Traefik v3 ACME DNS-01 TLS, and GitHub/GitLab push mirrors."
 section: "reference"
 sectionOrder: 3
 order: 4
@@ -27,13 +27,11 @@ Kabiro ships as one self-contained, provider-agnostic Helm chart supporting **Az
 ## Prerequisites
 
 1. **Kubernetes cluster** (`linux/arm64` or `linux/amd64`) with a dynamic RWO `StorageClass` supporting POSIX permissions and native `PodCertificateRequest` + `ClusterTrustBundle` APIs (on **Azure AKS**, use **Kubernetes >= 1.37**; on self-managed 1.35/1.36 clusters, enable both feature gates).
-2. **Official Substrate v1.0.1** installed on a dedicated runtime worker pool (`kabiro.dev/role=runtime:NoSchedule`):
-   - **Production Recommended:** Vanilla **`microvm` (`ateworker-microvm`)** on KVM-enabled Linux nodes with local NVMe mounted at `/var/lib/ate/snapshots` (provides `userfaultfd` ~1-3 s warm resume and 3-5x faster `virtio-fs` I/O).
-   - **Local / Non-KVM Fallback:** Vanilla **`gvisor` (`ateworker-gvisor`)** when `/dev/kvm` is unavailable.
+2. **Official Substrate v1.0.1** installed on a dedicated runtime worker pool (`kabiro.dev/role=runtime:NoSchedule`): `microvm` recommended on KVM + local NVMe nodes, `gvisor` fallback on Kind / non-KVM nodes.
 3. **Router SPIFFE trust:** Allow only Kabiro Pod's exact SPIFFE identity on `atenet-router`: `spiffe://cluster.local/ns/<namespace>/sa/<service-account>`.
 4. **DNS:** Point `<domain>`, `git.<domain>`, and `*.runtime.<domain>` to the `<release>-edge` Service LoadBalancer IP. No separate Ingress Controller or `cert-manager` is required.
 
-## Worker Pool Profile (`microvm` vs. `gvisor`)
+## Complete Substrate WorkerPool Manifest (`microvm` vs. `gvisor`)
 
 <div class="docs-tabs" data-tabs data-tab-sync="runtime">
   <div class="docs-tabs-bar" role="tablist" aria-label="Substrate worker pool runtime">
@@ -41,13 +39,38 @@ Kabiro ships as one self-contained, provider-agnostic Helm chart supporting **Az
     <button type="button" role="tab" class="docs-tab-btn" data-tab-key="gvisor" aria-selected="false">gVisor (Local Kind / Non-KVM)</button>
   </div>
   <div class="docs-tab-panel" role="tabpanel" data-tab-panel="microvm">
-    <p>Use pinned official <code>ateworker-microvm</code> directly from <code>deploy/substrate/worker-pool.yaml</code> on KVM + local NVMe nodes (e.g. AKS <code>Standard_D8ds_v5</code> / <code>D16ds_v5</code>) with zero custom worker image build required:</p>
-    <pre><code>image: ghcr.io/agent-substrate/substrate/ateworker-microvm@sha256:c424bf0ca945bf0b4328d40b2709030f56195e90d7a7599a92b74423769111ab
-# Mount local NVMe at /var/lib/ate/snapshots and run shared multi-replica WorkerPools</code></pre>
+    <div class="docs-code-file">
+      <div class="docs-code-file-bar"><span>deploy/substrate/worker-pool.yaml</span><span>YAML</span></div>
+      <pre><code>apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: kabiro-workers
+  namespace: ate-system
+spec:
+  replicas: 2
+  workerImage: ghcr.io/agent-substrate/substrate/ateworker-microvm@sha256:c424bf0ca945bf0b4328d40b2709030f56195e90d7a7599a92b74423769111ab
+  sandboxClasses:
+    - name: microvm
+  template:
+    nodeSelector:
+      kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kabiro.dev/role: runtime
+    tolerations:
+      - key: kabiro.dev/role
+        operator: Equal
+        value: runtime
+        effect: NoSchedule
+    resources:
+      requests: { cpu: "6", memory: "24Gi" }
+      limits: { cpu: "6", memory: "24Gi" }</code></pre>
+    </div>
   </div>
   <div class="docs-tab-panel" role="tabpanel" data-tab-panel="gvisor" hidden>
-    <p>Use pinned official <code>ateworker-gvisor</code> with <code>sandboxClasses: [{ name: "gvisor" }]</code> on non-KVM / local Kind clusters:</p>
-    <pre><code>image: ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:fd0c6a46d6c69d485856171e632906e774594bea9d00011a4d7038be3e084a2a</code></pre>
+    <p>Switch <code>workerImage</code> and <code>sandboxClasses</code> when running on Kind or nodes without <code>/dev/kvm</code>:</p>
+    <pre><code>workerImage: ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:fd0c6a46d6c69d485856171e632906e774594bea9d00011a4d7038be3e084a2a
+sandboxClasses:
+  - name: gvisor</code></pre>
   </div>
 </div>
 
@@ -61,10 +84,10 @@ tls:
   mode: acme
   acme:
     email: "ops@example.com"
-    dnsProvider: "azuredns"        # cloudflare, hetzner, route53, gcloud, ...
+    dnsProvider: "azuredns"        # cloudflare, hetzner, route53, gcloud
     credentialsSecret: "dns-creds" # omit when using Workload Identity
 edge:
-  serviceType: LoadBalancer        # single LoadBalancer for :80, :443, and SSH :2222
+  serviceType: LoadBalancer        # single LoadBalancer for :80, :443, SSH :2222
 substrate:
   workspaceConfigurationSecret: "kabiro-native-configuration"
   provisionerTokenSecret: "kabiro-native-provisioner"</code></pre>
@@ -73,12 +96,12 @@ substrate:
 ## Install & Verify
 
 ```sh
-mise exec -- kubectl create namespace kabiro
-mise exec -- kubectl label namespace kabiro ate.dev/api-access=true
-mise exec -- helm install kabiro ./deploy/helm/kabiro \
+kubectl create namespace kabiro
+kubectl label namespace kabiro ate.dev/api-access=true
+helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \
   --namespace kabiro --values private-values.yaml \
   --wait --timeout 10m
-mise exec -- helm test kabiro --namespace kabiro
+helm test kabiro --namespace kabiro
 ```
 
 ## Key Helm Values
@@ -95,12 +118,16 @@ mise exec -- helm test kabiro --namespace kabiro
 | `metrics.serviceMonitor.enabled` | Render Prometheus Operator `ServiceMonitor` scraping internal `/metrics` (`404` on public Edge). |
 | `voice.enabled` | Built-in cluster Speech-to-Text (`kabiro-voice`) for offline voice dictation. |
 
-## Azure AKS Checklist
+## Azure AKS Production Checklist
 
 1. Provision AKS with **Kubernetes >= 1.37** and **Azure CNI Powered by Cilium** (for `NetworkPolicy` enforcement).
 2. Create two Linux node pools: a control pool for Kabiro + data services, and a dedicated **microVM** runtime pool (`Standard_D8ds_v5` or `D16ds_v5`, tainted `kabiro.dev/role=runtime:NoSchedule`, local NVMe at `/var/lib/ate/snapshots`).
 3. Install vanilla Substrate v1.0.1 (`kubectl-ate install`), apply `deploy/substrate/worker-pool.yaml`, and commission Kabiro's SPIFFE identity on `atenet-router`.
 4. Install Kabiro via Helm with `tls.mode: acme` and point `<domain>`, `git.<domain>`, and `*.runtime.<domain>` at `kubectl -n kabiro get svc kabiro-edge`.
+
+## External GitHub / GitLab Push Mirrors
+
+To keep GitHub, GitLab, or Bitbucket as your organization's downstream Git hub, configure push mirrors under **Project Settings → Repository Mirrors**. Kabiro encrypts the mirror token in OpenBao and pushes verified commits and tags from internal Forgejo automatically so your existing GitHub Actions, GitLab CI, ArgoCD, or Flux pipelines stay intact.
 
 ## RWO-Safe Upgrades & Forward DB Migrations
 
