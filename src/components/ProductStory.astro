@@ -509,22 +509,7 @@ const quadrantArcs = [
       ></div>
 
       <div class="relative z-10 mx-auto max-w-[1220px] px-3 sm:px-6 lg:px-8">
-        <!-- LEGIBLE MOBILE PRODUCT PREVIEW (Synced with Scene Tabs 01-04; replaces illegible scaled 1520px canvas on phones!) -->
-        <div class="overflow-hidden rounded-[22px] border border-ink/[0.12] bg-paper-elevated shadow-lg dark:border-white/[0.14] dark:bg-paper-soft sm:hidden">
-          {[
-            { id: 0, light: "/screens/board-light.jpg", dark: "/screens/board-dark.jpg", alt: c.sceneTabs[0].label },
-            { id: 1, light: "/screens/governance-light.jpg", dark: "/screens/governance-dark.jpg", alt: c.sceneTabs[1].label },
-            { id: 2, light: "/screens/ide-light.jpg", dark: "/screens/ide-dark.jpg", alt: c.sceneTabs[2].label },
-            { id: 3, light: "/screens/review-light.jpg", dark: "/screens/review-dark.jpg", alt: c.sceneTabs[3].label },
-          ].map((shot) => (
-            <div data-mobile-scene={shot.id} hidden={shot.id !== 0}>
-              <img src={shot.light} alt={shot.alt} class="block h-auto w-full dark:hidden" loading="eager" decoding="async" />
-              <img src={shot.dark} alt={shot.alt} class="hidden h-auto w-full dark:block" loading="eager" decoding="async" />
-            </div>
-          ))}
-        </div>
-
-        <div class="kabiro-desktop-canvas hidden sm:block">
+        <div class="kabiro-desktop-canvas">
           <div
             data-desktop-wallpaper
             class="kabiro-desktop-wallpaper"
@@ -1831,7 +1816,6 @@ const quadrantArcs = [
   if (root) {
     const boardScene = root.querySelector<HTMLElement>("[data-desktop-scene='0']");
     const tiledWorkspace = root.querySelector<HTMLElement>("[data-tiled-workspace]");
-    const mobileScenes = [...root.querySelectorAll<HTMLElement>("[data-mobile-scene]")];
     const rightPanes = [
       root.querySelector<HTMLElement>("[data-right-pane='1']"),
       root.querySelector<HTMLElement>("[data-right-pane='2']"),
@@ -2082,9 +2066,6 @@ const quadrantArcs = [
       stage = Math.max(0, Math.min(3, n));
       if (boardScene) boardScene.hidden = stage !== 0;
       if (tiledWorkspace) tiledWorkspace.hidden = stage === 0;
-      mobileScenes.forEach((el) => {
-        el.hidden = Number(el.dataset.mobileScene) !== stage;
-      });
 
       rightPanes.forEach((pane, idx) => {
         if (!pane) return;
