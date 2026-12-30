@@ -10,6 +10,7 @@ const de = lang === "de";
 const repo = "https://github.com/kabiro-org/kabiro";
 const trustHref = de ? "/de/trust/" : "/trust/";
 const docsHref = de ? "/de/docs/" : "/docs/";
+const quickstartHref = de ? "/de/docs/quickstart/" : "/docs/quickstart/";
 const pilotHref = de
   ? "mailto:hello@kabiro.org?subject=Kabiro%20Pilot%20%2F%20Architektur-Briefing"
   : "mailto:hello@kabiro.org?subject=Kabiro%20Pilot%20%2F%20Architecture%20Briefing";
@@ -29,9 +30,8 @@ const c = de
       headline: ["Die souveräne Software Factory", "für Enterprise-Teams."],
       intro:
         "Selbst gehostete Software Factory für Enterprise-Engineering — freigegebene Anforderungen, isolierte Workspaces, verifizierte Coding-Agenten und auditierbare Governance.",
-      watch: "Desktop entdecken",
-      enterpriseCta: "Trust Center",
-      docsCta: "Dokumentation",
+      primaryCta: "Schnellstart",
+      secondaryCta: "Auf GitHub ansehen",
       proofBar: "Self-hosted auf Kubernetes · Substrate microVM · 100 % Apache-2.0 · Null Telemetrie",
       project: "Mitgliederportal",
       projectInitials: "MP",
@@ -241,9 +241,8 @@ const c = de
       headline: ["The sovereign software factory", "for enterprise teams."],
       intro:
         "Self-hosted software factory for enterprise engineering — approved requirements, isolated workspaces, verified coding agents, and auditable governance.",
-      watch: "Explore the desktop",
-      enterpriseCta: "Trust Center",
-      docsCta: "Documentation",
+      primaryCta: "Get started",
+      secondaryCta: "View on GitHub",
       proofBar: "Self-hosted on Kubernetes · Substrate microVM · 100% Apache-2.0 · Zero telemetry",
       project: "Member Portal",
       projectInitials: "MP",
@@ -470,22 +469,18 @@ const quadrantArcs = [
     </p>
     <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
       <a
-        href="#story"
+        href={quickstartHref}
         class="glass-primary inline-flex min-h-11 items-center rounded-full px-6 text-sm font-semibold"
       >
-        {c.watch}&nbsp;↓
+        {c.primaryCta}&nbsp;→
       </a>
       <a
-        href={docsHref}
+        href={repo}
+        target="_blank"
+        rel="noreferrer"
         class="glass-pill inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium text-ink"
       >
-        {c.docsCta}
-      </a>
-      <a
-        href={trustHref}
-        class="glass-pill inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium text-ink"
-      >
-        {c.enterpriseCta}&nbsp;→
+        {c.secondaryCta}&nbsp;↗
       </a>
     </div>
     <p class="mt-4 font-mono text-[11.5px] text-ink-muted">{c.proofBar}</p>
