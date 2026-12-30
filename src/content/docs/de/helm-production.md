@@ -1,42 +1,42 @@
 ---
 title: "Helm-Chart, Substrate & Git-Mirrors"
-description: "Produktiver Kubernetes-Betrieb mit Substrate microVM WorkerPool YAML, AKS >= 1.37 Checkliste, Traefik v3 ACME DNS-01 TLS und GitHub-/GitLab-Push-Mirrors."
+description: "Produktives Kubernetes-Deployment mit Substrate v1.0.1 microVM WorkerPool YAML, AKS >= 1.37 Checkliste, Traefik v3 ACME DNS-01 TLS und GitHub/GitLab Push-Mirrors."
 section: "reference"
 sectionOrder: 3
 order: 4
 lang: "de"
 slugKey: "helm-production"
 githubPath: "deploy/helm/kabiro/README.md"
-agentPrompt: "Lies https://kabiro.org/de/docs/helm-production.md und hilf mir beim Erstellen von private-values.yaml, der Einrichtung des Substrate-microVM-Worker-Pools, der SPIFFE-Freigabe auf atenet-router und der Helm-Installation."
+agentPrompt: "Lies https://kabiro.org/de/docs/helm-production.md und hilf mir, private-values.yaml zu erstellen, einen Substrate-microVM-WorkerPool zu konfigurieren, die SPIFFE-Identität auf atenet-router freizugeben und Kabiro per Helm zu installieren."
 nextSteps:
   - slug: "security-and-ops"
-    title: "Identität, Sicherheit & Backups"
-    reason: "Optionales OIDC/SCIM, 4-Rollen-Grenzen und Kubernetes-native Backups konfigurieren."
+    title: "Identität, DORA-Governance & Backups"
+    reason: "Optionales OIDC SSO, Model Allowlists, Four-Eyes-Delivery-Policies und Backups konfigurieren."
   - slug: "troubleshooting"
-    title: "Fehlerbehebung (Runbook)"
-    reason: "SPIFFE-Identität, ACME DNS-01 oder Worker-Pool-Probleme beheben."
+    title: "Troubleshooting-Runbook"
+    reason: "SPIFFE-Identität, ACME DNS-01 oder WorkerPool-Probleme gezielt beheben."
 ---
 
-Kabiro wird als eigenständiges, anbieterunabhängiges Helm-Chart ausgeliefert und unterstützt **Azure AKS**, **AWS EKS**, **Google GKE**, **Hetzner** und **Bare-Metal-Kubernetes** auf `linux/arm64` und `linux/amd64`.
+Kabiro wird als eigenständiges, anbieterunabhängiges Helm-Chart ausgeliefert und unterstützt **Azure AKS**, **AWS EKS**, **Google GKE**, **Hetzner** sowie **Bare-Metal-Kubernetes** auf `linux/arm64` und `linux/amd64`.
 
 <div class="docs-callout">
   <div class="docs-callout-title">Warum Substrate separat läuft</div>
-  <p>Substrate v1.0.1 ist ein clusterweiter Sandbox-Operator, der einmalig pro Cluster auf dedizierten Runtime-Worker-Nodes installiert wird. Dadurch läuft Kabiros Helm-Chart selbst strikt namespace-gescopet mit <strong>null Cluster-RBAC und null CRDs</strong>.</p>
+  <p>Substrate v1.0.1 ist ein clusterweiter Sandbox-Operator, der einmal pro Cluster auf dedizierten Runtime-Worker-Nodes läuft. Durch diese Trennung bleibt Kabiros eigenes Helm-Chart strikt namespace-gescopet mit <strong>0 Cluster-RBAC und 0 CRDs</strong>.</p>
 </div>
 
 ## Voraussetzungen
 
-1. **Kubernetes-Cluster** (`linux/arm64` oder `linux/amd64`) mit dynamischer RWO-`StorageClass` (POSIX-Rechte) sowie nativen `PodCertificateRequest`- & `ClusterTrustBundle`-APIs (auf **Azure AKS**: **Kubernetes >= 1.37**; auf selbst verwalteten 1.35/1.36-Clustern beide Feature-Gates aktivieren).
-2. **Offizielles Substrate v1.0.1** auf einem dedizierten Runtime-Worker-Pool (`kabiro.dev/role=runtime:NoSchedule`): `microvm` empfohlen auf KVM- + NVMe-Nodes, `gvisor`-Fallback auf Kind / Non-KVM.
-3. **Router-SPIFFE-Trust:** Auf `atenet-router` ausschließlich Kabiros exakte SPIFFE-Identität zulassen: `spiffe://cluster.local/ns/<namespace>/sa/<service-account>`.
-4. **DNS:** `<domain>`, `git.<domain>` und `*.runtime.<domain>` auf die LoadBalancer-IP von `<release>-edge` zeigen lassen. Kein separater Ingress-Controller und kein `cert-manager` erforderlich.
+1. **Kubernetes >= 1.35 Cluster** (`linux/arm64` oder `linux/amd64`) mit dynamischer RWO-`StorageClass` (POSIX-Rechte) und nativen `PodCertificateRequest` + `ClusterTrustBundle` APIs (auf **Azure AKS** bitte **Kubernetes >= 1.37** nutzen; bei selbst verwalteten 1.35/1.36-Clustern beide Feature-Gates aktivieren).
+2. **Offizielles Substrate v1.0.1** auf einem dedizierten Runtime-Worker-Pool (`kabiro.dev/role=runtime:NoSchedule`): **`microvm` empfohlen** auf KVM-+-NVMe-Nodes, `gvisor`-Fallback auf Kind / Non-KVM-Nodes.
+3. **Router-SPIFFE-Vertrauen:** Ausschließlich Kabiros exakte SPIFFE-Identität auf `atenet-router` zulassen: `spiffe://cluster.local/ns/<namespace>/sa/<service-account>`.
+4. **DNS:** `<domain>`, `git.<domain>` und `*.runtime.<domain>` auf die LoadBalancer-IP des `<release>-edge`-Service zeigen lassen. Kein separater Ingress Controller und kein `cert-manager` erforderlich.
 
-## Vollständiges Substrate-WorkerPool-Manifest (`microvm` vs. `gvisor`)
+## Vollständiges Substrate WorkerPool Manifest (`microvm` vs. `gvisor`)
 
 <div class="docs-tabs" data-tabs data-tab-sync="runtime">
-  <div class="docs-tabs-bar" role="tablist" aria-label="Substrate Worker-Pool Runtime">
-    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="microvm" aria-selected="true">microVM (Empfehlung Produktion)</button>
-    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="gvisor" aria-selected="false">gVisor (Kind / Non-KVM)</button>
+  <div class="docs-tabs-bar" role="tablist" aria-label="Substrate WorkerPool Laufzeit">
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="microvm" aria-selected="true">microVM (Empfohlen für Produktion)</button>
+    <button type="button" role="tab" class="docs-tab-btn" data-tab-key="gvisor" aria-selected="false">gVisor (Lokales Kind / Non-KVM)</button>
   </div>
   <div class="docs-tab-panel" role="tabpanel" data-tab-panel="microvm">
     <div class="docs-code-file">
@@ -67,7 +67,7 @@ spec:
     </div>
   </div>
   <div class="docs-tab-panel" role="tabpanel" data-tab-panel="gvisor" hidden>
-    <p>Wechseln Sie <code>workerImage</code> und <code>sandboxClasses</code> für Kind oder Nodes ohne <code>/dev/kvm</code>:</p>
+    <p>Auf lokalem Kind oder Nodes ohne <code>/dev/kvm</code> einfach <code>workerImage</code> und <code>sandboxClasses</code> umschalten:</p>
     <pre><code>workerImage: ghcr.io/agent-substrate/substrate/ateworker-gvisor@sha256:fd0c6a46d6c69d485856171e632906e774594bea9d00011a4d7038be3e084a2a
 sandboxClasses:
   - name: gvisor</code></pre>
@@ -93,42 +93,42 @@ substrate:
   provisionerTokenSecret: "kabiro-native-provisioner"</code></pre>
 </div>
 
-## Installation & Prüfung
+## Installieren & prüfen
 
 ```sh
 kubectl create namespace kabiro
 kubectl label namespace kabiro ate.dev/api-access=true
-helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \
+helm install kabiro ./deploy/helm/kabiro \
   --namespace kabiro --values private-values.yaml \
   --wait --timeout 10m
-helm test kabiro --namespace kabiro
+curl -fsS https://<ihre-domain>/health/ready
 ```
 
 ## Wichtige Helm-Values
 
-| Wert | Standard / Aufgabe |
+| Value | Standard / Zweck |
 | :--- | :--- |
-| `image` | Erforderliches unveränderliches `@sha256`-Kabiro-Image. |
-| `domain` | Zentrale Basis-Domain für `https://<domain>`, `https://git.<domain>`, `*.runtime.<domain>` und SSH `<domain>:2222`. |
-| `edge.enabled` / `edge.serviceType` | Integrierter Traefik-v3-Edge-Proxy (`true`, `LoadBalancer` in der Cloud; `ClusterIP` + `edge.hostPorts=true` für Kind). |
-| `tls.mode` | `local`, `acme` (öffentliches Let's Encrypt DNS-01 Wildcard) oder `secret` (eigenes TLS-Secret). |
+| `image` | Pflicht: unveränderliches `@sha256` Kabiro-Applikations-Image. |
+| `domain` | Single Source of Truth für `https://<domain>`, `https://git.<domain>`, `*.runtime.<domain>` und SSH `<domain>:2222`. |
+| `edge.enabled` / `edge.serviceType` | Eingebauter Traefik-v3-Edge-Proxy (`true`, `LoadBalancer` für Cloud; `ClusterIP` + `edge.hostPorts=true` für Kind). |
+| `tls.mode` | `local`, `acme` (öffentliches Let's Encrypt DNS-01 Wildcard) oder `secret` (Operator-TLS-Secret). |
 | `ssh.enabled` / `ssh.port` | Natives TCP-SSH-Gateway (`true`, Port `2222` über denselben LoadBalancer). |
-| `postgres.enabled=false` | Externes verwaltetes PostgreSQL anbinden (`externalDatabase.existingSecret`). Bündelt standardmäßig PostgreSQL 19. |
-| `objectStorage.enabled=false` | Externes verwaltetes S3 statt gebündeltem Garage nutzen (`externalObjectStorage.*`). |
-| `metrics.serviceMonitor.enabled` | Erzeugt ein Prometheus-Operator-`ServiceMonitor` auf internem `/metrics` (`404` am öffentlichen Edge). |
-| `voice.enabled` | Integriertes Offline-Speech-to-Text (`kabiro-voice`) im Cluster. |
+| `postgres.enabled=false` | Externes Managed PostgreSQL (`externalDatabase.existingSecret`). Bündelt standardmäßig PostgreSQL 19. |
+| `objectStorage.enabled=false` | Externes Managed S3 statt gebündeltem Garage (`externalObjectStorage.*`). |
+| `metrics.serviceMonitor.enabled` | Prometheus Operator `ServiceMonitor` für internes `/metrics` (`404` am öffentlichen Edge). |
+| `voice.enabled` | Cluster-lokales Speech-to-Text (`kabiro-voice`) für Offline-Spracheingabe (`voice.replicas <= 1`). |
 
-## Azure-AKS-Produktions-Checkliste
+## Azure AKS Produktions-Checkliste
 
-1. AKS mit **Kubernetes >= 1.37** und **Azure CNI Powered by Cilium** (für `NetworkPolicy`) anlegen.
-2. Zwei Linux-Node-Pools erstellen: Control-Pool für Kabiro + Datendienste und einen dedizierten **microVM**-Runtime-Pool (`Standard_D8ds_v5` oder `D16ds_v5`, Taint `kabiro.dev/role=runtime:NoSchedule`, lokales NVMe unter `/var/lib/ate/snapshots`).
-3. Vanilla Substrate v1.0.1 installieren (`kubectl-ate install`), `deploy/substrate/worker-pool.yaml` anwenden und Kabiros SPIFFE-Identität auf `atenet-router` freigeben.
-4. Kabiro per Helm mit `tls.mode: acme` installieren und `<domain>`, `git.<domain>` sowie `*.runtime.<domain>` auf `kubectl -n kabiro get svc kabiro-edge` zeigen lassen.
+1. AKS mit **Kubernetes >= 1.37** und **Azure CNI Powered by Cilium** (für `NetworkPolicy`-Durchsetzung) bereitstellen.
+2. Zwei Linux-Node-Pools anlegen: einen Control-Pool für Kabiro + Datendienste und einen dedizierten **microVM**-Runtime-Pool (`Standard_D8ds_v5` oder `D16ds_v5`, Taint `kabiro.dev/role=runtime:NoSchedule`, lokales NVMe unter `/var/lib/ate/snapshots`).
+3. Vanilla Substrate v1.0.1 installieren (`kubectl-ate install`), `deploy/substrate/worker-pool.yaml` anwenden und Kabiros SPIFFE-Identität auf `atenet-router` zulassen.
+4. Kabiro per Helm mit `tls.mode: acme` installieren und `<domain>`, `git.<domain>` sowie `*.runtime.<domain>` auf `kubectl -n kabiro get svc kabiro-edge` routen.
 
 ## Externe GitHub- / GitLab-Push-Mirrors
 
-Um GitHub, GitLab oder Bitbucket als zentralen Downstream-Git-Hub Ihrer Organisation beizubehalten, richten Sie unter **Projekt-Einstellungen → Repository-Mirrors** Push-Mirrors ein. Kabiro verschlüsselt das Mirror-Token in OpenBao und pusht geprüfte Commits und Tags automatisch aus dem internen Forgejo, sodass bestehende GitHub-Actions-, GitLab-CI-, ArgoCD- oder Flux-Pipelines unverändert weiterlaufen.
+Um GitHub, GitLab, Azure DevOps oder Bitbucket als zentralen Git-Hub im Unternehmen zu behalten, richten Sie unter **Einstellungen → Repository-Spiegel** Push-Mirrors ein. Kabiro verschlüsselt das Mirror-Token in OpenBao und überträgt verifizierte Commits und Tags automatisch, sodass bestehende CI/CD- und GitOps-Pipelines unverändert weiterlaufen.
 
-## RWO-sichere Upgrades & Forward-Migrationen
+## Stateless Upgrades & Forward-DB-Migrationen
 
-`deploy/kabiro` nutzt `Recreate` mit `preStop`-Readiness-Drain, damit der alte Pod die RWO-PVC `kabiro-state` sauber freigibt, bevor der neue Pod startet. Forward-SQL-Migrationen (`0002_*.sql` ff.) laufen transaktional unter einem PostgreSQL-Advisory-Lock mit SHA-256-Prüfung. `helm uninstall` behält PVCs und Secrets bewusst bei.
+`deploy/kabiro` läuft zustandslos mit `Recreate` (damit genau eine aktive Instanz Hintergrund-Sweeps ohne Split-Brain führt) und einem `preStop`-Readiness-Drain (`rm -f /tmp/kabiro-ready.json && sleep 5`). `packages/db/src/migrate.ts` initialisiert frische Installationen aus der Drizzle-Baseline und führt additive Upgrades transaktional durch. `helm uninstall` behält PVCs und Secrets bewusst bei.

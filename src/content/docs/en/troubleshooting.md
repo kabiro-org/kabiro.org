@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting Runbook"
-description: "Symptom -> Cause -> Fix runbook for Substrate microVM/SPIFFE, Traefik ACME DNS-01 TLS, Remote-SSH (:2222), .kabiro/* contracts, and Workspaces."
+description: "Symptom -> Cause -> Fix runbook for Substrate microVM/SPIFFE, Traefik ACME DNS-01 TLS, Remote-SSH (:2222), .kabiro/system.json, and Workspaces."
 section: "operations"
 sectionOrder: 4
 order: 2
@@ -14,7 +14,7 @@ nextSteps:
     reason: "Double-check cluster prerequisites and Helm values."
   - slug: "repo-contracts"
     title: "Repository Contracts (.kabiro/*)"
-    reason: "Verify exact Zod field rules for .kabiro/* manifests."
+    reason: "Verify exact Zod field rules for .kabiro/system.json."
 ---
 
 Every entry follows the **Symptom → Cause → Fix** structure for fast incident recovery.
@@ -46,20 +46,20 @@ Every entry follows the **Symptom → Cause → Fix** structure for fast inciden
 ## 4. Remote-SSH (`:2222`) Returns `Permission denied (publickey)`
 
 - **Symptom:** `ssh -p 2222 ws-<uuid>@<domain>` fails immediately with `Permission denied`.
-- **Cause:** SSH public key not registered in Kabiro Security Settings, wrong `User` format, or missing `IdentitiesOnly yes` causing SSH agent to exhaust key attempts.
+- **Cause:** SSH public key not registered under **Settings → Profile &amp; security**, wrong `User` format, or missing `IdentitiesOnly yes` causing SSH agent to exhaust key attempts.
 - **Fix:**
-  1. Add your public key under **Account → Security Settings** in Kabiro.
+  1. Add your public key under **Settings → Profile &amp; security** in Kabiro.
   2. Verify `User` is the exact `ws-<workspace-uuid>` string from **Connect Local IDE** or MCP `workspace({ action: "ssh" })`.
   3. Add `IdentitiesOnly yes` and explicit `IdentityFile` to `~/.ssh/config`.
 
-## 5. `.kabiro/agents.json` or `.kabiro/actor-template.json` Fails Validation
+## 5. `.kabiro/system.json` Fails Validation
 
-- **Symptom:** Agents Studio shows a contract error or Workspace admission refuses to start.
-- **Cause:** Path traversal (`..`), content paths pointing into `.kabiro/` / `.git/`, non-`@sha256` container image references, or `app` ID mismatch between `.kabiro/agents.json` and `.kabiro/system.json`.
-- **Fix:** Run `setup({ action: "validate", files: [...] })` via Factory MCP to print exact Zod field diagnostics, and cross-check against [Repository Contracts](/docs/repo-contracts/).
+- **Symptom:** Workspace admission or `setup({ action: "validate" })` rejects `.kabiro/system.json`.
+- **Cause:** Non-`@sha256` container image references inside `runtime.containers[]`, missing `source` volume mount on `work`, duplicate ports/app IDs, or reserved `ATE_*` env vars.
+- **Fix:** Run `setup({ action: "validate", files: [...] })` via Factory MCP to print exact Zod field diagnostics, and cross-check against [Repository Contracts](/docs/repo-contracts/). Note that `.kabiro/actor-template.json` is retired — declare optional `runtime` directly inside `.kabiro/system.json`.
 
-## 6. Workspace OOM Kill or Egress Blocked During Package Install
+## 6. Workspace OOM Kill, Budget Cap, or Egress Blocked
 
-- **Symptom:** Build commands exit with code `137` (OOM) or fail to fetch a private registry / package host.
-- **Cause:** Default Actor RAM reservation (`3072 MiB`) was exceeded on a large build, or the destination hostname is not listed in the project's Egress Allowlist.
-- **Fix:** Allow Kabiro's OOM auto-step-up to retry with higher compute reservation (or raise default Actor reservation in installation settings), and add required package registries explicitly to the project's **Egress Allowlist**.
+- **Symptom:** Build commands exit with code `137` (OOM), coding stops with a budget warning, or package installs fail to reach an upstream registry.
+- **Cause:** Default Actor RAM reservation (`1536 MiB`, Small tier) was exceeded, a monthly/per-run Budget Cap tripped, or the destination host is not listed in the project's Egress Allowlist.
+- **Fix:** Raise the Workspace tier under **Settings → Limits &amp; policies**, review monthly/per-run Budget Caps under **Settings → Usage**, and add required registries explicitly to the project's **Egress Allowlist**.

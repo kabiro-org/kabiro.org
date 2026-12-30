@@ -14,6 +14,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (page) => !page.includes("/enterprise/"),
       i18n: {
         defaultLocale: "en",
         locales: { en: "en-US", de: "de-DE" },
@@ -46,7 +47,7 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: "IBM Plex Sans",
+      name: "Inter",
       cssVariable: "--font-sans",
       weights: ["400", "500", "600", "700"],
     },

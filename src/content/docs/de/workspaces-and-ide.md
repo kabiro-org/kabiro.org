@@ -1,74 +1,59 @@
 ---
-title: "Workspaces & Shared IDE"
-description: "Warum Kabiro Substrate-microVMs (mit gVisor-Fallback) nutzt, dauerhaftes Suspend/Resume, geteilte stateless IDE, Egress-Allowlists und OOM Step-Up."
+title: "microVM-Workspaces & Native ADE"
+description: "Substrate microVMs (Empfehlung, gVisor-Fallback), dauerhaftes Suspend/Resume, native Solid-2-+-Monaco-+-LSP-Browser-ADE, Live Steering, Checkpoints und Handover."
 section: "guides"
 sectionOrder: 2
 order: 2
 lang: "de"
 slugKey: "workspaces-and-ide"
-githubPath: "deploy/substrate/README.md"
-agentPrompt: "Lies https://kabiro.org/de/docs/workspaces-and-ide.md und hilf mir bei Substrate-microVM-Workspaces, Egress-Allowlists und der geteilten IDE."
+githubPath: "docs/adr/0005-live-steering-and-human-handover.md"
+agentPrompt: "Lies https://kabiro.org/de/docs/workspaces-and-ide.md und hilf mir, Substrate-microVM-Workspaces, Egress-Allowlists und native ADE-Workflows einzurichten."
 nextSteps:
   - slug: "remote-ssh"
     title: "Natives Remote-SSH (:2222)"
-    reason: "Lokales VS Code, Cursor oder Zed direkt mit jedem Workspace verbinden."
+    reason: "Lokales VS Code, Cursor oder Zed direkt in jeden microVM-Workspace verbinden."
   - slug: "helm-production"
     title: "Helm-Chart, Substrate & Git-Mirrors"
-    reason: "KVM-microVM-Worker-Pools und lokalen NVMe-Snapshot-Speicher konfigurieren."
+    reason: "KVM-microVM-WorkerPools und lokalen NVMe-Snapshot-Speicher konfigurieren."
 ---
 
-Jedes Ticket und jede persönliche Coding-Session läuft in einem isolierten **Substrate-Workspace** auf dedizierten Runtime-Worker-Nodes, kombiniert mit einem **geteilten, zustandslosen Developer-IDE-Deployment**.
+Jedes Ticket und jeder persönliche Workspace läuft in einem isolierten **Substrate Actor** auf dedizierten Runtime-Worker-Nodes — gekoppelt mit Kabiros reiner Browser-**Agentic Development Environment (ADE)**.
 
-<div class="arch-diagram" role="region" aria-label="Geteilte IDE und Substrate microVM Workspace">
-  <div class="arch-grid-2">
-    <div class="arch-layer">
-      <div class="arch-layer-head">
-        <span class="arch-layer-title">Geteilte stateless Developer IDE</span>
-        <span class="arch-layer-meta">Ein Deployment · 0 Per-User-Pods</span>
-      </div>
-      <div class="arch-node">
-        <div class="arch-node-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span class="arch-node-name">Browser-Theia-IDE &amp; Terminal</span></div>
-        <div class="arch-node-sub">Verbindet sich per internem mTLS mit jedem autorisierten Workspace; App-Fehler blockieren niemals Code oder Git.</div>
-      </div>
-    </div>
-    <div class="arch-layer">
-      <div class="arch-layer-head">
-        <span class="arch-layer-title">Substrate microVM Sandbox</span>
-        <span class="arch-layer-meta">Eigener Kernel · KVM + NVMe</span>
-      </div>
-      <div class="arch-node">
-        <div class="arch-node-head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg><span class="arch-node-name">Kanonischer Source &amp; Services</span></div>
-        <div class="arch-node-sub">Verwaltet /workspace, Dev-Services, Pure-Go-SSH (:2222) und ~1-3 s Warm-Suspend/Resume.</div>
-      </div>
-    </div>
-  </div>
-</div>
+<figure>
+  <img src="/screens/ide-light.jpg" alt="Kabiro native Solid 2 Browser-ADE mit Monaco LSP-Editor, Datei-Explorer, Live-Preview-Toggle und angedockter Single Companion Sidebar" class="dark:hidden" loading="lazy" />
+  <img src="/screens/ide-dark.jpg" alt="Kabiro native Browser-ADE im Dunkelmodus" class="hidden dark:block" loading="lazy" />
+  <figcaption>Native Solid-2-+-Monaco-+-LSP-+-xterm.js-ADE mit null Per-User-IDE-Pods und angedockter Single Companion Sidebar. Zum Vergrößern klicken.</figcaption>
+</figure>
 
-## Warum microVMs? Ehrlicher Runtime-Vergleich
+## Warum microVMs? Ehrlicher Laufzeit-Vergleich
 
-Autonome Coding-Agenten führen beliebige Build-Skripte, Paketmanager und Test-Suites aus. Reguläre Kubernetes-Pods teilen sich den Host-Linux-Kernel, während Docker-in-Docker privilegierte Container verlangt. Kabiro nutzt ausschließlich gepinntes offizielles **Substrate v1.0.1** mit zwei Sandbox-Klassen:
+Autonome Coding-Agenten führen beliebige Build-Skripte, Paketmanager und Test-Suiten aus. Standard-Kubernetes-Pods teilen sich den Host-Linux-Kernel, während Docker-in-Docker privilegierte Container verlangt. Kabiro läuft ausschließlich auf gepinntem offiziellem **Substrate v1.0.1** mit zwei Sandbox-Klassen:
 
-| Runtime | Isolationsgrenze | Warm-Resume | Dateisystem- & Git-I/O | Ideal für |
+| Laufzeit | Isolationsgrenze | Warm-Resume | Dateisystem- &amp; Git-I/O | Ideal für |
 | :--- | :--- | :--- | :--- | :--- |
-| **`microvm`** *(Empfohlen)* | Eigener Linux-Kernel pro Sandbox (KVM Hardware-Virtualisierung) | **~1-3 s** via `userfaultfd` Demand-Paged Memory Restore | **3-5x schneller** über `virtio-fs` RootFS | Produktive Kubernetes-Cluster auf KVM- + NVMe-Nodes (z. B. AKS `Standard_D8ds_v5` / `D16ds_v5`). |
-| **`gvisor`** *(Fallback)* | Userspace-Kernel (`runsc`) Syscall-Isolation | Sekunden (Memory- oder RootFS-Snapshot) | Gut für kleine/mittlere Repos; langsamer bei großen `node_modules` | Lokales Kind oder Cloud-VMs ohne `/dev/kvm`. |
-| Regulärer K8s-Pod / DinD *(Nicht genutzt)* | Geteilter Host-Kernel oder privilegierter Host-Daemon | Kalter Container-Neustart | Schnell, aber hoher Blast Radius | Von Kabiro bewusst nicht unterstützt. |
+| **`microvm`** *(Empfehlung)* | Eigener Linux-Kernel pro Sandbox (KVM-Hardwarevirtualisierung) | **~1–3 s** via `userfaultfd` Demand-Paged Memory Restore | **3–5× schneller** über `virtio-fs` Rootfs | Produktions-Kubernetes auf KVM-+-NVMe-Nodes (z. B. AKS `Standard_D8ds_v5` / `D16ds_v5`). |
+| **`gvisor`** *(Fallback)* | Userspace-Kernel (`runsc`) Syscall-Interception | Sekunden (Memory- oder Rootfs-Snapshot) | Gut für kleine/mittlere Repos; langsamer bei großen `node_modules` | Lokale Kind-Cluster oder Cloud-VMs ohne `/dev/kvm`. |
+| Standard K8s Pod / DinD *(Nicht genutzt)* | Geteilter Host-Kernel oder privilegierter Host-Daemon | Cold-Container-Neustart | Schnell, aber hoher Blast-Radius | Von Kabiro bewusst ausgeschlossen. |
 
-## Schnelles Forking & dauerhaftes Suspend / Resume
+## Native Browser-ADE (Solid 2 + Monaco + LSP + xterm.js)
 
-Sobald ein Workspace Ihren Quellcode einmal aufgenommen hat, bleibt die Sandbox die maßgebliche Quelle für Ihre Arbeitsdateien:
+Kabiro liefert seine **ADE** rein als statische Browser-SPA aus, die über internes mTLS mit dem `runtime-connector` in der laufenden microVM spricht — **null Per-User-IDE-Pods** und kein schwerer IDE-Backend-Server:
 
-- **Geteilte Projekt-Basis-Tags:** Projekte pflegen einen warmen Basis-Snapshot, sodass neue Ticket-Workspaces und Main-Previews in ~100 ms `app_ready` erreichen, statt jedes Mal Git neu zu klonen und Abhängigkeiten neu zu installieren.
-- **Zero-Compute-Pause (Suspend):** Inaktive oder manuell pausierte Workspaces frieren dauerhaft auf Disk ein (`MEMORY`-Snapshot bevorzugt, damit laufende Dev-Server und PTYs nahtlos weiterlaufen; automatischer `ROOTFS`-Fallback startet Prozesse sauber neu und erhält alle Dateien).
-- **Resume ohne Inferenz:** Dateien öffnen, Terminal-Befehle starten oder per SSH/MCP verbinden weckt pausierte Workspaces automatisch auf und löst **niemals** ungefragt einen KI-Coding-Lauf aus.
+- **Vollständige Bearbeitung &amp; Diagnose:** Monaco-Editor mit automatisch konfigurierten **LSP**-Servern, Datei-Explorer, Git-Diff-Ansicht, xterm.js-Terminal und Live-Service-Logs.
+- **Eingebettete oder eigenständige Split-Preview + Element-Picker:** Öffnen Sie Live-App-Previews (`*.runtime.<domain>`) direkt neben dem Code oder im separaten Tab und klicken Sie auf **Element wählen**, um exakten DOM-Kontext an den Companion zu hängen.
+- **Read-only Companion Repos:** Deklarieren Sie verwandte Repositories unter `companionRepos` in `.kabiro/system.json`, damit Entwickler und Coding-Agenten Nachbar-Repos read-only im Explorer lesen können.
+- **App-Abstürze blockieren niemals die Arbeit:** Selbst bei Build- oder Startfehlern bleiben Quellcode, Git und Terminal voll bedienbar.
 
-## Geteilte stateless Developer IDE
+## Live Steering, lineare Checkpoints & Human Handover
 
-- Statt für jede Person einen schweren eigenen IDE-Pod im Cluster zu starten, liefert Kabiro die Browser-**Theia-IDE** aus einem **geteilten, zustandslosen Deployment**, das per internem mTLS mit dem geöffneten Workspace spricht.
-- **App-Fehler blockieren niemals die Entwicklung:** Selbst wenn Ihre Anwendung nicht kompiliert oder beim Start abstürzt, bleiben Dateibaum, Git-Ansicht und Terminal voll bedienbar.
+In der ADE bindet sich die links angedockte **Single Companion Sidebar** direkt an den aktiven Coding-Thread (ADR-0005):
 
-## Netzwerk- & Compute-Guardrails
+- **Live Steering Notes:** Geben Sie während eines laufenden Runs präzise Hinweise ein, ohne den Turn abzubrechen oder Kontext zu verlieren — Details werden verfeinert, ohne freigegebene Anforderungen stillschweigend zu ändern.
+- **Lineare Checkpoints:** Spulen Sie Thread und zugehörigen Workspace-Stand linear auf jede vorherige Turn-Grenze innerhalb desselben Tickets und Branches zurück — ganz ohne Force-Push.
+- **Reibungsloser Human Handover:** Mit **Übernehmen** bearbeiten Sie den Code selbst in der Browser-ADE oder per nativem Remote-SSH (`:2222`) und geben per **Zurückgeben** wieder an den Agenten ab — inklusive sauber getrennter `git blame`-Autorschaft.
 
-- **Projektbezogene Egress-Allowlist:** Substrate erzwingt standardmäßig Default-Deny-Egress; Projektleitungen schalten exakt die benötigten Paket-Registries oder API-Hosts frei.
-- **Automatisches OOM-Step-Up:** Überschreitet ein Build die Standard-Reservierung (`1500m` CPU / `3072 MiB` RAM), erkennt Kabiro den Out-of-Memory-Abbruch und hebt die Compute-Zuteilung sauber an.
-- **Private Personal Workspaces & koordinierte Ticket-Writes:** Persönliche Workspaces gehören strikt der jeweiligen Person, während Ticket-Workspaces Schreibzugriffe zwischen Mensch und Agent sauber koordinieren, sodass sich Änderungen nie überschreiben.
+## Dauerhaftes Suspend / Resume & Compute-Leitplanken
+
+- **Zero-Compute-Pause (Suspend):** Inaktive oder pausierte Workspaces frieren dauerhaft ein (`MEMORY`-Snapshot bevorzugt, sodass Dev-Server und PTYs nahtlos weiterlaufen; `ROOTFS`-Fallback erhält sämtliche Dateien).
+- **Resume ohne Inferenz:** Dateizugriff, Terminal, SSH oder MCP wecken einen pausierten Workspace automatisch und starten **niemals** ungefragt einen KI-Turn.
+- **Standard-Reservierung &amp; Leitplanken:** Standard-Actor-Reservierung beträgt `1000m` CPU / `1536 MiB` RAM (Small-Tier, pro Installation anpassbar), abgesichert durch **Per-Project Egress Allowlists** und automatisches OOM-Step-Up.

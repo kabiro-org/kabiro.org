@@ -1,5 +1,16 @@
 ---
-import TrustCenterPage from "../../components/TrustCenterPage.astro";
+const target = "/de/trust/";
 ---
-
-<TrustCenterPage lang="de" />
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://kabiro.org/de/trust/" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <title>Weiterleitung zum Trust Center…</title>
+  </head>
+  <body>
+    <p>Weiterleitung zum <a href={target}>Kabiro Trust Center</a>…</p>
+  </body>
+</html>

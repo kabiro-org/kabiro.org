@@ -1,30 +1,28 @@
 # kabiro.org
 
-Bilingual (EN / DE) website for **Kabiro — The Sovereign Open Software Factory**.
+Bilingual (EN / DE) website, Trust Center, and technical documentation for **Kabiro — The sovereign software factory for enterprise teams**.
 
-Built with Astro 7, Tailwind v4, native browser animations, self-hosted typography, and Cloudflare Workers static assets. No client-side UI framework, animation library, cookies, or third-party trackers.
-
-The landing page follows one refund-approval example from requirement to delivery. Its walkthrough is explicitly illustrative: it never invokes agents or deploys software. Playback is opt-in, pauses off-screen, and stops before human delivery approval. Reduced-motion preferences disable decorative motion; every state remains available through buttons.
+Built with Astro 7, Tailwind v4, self-hosted typography (`Newsreader`, `Sansita`, `Inter`, `IBM Plex Mono`), and Cloudflare Workers static assets. Zero cookies, zero third-party trackers, and full AI-agent readiness (`/llms.txt`, `/llms-full.txt`, and raw `.md` docs routes).
 
 ## Commands
 
 ```sh
 bun install
 bun run dev      # Local development server
-bun run build    # Typecheck (astro check) + production build
+bun run build    # Typecheck (astro check) + static production build
 bun run preview  # Preview built site locally
 bun run deploy   # Build + deploy to Cloudflare Workers (when authorized)
 ```
 
 ## Browser verification
 
-Build, start `bun run preview -- --host 127.0.0.1 --port 4326`, then run:
+Build the site, start a local preview server (`bun run preview -- --host 127.0.0.1 --port 4326`), and run the `ego-browser` smoke suite:
 
 ```sh
 ego-browser nodejs < scripts/browser-smoke.mjs
 ```
 
-Requires the locally authenticated Ego browser. The smoke check covers English/German, narrow screens, keyboard controls, demo stages, approval/reset, chapter selection, off-screen playback suspension, and reduced motion. Inspect screenshots in the browser task before finishing its printed TaskSpace. GitHub Actions builds and deploys `main`; browser checks run locally before publishing UI changes.
+The smoke script verifies English & German landing scenes, inactive-pane `inert` accessibility, Publish gating, wallpaper switching, Bento tabs, Trust Center filters, Docs rendering, 390px mobile layouts with zero horizontal overflow, and `prefers-reduced-motion`.
 
 ## License
 

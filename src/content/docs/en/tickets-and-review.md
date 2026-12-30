@@ -1,54 +1,54 @@
 ---
-title: "Specs, Verification & Focus Review"
-description: "How Kabiro binds coding agents to an approved specification, runs blind read-only reviews, and generates Focus Review Videos for visual sign-off."
+title: "Specs, Evidence Deck & Merge Queue"
+description: "Pinned requirement specs, screenshot-first Evidence Decks, Safety Proof (Level 1-5), Carried Approval, Run Receipts, and parallel FIFO Merge Queue."
 section: "guides"
 sectionOrder: 2
 order: 1
 lang: "en"
 slugKey: "tickets-and-review"
-githubPath: "apps/kabiro/src/coding/delivery/verification.ts"
-agentPrompt: "Read https://kabiro.org/docs/tickets-and-review.md and help me structure Ticket acceptance criteria and exact-commit verification checks for my project."
+githubPath: "docs/adr/0002-review-evidence-deck-and-safety-proof.md"
+agentPrompt: "Read https://kabiro.org/docs/tickets-and-review.md and help me structure Ticket acceptance criteria, Evidence Deck verification, and Merge Queue delivery policies."
 nextSteps:
   - slug: "workspaces-and-ide"
-    title: "Workspaces & Shared IDE"
-    reason: "See how approved Tickets execute inside isolated Substrate microVMs."
-  - slug: "wiki-and-skills"
-    title: "Wiki, Skills & Learning Audits"
-    reason: "Turn recurring review findings into permanent Guardrail Tickets."
+    title: "microVM Workspaces & Native ADE"
+    reason: "Steer running coding agents with Live Steering, Checkpoints, and Human Handover."
+  - slug: "security-and-ops"
+    title: "Identity, DORA Governance & Backups"
+    reason: "Enforce Four-eyes Delivery Policies, Budget Caps, and SLSA Provenance Bundles."
 ---
 
-Most AI coding tools optimize for generating a diff quickly and leave the hard part (figuring out whether the diff actually satisfies the business intent without breaking adjacent flows) to exhausted human reviewers. Kabiro flips that order by putting **pinned requirements before coding** and **independent verification before human review**.
-
-<figure>
-  <img src="/screens/focus-spec-light.jpg" alt="Kabiro specification, acceptance criteria, and technical design awaiting build approval" class="dark:hidden" loading="lazy" />
-  <img src="/screens/focus-spec-dark.jpg" alt="Kabiro specification and acceptance criteria in dark mode" class="hidden dark:block" loading="lazy" />
-  <figcaption>Manual-first requirements authoring: edit directly or run an optional AI interview before clicking Queue build. Click to expand.</figcaption>
-</figure>
+Most AI coding tools optimize for generating a diff quickly and push the hard work — verifying whether the change satisfies business intent without regressions — onto exhausted reviewers. Kabiro flips that order with **pinned specifications before coding**, **screenshot-first Evidence Decks with honest Safety Proof**, and a **persistent serial FIFO Merge Queue**.
 
 ## 1. Manual-First Authoring & Pinned Spec Approval
 
-- **Zero unsolicited AI runs:** Opening, reading, editing, or saving a Ticket never triggers model inference and never wakes sandbox compute.
-- **Optional AI Interview:** When edge cases are fuzzy, ask the side-by-side Orchestrator to interview you. It asks concrete clarifying questions while updating the Ticket's acceptance criteria and non-goals live next to the chat.
-- **Pinned Revision Gate:** Clicking **Implement** freezes and approves the exact saved specification revision. Every subsequent coding run and review check references that immutable revision ID.
+- **Zero unsolicited inference:** Opening, reading, editing, or saving a Ticket never triggers model calls and never wakes sandbox compute.
+- **Optional Companion Interview:** Ask the **Single Companion** to clarify edge cases. It asks concrete questions while updating acceptance criteria and non-goals side by side.
+- **Pinned Revision Gate:** Clicking **Implement** freezes the approved specification revision. During active coding, minor edits offer a 1-click *Send to agent* notice; once a Ticket enters Review or the Merge Queue, the spec locks cleanly.
 
-## 2. Deterministic Verification & Blind Read-Only Review
+## 2. Evidence Deck, Safety Proof (Level 1–5) & Run Receipt
 
-Once the coding agent commits its changes, two automated gates run on the **exact immutable Git commit SHA** before any human spends time reviewing:
-
-1. **Repository Verification Workflow:** Executes `.forgejo/workflows/kabiro-verification.yml` (`runs-on: kabiro-verification`) on the exact pull request commit SHA.
-2. **Blind Read-Only Auto-Reviewer:** Evaluates the diff strictly against the pinned acceptance criteria inside a locked-down review turn with **no shell access, no write permissions, no OpenBao secrets, no Build skills, and no project MCP tools**. Because it cannot inherit the coding agent's context or personal user tokens, it catches scope drift and missing edge cases objectively.
+Every candidate commit runs exact-commit CI (`.forgejo/workflows/kabiro-verification.yml`) plus an **independent Review Agent** inside an ephemeral Verification Sandbox with **zero git push credentials and zero production secrets**.
 
 <figure>
-  <img src="/screens/focus-review-light.jpg" alt="Kabiro review screen with passed CI checks, recording, and live preview before publishing" class="dark:hidden" loading="lazy" />
-  <img src="/screens/focus-review-dark.jpg" alt="Kabiro review screen in dark mode" class="hidden dark:block" loading="lazy" />
-  <figcaption>Exact-commit CI status, Read-Only Auto-Review findings, Focus Review Video, and Live Preview in one view. Click to expand.</figcaption>
+  <img src="/screens/review-light.jpg" alt="Kabiro Review Evidence Deck with CI passed, 3/3 criteria verified, Safety Proof, screenshot filmstrip, Run Receipt, and Publish button" class="dark:hidden" loading="lazy" />
+  <img src="/screens/review-dark.jpg" alt="Kabiro Review Evidence Deck in dark mode" class="hidden dark:block" loading="lazy" />
+  <figcaption>Screenshot-first Evidence Deck: Expected vs. Observed filmstrip, Show before toggle, Safety Proof, Run Receipt, and 1-click Publish. Click to expand.</figcaption>
 </figure>
 
-## 3. Focus Review Video & Blocking Live Preview QA
+Reviewers inspect four concrete artifacts on one calm surface:
 
-Non-engineers and reviewers should not have to clone a branch or run local containers just to verify a UI change:
+- **Evidence Deck:** Before/after screenshot filmstrip (`Show before` comparison toggle) covering each verified user scenario, paired with an instant **Live Preview** toggle (`*.runtime.<domain>`).
+- **Safety Proof (Levels 1–5):** States the single core invariant that makes the change safe to ship, graded honestly from **Level 1** (*claimed*) to **Level 5** (*reproduced in the live app*), with concrete `file:line` risk callouts.
+- **Run Receipt:** A quiet single-line cost and duration summary (for example `~$0.47 · 3m 15s`) for every Ticket Change.
+- **Artifact Feedback & Carried Approval:** Pin feedback directly to a screenshot region, live preview element, or code diff line. For minor polish, choose **Fix & auto-deliver (Carried Approval)** — once the fix passes CI and preserves safety invariants, it enters the Merge Queue automatically without forcing another review cycle.
 
-- **Automated Focus Review Video:** During App QA, Kabiro automatically records the running application and focuses playback on the regions that visually changed, giving reviewers a fast visual proof alongside the diff.
-- **Interactive Live Preview (`*.runtime.<domain>`):** Product contributors and engineers click through the real running application together and pin comments directly onto UI elements or video timestamps.
-- **Blocking Review Threads:** Any open thread blocks publishing until the coding agent (or a developer) fixes it and exact-commit verification passes again on the new commit SHA.
-- **Immutable Release:** Clicking **Publish** merges the verified commit and produces an immutable Release artifact ready for your GitOps or CI pipeline.
+## 3. Parallel Delivery: Epic Runs, Waves & FIFO Merge Queue
+
+Running ten autonomous coding agents in parallel fails if ten branches collide on `main`. Kabiro coordinates parallel delivery natively (ADR-0004):
+
+- **Epic Runs in Waves:** Group related Tickets with explicit prerequisites under an Epic. Authorized Epic Runs execute each **Wave** (all Tickets whose prerequisites are delivered) concurrently inside isolated microVMs.
+- **Scope Overlap Warnings:** Passively detects when two parallel, unmerged Changes touch overlapping files or blast-radius boundaries before merge time.
+- **Persistent Serial FIFO Merge Queue:** Approved Changes enter a strict first-in, first-out integration queue onto the default branch:
+  - Clean rebases re-run exact-commit CI automatically and fast-forward merge **without** demanding redundant human re-approval.
+  - Real merge conflicts evict cleanly with one bounded auto-repair attempt before notifying the owner.
+- **Configurable Delivery Policy:** Installations and Projects choose between `Standard`, `Human approval`, or technical **`Four-eyes`** separation of duties before any Change enters the Merge Queue.

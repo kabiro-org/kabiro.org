@@ -1,6 +1,6 @@
 ---
 title: "Helm Chart, Substrate & Git Mirrors"
-description: "Production Kubernetes deployment with Substrate microVM WorkerPool YAML, AKS >= 1.37 checklist, Traefik v3 ACME DNS-01 TLS, and GitHub/GitLab push mirrors."
+description: "Production Kubernetes deployment with Substrate v1.0.1 microVM WorkerPool YAML, AKS >= 1.37 checklist, Traefik v3 ACME DNS-01 TLS, and GitHub/GitLab push mirrors."
 section: "reference"
 sectionOrder: 3
 order: 4
@@ -10,8 +10,8 @@ githubPath: "deploy/helm/kabiro/README.md"
 agentPrompt: "Read https://kabiro.org/docs/helm-production.md and help me draft private-values.yaml, configure a Substrate microVM worker pool, commission SPIFFE identity on atenet-router, and install Kabiro via Helm."
 nextSteps:
   - slug: "security-and-ops"
-    title: "Identity, Governance & Backups"
-    reason: "Configure optional OIDC/SCIM, 4-role boundaries, and Kubernetes-native backups."
+    title: "Identity, DORA Governance & Backups"
+    reason: "Configure optional OIDC SSO, Model Allowlists, Four-eyes Delivery Policies, and backups."
   - slug: "troubleshooting"
     title: "Troubleshooting Runbook"
     reason: "Diagnose SPIFFE identity, ACME DNS-01, or worker pool issues."
@@ -26,8 +26,8 @@ Kabiro ships as one self-contained, provider-agnostic Helm chart supporting **Az
 
 ## Prerequisites
 
-1. **Kubernetes cluster** (`linux/arm64` or `linux/amd64`) with a dynamic RWO `StorageClass` supporting POSIX permissions and native `PodCertificateRequest` + `ClusterTrustBundle` APIs (on **Azure AKS**, use **Kubernetes >= 1.37**; on self-managed 1.35/1.36 clusters, enable both feature gates).
-2. **Official Substrate v1.0.1** installed on a dedicated runtime worker pool (`kabiro.dev/role=runtime:NoSchedule`): `microvm` recommended on KVM + local NVMe nodes, `gvisor` fallback on Kind / non-KVM nodes.
+1. **Kubernetes >= 1.35 cluster** (`linux/arm64` or `linux/amd64`) with a dynamic RWO `StorageClass` supporting POSIX permissions and native `PodCertificateRequest` + `ClusterTrustBundle` APIs (on **Azure AKS**, use **Kubernetes >= 1.37**; on self-managed 1.35/1.36 clusters, enable both feature gates).
+2. **Official Substrate v1.0.1** installed on a dedicated runtime worker pool (`kabiro.dev/role=runtime:NoSchedule`): **`microvm` recommended** on KVM + local NVMe nodes, `gvisor` fallback on Kind / non-KVM nodes.
 3. **Router SPIFFE trust:** Allow only Kabiro Pod's exact SPIFFE identity on `atenet-router`: `spiffe://cluster.local/ns/<namespace>/sa/<service-account>`.
 4. **DNS:** Point `<domain>`, `git.<domain>`, and `*.runtime.<domain>` to the `<release>-edge` Service LoadBalancer IP. No separate Ingress Controller or `cert-manager` is required.
 
@@ -98,10 +98,10 @@ substrate:
 ```sh
 kubectl create namespace kabiro
 kubectl label namespace kabiro ate.dev/api-access=true
-helm install kabiro oci://ghcr.io/kabiro-org/charts/kabiro \
+helm install kabiro ./deploy/helm/kabiro \
   --namespace kabiro --values private-values.yaml \
   --wait --timeout 10m
-helm test kabiro --namespace kabiro
+curl -fsS https://<your-domain>/health/ready
 ```
 
 ## Key Helm Values
@@ -116,7 +116,7 @@ helm test kabiro --namespace kabiro
 | `postgres.enabled=false` | Point at external managed PostgreSQL (`externalDatabase.existingSecret`). Bundled default runs PostgreSQL 19. |
 | `objectStorage.enabled=false` | Point at external managed S3 instead of bundled Garage (`externalObjectStorage.*`). |
 | `metrics.serviceMonitor.enabled` | Render Prometheus Operator `ServiceMonitor` scraping internal `/metrics` (`404` on public Edge). |
-| `voice.enabled` | Built-in cluster Speech-to-Text (`kabiro-voice`) for offline voice dictation. |
+| `voice.enabled` | Built-in cluster Speech-to-Text (`kabiro-voice`) for offline voice dictation (`voice.replicas <= 1`). |
 
 ## Azure AKS Production Checklist
 
@@ -127,8 +127,8 @@ helm test kabiro --namespace kabiro
 
 ## External GitHub / GitLab Push Mirrors
 
-To keep GitHub, GitLab, or Bitbucket as your organization's downstream Git hub, configure push mirrors under **Project Settings → Repository Mirrors**. Kabiro encrypts the mirror token in OpenBao and pushes verified commits and tags from internal Forgejo automatically so your existing GitHub Actions, GitLab CI, ArgoCD, or Flux pipelines stay intact.
+To keep GitHub, GitLab, Azure DevOps, or Bitbucket as your organization's downstream Git hub, configure push mirrors under **Settings → Repository mirrors**. Kabiro encrypts mirror tokens in OpenBao and pushes verified commits and tags from internal Forgejo automatically so existing CI/CD and GitOps pipelines run unchanged.
 
-## RWO-Safe Upgrades & Forward DB Migrations
+## Stateless Upgrades & Forward DB Migrations
 
-`deploy/kabiro` uses `Recreate` with a `preStop` readiness drain so the old Pod releases the RWO `kabiro-state` claim cleanly before the replacement attaches it. Forward SQL migrations (`0002_*.sql` ff.) execute transactionally under a PostgreSQL advisory lock with SHA-256 verification. `helm uninstall` retains PVCs and Secrets by design.
+`deploy/kabiro` runs statelessly with `Recreate` (so one active instance owns background sweeps without split-brain) and a `preStop` readiness drain (`rm -f /tmp/kabiro-ready.json && sleep 5`). `packages/db/src/migrate.ts` initializes fresh installations from the Drizzle baseline and reconciles additive upgrades in place. `helm uninstall` retains PVCs and Secrets by design.

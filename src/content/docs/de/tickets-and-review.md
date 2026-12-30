@@ -1,54 +1,54 @@
 ---
-title: "Spezifikation, Verifikation & Review"
-description: "Wie Kabiro Coding-Agenten an freigegebene Spezifikationen bindet, blinde Read-Only-Reviews fährt und Focus Review Videos zur Freigabe erstellt."
+title: "Specs, Evidence Deck & Merge Queue"
+description: "Gepinnte Spezifikationen, screenshot-basierte Evidence Decks, Safety Proof (Stufe 1-5), Carried Approval, Run Receipts und parallele FIFO Merge Queue."
 section: "guides"
 sectionOrder: 2
 order: 1
 lang: "de"
 slugKey: "tickets-and-review"
-githubPath: "apps/kabiro/src/coding/delivery/verification.ts"
-agentPrompt: "Lies https://kabiro.org/de/docs/tickets-and-review.md und hilf mir, Ticket-Akzeptanzkriterien und Verifikations-Checks für mein Projekt zu strukturieren."
+githubPath: "docs/adr/0002-review-evidence-deck-and-safety-proof.md"
+agentPrompt: "Lies https://kabiro.org/de/docs/tickets-and-review.md und hilf mir, Ticket-Akzeptanzkriterien, Evidence-Deck-Prüfungen und Merge-Queue-Policies für mein Projekt zu strukturieren."
 nextSteps:
   - slug: "workspaces-and-ide"
-    title: "Workspaces & Shared IDE"
-    reason: "Wie freigegebene Tickets in isolierten Substrate-microVMs umgesetzt werden."
-  - slug: "wiki-and-skills"
-    title: "Wiki, Skills & Learning-Audits"
-    reason: "Wiederkehrende Review-Befunde als gebündelte Guardrail-Tickets absichern."
+    title: "microVM-Workspaces & Native ADE"
+    reason: "Laufende Coding-Agenten per Live Steering, Checkpoints und Human Handover steuern."
+  - slug: "security-and-ops"
+    title: "Identität, DORA-Governance & Backups"
+    reason: "Four-Eyes-Delivery-Policies, Budget Caps und SLSA-Provenance-Bundles einrichten."
 ---
 
-Die meisten KI-Coding-Tools optimieren darauf, möglichst schnell einen Diff zu erzeugen, und überlassen den schwierigen Teil (prüfen, ob der Diff wirklich die fachliche Absicht erfüllt und nichts anderes bricht) überlasteten Reviewern. Kabiro dreht diese Reihenfolge um: **gepinnte Spezifikation vor dem Coding** und **unabhängige Verifikation vor dem menschlichen Review**.
+Die meisten KI-Coding-Tools optimieren darauf, schnell einen Diff zu erzeugen — und laden den schwierigen Teil (prüfen, ob die Änderung wirklich den Fachwunsch ohne Regressionen erfüllt) bei überlasteten Reviewern ab. Kabiro dreht diese Reihenfolge um: **gepinnte Spezifikation vor dem Code**, **screenshot-basierte Evidence Decks mit ehrlichem Safety Proof** und eine **serielle FIFO Merge Queue**.
+
+## 1. Manuell-first & gepinnte Spec-Freigabe
+
+- **Keine ungefragte Inferenz:** Öffnen, Lesen, Bearbeiten oder Speichern eines Tickets startet niemals KI-Aufrufe und weckt kein Sandbox-Compute.
+- **Optionales Companion-Interview:** Bitten Sie den **Single Companion**, offene Randfälle zu schärfen. Er stellt präzise Rückfragen und ergänzt Akzeptanzkriterien und Nicht-Ziele parallel neben dem Chat.
+- **Fixierte Revisions-Freigabe:** Ein Klick auf **Umsetzen** pinnt die freigegebene Spec-Revision. Während aktiver Umsetzung bietet eine Nachbesserung einen 1-Klick-Hinweis *An Agent senden*; im Review und in der Merge Queue ist die Spec sauber gesperrt.
+
+## 2. Evidence Deck, Safety Proof (Stufe 1–5) & Run Receipt
+
+Jeder Kandidaten-Commit durchläuft exakte Commit-CI (`.forgejo/workflows/kabiro-verification.yml`) plus einen **unabhängigen Review-Agenten** in einer ephemeren Verification-Sandbox mit **null Git-Push-Rechten und null Produktiv-Secrets**.
 
 <figure>
-  <img src="/screens/focus-spec-light.jpg" alt="Kabiro Spezifikation, Akzeptanzkriterien und technisches Design vor der Freigabe" class="dark:hidden" loading="lazy" />
-  <img src="/screens/focus-spec-dark.jpg" alt="Kabiro Spezifikation und Akzeptanzkriterien im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>Manuelles Anforderungs-Authoring: direkt pflegen oder bei Bedarf über ein KI-Interview schärfen. Zum Vergrößern klicken.</figcaption>
+  <img src="/screens/review-light.jpg" alt="Kabiro Review Evidence Deck mit CI bestanden, 3/3 Kriterien verifiziert, Safety Proof, Screenshot-Filmstrip, Run Receipt und Veröffentlichen-Button" class="dark:hidden" loading="lazy" />
+  <img src="/screens/review-dark.jpg" alt="Kabiro Review Evidence Deck im Dunkelmodus" class="hidden dark:block" loading="lazy" />
+  <figcaption>Screenshot-first Evidence Deck: Expected-vs.-Observed-Filmstrip, Vorher-Vergleich, Safety Proof, Run Receipt und 1-Klick-Publish. Zum Vergrößern klicken.</figcaption>
 </figure>
 
-## 1. Manuelles Authoring & gepinnte Spec-Freigabe
+Prüfer sehen vier konkrete Nachweise auf einer ruhigen Fläche:
 
-- **Null ungefragte KI-Läufe:** Öffnen, Lesen, Bearbeiten oder Speichern eines Tickets löst niemals Inferenz aus und weckt keine Sandbox-Ressourcen.
-- **Optionales KI-Interview:** Sind Randfälle unklar, bitten Sie den Orchestrator neben dem Dokument um ein Interview. Er stellt gezielte Rückfragen und schärft Akzeptanzkriterien und Non-Goals live mit.
-- **Gepinnter Freigabe-Gate:** Ein Klick auf **Implement** friert exakt die gespeicherte Spezifikations-Revision ein. Jeder folgende Coding- und Review-Lauf bezieht sich verbindlich auf diese unveränderliche Revisions-ID.
+- **Evidence Deck:** Vorher/Nachher-Screenshot-Filmstrip (`Vorher`-Umschalter) für jedes verifizierte Szenario, gekoppelt mit einem sofortigen **Live-Preview**-Umschalter (`*.runtime.<domain>`).
+- **Safety Proof (Stufe 1–5):** Benennt die zentrale Invariante, die den Merge sicher macht — ehrlich eingestuft von **Stufe 1** (*behauptet*) bis **Stufe 5** (*in der laufenden App reproduziert*) inklusive konkreter `file:line`-Risikohinweise.
+- **Run Receipt:** Ruhige einzeilige Kosten- und Laufzeit-Quittung (z. B. `~$0,47 · 3m 15s`) für jeden Ticket-Change.
+- **Artifact Feedback & Carried Approval:** Pinnen Sie Kommentare direkt auf eine Screenshot-Region, ein Element der Live Preview oder eine Diff-Zeile. Bei Kleinigkeiten wählen Sie **Beheben & automatisch liefern (Carried Approval)** — sobald der Fix CI besteht und Sicherheitsinvarianten erhält, geht er ohne weitere Review-Schleife direkt in die Merge Queue.
 
-## 2. Deterministische Verifikation & blinder Read-Only-Reviewer
+## 3. Parallele Auslieferung: Epic Runs, Waves & FIFO Merge Queue
 
-Sobald der Coding-Agent seine Änderungen committet, laufen zwei automatische Gates auf dem **exakten, unveränderlichen Git-Commit-SHA**, bevor ein Mensch Zeit ins Review investiert:
+Zehn parallele Coding-Agenten scheitern, wenn zehn Branches auf `main` kollidieren. Kabiro koordiniert parallele Lieferung nativ (ADR-0004):
 
-1. **Repository-Verifikations-Workflow:** Führt `.forgejo/workflows/kabiro-verification.yml` (`runs-on: kabiro-verification`) exakt auf dem Pull-Request-SHA aus.
-2. **Blinder Read-Only-Auto-Reviewer:** Prüft den Diff streng gegen die gepinnten Akzeptanzkriterien in einer gesperrten Review-Umgebung mit **null Shell-Zugriff, null Schreibrechten, null OpenBao-Secrets, null Build-Skills und null Projekt-MCP-Tools**. Da er weder den Coding-Kontext noch persönliche Nutzer-Tokens erbt, deckt er Scope-Drift und vergessene Randfälle objektiv auf.
-
-<figure>
-  <img src="/screens/focus-review-light.jpg" alt="Kabiro Review-Ansicht mit grünen CI-Checks, Recording und Live-Preview vor dem Veröffentlichen" class="dark:hidden" loading="lazy" />
-  <img src="/screens/focus-review-dark.jpg" alt="Kabiro Review-Ansicht im Dunkelmodus" class="hidden dark:block" loading="lazy" />
-  <figcaption>CI-Status am exakten Commit, Read-Only Auto-Review, Focus Review Video und Live-Preview. Zum Vergrößern klicken.</figcaption>
-</figure>
-
-## 3. Focus Review Video & blockierende Live-Preview-QA
-
-Fachbereich und Reviewer sollten keinen Branch lokal auschecken müssen, nur um eine UI-Änderung zu prüfen:
-
-- **Automatisches Focus Review Video:** Während der App-QA zeichnet Kabiro die laufende Anwendung auf und fokussiert die Wiedergabe automatisch auf sichtbar veränderte UI-Bereiche, als schneller visueller Beleg direkt neben dem Diff.
-- **Interaktive Live-Preview (`*.runtime.<domain>`):** Fachbereich und Entwicklung klicken gemeinsam durch die echte laufende Anwendung und heften Kommentare direkt an UI-Elemente oder Video-Zeitstempel.
-- **Blockierende Review-Threads:** Jeder offene Thread sperrt das Veröffentlichen, bis der Agent (oder ein Entwickler) nachbessert und alle Verifikations-Checks am neuen Commit-SHA erneut grün sind.
-- **Unveränderliches Release:** Ein Klick auf **Publish** übernimmt den geprüften Commit und erzeugt ein unveränderliches Release-Artefakt für Ihre GitOps- oder CI-Pipeline.
+- **Epic Runs in Waves:** Bündeln Sie zusammengehörige Tickets mit expliziten Abhängigkeiten in einem Epic. Freigegebene Epic Runs starten jede **Wave** (alle Tickets mit erfüllten Voraussetzungen) parallel in isolierten microVMs.
+- **Scope-Overlap-Warnungen:** Erkennt passiv, wenn zwei parallel laufende, noch nicht gemergte Changes dieselben Dateien oder denselben Blast-Radius berühren.
+- **Persistente serielle FIFO Merge Queue:** Freigegebene Changes reihen sich strikt nach FIFO auf den Default-Branch ein:
+  - Saubere Rebases laufen erneut gegen exakte Commit-CI und mergen per Fast-Forward **ohne** redundante erneute Menschen-Freigabe.
+  - Echte Merge-Konflikte werden sauber mit genau einem begrenzten Auto-Repair-Versuch behandelt, bevor das Team benachrichtigt wird.
+- **Konfigurierbare Delivery Policy:** Installationen und Projekte wählen zwischen `Standard`, `Human approval` oder technischem **`Four-eyes`**-Vier-Augen-Prinzip, bevor ein Change in die Merge Queue gelangt.

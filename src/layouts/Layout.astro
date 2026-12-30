@@ -33,8 +33,8 @@ const landing = canonicalPath === "/" || canonicalPath === "/de/";
     <link rel="alternate" hreflang={lang === "en" ? "de" : "en"} href={`${site}${alternatePath}`} />
     <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
     {markdownAlternatePath && <link rel="alternate" type="text/markdown" href={`${site}${markdownAlternatePath}`} />}
-    <meta name="theme-color" content="#f8f8f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0e0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131715" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kabiro" />
     <meta property="og:locale" content={lang === "de" ? "de_DE" : "en_US"} />
@@ -75,7 +75,7 @@ const landing = canonicalPath === "/" || canonicalPath === "/de/";
     <script>
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
       const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-      const LIFT_SEL = ".glass-pill, .glass-primary, .dock-btn, .story-step, [data-glass-lift]";
+      const LIFT_SEL = ".glass-pill, .glass-primary, .dock-btn, [data-glass-lift]";
       const SURF_SEL = ".glass-card, .factory-glass, .factory-glass-strong, .bento-surface";
 
       let activeLift: HTMLElement | null = null;

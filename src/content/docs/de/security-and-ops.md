@@ -1,57 +1,66 @@
 ---
-title: "Identität, Sicherheit & Backups"
-description: "Lokale Konten oder optionales OIDC SSO (Keycloak, Okta, Authentik, Entra ID), optionales SCIM v2, 4-Rollen-Grenzen, Modell-Scopes und Kubernetes-native Backups."
+title: "Identität, DORA-Governance & Backups"
+description: "Eingebaute Konten oder optionales OIDC SSO, FinOps Usage & Budget Caps, Model Connection Allowlists, Four-Eyes-Delivery-Policies, SLSA-Provenance-Bundles und Kubernetes-native Backups."
 section: "operations"
 sectionOrder: 4
 order: 1
 lang: "de"
 slugKey: "security-and-ops"
-githubPath: "SECURITY.md"
-agentPrompt: "Lies https://kabiro.org/de/docs/security-and-ops.md und hilf mir beim Prüfen von OIDC/SCIM, 4-Rollen-Governance, Modell-Scopes und Kubernetes-Backups für unseren Cluster."
+githubPath: "docs/adr/0006-dora-compliance-and-enterprise-governance.md"
+agentPrompt: "Lies https://kabiro.org/de/docs/security-and-ops.md und hilf mir, OIDC SSO, Model Connection Allowlists, Budget Caps, Four-Eyes-Delivery-Policies und das Kubernetes-Backup-Setup für unseren Cluster zu prüfen."
 nextSteps:
   - slug: "troubleshooting"
-    title: "Fehlerbehebung (Runbook)"
-    reason: "Runtime-, TLS-, SSH- oder Repository-Fehler schnell eingrenzen."
+    title: "Troubleshooting-Runbook"
+    reason: "Runtime-, TLS-, SSH- oder Repo-Setup-Probleme gezielt diagnostizieren."
   - slug: "helm-production"
     title: "Helm-Chart & Substrate (microVM)"
-    reason: "NetworkPolicies, Non-Root-Härtung und externe Postgres-/S3-Overrides prüfen."
+    reason: "NetworkPolicies, Non-Root-Hardening und externes Postgres/S3 prüfen."
 ---
 
-Jede Enterprise-Sicherheits- und Governance-Kontrolle liegt direkt im offenen Apache-2.0-Code ohne Enterprise-Paywall. Das [Trust Center](/de/trust/) zeigt das 4-Zonen-Vertrauensdiagramm, die 4-Rollen-Matrix und den filterbaren Kontrollkatalog.
+Sämtliche Enterprise-Sicherheits-, FinOps- und DORA-Compliance-Kontrollen sind direkt im offenen Apache-2.0-Code enthalten — ohne Enterprise-Paywall. Das 4-Zonen-Diagramm, die 4-Rollen-Matrix und den filterbaren Kontrollkatalog finden Sie im [Trust Center](/de/trust/).
 
-## Lokale Konten oder optionales OIDC SSO & SCIM v2
+<figure>
+  <img src="/screens/governance-light.jpg" alt="Kabiro Usage- und FinOps-Governance-Ansicht mit Est. spend, Kosten pro Ticket, First-Pass-Rate, aktiven Sandboxes und Modell-Aufschlüsselung" class="dark:hidden" loading="lazy" />
+  <img src="/screens/governance-dark.jpg" alt="Kabiro Usage- und FinOps-Governance-Ansicht im Dunkelmodus" class="hidden dark:block" loading="lazy" />
+  <figcaption>Beobachtete FinOps- &amp; DORA-Governance: Geschätzte Kosten, Kosten / geliefertes Ticket, First-Pass-Rate, Cache-Reads, aktive Workspaces und Limits &amp; Policies. Zum Vergrößern klicken.</figcaption>
+</figure>
 
-Kabiro startet sofort out of the box mit **eingebauten lokalen Konten** (E-Mail + Passwort-Policy, 12 bis 128 Zeichen), sodass kein externer Identity Provider nötig ist.
+## Eingebaute Konten oder optionales OIDC SSO
 
-Für zentrale Firmen-Anmeldung verbindet sich Kabiro mit **jedem standardkonformen OIDC-Provider** mit PKCE (`/.well-known/openid-configuration`) wie **Keycloak**, **Okta**, **Authentik**, **Google Workspace** oder **Microsoft Entra ID**:
+Kabiro startet sofort mit **eingebauten Konten** (E-Mail + Passwort-Richtlinie), sodass zum Loslegen kein externer Identity Provider erforderlich ist.
 
-1. **OIDC verbinden (optional):** Hinterlegen Sie unter **Installations-Einstellungen → Firmen-Anmeldung** die eindeutige HTTPS-Issuer-URL, Client-ID, Client-Secret und freigegebene E-Mail-Domain Ihres Providers. Wildcard-Issuer werden abgewiesen.
-2. **SCIM-v2-Provisionierung (optional):** Erzeugen Sie ein SCIM-Bearer-Token und binden Sie synchronisierte Konten an den unveränderlichen Subject-Claim (`sub`, bzw. `oid` bei Microsoft Entra ID).
-3. **Null implizite Projektrollen:** Anmeldung oder Verzeichnis-Sync vergeben niemals automatisch Projektmitgliedschaften. Projektleitungen weisen **Fachbereich**, **Entwicklung** oder **Projektleitung** pro Projekt explizit zu, während die Administration ein geschütztes Notfall-Konto behält.
+Für zentrale Unternehmens-Anmeldung binden Sie jeden standardkonformen **OIDC-Provider** mit PKCE (`/.well-known/openid-configuration`) wie **Keycloak**, **Okta**, **Authentik**, **Google Workspace** oder **Microsoft Entra ID** über die Helm-Values `auth.oidc` (`issuer`, `clientId`, `domain`, `existingSecret`, `clientSecretKey`) an:
 
-## Dreistufige Modell-Governance, Verbrauchs-Ledger & Compute-Quotas
+- **Explizite Issuer-Bindung:** Multi-Tenant-Wildcard-Issuer werden abgewiesen; System Manager behalten ein geschütztes Notfall-Admin-Konto.
+- **Explizite Projektrollen + Manage-Flag:** Eine Anmeldung vergibt niemals automatisch Projektrechte. Projekte vergeben **Contributor** oder **Developer** plus ein unabhängiges **Manage-project**-Flag (ein Contributor mit Manage-Flag erhält niemals Code- oder Delivery-Zugriff).
 
-Kabiro trennt LLM-Zugänge, Token-Transparenz und Sandbox-Quotas sauber entlang **Installation → Projekt → Persönlich**:
+## FinOps, harte Budget Caps & Model Connection Allowlists
 
-- **Sperrbare Modell-Defaults:** Verbinden Sie Azure OpenAI EU, AWS Bedrock, Anthropic, OpenAI-kompatible Gateways oder selbst gehostetes vLLM mit getrennten Planungs- und Coding-Slots. Administratoren können Installations-Defaults sperren, damit regulierte Projekte niemals auf ungenehmigte Modelle wechseln.
-- **Monatliches Token- & Step-Ledger:** Erfasst `input`-, `output`-, `cacheRead`- und `cacheWrite`-Tokens sowie Schrittzahlen pro Provider, Modell und Zweck (`coding`, `research`, `requirements`, `wiki`, `learning`) für transparente interne Kostenkontrolle.
-- **Tighter-Only Compute- & Egress-Policies:** Legen Sie clusterweite Obergrenzen für parallele Sandboxes (`sandboxes`), Compute-Tiers (`small`, `medium`, `large`), `cpuMilli`, `memoryMiB`, Overcommit-Prozent und `egressHosts` fest. Projektleitungen können Limits nur enger ziehen, niemals aufweichen.
-- **Kein Leak persönlicher Zugangsdaten:** Hintergrund-Coding, Read-Only-Auto-Review und Learning-Repo-Audits erben niemals persönliche API-Keys oder Nutzer-Tokens.
+Kabiro steuert Governance sauber über die drei Ebenen **Installation → Projekt → Persönlich** (ADR-0006):
 
-## Team-Skill-Bibliothek & ausgehende MCP-Bibliothek
+- **Fail-closed Model Connection Allowlists:** Begrenzen Sie Inferenz strikt auf freigegebene Provider und Endpunkte (z. B. ausschließlich EU-Azure-OpenAI, AWS Bedrock oder Self-Hosted vLLM). Projekte können Installations-Grenzen nur weiter verschärfen, niemals lockern.
+- **Harte monatliche &amp; Per-Run Budget Caps:** Überwachen Sie reale `Est. spend`, **Kosten / geliefertes Ticket**, **First-Pass-Rate** und **Cache-Read-Effizienz** pro Projekt oder installationsweit und erzwingen Sie harte monatliche sowie Per-Run USD-/Token-Circuit-Breaker.
+- **Tighter-only Compute- &amp; Egress-Quotas:** Begrenzen Sie gleichzeitige aktive Sandboxes, Compute-Tiers (`small`, `medium`, `large`) sowie projektbezogene `egressHosts`.
+- **Kein Leak persönlicher Credentials:** Hintergrund-Coding-Runs, Merge-Queue-Re-Verification und ephemere Verification-Sandboxes erben niemals private API-Keys einzelner Nutzer.
 
-- **Geteilte Skill-Bibliothek (`System · Projekt · Persönlich`):** Pflegen Sie versionierte Markdown-Skills zentral im Team und pinnen Sie geprüfte Revisionen pro Projekt. Build-Workspaces mounten gepinnte Skills schreibgeschützt (`0555`, root-owned), während Read-Only-Auto-Review bewusst isoliert bleibt.
-- **Kuratierte MCP-Bibliothek:** Administration und Projektleitung geben externe MCP-Server einmalig frei, verschlüsseln Zugangsdaten in OpenBao und schalten Zugriffe gezielt pro Projekt frei (`projectGrants`), statt API-Keys lokal auf Laptops zu verteilen.
+## Delivery Policies, Delivery Records & SLSA Provenance Bundles
 
-## Kubernetes-native Backups & Wiederherstellung
+- **3-stufige Delivery Policy:** Installationsweite Freigaberegel (pro Projekt verschärfbar):
+  - `Standard` — verifizierte Low-Risk-Changes dürfen sauber automatisch einreihen.
+  - `Human approval` — explizite menschliche Freigabe vor dem Einreihen.
+  - `Four-eyes` — technische Funktionstrennung, die verhindert, dass der Change-Autor seine eigene Auslieferung freigibt.
+- **Unveränderliche Delivery Records:** Jedes ausgelieferte Ticket friert einen manipulationssicheren Schnappschuss ein (freigegebene Spec-Revision, eingesetztes Modell &amp; Skills, unabhängige Verification und Delivery-Sign-off).
+- **1-Klick SLSA-/in-toto-Provenance-Bundles (`.json`):** Exportieren Sie pro Release ein vollständiges JSON-Nachweispaket aus Release-Metadaten, Artefakt-Digests und allen enthaltenen Delivery Records — bereit für DORA-, ISO-27001- oder Revisionsprüfungen.
 
-Statt eines fragilen Custom-Backup-Daemons im Helm-Chart setzt Kabiro bewusst auf **etablierte Kubernetes- und Cloud-Backup-Primitive**:
+## Kubernetes-native Backups & Restore
 
-| Komponente | Empfohlenes Backup-Verfahren |
+Statt eines fragilen proprietären Backup-Daemons im Helm-Chart setzt Kabiro bewusst auf **standardisierte Kubernetes- und Cloud-Backup-Mechanismen**:
+
+| Komponente | Empfohlener Backup-Mechanismus |
 | :--- | :--- |
-| **PostgreSQL 19** | Automatisierte Backups von verwaltetem PostgreSQL (`postgres.enabled=false`) oder CloudNativePG / geplanter `pg_dump --format=custom`, geprüft per `pg_restore --list`. |
-| **OpenBao Vault** | Regelmäßige verschlüsselte OpenBao-Raft-Snapshots (`bao operator raft snapshot save`). |
-| **Garage S3 / Object Storage** | Managed-S3-Bucket-Versionierung + Lifecycle-Regeln (`objectStorage.enabled=false`) oder Velero VolumeSnapshots der Garage-PVCs. |
-| **Forgejo & Factory State** | Velero VolumeSnapshots der Namespace-PVCs plus optionales Git-Mirroring auf Ihren zentralen Git-Server. |
+| **PostgreSQL 19** | Automatisierte Managed-DB-Backups (`postgres.enabled=false`) oder CloudNativePG / geplantes `pg_dump --format=custom`, verifiziert per `pg_restore --list`. |
+| **OpenBao Vault** | Geplante verschlüsselte OpenBao-Raft-Snapshots (`bao operator raft snapshot save`). |
+| **Garage S3 / Object Storage** | Managed-S3-Bucket-Versionierung + Aufbewahrungsregeln (`objectStorage.enabled=false`) oder Velero VolumeSnapshots für gebündelte Garage-PVCs. |
+| **Forgejo &amp; Factory State** | Velero VolumeSnapshots der Namespace-PVCs plus Push-Mirrors zu Ihrem Corporate-Git-Host. |
 
-Da `helm uninstall` PVCs und Secrets gezielt bestehen lässt, löscht ein versehentliches Chart-Entfernen niemals stillschweigend Quellcode oder verschlüsselte Secrets.
+Da `helm uninstall` PVCs und Secrets bewusst beibehält, löscht ein versehentliches Chart-Uninstall niemals stillschweigend Quellcode oder verschlüsselte Zugangsdaten.

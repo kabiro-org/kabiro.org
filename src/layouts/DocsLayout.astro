@@ -359,7 +359,7 @@ const jsonLd = {
     aria-modal="true"
     class="fixed inset-0 z-[110] flex items-center justify-center bg-black/82 p-4 backdrop-blur-xs sm:p-8"
   >
-    <div class="relative flex max-h-[94vh] w-full max-w-[1440px] flex-col overflow-hidden rounded-2xl border border-white/14 bg-[#121515] shadow-2xl">
+    <div class="relative flex max-h-[94vh] w-full max-w-[1440px] flex-col overflow-hidden rounded-2xl border border-white/14 bg-[#131715] shadow-2xl">
       <div class="flex items-center justify-between border-b border-white/10 px-4 py-3 text-white">
         <span data-docs-lb-caption class="truncate text-xs text-white/75"></span>
         <button
@@ -440,8 +440,10 @@ const jsonLd = {
         const code = pre.querySelector("code")?.textContent || pre.textContent || "";
         try {
           await navigator.clipboard.writeText(code.trim());
-        } catch {}
-        btn.textContent = copiedText;
+          btn.textContent = copiedText;
+        } catch {
+          btn.textContent = "!";
+        }
         window.setTimeout(() => {
           btn.textContent = copyText;
         }, 1500);
@@ -461,8 +463,10 @@ const jsonLd = {
       if (!prompt) return;
       try {
         await navigator.clipboard.writeText(prompt);
-      } catch {}
-      promptBtn.textContent = promptBtn.dataset.labelDone || "Copied ✓";
+        promptBtn.textContent = promptBtn.dataset.labelDone || "Copied ✓";
+      } catch {
+        promptBtn.textContent = "!";
+      }
       window.setTimeout(() => {
         promptBtn.textContent = promptBtn.dataset.labelDefault || "Copy prompt";
       }, 1600);

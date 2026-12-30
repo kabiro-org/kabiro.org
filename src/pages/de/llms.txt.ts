@@ -9,10 +9,10 @@ export const GET: APIRoute = async ({ site }) => {
   const lines: string[] = [
     "# Kabiro (Deutsch)",
     "",
-    "> Kabiro ist eine selbst gehostete, anforderungsgetriebene Open-Source Software Factory (Apache-2.0, null Telemetrie) auf Kubernetes mit isolierten Substrate-microVM-Workspaces (Empfehlung für Produktion; gVisor-Fallback für Non-KVM/Kind), geteilter stateless Developer IDE, autonomen Coding-Agenten, Focus Review Video, framework-unabhängigem Agents Studio (.kabiro/agents.json), GitOps-System-Studio (null Produktions-Cloud-Credentials), External Factory MCP (10 Tools per OAuth 2.1 PKCE) und nativem Remote-SSH (:2222).",
+    "> Kabiro ist die souveräne, selbst gehostete Open-Source Software Factory für Enterprise-Teams (Apache-2.0, null Telemetrie) auf Kubernetes. Sie verbindet freigegebene Anforderungen, isolierte Substrate-microVM-Workspaces (Empfehlung für Produktion; gVisor-Fallback für Non-KVM/Kind), eine native Solid-2-+-Monaco-+-LSP-Browser-ADE mit Live Steering und Checkpoints, screenshot-basierte Evidence Decks mit Safety Proof (Stufe 1-5) und Carried Approval, eine serielle FIFO-Merge-Queue & Epic Waves, DORA-Governance (Model Connection Allowlists, harte Budget Caps, Four-Eyes-Delivery-Policies, SLSA-/in-toto-Provenance-Bundles), GitOps-Übergabe (null Produktiv-Cloud-Credentials), 9-Tool Factory MCP (OAuth 2.1 PKCE / PAT) und natives Remote-SSH (:2222).",
     "",
     `- Vollständige Doku in einer Datei: ${base}/de/llms-full.txt`,
-    `- Trust Center (Architektur, 4-Rollen-Matrix, Sicherheitskontrollen): ${base}/de/trust/`,
+    `- Trust Center (Architektur, 4-Rollen-Matrix, DORA-Sicherheitskontrollen): ${base}/de/trust/`,
     `- Englischer Doku-Index: ${base}/llms.txt`,
     `- Quellcode-Repository: https://github.com/kabiro-org/kabiro`,
     "",

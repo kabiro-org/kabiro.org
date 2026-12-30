@@ -1,42 +1,43 @@
 ---
-title: "Wiki, Skills & Learning Audits"
-description: "Self-updating Project Wiki, scoped Skills, OpenCode Learning Repo Audits, and multi-proposal Guardrail Ticket bundling."
+title: "Project Wiki, Skills & MCP Library"
+description: "Manual-first Project Wiki authoring (UI, Companion, and MCP), three-scope Skills (System / Project / Personal), and OpenBao-backed outbound MCP connections."
 section: "guides"
 sectionOrder: 2
-order: 5
+order: 4
 lang: "en"
 slugKey: "wiki-and-skills"
-githubPath: "apps/kabiro/src/agents/learning/service.ts"
-agentPrompt: "Read https://kabiro.org/docs/wiki-and-skills.md and help me structure Project Wiki pages, scoped Skills, and Learning Guardrail audits."
+githubPath: "apps/kabiro/src/integrations/mcp/controller.ts"
+agentPrompt: "Read https://kabiro.org/docs/wiki-and-skills.md and help me structure Project Wiki pages, scoped Skills, and outbound MCP connections."
 nextSteps:
   - slug: "repo-contracts"
     title: "Repository Contracts (.kabiro/*)"
-    reason: "Inspect the declarative files that govern your project."
+    reason: "Inspect .kabiro/system.json and kabiro-verification.yml."
   - slug: "factory-mcp"
-    title: "Factory MCP (10 Tools) & Auth"
-    reason: "Read Wiki pages and Tickets directly from your local coding agent."
+    title: "Factory MCP (9 Tools) & Auth"
+    reason: "Read and update Wiki pages directly from your local coding agent."
 ---
 
-Kabiro keeps architectural documentation, reusable agent Skills, and continuous engineering guardrails synchronized with the codebase without triggering unsolicited inference.
+Kabiro keeps architectural documentation, reusable agent Skills, and approved outbound MCP connections structured and versioned — without triggering unsolicited background inference.
 
-## Self-Updating Project Wiki
+## Manual-First Project Wiki
 
-- **Manual edits first:** Editing or saving a Wiki page never starts an AI run.
-- **Grounded updates:** Contributors and Developers can request targeted Wiki refreshes grounded in the current repository commit, with full revision history and human-readable diffs.
-- **Zero-compute MCP access:** Local coding agents can browse, read, and search the Project Wiki via `wiki({ action: "list" | "read" | "search" })` without waking sandbox compute.
+- **Zero surprise AI costs:** Opening, editing, or saving a Wiki page never starts model inference or wakes sandbox compute.
+- **Direct authoring everywhere:** Create and edit pages directly in the **Wiki** space, ask the **Single Companion** (Orchestrator Thread) to draft or update architecture pages against the current repository, or use the external Factory MCP (`wiki({ action: "list" | "read" | "search" | "create" | "update" })`) from your local coding agent.
+- **Grounded planning:** Attach any Wiki page as a **Context Chip** in the Companion so Ticket specs and coding turns stay aligned with your team's ADRs, runbooks, and compliance boundaries.
 
-## Scoped Skills
+## Scoped Skills (`System · Project · Personal`)
 
-Skills package repeatable workflows, coding conventions, or domain checks into versioned Markdown instructions:
+Skills package repeatable workflows, coding conventions, or verification checklists into versioned Markdown instructions managed under **Settings → Skills**:
 
-- **Personal Library:** Private to an individual developer; never inherited by background automation or team runs.
-- **Project & System Skills:** Explicitly pinned by Project Managers or Administrators and mounted read-only (`0555`, root-owned) inside Build Workspaces.
-- **Review isolation:** Independent Read-Only Auto-Review turns never mount Build skills so reviewers stay objective.
+- **System Skills:** Curated by Administrators across the entire installation.
+- **Project Skills:** Pinned by Project Managers for a specific repository and enabled separately for `Planning` and `Build` work types.
+- **Personal Skills:** Private to an individual developer; **never** inherited by background Ticket runs or independent verification.
+- **Read-only mount &amp; Review isolation:** Approved Build Skills are mounted read-only (`0555`, root-owned) inside Build Workspaces, while independent Verification Sandboxes stay isolated so review findings remain objective.
 
-## OpenCode Learning Engine, Repo Audits & Guardrail Bundling
+## Curated Outbound MCP Connections
 
-Kabiro's Learning engine runs as an ephemeral **OpenCode Coding-Agent** forked from the project's **zero-secret base tag** (inheriting project development egress with low priority so it never preempts active developer work):
+When Kabiro agents need live read/write access to external engineering tools (such as Sentry, Datadog, or internal HTTPS MCP servers), Administrators and Project Managers manage them under **Settings → MCP connections**:
 
-1. **Completed-Change Analysis & Clean-Context Repo Audits:** Samples completed changes and runs periodic (every 10 merged changes with a 24h cooldown) or manual clean-context Repository Audits anchored to exact commit SHAs.
-2. **Guardrail Ticket Bundling:** Bundle 1 to 12 related learning proposals into one structured **Guardrail Ticket** (with a polyglot Guardrail Requirement Blueprint) instead of scattering tiny one-off fixes or silently mutating installation settings.
-3. **Human Control:** Every proposed Wiki update, Skill refinement, or Guardrail Ticket requires explicit human approval before it becomes active.
+- **Three scopes &amp; role gating:** Enable connections per `System`, `Project`, or `Personal` scope for `Planning` and/or `Build` roles (bounded to at most 8 connections per role and 32 tools per server).
+- **OpenBao-encrypted credentials:** Bearer tokens and custom auth headers are stored write-only in OpenBao (`none`, `bearer`, or `header` auth) — developers never paste shared API keys onto laptops.
+- **Fail-closed transport hygiene:** Outbound MCP endpoints require public HTTPS URLs (private network SSRF targets and credential-carrying HTTP redirects are blocked) and personal connections are never inherited by background automation.
